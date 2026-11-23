@@ -9,31 +9,41 @@
 
 1. **Domínios → Criar domínio** (ou "Subdomínios"): `smdcode.soldamonitorpro.com.br`. Anote a raiz do documento (ex.: `/home/USUARIO/smdcode.soldamonitorpro.com.br`).
 2. **SSL/TLS Status → Run AutoSSL** para emitir o certificado do subdomínio.
-3. **Contas FTP → Criar**: usuário só para este site, com diretório = raiz do documento do subdomínio.
+3. **Token de API** (ver abaixo). O FTP da hospedagem não tem TLS, por isso não é usado no deploy.
 4. **MultiPHP Manager**: PHP **8.1 ou superior** para o subdomínio. Confirme a extensão `pdo_sqlite` em "Select PHP Version → Extensions".
 5. Depois do primeiro deploy, crie `api/config.php` no Gerenciador de Arquivos a partir de `api/config.example.php`, com um `admin_token` forte. Recomendado: `data_dir` fora do `public_html` (ex.: `/home/USUARIO/smdcode-data`).
 
 ## Credenciais locais
 
-Crie `deploy.config.json` na raiz do repositório (está no `.gitignore`):
+O FTP desta hospedagem **não tem TLS** (`AUTH TLS` responde "500 not implemented"), então o deploy usa a **API do cPanel por HTTPS** (porta 2083) com um token.
+
+1. cPanel → **Segurança → Gerenciar tokens de API → Criar**. Nome `deploy-smdcode`; se oferecer, defina validade.
+2. Crie `deploy.config.json` na raiz do repositório (está no `.gitignore`):
 
 ```json
 {
-  "host": "ftp.soldamonitorpro.com.br",
-  "user": "deploy@smdcode.soldamonitorpro.com.br",
-  "password": "********",
-  "dir": "/",
-  "secure": true
+  "cpanel": {
+    "host": "cpanel.soldamonitorpro.com.br",
+    "user": "USUARIO_DO_CPANEL",
+    "token": "********",
+    "dir": "/home/USUARIO_DO_CPANEL/smdcode.soldamonitorpro.com.br"
+  }
 }
 ```
 
-`dir` é relativo à pasta inicial da conta FTP. Se a conta FTP aponta para a raiz do subdomínio, use `/`.
+Também aceita as variáveis `CPANEL_HOST`, `CPANEL_USER`, `CPANEL_TOKEN` e `CPANEL_DIR`.
+
+Como funciona: empacota `out/` em `.tar.gz`, envia com `Fileman/upload_files`, extrai na raiz do site (`Fileman::fileop extract`) e apaga o pacote. Arquivos que não estão no pacote (`api/config.php`, banco SQLite) ficam intactos.
+
+**Atenção:** o token dá acesso à conta cPanel inteira. Nunca commitar; revogar no cPanel se vazar.
+
+FTP (`DEPLOY_FTP=1 npm run deploy`, com `host`, `user`, `password`, `dir`, `secure:false` no mesmo arquivo) fica só como alternativa: a senha trafega sem criptografia.
 
 ## Publicar
 
 ```
 npm run build     # valida dados, gera out/ e out/.htaccess
-npm run deploy    # envia out/ por FTPS (não apaga arquivos do servidor)
+npm run deploy    # envia out/ pela API do cPanel (HTTPS); não apaga arquivos do servidor
 ```
 
 O deploy **não apaga** nada no servidor, para preservar `api/config.php` e o banco. Páginas removidas da base continuam no servidor até serem apagadas à mão.

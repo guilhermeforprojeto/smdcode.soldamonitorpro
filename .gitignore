@@ -9,3 +9,4 @@ public/api/data/*.sqlite
 .claude/settings.local.json
 public/api/config.php
 .playwright-mcp/
+deploy-*.tar.gz

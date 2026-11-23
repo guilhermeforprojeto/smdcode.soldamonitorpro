@@ -10,4 +10,5 @@
 - `.htaccess` gerado no build: HTTPS, 404, cache, cabeçalhos de segurança e 301 das variações de código.
 - Base inicial com 15 códigos (M7, J3Y, 1AM, 2TY, SS14, SS34, A7, SS24, 2L, Y1, 2A, T4, LNK306, G1, BC817), 24 candidatos verificados em datasheet; dúvidas abertas em data/CURADORIA.md.
 - Campo opcional `seo_title`; tabelas de candidatos e substitutos viram cartões no celular.
+- Deploy pela API do cPanel por HTTPS (token), porque o FTP da hospedagem não tem TLS; FTP fica como alternativa (`DEPLOY_FTP=1`).
 - Skill `seo-geo-aeo` adaptada em `.claude/skills/`.
