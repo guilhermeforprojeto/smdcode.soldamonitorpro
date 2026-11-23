@@ -8,7 +8,8 @@
     "build": "node scripts/check-data.mjs && next build && node scripts/postbuild.mjs",
     "start": "npx serve out",
     "test": "node --experimental-strip-types --no-warnings scripts/test-calc.mts",
-    "deploy": "node scripts/deploy.mjs"
+    "deploy": "node scripts/deploy.mjs && node scripts/indexnow.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "next": "^16.4.6",

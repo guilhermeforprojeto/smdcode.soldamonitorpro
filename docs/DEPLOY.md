@@ -53,7 +53,8 @@ O deploy **não apaga** nada no servidor, para preservar `api/config.php` e o ba
 ## Estado atual do servidor (23/11/2026)
 - Raiz: `/home/soldamonitorproc/smdcode.soldamonitorpro.com.br` · PHP ea-php83 · AutoSSL ativo.
 - `api/config.php` criado com `admin_token` aleatório e `data_dir` = `/home/soldamonitorproc/smdcode-data` (fora da pasta pública). O token do relatório está em `admin-token.local.txt` (fora do git).
-- Contas FTP `deploy@` e `publicar@` não são usadas (FTP sem TLS); podem ser excluídas.
+- Contas FTP `deploy@` e `publicar@` excluídas em 23/11/2026 (FTP sem TLS; deploy é pela API).
+- E-mail: encaminhador `contato@smdcode.soldamonitorpro.com.br` → equipe (cPanel → Encaminhadores). Sem registro MX próprio; a entrega usa o registro A do subdomínio (mesmo servidor).
 
 ## Conferir depois do deploy
 - `https://smdcode.soldamonitorpro.com.br/` responde 200 e `http://` redireciona para `https://`.
@@ -61,7 +62,11 @@ O deploy **não apaga** nada no servidor, para preservar `api/config.php` e o ba
 - `/sitemap.xml` e `/robots.txt` abrem.
 - `/api/data/` e `/api/config.php` respondem 403/404.
 - Enviar um e-mail de teste na `/pro/` e baixar `/api/relatorio.php?token=…&tipo=espera`.
-- Search Console e Bing Webmaster: adicionar a propriedade e enviar o sitemap.
+- `npm run deploy` já avisa o Bing/Yandex pelo IndexNow (`scripts/indexnow.mjs`; chave pública em `public/<chave>.txt`). Esperado: `IndexNow: 200` ou `202`.
+
+## Buscadores
+- **Google Search Console:** propriedade `https://smdcode.soldamonitorpro.com.br/` (prefixo de URL), verificada automaticamente pelo DNS do domínio principal; sitemap enviado em 23/11/2026. Na migração: nova propriedade + "Mudança de endereço".
+- **Bing/Yandex:** IndexNow a cada deploy. O Bing Webmaster Tools (painel com relatórios) é opcional: entrar com conta Microsoft e importar do Search Console.
 
 ## Variáveis de build
 
