@@ -1,0 +1,30 @@
+# SMD Code BR · smdcode.soldamonitorpro.com.br
+
+Buscador de códigos SMD em português: o técnico digita a marcação impressa (ex.: `J3Y`, `M7`) e descobre qual peça é, o substituto e onde comprar no Brasil.
+
+- **Contexto de produto, SEO e dados:** [CONTEXTO_DESENVOLVIMENTO.md](CONTEXTO_DESENVOLVIMENTO.md). Leia antes de decidir qualquer coisa.
+- **Arquitetura e operação:** [docs/ARQUITETURA.md](docs/ARQUITETURA.md) · **Deploy:** [docs/DEPLOY.md](docs/DEPLOY.md) · **Dados/curadoria:** [data/CURADORIA.md](data/CURADORIA.md) · **Histórico:** [CHANGELOG.md](CHANGELOG.md)
+
+## Status
+- **GO dado pelo dono em 23/11/2026** para construir e publicar a v1 (o contexto ainda lista KD/DR como pendência do Gate 1).
+- Hospedagem: cPanel (`cpanel.soldamonitorpro.com.br`), subdomínio `smdcode.soldamonitorpro.com.br`. Sem Node no servidor: o site é **export estático** + PHP mínimo em `public/api/`.
+
+## Regras de trabalho
+- **Commits pequenos e frequentes**, mensagem em português, a cada etapa concluída.
+- **Documentar junto com o código:** toda mudança de arquitetura, dado ou deploy atualiza `docs/` e o `CHANGELOG.md` no mesmo commit.
+- Nunca publicar página de código (`status: "published"`) sem candidato verificado em fonte primária (datasheet do fabricante ou distribuidor) com `source_ref`.
+- Nunca copiar base, texto ou imagem de concorrentes (smdcode.net, s-manuals, alltransistors etc.). Só lógica e fluxos.
+- LGPD: `search_log` sem IP nem dado pessoal; lista de espera com consentimento explícito.
+- Links de afiliado sempre identificados como tal.
+- Não commitar credenciais (`.env*`, `deploy.config.*` ficam no `.gitignore`).
+
+## Comandos
+```
+npm install
+npm run dev        # desenvolvimento em http://localhost:3000
+npm run build      # gera o site estático em out/
+npm run check      # valida os JSON de data/codigos
+```
+
+## Skills do projeto
+- `seo-geo-aeo` (em `.claude/skills/`): auditoria SEO/GEO/AEO de qualquer URL; relatórios em `docs/auditorias/`.
