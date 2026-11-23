@@ -35,6 +35,8 @@ Também aceita as variáveis `CPANEL_HOST`, `CPANEL_USER`, `CPANEL_TOKEN` e `CPA
 
 Como funciona: empacota `out/` em `.tar.gz`, envia com `Fileman/upload_files`, extrai na raiz do site (`Fileman::fileop extract`) e apaga o pacote. Arquivos que não estão no pacote (`api/config.php`, banco SQLite) ficam intactos.
 
+**PHP do subdomínio:** o MultiPHP Manager grava a versão do PHP como um bloco `AddHandler` no `.htaccess` da raiz. O deploy lê o `.htaccess` do servidor e mantém esse bloco no novo. Se ele sumir, o subdomínio cai no PHP 7.4 da conta e a API falha em silêncio (erro `must be an instance of mixed` em `api/error_log`); basta reaplicar o PHP 8.3 no MultiPHP Manager.
+
 **Atenção:** o token dá acesso à conta cPanel inteira. Nunca commitar; revogar no cPanel se vazar.
 
 FTP (`DEPLOY_FTP=1 npm run deploy`, com `host`, `user`, `password`, `dir`, `secure:false` no mesmo arquivo) fica só como alternativa: a senha trafega sem criptografia.
@@ -47,6 +49,11 @@ npm run deploy    # envia out/ pela API do cPanel (HTTPS); não apaga arquivos d
 ```
 
 O deploy **não apaga** nada no servidor, para preservar `api/config.php` e o banco. Páginas removidas da base continuam no servidor até serem apagadas à mão.
+
+## Estado atual do servidor (23/11/2026)
+- Raiz: `/home/soldamonitorproc/smdcode.soldamonitorpro.com.br` · PHP ea-php83 · AutoSSL ativo.
+- `api/config.php` criado com `admin_token` aleatório e `data_dir` = `/home/soldamonitorproc/smdcode-data` (fora da pasta pública). O token do relatório está em `admin-token.local.txt` (fora do git).
+- Contas FTP `deploy@` e `publicar@` não são usadas (FTP sem TLS); podem ser excluídas.
 
 ## Conferir depois do deploy
 - `https://smdcode.soldamonitorpro.com.br/` responde 200 e `http://` redireciona para `https://`.

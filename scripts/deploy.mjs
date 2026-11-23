@@ -35,6 +35,15 @@ else {
 async function deployApi() {
   const base = `https://${api.host}:2083`;
   const headers = { Authorization: `cpanel ${api.user}:${api.token}` };
+  // Preserva o bloco que o MultiPHP Manager escreve no .htaccess (AddHandler da versão do PHP).
+  // Sem ele, o subdomínio cai na versão padrão da conta (PHP 7.4) e a API quebra.
+  const remote = await (await fetch(`${base}/execute/Fileman/get_file_content?${new URLSearchParams({ dir: api.dir, file: ".htaccess" })}`, { headers })).json().catch(() => ({}));
+  const block = remote?.data?.content?.match(/# php -- BEGIN cPanel-generated handler[\s\S]*?# php -- END cPanel-generated handler[^\n]*\n?/)?.[0];
+  const htaccess = path.join(out, ".htaccess");
+  const local_ht = fs.readFileSync(htaccess, "utf8");
+  if (block && !local_ht.includes("BEGIN cPanel-generated handler")) fs.writeFileSync(htaccess, block.trimEnd() + "\n\n" + local_ht);
+  else if (!block) console.warn("Aviso: o .htaccess do servidor não tem o handler do MultiPHP; confira a versão do PHP no cPanel depois do deploy.");
+
   const name = `deploy-${Date.now()}.tar.gz`;
   // Caminho relativo: o tar do Git Bash trata "C:" como host remoto.
   const local = name;
