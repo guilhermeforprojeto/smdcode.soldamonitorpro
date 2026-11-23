@@ -1,0 +1,25 @@
+<?php
+// GET ?token=...&tipo=buscas|espera|cliques  → CSV. Token definido em config.php (fora do git).
+declare(strict_types=1);
+require __DIR__ . '/_db.php';
+
+$token = $CONFIG['admin_token'] ?? '';
+if (strlen($token) < 24 || !hash_equals($token, (string)($_GET['token'] ?? ''))) { http_response_code(404); exit; }
+
+$queries = [
+    'buscas'  => 'SELECT query_norm AS codigo, COUNT(*) AS buscas, SUM(results_count = 0) AS sem_resultado, MAX(created_at) AS ultima
+                  FROM search_log GROUP BY query_norm ORDER BY sem_resultado DESC, buscas DESC',
+    'espera'  => 'SELECT email, profile AS perfil, consent_at AS consentimento, source_page AS origem, created_at AS criado FROM waitlist ORDER BY id',
+    'cliques' => 'SELECT code AS codigo, store AS loja, part AS peca, COUNT(*) AS cliques FROM outbound_click GROUP BY code, store, part ORDER BY cliques DESC',
+];
+$tipo = $_GET['tipo'] ?? 'buscas';
+if (!isset($queries[$tipo])) { http_response_code(400); exit('tipo inválido'); }
+
+header('Content-Type: text/csv; charset=utf-8');
+header('Content-Disposition: attachment; filename="smdcode-' . $tipo . '-' . gmdate('Y-m-d') . '.csv"');
+header('Cache-Control: no-store');
+$out = fopen('php://output', 'w');
+fwrite($out, "\xEF\xBB\xBF");
+$rows = db()->query($queries[$tipo])->fetchAll(PDO::FETCH_ASSOC);
+if ($rows) fputcsv($out, array_keys($rows[0]), ';');
+foreach ($rows as $r) fputcsv($out, $r, ';');

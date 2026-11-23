@@ -1,0 +1,79 @@
+// Gera out/.htaccess para o Apache do cPanel: HTTPS, 404, cache, segurança e
+// redirecionamentos 301 das variações de escrita de cada código para a URL canônica.
+import fs from "node:fs";
+import path from "node:path";
+
+const out = path.join(process.cwd(), "out");
+const dir = process.env.SMD_DATA_DIR ?? path.join(process.cwd(), "data", "codigos");
+const codes = fs
+  .readdirSync(dir)
+  .filter((f) => f.endsWith(".json"))
+  .map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")))
+  .filter((c) => c.status === "published");
+
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const redirects = [];
+for (const c of codes) {
+  // variações: maiúsculas/minúsculas (NC), sem barra final, com hífen/espaço/ponto entre caracteres
+  const forms = new Set([c.slug, ...c.variants.map((v) => v.toLowerCase().replace(/\s+/g, "-"))]);
+  for (const f of forms) {
+    const pattern = esc(f).replace(/-/g, "[-_.\\s]?");
+    redirects.push(
+      `RewriteCond %{REQUEST_URI} !^/codigo-smd/${c.slug}/$\nRewriteRule ^codigo-smd/${pattern}/?$ /codigo-smd/${c.slug}/ [R=301,L,NC]`
+    );
+  }
+}
+
+const htaccess = `# Gerado por scripts/postbuild.mjs. Não editar no servidor.
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+AddDefaultCharset utf-8
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# HTTPS e sem www
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+RewriteCond %{HTTP_HOST} ^www\\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+# Variações de escrita do código → URL canônica
+${redirects.join("\n")}
+
+# Barra final nas páginas (o export gera pasta/index.html)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_URI} !\\.[a-zA-Z0-9]{2,5}$
+RewriteCond %{REQUEST_URI} !/$
+RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI}/index.html -f
+RewriteRule ^(.*)$ /$1/ [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+Header always set Strict-Transport-Security "max-age=31536000"
+<FilesMatch "\\.(html)$">
+  Header set Cache-Control "public, max-age=0, must-revalidate"
+</FilesMatch>
+</IfModule>
+
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType text/css "access plus 1 year"
+ExpiresByType application/javascript "access plus 1 year"
+ExpiresByType image/svg+xml "access plus 1 month"
+ExpiresByType image/png "access plus 1 month"
+</IfModule>
+
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml text/xml application/xml text/plain
+</IfModule>
+`;
+
+fs.writeFileSync(path.join(out, ".htaccess"), htaccess);
+console.log(`out/.htaccess gerado (${redirects.length} regras de redirecionamento)`);
