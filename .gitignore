@@ -11,3 +11,5 @@ public/api/config.php
 .playwright-mcp/
 deploy-*.tar.gz
 *.local.txt
+# atalho local (symlink absoluto) criado por `npx skills`; recriar com `npx skills install`
+.claude/skills/cantos-apple

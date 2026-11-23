@@ -30,3 +30,4 @@ npm run check      # valida os JSON de data/codigos
 
 ## Skills do projeto
 - `seo-geo-aeo` (em `.claude/skills/`): auditoria SEO/GEO/AEO de qualquer URL; relatórios em `docs/auditorias/`.
+- `cantos-apple` (em `.agents/skills/`, versão travada em `skills-lock.json`): cantos concêntricos e contínuos na interface. Instalada com `npx skills add guilhermeforprojeto/cantos-apple`; num clone novo, `npx skills install` recria o atalho em `.claude/skills/`.
