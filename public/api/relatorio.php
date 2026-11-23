@@ -22,4 +22,5 @@ $out = fopen('php://output', 'w');
 fwrite($out, "\xEF\xBB\xBF");
 $rows = db()->query($queries[$tipo])->fetchAll(PDO::FETCH_ASSOC);
 if ($rows) fputcsv($out, array_keys($rows[0]), ';');
-foreach ($rows as $r) fputcsv($out, $r, ';');
+// Evita injeção de fórmula ao abrir no Excel/Sheets (célula começando com = + - @).
+foreach ($rows as $r) fputcsv($out, array_map(fn($v) => is_string($v) && preg_match('/^[=+\-@\t\r]/', $v) ? "'" . $v : $v, $r), ';');
