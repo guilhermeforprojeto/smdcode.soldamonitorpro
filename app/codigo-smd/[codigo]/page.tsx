@@ -65,7 +65,7 @@ export default async function CodePage({ params }: Props) {
 
       <h2>Quais componentes usam a marcação {c.code}?</h2>
       <div className="table-wrap">
-        <table>
+        <table className="stack">
           <thead>
             <tr>
               <th>Peça</th><th>Fabricante</th><th>Tipo</th><th>Encapsulamento</th><th>Especificações</th><th>Confiança</th>
@@ -74,12 +74,12 @@ export default async function CodePage({ params }: Props) {
           <tbody>
             {c.candidates.map((k) => (
               <tr key={k.part_number + k.manufacturer}>
-                <td className="mono"><b>{k.part_number}</b></td>
-                <td>{k.manufacturer}</td>
-                <td>{k.type}</td>
-                <td>{k.package} · {k.pins} pinos{k.pinout && <><br /><span className="small muted">{k.pinout}</span></>}</td>
-                <td className="small">{Object.entries(k.specs).map(([s, v]) => <div key={s}>{s}: {v}</div>)}</td>
-                <td><span className={`badge ${k.confidence}`}>{CONF[k.confidence]}</span></td>
+                <td data-label="Peça" className="mono"><div><b>{k.part_number}</b></div></td>
+                <td data-label="Fabricante">{k.manufacturer}</td>
+                <td data-label="Tipo">{k.type}</td>
+                <td data-label="Encapsulamento"><div>{k.package} · {k.pins} pinos{k.pinout && <><br /><span className="small muted">{k.pinout}</span></>}</div></td>
+                <td data-label="Especificações" className="small"><div>{Object.entries(k.specs).map(([s, v]) => <div key={s}>{s}: {v}</div>)}</div></td>
+                <td data-label="Confiança"><div><span className={`badge ${k.confidence}`}>{CONF[k.confidence]}</span></div></td>
               </tr>
             ))}
           </tbody>

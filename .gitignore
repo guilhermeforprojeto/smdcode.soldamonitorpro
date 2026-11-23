@@ -8,3 +8,4 @@ public/api/data/*.sqlite
 .vscode/
 .claude/settings.local.json
 public/api/config.php
+.playwright-mcp/

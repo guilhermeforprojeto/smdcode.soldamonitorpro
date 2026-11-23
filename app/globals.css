@@ -110,3 +110,13 @@ select, input[type="email"], input[type="text"] {
 .foot { border-top: 1px solid var(--border); padding: 24px 0 40px; font-size: 0.9rem; color: var(--muted); }
 .foot a { color: var(--muted); }
 .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+
+/* Tabela de candidatos vira cartões no celular */
+@media (max-width: 640px) {
+  .stack thead { display: none; }
+  .stack, .stack tbody, .stack tr, .stack td { display: block; width: 100%; }
+  .stack tr { padding: 10px 12px; border-bottom: 1px solid var(--border); }
+  .stack tr:last-child { border-bottom: 0; }
+  .stack td { border: 0; padding: 3px 0; display: grid; grid-template-columns: 7.5em 1fr; gap: 8px; }
+  .stack td::before { content: attr(data-label); color: var(--muted); font-size: 0.85rem; }
+}

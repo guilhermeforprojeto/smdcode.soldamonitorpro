@@ -1,0 +1,75 @@
+# Arquitetura
+
+## Visão geral
+
+```
+data/codigos/*.json  ──►  next build (output: "export")  ──►  out/  ──FTPS──►  cPanel (Apache + PHP)
+   curadoria               SSG de todas as páginas            HTML estático       smdcode.soldamonitorpro.com.br
+                                                              + public/api/*.php  └ api/ → SQLite
+```
+
+- **Sem Node no servidor.** O cPanel serve arquivos estáticos; o único código de servidor é PHP em `api/`.
+- **Revalidação = novo build + deploy.** Não há ISR: mudou um JSON de código, rode `npm run build && npm run deploy`.
+- **Next.js 16 (App Router), TypeScript, CSS puro** (`app/globals.css`, tema claro/escuro via `prefers-color-scheme`).
+
+## Estrutura de pastas
+
+| Caminho | O que é |
+|---|---|
+| `app/` | Páginas (App Router). Cada pasta = uma URL com barra final (`trailingSlash: true`). |
+| `app/codigo-smd/[codigo]/` | Página programática por código. `generateStaticParams` lê só os publicados. |
+| `app/buscar/` | Busca client-side (`noindex`). Recebe o índice enxuto no HTML. |
+| `components/` | SearchBox, WhereToBuy (onde comprar), Calculator, Crumbs (trilha + JSON-LD), CodeGrid, JsonLd. |
+| `lib/data.ts` | Lê `data/codigos/*.json` no build; filtra `status: "published"` com candidato de confiança alta. |
+| `lib/normalize.ts` | Normalização do código (maiúsculas, sem espaço/hífen), confusões de leitura, prefixos (código de data). |
+| `lib/search.ts` | Ordem de resultados: exato > part number > sem código de data > troca de leitura. |
+| `lib/calc.ts` | Decodificação de resistor (3/4 dígitos, EIA-96, R, M) e capacitor (pF, letra de tensão de tântalo). |
+| `lib/site.ts` | URL canônica, nome, IDs de afiliado (`NEXT_PUBLIC_ML_AFFILIATE`, `NEXT_PUBLIC_SHOPEE_AFFILIATE`). |
+| `public/api/` | PHP: `espera.php`, `evento.php`, `relatorio.php`; `_db.php` cria o SQLite. |
+| `scripts/check-data.mjs` | Valida os JSON (roda antes do build e falha se houver página publicada sem fonte). |
+| `scripts/postbuild.mjs` | Gera `out/.htaccess` (HTTPS, 404, cache, cabeçalhos, 301 das variações de código). |
+| `scripts/deploy.mjs` | Envia `out/` por FTPS. |
+| `data/codigos/` | Base curada, um JSON por código. Formato em [data/CURADORIA.md](../data/CURADORIA.md). |
+
+## URLs
+
+| URL | Indexa | Origem |
+|---|---|---|
+| `/` | sim | `app/page.tsx` |
+| `/codigo-smd/` e `/codigo-smd/{codigo}/` | sim | índice e páginas programáticas |
+| `/diodo-smd/`, `/transistor-smd/` | sim | hubs por tipo |
+| `/calculadora-resistor-smd/`, `/calculadora-capacitor-smd/` | sim | ferramentas |
+| `/pro/`, `/sobre/`, `/privacidade/` | sim | lista de espera, E-E-A-T, LGPD |
+| `/buscar/?q=` | **não** | resultados de busca |
+| `/sitemap.xml`, `/robots.txt` | — | gerados no build |
+
+Variações como `/codigo-smd/J3Y`, `/codigo-smd/j3-y` e `/codigo-smd/j3y` (sem barra) recebem **301** para `/codigo-smd/j3y/` via `.htaccess`.
+
+## SEO / GEO / AEO na página de código
+- `<title>` e `description` únicos; `canonical` absoluto; OpenGraph.
+- Resposta direta de 40–60 palavras no topo (`summary_pt`, marcada `data-speakable`).
+- Headings em forma de pergunta ("Qual o substituto do J3Y?").
+- Tabela de candidatos em HTML real; vira cartões no celular (`.stack`).
+- Fonte de cada candidato (datasheet) listada na página; data de revisão visível.
+- JSON-LD: `BreadcrumbList`, `FAQPage`, `WebPage` com `speakable` e `dateModified`. `Organization` e `WebSite` (com `SearchAction`) no layout.
+
+## API (PHP 8.1+, PDO SQLite)
+
+| Endpoint | Método | Corpo | Grava |
+|---|---|---|---|
+| `/api/espera.php` | POST JSON | `email, perfil, consentimento, origem` (+ honeypot `site`) | `waitlist` |
+| `/api/evento.php` | POST JSON | `{tipo:"busca", q, resultados}` ou `{tipo:"clique", codigo, loja, peca}` | `search_log`, `outbound_click` |
+| `/api/relatorio.php?token=…&tipo=buscas\|espera\|cliques` | GET | — | CSV (`;`, UTF-8 BOM) |
+
+- Nenhuma tabela guarda IP, user-agent ou cookie (LGPD).
+- `config.php` (fora do git) define `admin_token` e, opcionalmente, `data_dir` fora do `public_html`.
+- `api/data/` e os arquivos internos têm acesso negado por `.htaccess`.
+
+## Afiliados
+O bloco "onde comprar" gera links de busca no Mercado Livre e na Shopee, com `rel="sponsored nofollow"`. Quando os programas forem aprovados, defina `NEXT_PUBLIC_ML_AFFILIATE` / `NEXT_PUBLIC_SHOPEE_AFFILIATE` (query string a anexar) no build; o aviso na página muda para "links de afiliado" automaticamente. Não há preço na v1 (evita manter `offer.price_brl` atualizado).
+
+## Testes
+- `npm test`: casos das calculadoras e da normalização (`scripts/test-calc.mts`).
+- `npm run check`: validação dos dados.
+- Para testar o build sem a base real: `SMD_DATA_DIR=/caminho/fixture npm run build`.
+- Servidor local com PHP: `cd out && php -S 127.0.0.1:8765`.
