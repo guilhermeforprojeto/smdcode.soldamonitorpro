@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Crumbs from "@/components/Crumbs";
+import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Política de privacidade",
@@ -23,8 +24,8 @@ export default function Privacidade() {
       <p>Este site não usa cookies próprios de rastreamento. As lojas para onde os links levam têm as próprias políticas.</p>
       <h2>Seus direitos (LGPD)</h2>
       <p>
-        Você pode pedir acesso, correção ou exclusão do seu e-mail a qualquer momento, por{" "}
-        <a href="mailto:contato@soldamonitorpro.com.br">contato@soldamonitorpro.com.br</a>. O e-mail da lista de espera é
+        Você pode pedir acesso, correção ou exclusão do seu e-mail a qualquer momento
+        {SITE.contactEmail ? <>, por <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a></> : <>, respondendo a qualquer e-mail que enviarmos</>}. O e-mail da lista de espera é
         usado só para avisar sobre o lançamento do Pro e não é compartilhado com terceiros.
       </p>
     </>

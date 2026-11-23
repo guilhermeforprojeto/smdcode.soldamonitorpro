@@ -1,4 +1,4 @@
-# SMD Code BR · smdcode.soldamonitorpro.com.br
+# Código SMD BR
 
 Buscador de códigos SMD em português: o técnico digita a marcação impressa (ex.: `J3Y`, `M7`) e descobre qual peça é, o substituto e onde comprar no Brasil.
 
@@ -7,7 +7,9 @@ Buscador de códigos SMD em português: o técnico digita a marcação impressa 
 
 ## Status
 - **GO dado pelo dono em 23/11/2026** para construir e publicar a v1 (o contexto ainda lista KD/DR como pendência do Gate 1).
-- Hospedagem: cPanel (`cpanel.soldamonitorpro.com.br`), subdomínio `smdcode.soldamonitorpro.com.br`. Sem Node no servidor: o site é **export estático** + PHP mínimo em `public/api/`.
+- **Produto independente.** Não tem relação com o Solda Monitor Pro (outra empresa/produto). Nunca citar Solda Monitor Pro no site, nos textos, no JSON-LD nem em e-mails.
+- **Hospedagem temporária** (fase de teste e implementação): cPanel `cpanel.soldamonitorpro.com.br`, subdomínio `smdcode.soldamonitorpro.com.br`. Depois migra para domínio próprio (ver docs/DEPLOY.md → Migração). Nada no código pode depender desse domínio: use `SITE.url` (`NEXT_PUBLIC_SITE_URL`).
+- Sem Node no servidor: o site é **export estático** + PHP mínimo em `public/api/`.
 
 ## Regras de trabalho
 - **Commits pequenos e frequentes**, mensagem em português, a cada etapa concluída.

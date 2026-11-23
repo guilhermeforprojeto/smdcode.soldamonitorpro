@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Crumbs from "@/components/Crumbs";
+import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Sobre o Código SMD BR e como os dados são revisados",
@@ -14,7 +15,7 @@ export default function Sobre() {
       <h1>Sobre o Código SMD BR</h1>
       <p className="lead">
         O Código SMD BR é um buscador em português para técnicos de bancada: você digita a marcação impressa no componente
-        e descobre qual peça é, o substituto e onde comprar no Brasil. É um projeto da Solda Monitor Pro.
+        e descobre qual peça é, o substituto e onde comprar no Brasil.
       </p>
       <h2>De onde vêm os dados?</h2>
       <p>
@@ -31,8 +32,12 @@ export default function Sobre() {
       <p>Só publicamos uma página de código quando ela tem pelo menos um candidato com confiança alta.</p>
       <h2>Achou um erro?</h2>
       <p>
-        Escreva para <a href="mailto:contato@soldamonitorpro.com.br">contato@soldamonitorpro.com.br</a> com o código, a foto
-        do componente e o aparelho. Corrigimos e registramos a data da revisão na página.
+        {SITE.contactEmail ? (
+          <>Escreva para <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a> com </>
+        ) : (
+          <>Em breve teremos um canal para receber correções. Quando existir, envie </>
+        )}
+        o código, a foto do componente e o aparelho. Corrigimos e registramos a data da revisão na página.
       </p>
     </>
   );

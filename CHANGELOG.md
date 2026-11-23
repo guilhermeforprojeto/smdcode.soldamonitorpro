@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.1.0 · 2026-11-23
+- Produto separado do Solda Monitor Pro: removidas as menções no site e no JSON-LD; URL e e-mail de contato configuráveis (`NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_CONTACT_EMAIL`) para a futura migração de domínio.
 - Site estático em Next.js 16 (export) para cPanel: home com busca, páginas `/codigo-smd/{codigo}`, índice, hubs de diodo e transistor.
 - Busca com normalização, remoção de código de data e confusões de leitura (O/0, I/1, S/5, Z/2, B/8).
 - Calculadoras de resistor SMD (3 e 4 dígitos, EIA-96, notação R/M) e de capacitor SMD (pF e letra de tensão de tântalo).

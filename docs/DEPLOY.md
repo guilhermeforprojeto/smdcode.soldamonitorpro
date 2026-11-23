@@ -1,5 +1,7 @@
 # Deploy no cPanel
 
+> **Endereço temporário.** O subdomínio de soldamonitorpro.com.br é só para a fase de teste e implementação; o produto é independente e vai para domínio próprio (ver "Migração" no fim).
+
 - Painel: https://cpanel.soldamonitorpro.com.br/
 - Site: https://smdcode.soldamonitorpro.com.br
 
@@ -43,3 +45,23 @@ O deploy **não apaga** nada no servidor, para preservar `api/config.php` e o ba
 - `/api/data/` e `/api/config.php` respondem 403/404.
 - Enviar um e-mail de teste na `/pro/` e baixar `/api/relatorio.php?token=…&tipo=espera`.
 - Search Console e Bing Webmaster: adicionar a propriedade e enviar o sitemap.
+
+## Variáveis de build
+
+| Variável | Padrão | Uso |
+|---|---|---|
+| `NEXT_PUBLIC_SITE_URL` | `https://smdcode.soldamonitorpro.com.br` | URL canônica, sitemap, robots, JSON-LD |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | vazio | Contato nas páginas Sobre e Privacidade (definir antes de divulgar) |
+| `NEXT_PUBLIC_ML_AFFILIATE`, `NEXT_PUBLIC_SHOPEE_AFFILIATE` | vazio | Parâmetros de afiliado |
+
+## Migração para domínio próprio
+
+1. Registrar o domínio e apontá-lo para a hospedagem (ou adicioná-lo no cPanel).
+2. Build com `NEXT_PUBLIC_SITE_URL=https://NOVO-DOMINIO npm run build` e deploy na raiz do novo domínio. Copiar `api/config.php` e o SQLite (`data_dir`).
+3. No subdomínio antigo, trocar o `.htaccess` por um redirecionamento 301 de tudo:
+   ```
+   RewriteEngine On
+   RewriteRule ^(.*)$ https://NOVO-DOMINIO/$1 [R=301,L]
+   ```
+4. Search Console: adicionar o novo domínio, enviar o sitemap e usar "Mudança de endereço" a partir da propriedade antiga.
+5. Manter o redirecionamento ativo por pelo menos 12 meses.

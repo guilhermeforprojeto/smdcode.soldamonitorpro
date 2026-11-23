@@ -55,7 +55,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             "@type": "Organization",
             name: SITE.name,
             url: SITE.url,
-            parentOrganization: { "@type": "Organization", name: "Solda Monitor Pro", url: "https://soldamonitorpro.com.br" },
           }}
         />
       </body>
