@@ -68,7 +68,7 @@ O deploy **não apaga** nada no servidor, para preservar `api/config.php` e o ba
 | Variável | Padrão | Uso |
 |---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | `https://smdcode.soldamonitorpro.com.br` | URL canônica, sitemap, robots, JSON-LD |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | vazio | Contato nas páginas Sobre e Privacidade (definir antes de divulgar) |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | `contato@smdcode.soldamonitorpro.com.br` | Contato nas páginas Sobre e Privacidade. É um encaminhador do cPanel para a equipe; recriar no novo domínio na migração |
 | `NEXT_PUBLIC_ML_AFFILIATE`, `NEXT_PUBLIC_SHOPEE_AFFILIATE` | vazio | Parâmetros de afiliado |
 
 ## Migração para domínio próprio
