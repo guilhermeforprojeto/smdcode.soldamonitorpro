@@ -86,7 +86,7 @@ O bloco "onde comprar" gera links de busca no Mercado Livre e na Shopee, com `re
 | `seo_title` | Opcional. Usar quando o título automático passar de ~60 caracteres. |
 | `candidates[]` | `part_number`, `manufacturer`, `type`, `package`, `pins`, `pinout`, `specs`, `confidence`, `source`, `source_ref` (URL), `source_note`, `datasheet_url`, `notes_pt`. |
 | `disambiguation_pt` | Como diferenciar na bancada (encapsulamento, pinos, circuito). |
-| `substitutes[]` | `part_number`, `compatibility` (`direta`/`com_ressalva`), `notes_pt`. Máx. 3. |
+| `substitutes[]` | `part_number`, `compatibility` (`direta`/`com_ressalva`), `notes_pt` e `source_ref` opcional (URL do datasheet em que os números foram conferidos; não aparece na página). Máx. 3. |
 | `faq[]` | 3 perguntas em linguagem natural; geram o `FAQPage`. |
 | `related[]` | Slugs de outros códigos (só os publicados viram link). |
 | `verified_at`, `verified_by` | Data e responsável da última revisão (aparece na página). |

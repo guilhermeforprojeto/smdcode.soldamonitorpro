@@ -45,9 +45,9 @@
       },
       "confidence": "alta",
       "source": "datasheet",
-      "source_ref": "https://www.lcsc.com/datasheet/C8326.pdf",
-      "source_note": "'MARKING: 2L', p.1 (PDF do fabricante hospedado na LCSC, C8326)",
-      "datasheet_url": "https://www.lcsc.com/datasheet/C8326.pdf",
+      "source_ref": "https://jscj-elec.com/gallery//file/MMBT5401%20SOT-23V2.pdf",
+      "source_note": "'MARKING: 2L', p.1 (PDF oficial da JSCJ, MMBT5401 SOT-23 Rev. 2.0)",
+      "datasheet_url": "https://jscj-elec.com/gallery//file/MMBT5401%20SOT-23V2.pdf",
       "notes_pt": ""
     }
   ],
@@ -56,7 +56,8 @@
     {
       "part_number": "MMBTA92",
       "compatibility": "com_ressalva",
-      "notes_pt": "PNP de alta tensão (300 V) em SOT-23, com a mesma pinagem nos fabricantes mais comuns. Confira no datasheet do lote a corrente de coletor e o ganho."
+      "notes_pt": "onsemi MMBTA92L: PNP em SOT-23, -300 V e -500 mA, pinagem 1 B, 2 E, 3 C igual (marcado 2D). Aguenta mais tensão, mas o ganho mínimo é menor (25–40, contra 50–60 do MMBT5401 da onsemi) e a corrente é menor que os -600 mA do MMBT5401 da JSCJ. Confira em circuito que dependa do ganho.",
+      "source_ref": "https://www.onsemi.com/download/data-sheet/pdf/mmbta92lt1-d.pdf"
     }
   ],
   "faq": [

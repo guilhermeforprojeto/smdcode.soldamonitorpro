@@ -37,13 +37,15 @@
   "substitutes": [
     {
       "part_number": "S1M",
-      "compatibility": "com_ressalva",
-      "notes_pt": "Também é 1 A/1000 V em SMA na maioria dos fabricantes; confira no datasheet do lote que for comprar a tensão e a corrente."
+      "compatibility": "direta",
+      "notes_pt": "Vishay S1M (marcado SM no corpo): retificador de 1 A/1000 V em SMA, com queda de 1,1 V a 1 A e surto de 30 A, os mesmos números do M7 da MDD. É troca direta; só a marcação muda.",
+      "source_ref": "https://www.vishay.com/docs/88711/s1.pdf"
     },
     {
       "part_number": "1N4007",
       "compatibility": "com_ressalva",
-      "notes_pt": "Mesma função elétrica, mas é PTH (axial). Só serve como gambiarra de bancada, soldando por cima das ilhas; não é troca definitiva."
+      "notes_pt": "Mesma função elétrica (1 A/1000 V no datasheet da onsemi), mas é PTH (axial). Só serve como gambiarra de bancada, soldando por cima das ilhas; não é troca definitiva.",
+      "source_ref": "https://www.onsemi.com/download/data-sheet/pdf/1n4001-d.pdf"
     }
   ],
   "faq": [

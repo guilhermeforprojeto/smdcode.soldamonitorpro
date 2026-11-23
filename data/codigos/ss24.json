@@ -54,17 +54,19 @@
       "notes_pt": ""
     }
   ],
-  "disambiguation_pt": "O código é igual nos dois casos; o que muda é o corpo. Se for SMA (menor, cerca de 4,3 × 2,6 mm), compre a versão SMA; se for SMB (mais largo, cerca de 4,3 × 3,6 mm), compre SMB para caber nas ilhas. A Vishay marca o SS24 dela como S4 em SMB, então 'S4' num corpo SMB também pode ser um SS24.",
+  "disambiguation_pt": "O código é igual nos dois casos; o que muda é o corpo. Se for SMA (menor, cerca de 4,3 × 2,6 mm), compre a versão SMA; se for SMB (mais largo, cerca de 4,3 × 3,6 mm), compre SMB para caber nas ilhas. A Vishay marca o SS24 dela como S4 em SMB (datasheet 88748), então 'S4' num corpo SMB também pode ser um SS24.",
   "substitutes": [
     {
       "part_number": "SS34",
       "compatibility": "com_ressalva",
-      "notes_pt": "40 V e 3 A, normalmente em SMA: serve com folga de corrente. Confira o encapsulamento."
+      "notes_pt": "MDD SS34: 40 V e 3 A em SMA, serve com folga de corrente. O SS34 da Vishay é SMC (bem maior): confira o encapsulamento.",
+      "source_ref": "https://www.lcsc.com/datasheet/C8678.pdf"
     },
     {
       "part_number": "SS26",
       "compatibility": "com_ressalva",
-      "notes_pt": "60 V e 2 A (onsemi, SMB): mais margem de tensão, queda direta um pouco maior."
+      "notes_pt": "60 V e 2 A: mais margem de tensão, mas queda direta maior (até 0,63 V a 2 A na onsemi, em SMB; até 0,70 V na MDD, em SMA).",
+      "source_ref": "https://www.onsemi.com/download/data-sheet/pdf/ss26-d.pdf"
     }
   ],
   "faq": [

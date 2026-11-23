@@ -25,6 +25,10 @@ for (const f of files) {
     if (!k.source_ref?.startsWith("http")) errors.push(`${f}: candidato ${i} sem source_ref`);
     if (!["alta", "media", "baixa"].includes(k.confidence)) errors.push(`${f}: candidato ${i} com confidence inválida`);
   }
+  for (const [i, s] of (c.substitutes ?? []).entries()) {
+    if (!["direta", "com_ressalva"].includes(s.compatibility)) errors.push(`${f}: substituto ${i} com compatibility inválida`);
+    if (s.source_ref !== undefined && !s.source_ref.startsWith("http")) errors.push(`${f}: substituto ${i} com source_ref inválido`);
+  }
   for (const r of c.related ?? []) if (!slugs.has(r)) errors.push(`${f}: related "${r}" não existe`);
   if (c.status === "published") {
     published++;

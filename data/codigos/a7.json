@@ -77,12 +77,14 @@
     {
       "part_number": "BAV99W",
       "compatibility": "com_ressalva",
-      "notes_pt": "Mesma função e mesmo código, mas em SC-70: só serve se couber nas ilhas. O contrário (BAV99 no lugar do W) não cabe."
+      "notes_pt": "Mesma função e mesmo código A7 (onsemi), mas em SC-70: só serve se couber nas ilhas. O contrário (BAV99 no lugar do W) não cabe.",
+      "source_ref": "https://www.onsemi.com/download/data-sheet/pdf/bav99wt1-d.pdf"
     },
     {
       "part_number": "2× 1N4148W",
       "compatibility": "com_ressalva",
-      "notes_pt": "Dois diodos SOD-123 montados por fora reproduzem a ligação em série. É só para reparo emergencial, porque ocupa espaço e exige fios."
+      "notes_pt": "Dois diodos SOD-123 (100 V e 300 mA cada, Diodes Inc.) montados por fora reproduzem a ligação em série. É só para reparo emergencial, porque ocupa espaço e exige fios.",
+      "source_ref": "https://www.diodes.com/assets/Datasheets/ds30086.pdf"
     }
   ],
   "faq": [

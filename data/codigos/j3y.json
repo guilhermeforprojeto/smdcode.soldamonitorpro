@@ -27,23 +27,25 @@
       },
       "confidence": "alta",
       "source": "datasheet",
-      "source_ref": "https://www.lcsc.com/datasheet/C2146.pdf",
-      "source_note": "'MARKING: J3Y', p.1 (PDF do fabricante hospedado na LCSC, C2146)",
-      "datasheet_url": "https://www.lcsc.com/datasheet/C2146.pdf",
+      "source_ref": "https://www.jscj-elec.com/uploads/pdf/20221020/S8050%20SOT-23%20V2.0.pdf",
+      "source_note": "'MARKING: J3Y', p.1 (PDF oficial da JSCJ, S8050 SOT-23 Rev. 2.0)",
+      "datasheet_url": "https://www.jscj-elec.com/uploads/pdf/20221020/S8050%20SOT-23%20V2.0.pdf",
       "notes_pt": "O sufixo do anúncio (L, H, J) é a faixa de ganho; a marcação no corpo continua J3Y."
     }
   ],
   "disambiguation_pt": "J3Y é praticamente sempre o S8050 em SOT-23 de 3 pinos. Aparece em placas de controle de ar-condicionado, lavadora e micro-ondas acionando relé e buzzer, sempre com um resistor na base vindo do microcontrolador. Se a placa tiver também um transistor 2TY por perto, é o par S8050/S8550. Não confunda com o J3 sem o Y, que em alguns fabricantes é o S9013; na dúvida, meça a junção e veja a corrente que o circuito exige.",
   "substitutes": [
     {
-      "part_number": "SS8050",
+      "part_number": "SS8050 (Y1)",
       "compatibility": "com_ressalva",
-      "notes_pt": "Mesmo SOT-23 e mesma pinagem na JSCJ, com coletor de 1,5 A. Serve com folga; confira só se o ganho é parecido em circuitos de áudio."
+      "notes_pt": "JSCJ SS8050, marcado Y1: mesmo SOT-23, pinagem 1 B, 2 E, 3 C, mesmos 25 V e coletor de 1,5 A. Serve com folga em chaveamento; a frequência de transição é menor (100 MHz contra 150 MHz), o que só pesa em oscilador ou RF.",
+      "source_ref": "https://www.jscj-elec.com/gallery//file/SS8050%C2%A0SOT-23%20V2.1.pdf"
     },
     {
-      "part_number": "BC817-40",
+      "part_number": "BC817-40 (6C)",
       "compatibility": "com_ressalva",
-      "notes_pt": "Vceo de 45 V e 500 mA, pinagem 1 B, 2 E, 3 C igual. Ganho alto (250–600), bom para chaveamento de relé."
+      "notes_pt": "onsemi e Nexperia BC817-40: 45 V e 500 mA, pinagem 1 B, 2 E, 3 C igual. Ganho de 250–600 a 100 mA, bom para chaveamento de relé.",
+      "source_ref": "https://www.onsemi.com/download/data-sheet/pdf/bc817-16lt1-d.pdf"
     }
   ],
   "faq": [

@@ -61,12 +61,14 @@
     {
       "part_number": "LNK306GN",
       "compatibility": "com_ressalva",
-      "notes_pt": "Mesmo CI e mesma pinagem do LNK306PN, mas em SMD. Serve para PN↔GN se o layout permitir, dobrando ou adaptando os terminais."
+      "notes_pt": "Mesmo CI e mesma pinagem do LNK306PN, mas em SMD. Serve para PN↔GN se o layout permitir, dobrando ou adaptando os terminais.",
+      "source_ref": "https://www.power.com/sites/default/files/documents/linkswitch-tn_family_datasheet.pdf"
     },
     {
       "part_number": "LNK306DN",
       "compatibility": "com_ressalva",
-      "notes_pt": "Mesmo CI em SO-8C, com pinagem diferente (BP no pino 1, D no pino 4). Só use se a placa foi desenhada para SO-8C."
+      "notes_pt": "Mesmo CI em SO-8C, com pinagem diferente (BP no pino 1, D no pino 4). Só use se a placa foi desenhada para SO-8C.",
+      "source_ref": "https://www.power.com/sites/default/files/documents/linkswitch-tn_family_datasheet.pdf"
     }
   ],
   "faq": [

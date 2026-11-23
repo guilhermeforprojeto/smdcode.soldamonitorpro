@@ -45,9 +45,9 @@
       },
       "confidence": "alta",
       "source": "datasheet",
-      "source_ref": "https://www.lcsc.com/datasheet/C2145.pdf",
-      "source_note": "'MARKING: G1', p.1 (PDF do fabricante hospedado na LCSC, C2145)",
-      "datasheet_url": "https://www.lcsc.com/datasheet/C2145.pdf",
+      "source_ref": "https://www.jscj-elec.com/gallery//file/MMBT5551%20SOT-23V2.pdf",
+      "source_note": "'MARKING: G1', p.1 (PDF oficial da JSCJ, MMBT5551 SOT-23 Rev. 2.0)",
+      "datasheet_url": "https://www.jscj-elec.com/gallery//file/MMBT5551%20SOT-23V2.pdf",
       "notes_pt": ""
     }
   ],
@@ -56,7 +56,8 @@
     {
       "part_number": "MMBTA42",
       "compatibility": "com_ressalva",
-      "notes_pt": "NPN de 300 V em SOT-23 com a mesma pinagem nos fabricantes comuns. Confira no datasheet do lote a corrente de coletor e o ganho."
+      "notes_pt": "onsemi MMBTA42L: NPN em SOT-23, 300 V, pinagem 1 B, 2 E, 3 C igual (marcado 1D). Aguenta mais tensão, mas a corrente máxima é menor (500 mA contra 600 mA) e o ganho mínimo também (40 contra 80 do MMBT5551). Confira a corrente real do circuito.",
+      "source_ref": "https://www.onsemi.com/download/data-sheet/pdf/mmbta42lt1-d.pdf"
     }
   ],
   "faq": [

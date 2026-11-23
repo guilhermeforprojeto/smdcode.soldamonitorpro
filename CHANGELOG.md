@@ -13,3 +13,4 @@
 - Deploy pela API do cPanel por HTTPS (token), porque o FTP da hospedagem não tem TLS; FTP fica como alternativa (`DEPLOY_FTP=1`).
 - Primeira publicação em https://smdcode.soldamonitorpro.com.br. O deploy preserva o handler de PHP do MultiPHP no `.htaccess` (sem ele a API rodava em PHP 7.4).
 - Skill `seo-geo-aeo` adaptada em `.claude/skills/`.
+- Curadoria, 2ª rodada: todos os substitutos conferidos em datasheet (campo opcional `source_ref` em `substitutes[]`, validado no `npm run check`); S1M vira troca direta do M7; notas corrigidas no MMBTA42 (G1) e MMBTA92 (2L); Nexperia BC817 (6A/6B/6C/6D) e 1N4148WS (T4 em SOD-323) entram como candidatos; candidatos JSCJ passam a citar o PDF oficial do fabricante; marcação S4 da Vishay confirmada. Pendências em data/CURADORIA.md.

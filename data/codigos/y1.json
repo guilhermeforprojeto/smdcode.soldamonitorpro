@@ -27,23 +27,25 @@
       },
       "confidence": "alta",
       "source": "datasheet",
-      "source_ref": "https://www.lcsc.com/datasheet/C2150.pdf",
-      "source_note": "'MARKING: Y1' e 'Y1 = Device code', p.1 (PDF do fabricante hospedado na LCSC, C2150)",
-      "datasheet_url": "https://www.lcsc.com/datasheet/C2150.pdf",
+      "source_ref": "https://www.jscj-elec.com/gallery//file/SS8050%C2%A0SOT-23%20V2.1.pdf",
+      "source_note": "'MARKING: Y1' e 'Y1 = Device code', p.1 (PDF oficial da JSCJ, SS8050 SOT-23 Rev. 2.1)",
+      "datasheet_url": "https://www.jscj-elec.com/gallery//file/SS8050%C2%A0SOT-23%20V2.1.pdf",
       "notes_pt": ""
     }
   ],
   "disambiguation_pt": "Y1 em SOT-23 de 3 pinos é o SS8050. Ele costuma acionar relé, motor de passo pequeno, buzzer ou fita de LED, e o par PNP vem marcado Y2 (SS8550). Mesmo com 1,5 A de coletor, a dissipação é de só 300 mW: trabalha bem como chave saturada, mas não como regulador linear.",
   "substitutes": [
     {
-      "part_number": "S8050",
+      "part_number": "S8050 (J3Y)",
       "compatibility": "com_ressalva",
-      "notes_pt": "Mesmo SOT-23 e mesma pinagem, mas só 500 mA. Serve se a carga for leve (relé pequeno, LED)."
+      "notes_pt": "JSCJ S8050: mesmo SOT-23, mesma pinagem e mesmos 25 V, mas só 500 mA. Serve se a carga for leve (relé pequeno, LED).",
+      "source_ref": "https://www.jscj-elec.com/uploads/pdf/20221020/S8050%20SOT-23%20V2.0.pdf"
     },
     {
-      "part_number": "BC817-40",
+      "part_number": "BC817-40 (6C)",
       "compatibility": "com_ressalva",
-      "notes_pt": "45 V e 500 mA, pinagem igual. Só serve se a corrente real do circuito couber em 500 mA."
+      "notes_pt": "onsemi e Nexperia BC817-40: 45 V e 500 mA, pinagem igual. Só serve se a corrente real do circuito couber em 500 mA.",
+      "source_ref": "https://www.onsemi.com/download/data-sheet/pdf/bc817-16lt1-d.pdf"
     }
   ],
   "faq": [

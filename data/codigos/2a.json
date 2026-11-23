@@ -45,9 +45,9 @@
       },
       "confidence": "alta",
       "source": "datasheet",
-      "source_ref": "https://www.lcsc.com/datasheet/C2143.pdf",
-      "source_note": "'MARKING: 2A', p.1 (PDF do fabricante hospedado na LCSC, C2143)",
-      "datasheet_url": "https://www.lcsc.com/datasheet/C2143.pdf",
+      "source_ref": "https://www.jscj-elec.com/gallery/file/MMBT3906SOT-23V1.pdf",
+      "source_note": "'MARKING: 2A', p.1 (PDF oficial da JSCJ, MMBT3906 SOT-23 Rev. 1.0)",
+      "datasheet_url": "https://www.jscj-elec.com/gallery/file/MMBT3906SOT-23V1.pdf",
       "notes_pt": ""
     }
   ],
@@ -56,17 +56,20 @@
     {
       "part_number": "MMBT4403",
       "compatibility": "com_ressalva",
-      "notes_pt": "PNP em SOT-23 com a mesma pinagem e mais corrente (600 mA). Confira o ganho em circuitos analógicos."
+      "notes_pt": "onsemi MMBT4403L: PNP em SOT-23, -40 V e -600 mA, pinagem 1 B, 2 E, 3 C (marcado 2T). Mesma tensão e mais corrente; em circuito analógico, confira o ganho.",
+      "source_ref": "https://www.onsemi.com/download/data-sheet/pdf/mmbt4403lt1-d.pdf"
     },
     {
       "part_number": "MMBT2907A",
       "compatibility": "com_ressalva",
-      "notes_pt": "PNP de 60 V e 600 mA em SOT-23. Confira a pinagem no datasheet do fabricante comprado."
+      "notes_pt": "onsemi MMBT2907AL: PNP em SOT-23, -60 V e -600 mA, pinagem 1 B, 2 E, 3 C (marcado 2F). Mais tensão e mais corrente; em circuito analógico, confira o ganho.",
+      "source_ref": "https://www.onsemi.com/download/data-sheet/pdf/mmbt2907alt1-d.pdf"
     },
     {
       "part_number": "BC807-25",
       "compatibility": "com_ressalva",
-      "notes_pt": "-45 V e -500 mA, pinagem igual. Bom para chaveamento."
+      "notes_pt": "onsemi BC807-25L: PNP em SOT-23, -45 V e -500 mA, pinagem 1 B, 2 E, 3 C igual. Ganho de 160–400 a -100 mA. Bom para chaveamento.",
+      "source_ref": "https://www.onsemi.com/download/data-sheet/pdf/bc807-16lt1-d.pdf"
     }
   ],
   "faq": [

@@ -45,9 +45,9 @@
       },
       "confidence": "alta",
       "source": "datasheet",
-      "source_ref": "https://www.lcsc.com/datasheet/C20526.pdf",
-      "source_note": "'1AM = Device code', p.1 (PDF do fabricante hospedado na LCSC, C20526)",
-      "datasheet_url": "https://www.lcsc.com/datasheet/C20526.pdf",
+      "source_ref": "https://www.jscj-elec.com/gallery//file/MMBT3904%20SOT-23V2.pdf",
+      "source_note": "'MARKING: 1AM', p.1 (PDF oficial da JSCJ, MMBT3904 SOT-23 Rev. 2.0)",
+      "datasheet_url": "https://www.jscj-elec.com/gallery//file/MMBT3904%20SOT-23V2.pdf",
       "notes_pt": ""
     }
   ],
@@ -56,17 +56,20 @@
     {
       "part_number": "MMBT4401",
       "compatibility": "com_ressalva",
-      "notes_pt": "NPN em SOT-23 com mesma pinagem e mais corrente (600 mA). Serve em chaveamento; em áudio ou oscilador confira o ganho."
+      "notes_pt": "onsemi MMBT4401L: NPN em SOT-23, 40 V e 600 mA, pinagem 1 B, 2 E, 3 C (marcado 2X). Mesma tensão e mais corrente: serve em chaveamento. Em áudio ou oscilador, confira o ganho.",
+      "source_ref": "https://www.onsemi.com/download/data-sheet/pdf/mmbt4401lt1-d.pdf"
     },
     {
       "part_number": "MMBT2222A",
       "compatibility": "com_ressalva",
-      "notes_pt": "NPN em SOT-23, mesma pinagem, mais corrente. Confira Vceo e hFE no datasheet do fabricante comprado."
+      "notes_pt": "onsemi MMBT2222AL: NPN em SOT-23, 40 V e 600 mA, pinagem 1 B, 2 E, 3 C (marcado 1P). Mesma tensão e mais corrente; ganho e capacitâncias diferentes, então confira em circuito analógico.",
+      "source_ref": "https://www.onsemi.com/download/data-sheet/pdf/mmbt2222lt1-d.pdf"
     },
     {
       "part_number": "BC817-25",
       "compatibility": "com_ressalva",
-      "notes_pt": "45 V e 500 mA, pinagem igual. Ganho e frequência de transição diferentes; ok para chaveamento."
+      "notes_pt": "onsemi BC817-25L (6B): 45 V e 500 mA, pinagem 1 B, 2 E, 3 C igual. Ganho de 160–400 a 100 mA e frequência de transição diferente; ok para chaveamento.",
+      "source_ref": "https://www.onsemi.com/download/data-sheet/pdf/bc817-16lt1-d.pdf"
     }
   ],
   "faq": [

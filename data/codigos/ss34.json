@@ -35,17 +35,19 @@
       "notes_pt": ""
     }
   ],
-  "disambiguation_pt": "SS34 gravado em corpo SMA indica o Schottky de 3 A/40 V. Atenção: a Vishay fabrica o SS34 em SMC (DO-214AB), com a marcação S4. Se você achar 'S4' num corpo grande (SMC), pode ser um SS34 da Vishay. Em fonte chaveada, normalmente é o retificador da saída de 5 V ou 12 V; em placa de roteador ou TV box, costuma estar na entrada do conector P4.",
+  "disambiguation_pt": "SS34 gravado em corpo SMA indica o Schottky de 3 A/40 V. Atenção: a Vishay fabrica o SS34 em SMC (DO-214AB), com a marcação S4 (datasheet 88751). Se você achar 'S4' num corpo grande (SMC), pode ser um SS34 da Vishay. Em fonte chaveada, normalmente é o retificador da saída de 5 V ou 12 V; em placa de roteador ou TV box, costuma estar na entrada do conector P4.",
   "substitutes": [
     {
       "part_number": "SS36",
       "compatibility": "com_ressalva",
-      "notes_pt": "60 V e 3 A: mais margem de tensão, mas queda direta maior (até 0,70 V na MDD). Confira o encapsulamento."
+      "notes_pt": "MDD SS36: 60 V e 3 A em SMA, mesma corrente e mais margem de tensão, mas queda direta maior (até 0,70 V a 3 A, contra 0,55 V do SS34).",
+      "source_ref": "https://www.lcsc.com/datasheet/C8678.pdf"
     },
     {
       "part_number": "SS310",
       "compatibility": "com_ressalva",
-      "notes_pt": "100 V e 3 A, mas com queda direta bem maior (até 0,85 V na MDD). Esquenta mais em saída de baixa tensão."
+      "notes_pt": "MDD SS310: 100 V e 3 A em SMA, mas com queda direta bem maior (até 0,85 V a 3 A). Esquenta mais em saída de baixa tensão.",
+      "source_ref": "https://www.lcsc.com/datasheet/C8678.pdf"
     }
   ],
   "faq": [

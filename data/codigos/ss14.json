@@ -34,22 +34,25 @@
       "notes_pt": ""
     }
   ],
-  "disambiguation_pt": "Se o corpo é SMA e está escrito SS14, é o Schottky de 1 A/40 V. Atenção: a Vishay vende a peça SS14 com a marcação S4, e as séries SS24 e SS34 da Vishay também usam S4. Por isso, 'S4' sozinho não indica a corrente; o tamanho do corpo (SMA, SMB ou SMC) ajuda a descobrir. Em fonte chaveada, o SS14 fica na saída de baixa tensão (5 V/12 V) ou na alimentação de placas com USB.",
+  "disambiguation_pt": "Se o corpo é SMA e está escrito SS14, é o Schottky de 1 A/40 V. Atenção: a Vishay vende a peça SS14 com a marcação S4 (datasheet 88746), e o SS24 (SMB) e o SS34 (SMC) da Vishay também são marcados S4. Por isso, 'S4' sozinho não indica a corrente; o tamanho do corpo (SMA, SMB ou SMC) ajuda a descobrir. Em fonte chaveada, o SS14 fica na saída de baixa tensão (5 V/12 V) ou na alimentação de placas com USB.",
   "substitutes": [
     {
       "part_number": "SS34",
       "compatibility": "com_ressalva",
-      "notes_pt": "Mesma tensão (40 V) com 3 A. Em SMA serve com folga, mas tem mais capacitância e fuga; confira o encapsulamento do lote, que às vezes é SMC."
+      "notes_pt": "MDD SS34: 40 V e 3 A em SMA, com a mesma queda máxima de 0,55 V (a 3 A). Serve com folga, mas tem mais capacitância. O SS34 da Vishay é SMC e não cabe na ilha SMA: confira o encapsulamento.",
+      "source_ref": "https://www.lcsc.com/datasheet/C8678.pdf"
     },
     {
       "part_number": "SS16",
       "compatibility": "com_ressalva",
-      "notes_pt": "60 V e 1 A (onsemi, SMA). Ganha margem de tensão, mas a queda direta é um pouco maior."
+      "notes_pt": "60 V e 1 A em SMA (onsemi e MDD). Ganha margem de tensão, mas a queda direta sobe para 0,70–0,72 V a 1 A (contra 0,55 V do SS14) e o diodo esquenta mais.",
+      "source_ref": "https://www.onsemi.com/download/data-sheet/pdf/ss16-d.pdf"
     },
     {
       "part_number": "SS24",
       "compatibility": "com_ressalva",
-      "notes_pt": "40 V e 2 A. Confira se é SMA (MDD) ou SMB (onsemi) antes de comprar."
+      "notes_pt": "40 V e 2 A. É SMA na MDD, mas SMB na onsemi e na Vishay: confira o encapsulamento antes de comprar.",
+      "source_ref": "https://www.lcsc.com/datasheet/C50645.pdf"
     }
   ],
   "faq": [

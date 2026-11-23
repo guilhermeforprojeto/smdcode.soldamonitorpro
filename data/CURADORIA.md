@@ -9,30 +9,45 @@ Regra aplicada: cada candidato foi conferido no datasheet do fabricante (PDF ofi
 | Código | Busca/mês | Status | Candidatos | Peça principal | Fontes |
 |---|---|---|---|---|---|
 | m7 | 830 | published | 1 | Retificador 1 A/1000 V, SMA | MDD (PDF via LCSC C95872) |
-| j3y | 340 | published | 1 | S8050 NPN, SOT-23 | JSCJ (PDF via LCSC C2146) |
-| 1am | 260 | published | 2 | MMBT3904 NPN, SOT-23 | onsemi MMBT3904LT1/D; JSCJ (LCSC C20526) |
-| 2ty | 250 | published | 1 | S8550 PNP, SOT-23 | JSCJ (PDF via LCSC C2147) |
+| j3y | 340 | published | 1 | S8050 NPN, SOT-23 | JSCJ (PDF oficial jscj-elec.com) |
+| 1am | 260 | published | 2 | MMBT3904 NPN, SOT-23 | onsemi MMBT3904LT1/D; JSCJ (PDF oficial) |
+| 2ty | 250 | published | 1 | S8550 PNP, SOT-23 | JSCJ (PDF oficial) |
 | ss14 | 230 | published | 1 | Schottky 1 A/40 V, SMA | MDD (PDF via LCSC C2480) |
 | ss34 | 220 | published | 1 | Schottky 3 A/40 V, SMA | MDD (PDF via LCSC C8678) |
 | a7 | 220 | published | 3 | BAV99 (SOT-23) / BAV99W (SC-70) | onsemi BAV99LT1/D e BAV99WT1/D; Nexperia BAV99 (LCSC C2500) |
 | ss24 | 210 | published | 2 | Schottky 2 A/40 V, SMA ou SMB | MDD (LCSC C50645); onsemi SS24/D |
-| 2l | 200 | published | 2 | MMBT5401 PNP 150 V, SOT-23 | onsemi MMBT5401LT1/D; JSCJ (LCSC C8326) |
-| y1 | 170 | published | 1 | SS8050 NPN 1,5 A, SOT-23 | JSCJ (PDF via LCSC C2150) |
-| 2a | 160 | published | 2 | MMBT3906 PNP, SOT-23 | onsemi MMBT3906LT1/D; JSCJ (LCSC C2143) |
-| t4 | 150 | published | 2 | 1N4148W / BAV16W, SOD-123 | Diodes Inc. DS30086 |
+| 2l | 200 | published | 2 | MMBT5401 PNP 150 V, SOT-23 | onsemi MMBT5401LT1/D; JSCJ (PDF oficial) |
+| y1 | 170 | published | 1 | SS8050 NPN 1,5 A, SOT-23 | JSCJ (PDF oficial) |
+| 2a | 160 | published | 2 | MMBT3906 PNP, SOT-23 | onsemi MMBT3906LT1/D; JSCJ (PDF oficial) |
+| t4 | 150 | published | 3 | 1N4148W / BAV16W (SOD-123), 1N4148WS (SOD-323) | Diodes Inc. DS30086 e DS30097 |
 | lnk306 | 140 | published | 2 | LinkSwitch-TN (PN/GN e DN) | Power Integrations, datasheet LNK302/304-306 (Rev. P) |
-| g1 | 120 | published | 2 | MMBT5551 NPN 160 V, SOT-23 | onsemi MMBT5550LT1/D; JSCJ (LCSC C2145) |
-| bc817 | 120 | published | 1 | BC817-16/-25/-40 (6A/6B/6C) | onsemi BC817-16LT1/D |
+| g1 | 120 | published | 2 | MMBT5551 NPN 160 V, SOT-23 | onsemi MMBT5550LT1/D; JSCJ (PDF oficial) |
+| bc817 | 120 | published | 2 | BC817 (6D) e BC817-16/-25/-40 (6A/6B/6C) | onsemi BC817-16LT1/D; Nexperia BC817 series Rev. 8 (LCSC C52801) |
 
-Total: 15 páginas `published` e 24 candidatos, todos com confiança **alta**.
+Total: 15 páginas `published` e 26 candidatos, todos com confiança **alta**.
 
-## Dúvidas abertas para revisão humana
+## Dúvidas para revisão humana
 
-1. **Links da LCSC.** `source_ref` aponta para `https://www.lcsc.com/datasheet/Cxxxx.pdf`, que abre um visualizador da LCSC e não o PDF direto. Decidir se preferimos esse link estável ou o PDF direto (`datasheet.lcsc.com/datasheet/pdf/<hash>.pdf?productCode=...`), cujo hash pode mudar. O ideal seria trocar pelo PDF no site do fabricante (jscj-elec.com, microdiode.com) quando houver link público estável.
-2. **Candidato único em m7, j3y, 2ty, ss14, ss34, y1 e bc817.** Foi verificado um fabricante por código. Vale acrescentar um segundo fabricante (por exemplo onsemi/Vishay/Taiwan Semi para o M7/S1M, Galaxy ou YFW para S8050/S8550) para enriquecer a tabela.
-3. **Vishay usa outra marcação.** As séries SS1x, SS2x e SS3x da Vishay vêm marcadas **S4** (e não SS14/SS24/SS34), em SMA, SMB e SMC respectivamente (datasheets 88746, 88748 e 88751). Isso foi citado na desambiguação, mas pode merecer uma página própria para o código `s4`.
-4. **Nexperia bloqueou o download direto** (HTTP 403 em assets.nexperia.com). O BAV99 da Nexperia foi conferido pelo PDF hospedado na LCSC (C2500). O BC817 da Nexperia não foi verificado; por isso a página do BC817 cita só a onsemi.
-5. **LNK306: marcação de topo.** O datasheet da Power Integrations não traz o desenho da marcação no corpo. A página explica os sufixos PN/GN/DN a partir da tabela de pedidos (p.14) e a pinagem pela Figura 3 (p.3). Ideal: foto de uma peça real para confirmar o texto gravado.
-6. **Códigos curtos (2A, G1, Y1, A7, T4).** São marcações de 2 caracteres que podem existir em outras famílias de peças, de outros fabricantes, sem relação com estas. As páginas cobrem o caso dominante em SOT-23/SOD-123; o registro de buscas sem resultado e a contribuição de técnicos devem apontar novos candidatos.
-7. **Substitutos.** Os substitutos são peças conhecidas e todos estão como `com_ressalva`, exceto o BAV16W para o T4, que é `direta` porque usa o mesmo datasheet e o mesmo código. Os números dos substitutos (MMBT4401, MMBT2907A, BC807, MMBTA42/A92, S1M) **não** foram conferidos em datasheet nesta rodada; o texto só pede para conferir.
-8. **Datas e revisões.** Os PDFs da onsemi baixados nesta data são de revisões de 2022 a 2026. Revalidar quando a página for publicada.
+Segunda rodada em 2026-11-23 (curadoria IA, **pendente revisão humana**): substitutos conferidos em datasheet e troca de links da LCSC por PDF oficial quando ele existe.
+
+1. **Links da LCSC.** *Resolvido em parte.* Os 7 candidatos da JSCJ (j3y, 1am, 2ty, 2l, y1, 2a, g1) agora apontam para o PDF oficial em jscj-elec.com, com a mesma marcação e os mesmos números do PDF da LCSC (S8050 Rev. 2.0, S8550 Rev. 2.0, SS8050 Rev. 2.1, MMBT3904 Rev. 2.0, MMBT3906 Rev. 1.0, MMBT5401 Rev. 2.0, MMBT5551 Rev. 2.0). *Continua aberto:* MDD (m7, ss14, ss24, ss34) não publica PDF no próprio site (microdiode.com); os PDFs só existem em distribuidores, então ficam no link `lcsc.com/datasheet/Cxxxx.pdf`. O BAV99 da Nexperia (a7, C2500) e o BC817 da Nexperia (C52801) também ficam na LCSC porque a Nexperia recusa o download (ver item 4). Os links da LCSC abrem um visualizador; o PDF direto (`datasheet.lcsc.com/datasheet/pdf/<hash>.pdf?productCode=...`) funciona, mas o hash pode mudar, por isso mantivemos o link do visualizador.
+   - Atenção: a URL oficial do SS8050 Rev. 2.1 tem um espaço não separável no nome do arquivo (`SS8050%C2%A0SOT-23%20V2.1.pdf`). Funciona, mas se quebrar use a Rev. 2.0: `https://www.jscj-elec.com/gallery//file/SS8050%20SOT-23V2.pdf`.
+2. **Candidato único em m7, j3y, 2ty, ss14, ss34 e y1.** *Aberto.* O BC817 ganhou o segundo fabricante (Nexperia). Para os demais, falta acrescentar outro fabricante. Já conferido e pronto para virar candidato, se o dono quiser: Vishay S1M (marca **SM**, não M7, então não entra como candidato do M7).
+3. **Vishay usa a marcação S4.** *Confirmado.* Nos datasheets da Vishay 88746 (SS12–SS16, SMA), 88748 (SS22–SS26, SMB) e 88751 (SS32–SS36, SMC), a linha "Device marking code" traz S2, S3, S4, S5, S6; logo SS14, SS24 e SS34 são todos marcados **S4**, separados só pelo corpo. As páginas ss14/ss24/ss34 agora citam o número do datasheet. *Decisão pendente do dono:* criar a página `s4` (três candidatos Vishay, desambiguação pelo tamanho do corpo).
+4. **Nexperia BC817.** *Resolvido.* assets.nexperia.com, assets.nexperia.cn e as páginas de produto continuam respondendo HTTP 403 a downloads automáticos. O datasheet oficial "BC817 series, Rev. 8, 1 July 2022" foi conferido pelo PDF da Nexperia hospedado na LCSC (C52801): tabela 5 traz BC817 = 6D%, BC817-16 = 6A%, BC817-25 = 6B%, BC817-40 = 6C% (% = código da fábrica), pinagem 1 B, 2 E, 3 C. Entrou como segundo candidato do bc817. Para trocar o link pelo da Nexperia, baixe manualmente no navegador e confira que é a mesma revisão.
+5. **LNK306: marcação de topo.** *Aberto.* O datasheet atual (Rev. P, 12/21) não tem desenho de marcação, e não achamos documento da Power Integrations com a marcação de topo (as páginas de produto LNK306PN/GN também não mostram). Continua precisando de foto de uma peça real. Os substitutos LNK306GN/DN foram conferidos no mesmo datasheet (tabela de pedidos e Figura 3) e agora têm `source_ref`.
+6. **Códigos curtos (2A, G1, Y1, A7, T4).** *Aberto (permanente).* Achado nesta rodada: a Diodes Inc. marca **T4** também o 1N4148WS (SOD-323, datasheet DS30097), que entrou como terceiro candidato do t4. Outros fabricantes usam códigos diferentes para o 1N4148WS; só a Diodes foi conferida.
+7. **Substitutos.** *Resolvido.* Todos os substitutos foram conferidos em datasheet (pinagem, encapsulamento, tensão e corrente) e ganharam o campo opcional `source_ref`. Mudanças:
+   - **m7:** S1M passou para `direta` (Vishay 88711: 1 A/1000 V, SMA, 1,1 V a 1 A, surto de 30 A, iguais ao M7 da MDD; marcado SM). 1N4007 conferido na onsemi (1 A/1000 V, axial).
+   - **1am:** MMBT4401 (40 V/600 mA, 2X), MMBT2222A (40 V/600 mA, 1P), BC817-25 (45 V/500 mA): pinagem igual, notas com os números da onsemi.
+   - **2a:** MMBT4403 (-40 V/-600 mA, 2T), MMBT2907A (-60 V/-600 mA, 2F; a dúvida de pinagem foi resolvida: 1 B, 2 E, 3 C), BC807-25 (-45 V/-500 mA).
+   - **2l:** MMBTA92 (-300 V/-500 mA, 2D): nota corrigida, o ganho mínimo é menor (25–40 contra 50–60).
+   - **g1:** MMBTA42 (300 V, 1D): nota corrigida, a corrente máxima é **menor** (500 mA contra 600 mA) e o ganho mínimo também (40 contra 80).
+   - **2ty:** BC807-25 conferido; SS8550 confirmado como Y2 na JSCJ (-25 V/-1,5 A), nota cita fT menor (100 contra 150 MHz).
+   - **j3y / y1:** SS8050 (Y1, 25 V/1,5 A) e S8050 (J3Y, 25 V/500 mA) conferidos na JSCJ; BC817-40 conferido na onsemi e na Nexperia.
+   - **bc817:** MMBT2222A com Vceo de 40 V (abaixo dos 45 V do BC817) explicitado; SS8050 conferido.
+   - **ss14 / ss24 / ss34:** números da MDD (SS16 0,70 V, SS26 0,70 V, SS36 0,70 V, SS310 0,85 V) e da onsemi (SS16 0,72 V a 1 A em SMA; SS26 0,63 V a 2 A em SMB). SS34 da Vishay é SMC, citado nas notas.
+   - **t4:** 1N4148WS tem Vrrm de 75 V (contra 100 V) e 200 mW; 1N4148 conferido na onsemi (DO-35, 100 V).
+   - **a7:** BAV99W (onsemi, A7) e 1N4148W (Diodes Inc.) com fonte.
+   - Mantidos como `com_ressalva` os demais: diferem em ganho, fT, encapsulamento ou tensão, e a nota diz o quê.
+8. **Datas e revisões.** *Aberto (rotina).* PDFs consultados em 2026-11-23: onsemi revisões de 2023 a 2026; Vishay 88746/88748/88751 de 23-Apr-2020 e 88711 de 07-May-2024; Diodes DS30086 Rev. 32-2 e DS30097 Rev. 30-2; Nexperia BC817 Rev. 8 (2022). Revalidar periodicamente.

@@ -27,9 +27,9 @@
       },
       "confidence": "alta",
       "source": "datasheet",
-      "source_ref": "https://www.lcsc.com/datasheet/C2147.pdf",
-      "source_note": "'MARKING : 2TY', p.1 (PDF do fabricante hospedado na LCSC, C2147)",
-      "datasheet_url": "https://www.lcsc.com/datasheet/C2147.pdf",
+      "source_ref": "https://www.jscj-elec.com/gallery//file/S8550%20SOT-23V2.pdf",
+      "source_note": "'MARKING : 2TY', p.1 (PDF oficial da JSCJ, S8550 SOT-23 Rev. 2.0)",
+      "datasheet_url": "https://www.jscj-elec.com/gallery//file/S8550%20SOT-23V2.pdf",
       "notes_pt": ""
     }
   ],
@@ -38,12 +38,14 @@
     {
       "part_number": "BC807-25",
       "compatibility": "com_ressalva",
-      "notes_pt": "PNP em SOT-23, -45 V e -500 mA, mesma pinagem. Confira a faixa de ganho."
+      "notes_pt": "onsemi BC807-25L: PNP em SOT-23, -45 V e -500 mA, pinagem 1 B, 2 E, 3 C igual. Mais tensão e a mesma corrente; ganho de 160–400 a -100 mA. Serve em chaveamento.",
+      "source_ref": "https://www.onsemi.com/download/data-sheet/pdf/bc807-16lt1-d.pdf"
     },
     {
-      "part_number": "SS8550",
+      "part_number": "SS8550 (Y2)",
       "compatibility": "com_ressalva",
-      "notes_pt": "PNP da mesma família, com mais corrente de coletor. Confira no datasheet do lote a marcação (Y2 na JSCJ) e a pinagem."
+      "notes_pt": "JSCJ SS8550, marcado Y2: PNP em SOT-23, -25 V e -1,5 A, pinagem 1 B, 2 E, 3 C igual. Mesma tensão e mais corrente; a frequência de transição é menor (100 MHz contra 150 MHz), o que só pesa em oscilador ou RF.",
+      "source_ref": "https://www.jscj-elec.com/gallery//file/SS8550%20SOT-23V2.pdf"
     }
   ],
   "faq": [

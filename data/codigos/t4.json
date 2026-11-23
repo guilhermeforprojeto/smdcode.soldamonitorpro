@@ -9,7 +9,7 @@
   "search_volume": 150,
   "status": "published",
   "type_hint": "diodo",
-  "summary_pt": "O código T4 em SOD-123 é o diodo de sinal 1N4148W, versão SMD do 1N4148. A Diodes Inc. usa o mesmo T4 também no BAV16W, que tem as mesmas especificações. Pelo datasheet: 100 V, 300 mA contínuos, recuperação reversa de no máximo 4 ns e queda direta de até 1,25 V a 150 mA.",
+  "summary_pt": "O código T4 em SOD-123 é o diodo de sinal 1N4148W, versão SMD do 1N4148; a Diodes Inc. usa o mesmo T4 no BAV16W. Pelo datasheet: 100 V, 300 mA contínuos, recuperação de até 4 ns e queda de até 1,25 V a 150 mA. Em SOD-323, menor, o T4 da Diodes Inc. é o 1N4148WS.",
   "candidates": [
     {
       "part_number": "1N4148W",
@@ -50,24 +50,48 @@
       "source_note": "Mesmo datasheet DS30086 (BAV16W/1N4148W), código T4, p.1",
       "datasheet_url": "https://www.diodes.com/assets/Datasheets/ds30086.pdf",
       "notes_pt": "Para efeito de reparo, BAV16W e 1N4148W são intercambiáveis: o datasheet traz as mesmas especificações para os dois."
+    },
+    {
+      "part_number": "1N4148WS",
+      "manufacturer": "Diodes Inc.",
+      "type": "Diodo de sinal (chaveamento rápido)",
+      "package": "SOD-323",
+      "pins": 2,
+      "pinout": "Faixa no corpo = cátodo",
+      "specs": {
+        "Vrrm": "75 V (100 V não repetitivo)",
+        "If": "300 mA",
+        "Vf": "1,25 V @ 150 mA",
+        "trr": "4 ns",
+        "Pd": "200 mW"
+      },
+      "confidence": "alta",
+      "source": "datasheet",
+      "source_ref": "https://www.diodes.com/assets/Datasheets/1N4148WS_BAV16WS.pdf",
+      "source_note": "Marking Information 'Product Type Marking Code, T4' (SOD323), p.1; ratings p.2 (DS30097 Rev. 30-2)",
+      "datasheet_url": "https://www.diodes.com/assets/Datasheets/1N4148WS_BAV16WS.pdf",
+      "notes_pt": "Mesmo código T4 do 1N4148W, mas em corpo SOD-323, menor. O tamanho do corpo é o que separa os dois."
     }
   ],
-  "disambiguation_pt": "T4 em corpo SOD-123 (dois terminais, cerca de 2,7 × 1,6 mm) é o 1N4148W. Se o corpo for menor (SOD-323), pode ser o 1N4148WS; confira o tamanho antes de comprar. Ele aparece em grampeamento de sinal, proteção de base de transistor, snubber de relé de baixa corrente e lógica com diodos.",
+  "disambiguation_pt": "T4 em corpo SOD-123 (dois terminais, cerca de 2,7 × 1,6 mm) é o 1N4148W. Se o corpo for menor (SOD-323, cerca de 1,7 × 1,25 mm), é o 1N4148WS, que a Diodes Inc. também marca T4: compre pelo tamanho do corpo. Ele aparece em grampeamento de sinal, proteção de base de transistor, snubber de relé de baixa corrente e lógica com diodos.",
   "substitutes": [
     {
       "part_number": "BAV16W",
       "compatibility": "direta",
-      "notes_pt": "Mesmo datasheet e mesmo código T4 na Diodes Inc., com as mesmas especificações."
+      "notes_pt": "Mesmo datasheet (DS30086) e mesmo código T4 na Diodes Inc., com as mesmas especificações.",
+      "source_ref": "https://www.diodes.com/assets/Datasheets/ds30086.pdf"
     },
     {
       "part_number": "1N4148WS",
       "compatibility": "com_ressalva",
-      "notes_pt": "Mesmo diodo em SOD-323, que é menor: só serve se as ilhas permitirem."
+      "notes_pt": "Mesmo diodo em SOD-323, que é menor: só serve se as ilhas permitirem. Pelo datasheet da Diodes Inc., a tensão reversa repetitiva é 75 V (contra 100 V do 1N4148W) e a dissipação é 200 mW.",
+      "source_ref": "https://www.diodes.com/assets/Datasheets/1N4148WS_BAV16WS.pdf"
     },
     {
       "part_number": "1N4148",
       "compatibility": "com_ressalva",
-      "notes_pt": "Versão PTH (axial). Só como reparo provisório."
+      "notes_pt": "Versão PTH (axial, DO-35): 100 V e 300 mA contínuos no datasheet da onsemi. Só como reparo provisório.",
+      "source_ref": "https://www.onsemi.com/download/data-sheet/pdf/1n914-d.pdf"
     }
   ],
   "faq": [

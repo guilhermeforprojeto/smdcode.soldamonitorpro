@@ -28,7 +28,8 @@ export interface CodeEntry {
   seo_title?: string;
   candidates: Candidate[];
   disambiguation_pt: string;
-  substitutes: { part_number: string; compatibility: "direta" | "com_ressalva"; notes_pt: string }[];
+  /** source_ref: datasheet em que os números do substituto foram conferidos (não aparece na página). */
+  substitutes: { part_number: string; compatibility: "direta" | "com_ressalva"; notes_pt: string; source_ref?: string }[];
   faq: { q: string; a: string }[];
   related: string[];
   verified_at: string;
