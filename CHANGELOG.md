@@ -7,4 +7,6 @@
 - Bloco "onde comprar" com links de busca no Mercado Livre e Shopee (afiliado configurável).
 - Lista de espera do Pro, log de buscas e de cliques em PHP + SQLite, sem dado pessoal além do e-mail; relatório CSV por token.
 - `.htaccess` gerado no build: HTTPS, 404, cache, cabeçalhos de segurança e 301 das variações de código.
+- Base inicial com 15 códigos (M7, J3Y, 1AM, 2TY, SS14, SS34, A7, SS24, 2L, Y1, 2A, T4, LNK306, G1, BC817), 24 candidatos verificados em datasheet; dúvidas abertas em data/CURADORIA.md.
+- Campo opcional `seo_title`; tabelas de candidatos e substitutos viram cartões no celular.
 - Skill `seo-geo-aeo` adaptada em `.claude/skills/`.

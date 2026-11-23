@@ -1,0 +1,72 @@
+{
+  "code": "SS34",
+  "slug": "ss34",
+  "variants": [
+    "SS34",
+    "ss34",
+    "SS 34",
+    "SS-34"
+  ],
+  "search_volume": 220,
+  "status": "published",
+  "type_hint": "diodo",
+  "summary_pt": "SS34 é um diodo Schottky de 3 A e 40 V. Na maioria dos fabricantes asiáticos vem em SMA (DO-214AC), com 'SS34' gravado no corpo. Pelo datasheet da MDD, a queda direta máxima é de 0,55 V a 3 A. É comum na saída de fontes chaveadas, em conversores buck e na proteção de entrada de 12 V.",
+  "seo_title": "Código SMD SS34: diodo Schottky 3 A (SMA)",
+  "candidates": [
+    {
+      "part_number": "SS34",
+      "manufacturer": "MDD (Microdiode)",
+      "type": "Diodo Schottky",
+      "package": "SMA (DO-214AC)",
+      "pins": 2,
+      "pinout": "Faixa no corpo = cátodo",
+      "specs": {
+        "Vrrm": "40 V",
+        "If(av)": "3 A",
+        "Ifsm": "80 A",
+        "Vf": "0,55 V @ 3 A",
+        "Tj": "-55 a +125 °C"
+      },
+      "confidence": "alta",
+      "source": "datasheet",
+      "source_ref": "https://www.lcsc.com/datasheet/C8678.pdf",
+      "source_note": "Tabela 'Maximum Ratings', linha 'Marking Code' = SS34, p.1 (PDF do fabricante hospedado na LCSC, C8678)",
+      "datasheet_url": "https://www.lcsc.com/datasheet/C8678.pdf",
+      "notes_pt": ""
+    }
+  ],
+  "disambiguation_pt": "SS34 gravado em corpo SMA indica o Schottky de 3 A/40 V. Atenção: a Vishay fabrica o SS34 em SMC (DO-214AB), com a marcação S4. Se você achar 'S4' num corpo grande (SMC), pode ser um SS34 da Vishay. Em fonte chaveada, normalmente é o retificador da saída de 5 V ou 12 V; em placa de roteador ou TV box, costuma estar na entrada do conector P4.",
+  "substitutes": [
+    {
+      "part_number": "SS36",
+      "compatibility": "com_ressalva",
+      "notes_pt": "60 V e 3 A: mais margem de tensão, mas queda direta maior (até 0,70 V na MDD). Confira o encapsulamento."
+    },
+    {
+      "part_number": "SS310",
+      "compatibility": "com_ressalva",
+      "notes_pt": "100 V e 3 A, mas com queda direta bem maior (até 0,85 V na MDD). Esquenta mais em saída de baixa tensão."
+    }
+  ],
+  "faq": [
+    {
+      "q": "O que é o diodo SS34?",
+      "a": "É um Schottky de 3 A e 40 V, geralmente em SMA. Tem queda direta baixa e é usado em fontes chaveadas e conversores DC-DC."
+    },
+    {
+      "q": "Posso trocar SS34 por SS14?",
+      "a": "Só se a corrente do circuito for bem abaixo de 1 A. O SS14 aguenta 1 A e o SS34 aguenta 3 A. O contrário (SS34 no lugar de SS14) funciona."
+    },
+    {
+      "q": "SS34 equivale ao 1N5822?",
+      "a": "Em tensão e corrente, sim: os dois são 3 A/40 V. O 1N5822 é PTH e o SS34 é SMD."
+    }
+  ],
+  "related": [
+    "ss14",
+    "ss24",
+    "m7"
+  ],
+  "verified_at": "2026-11-23",
+  "verified_by": "curadoria inicial (IA) — pendente revisão humana"
+}

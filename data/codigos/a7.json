@@ -1,0 +1,109 @@
+{
+  "code": "A7",
+  "slug": "a7",
+  "variants": [
+    "A7",
+    "a7",
+    "A 7",
+    "A7W",
+    "A7t",
+    "A7p"
+  ],
+  "search_volume": 220,
+  "status": "published",
+  "type_hint": "diodo",
+  "summary_pt": "O código A7 em SOT-23 é o BAV99, um par de diodos de chaveamento rápido ligados em série num único encapsulamento de 3 pinos. Pelo datasheet da onsemi, cada diodo suporta 100 V e 215 mA. Em SC-70 (SOT-323), o mesmo código A7 indica o BAV99W. É muito usado como proteção ESD e grampeador de sinais.",
+  "candidates": [
+    {
+      "part_number": "BAV99L",
+      "manufacturer": "onsemi",
+      "type": "Diodo duplo de chaveamento (série)",
+      "package": "SOT-23",
+      "pins": 3,
+      "pinout": "1 = Ânodo, 2 = Cátodo, 3 = Comum (cátodo do diodo 1 / ânodo do diodo 2)",
+      "specs": {
+        "Vrrm": "100 V",
+        "If": "215 mA (por diodo)",
+        "Vf": "1,25 V @ 150 mA",
+        "Pd": "225 mW (placa FR-5)"
+      },
+      "confidence": "alta",
+      "source": "datasheet",
+      "source_ref": "https://www.onsemi.com/download/data-sheet/pdf/bav99lt1-d.pdf",
+      "source_note": "Marking diagram 'A7 = Device Code', p.1",
+      "datasheet_url": "https://www.onsemi.com/download/data-sheet/pdf/bav99lt1-d.pdf",
+      "notes_pt": ""
+    },
+    {
+      "part_number": "BAV99",
+      "manufacturer": "Nexperia",
+      "type": "Diodo duplo de chaveamento (série)",
+      "package": "SOT-23",
+      "pins": 3,
+      "pinout": "1 = Ânodo, 2 = Cátodo, 3 = Comum (cátodo do diodo 1 / ânodo do diodo 2)",
+      "specs": {
+        "Vrrm": "100 V",
+        "If": "215 mA (um diodo em uso)",
+        "Vf": "1,25 V @ 150 mA"
+      },
+      "confidence": "alta",
+      "source": "datasheet",
+      "source_ref": "https://www.lcsc.com/datasheet/C2500.pdf",
+      "source_note": "Seção 7, 'Table 4. Marking codes': BAV99 = A7%, p.2 (PDF do fabricante hospedado na LCSC, C2500)",
+      "datasheet_url": "https://www.lcsc.com/datasheet/C2500.pdf",
+      "notes_pt": "Na Nexperia, o caractere depois do A7 é o código da fábrica, por isso aparece A7t, A7p, A7W etc."
+    },
+    {
+      "part_number": "BAV99W",
+      "manufacturer": "onsemi",
+      "type": "Diodo duplo de chaveamento (série)",
+      "package": "SC-70 (SOT-323)",
+      "pins": 3,
+      "pinout": "1 = Ânodo, 2 = Cátodo, 3 = Comum (cátodo do diodo 1 / ânodo do diodo 2)",
+      "specs": {
+        "Vrrm": "100 V",
+        "If": "215 mA (por diodo)"
+      },
+      "confidence": "alta",
+      "source": "datasheet",
+      "source_ref": "https://www.onsemi.com/download/data-sheet/pdf/bav99wt1-d.pdf",
+      "source_note": "Marking diagram 'A7 = BAV99W', p.1",
+      "datasheet_url": "https://www.onsemi.com/download/data-sheet/pdf/bav99wt1-d.pdf",
+      "notes_pt": "Mesmo código A7, mas em corpo menor (SC-70). Se a peça for visivelmente menor que um SOT-23 comum, é esta."
+    }
+  ],
+  "disambiguation_pt": "A7 em peça de 3 pinos quase sempre é BAV99. O tamanho diz a versão: SOT-23 (cerca de 2,9 × 1,3 mm) é o BAV99; SC-70 (cerca de 2,0 × 1,25 mm) é o BAV99W. Costuma ficar perto de conectores (USB, sensores, entradas de sinal), com o pino comum ligado à linha protegida e os outros dois indo ao GND e ao VCC. A letra depois do A7 normalmente é código de fábrica ou de data, não muda a peça.",
+  "substitutes": [
+    {
+      "part_number": "BAV99W",
+      "compatibility": "com_ressalva",
+      "notes_pt": "Mesma função e mesmo código, mas em SC-70: só serve se couber nas ilhas. O contrário (BAV99 no lugar do W) não cabe."
+    },
+    {
+      "part_number": "2× 1N4148W",
+      "compatibility": "com_ressalva",
+      "notes_pt": "Dois diodos SOD-123 montados por fora reproduzem a ligação em série. É só para reparo emergencial, porque ocupa espaço e exige fios."
+    }
+  ],
+  "faq": [
+    {
+      "q": "O que é o componente A7 SMD?",
+      "a": "Em SOT-23 é o BAV99: dois diodos rápidos de 100 V em série num só encapsulamento. A onsemi e a Nexperia confirmam o código A7 nos datasheets."
+    },
+    {
+      "q": "Como testar o BAV99 (A7)?",
+      "a": "Na escala de diodo, meça do pino 1 para o 3 e do pino 3 para o 2: cada sentido direto deve dar entre 0,5 V e 0,7 V, e o inverso deve dar aberto."
+    },
+    {
+      "q": "O A7 com uma letra a mais é outra peça?",
+      "a": "Normalmente não. Na Nexperia, o caractere depois do A7 indica a fábrica. Confira o encapsulamento e a ligação dos pinos."
+    }
+  ],
+  "related": [
+    "t4",
+    "2a",
+    "1am"
+  ],
+  "verified_at": "2026-11-23",
+  "verified_by": "curadoria inicial (IA) — pendente revisão humana"
+}

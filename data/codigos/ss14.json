@@ -1,0 +1,76 @@
+{
+  "code": "SS14",
+  "slug": "ss14",
+  "variants": [
+    "SS14",
+    "ss14",
+    "SS 14",
+    "SS-14"
+  ],
+  "search_volume": 230,
+  "status": "published",
+  "type_hint": "diodo",
+  "summary_pt": "SS14 é um diodo Schottky de 1 A e 40 V, normalmente em encapsulamento SMA (DO-214AC). A marcação no corpo costuma ser o próprio 'SS14'. Pelo datasheet da MDD, a queda direta máxima é de 0,55 V a 1 A. É usado em fontes chaveadas, conversores DC-DC e proteção contra inversão de polaridade.",
+  "seo_title": "Código SMD SS14: diodo Schottky 1 A (SMA)",
+  "candidates": [
+    {
+      "part_number": "SS14",
+      "manufacturer": "MDD (Microdiode)",
+      "type": "Diodo Schottky",
+      "package": "SMA (DO-214AC)",
+      "pins": 2,
+      "pinout": "Faixa no corpo = cátodo",
+      "specs": {
+        "Vrrm": "40 V",
+        "If(av)": "1 A",
+        "Ifsm": "25 A",
+        "Vf": "0,55 V @ 1 A"
+      },
+      "confidence": "alta",
+      "source": "datasheet",
+      "source_ref": "https://www.lcsc.com/datasheet/C2480.pdf",
+      "source_note": "Tabela 'Maximum Ratings', linha 'Marking Code' = SS14, p.1 (PDF do fabricante hospedado na LCSC, C2480)",
+      "datasheet_url": "https://www.lcsc.com/datasheet/C2480.pdf",
+      "notes_pt": ""
+    }
+  ],
+  "disambiguation_pt": "Se o corpo é SMA e está escrito SS14, é o Schottky de 1 A/40 V. Atenção: a Vishay vende a peça SS14 com a marcação S4, e as séries SS24 e SS34 da Vishay também usam S4. Por isso, 'S4' sozinho não indica a corrente; o tamanho do corpo (SMA, SMB ou SMC) ajuda a descobrir. Em fonte chaveada, o SS14 fica na saída de baixa tensão (5 V/12 V) ou na alimentação de placas com USB.",
+  "substitutes": [
+    {
+      "part_number": "SS34",
+      "compatibility": "com_ressalva",
+      "notes_pt": "Mesma tensão (40 V) com 3 A. Em SMA serve com folga, mas tem mais capacitância e fuga; confira o encapsulamento do lote, que às vezes é SMC."
+    },
+    {
+      "part_number": "SS16",
+      "compatibility": "com_ressalva",
+      "notes_pt": "60 V e 1 A (onsemi, SMA). Ganha margem de tensão, mas a queda direta é um pouco maior."
+    },
+    {
+      "part_number": "SS24",
+      "compatibility": "com_ressalva",
+      "notes_pt": "40 V e 2 A. Confira se é SMA (MDD) ou SMB (onsemi) antes de comprar."
+    }
+  ],
+  "faq": [
+    {
+      "q": "O que é o diodo SS14?",
+      "a": "É um diodo Schottky de 1 A e 40 V, normalmente em SMA. Tem queda direta baixa (0,55 V a 1 A no datasheet da MDD) e é usado em fontes e conversores."
+    },
+    {
+      "q": "SS14 pode substituir 1N5819?",
+      "a": "Em geral sim: os dois são Schottky de 1 A e 40 V. O 1N5819 é PTH; o SS14 é a opção SMD."
+    },
+    {
+      "q": "Qual o lado do cátodo no SS14?",
+      "a": "É o lado da faixa pintada no corpo."
+    }
+  ],
+  "related": [
+    "ss24",
+    "ss34",
+    "m7"
+  ],
+  "verified_at": "2026-11-23",
+  "verified_by": "curadoria inicial (IA) — pendente revisão humana"
+}

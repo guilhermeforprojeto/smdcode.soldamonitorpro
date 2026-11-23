@@ -1,0 +1,83 @@
+{
+  "code": "G1",
+  "slug": "g1",
+  "variants": [
+    "G1",
+    "g1",
+    "G 1"
+  ],
+  "search_volume": 120,
+  "status": "published",
+  "type_hint": "transistor",
+  "summary_pt": "O código G1 em SOT-23 é o MMBT5551, transistor NPN de alta tensão e versão SMD do 2N5551. Pelo datasheet da onsemi: Vceo de 160 V, corrente de coletor de 600 mA e 225 mW de dissipação. Pinagem: 1 base, 2 emissor, 3 coletor. O complementar PNP é o MMBT5401 (2L).",
+  "candidates": [
+    {
+      "part_number": "MMBT5551L",
+      "manufacturer": "onsemi",
+      "type": "Transistor NPN (alta tensão)",
+      "package": "SOT-23",
+      "pins": 3,
+      "pinout": "1 = Base, 2 = Emissor, 3 = Coletor",
+      "specs": {
+        "Vceo": "160 V",
+        "Vcbo": "180 V",
+        "Ic": "600 mA",
+        "Pd": "225 mW (placa FR-5)"
+      },
+      "confidence": "alta",
+      "source": "datasheet",
+      "source_ref": "https://www.onsemi.com/download/data-sheet/pdf/mmbt5550lt1-d.pdf",
+      "source_note": "Marking diagram 'G1 = MMBT5551LT', p.1 (datasheet conjunto MMBT5550/MMBT5551)",
+      "datasheet_url": "https://www.onsemi.com/download/data-sheet/pdf/mmbt5550lt1-d.pdf",
+      "notes_pt": "No mesmo datasheet, o MMBT5550 (140 V) usa o código M1F."
+    },
+    {
+      "part_number": "MMBT5551",
+      "manufacturer": "JSCJ (Jiangsu Changjiang)",
+      "type": "Transistor NPN (alta tensão)",
+      "package": "SOT-23",
+      "pins": 3,
+      "pinout": "1 = Base, 2 = Emissor, 3 = Coletor",
+      "specs": {
+        "Vceo": "160 V",
+        "Ic": "600 mA",
+        "Pd": "300 mW"
+      },
+      "confidence": "alta",
+      "source": "datasheet",
+      "source_ref": "https://www.lcsc.com/datasheet/C2145.pdf",
+      "source_note": "'MARKING: G1', p.1 (PDF do fabricante hospedado na LCSC, C2145)",
+      "datasheet_url": "https://www.lcsc.com/datasheet/C2145.pdf",
+      "notes_pt": ""
+    }
+  ],
+  "disambiguation_pt": "G1 em SOT-23 de 3 pinos é o MMBT5551. Ele aparece em circuitos com tensão alta: partida de fonte chaveada, drivers de LED ligados à rede, reatores e telefonia. Se a placa tem um 2L (MMBT5401) perto, é o par complementar. G1 é um código curto e pode aparecer em outros tipos de peça; confirme que tem 3 pinos e junções de transistor NPN.",
+  "substitutes": [
+    {
+      "part_number": "MMBTA42",
+      "compatibility": "com_ressalva",
+      "notes_pt": "NPN de 300 V em SOT-23 com a mesma pinagem nos fabricantes comuns. Confira no datasheet do lote a corrente de coletor e o ganho."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Qual transistor é o G1 SMD?",
+      "a": "É o MMBT5551, NPN de 160 V em SOT-23. A onsemi e a JSCJ trazem o código G1 no datasheet."
+    },
+    {
+      "q": "Posso trocar o G1 por um MMBT3904 (1AM)?",
+      "a": "Não em circuito de alta tensão: o MMBT3904 aguenta só 40 V. Use outro transistor de 160 V ou mais."
+    },
+    {
+      "q": "Qual o PNP complementar do G1?",
+      "a": "O MMBT5401, marcado 2L."
+    }
+  ],
+  "related": [
+    "2l",
+    "1am",
+    "2a"
+  ],
+  "verified_at": "2026-11-23",
+  "verified_by": "curadoria inicial (IA) — pendente revisão humana"
+}

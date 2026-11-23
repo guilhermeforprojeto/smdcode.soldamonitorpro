@@ -1,0 +1,94 @@
+{
+  "code": "2A",
+  "slug": "2a",
+  "variants": [
+    "2A",
+    "2a",
+    "2 A"
+  ],
+  "search_volume": 160,
+  "status": "published",
+  "type_hint": "transistor",
+  "summary_pt": "O código 2A em SOT-23 é o MMBT3906, transistor PNP de uso geral e versão SMD do 2N3906. Pelo datasheet da onsemi: Vceo de -40 V, corrente de coletor de -200 mA e 225 mW de dissipação. Pinagem: 1 base, 2 emissor, 3 coletor. O complementar NPN é o MMBT3904 (1AM).",
+  "candidates": [
+    {
+      "part_number": "MMBT3906L",
+      "manufacturer": "onsemi",
+      "type": "Transistor PNP",
+      "package": "SOT-23",
+      "pins": 3,
+      "pinout": "1 = Base, 2 = Emissor, 3 = Coletor",
+      "specs": {
+        "Vceo": "-40 V",
+        "Vcbo": "-40 V",
+        "Ic": "-200 mA",
+        "Pd": "225 mW (placa FR-5)"
+      },
+      "confidence": "alta",
+      "source": "datasheet",
+      "source_ref": "https://www.onsemi.com/download/data-sheet/pdf/mmbt3906lt1-d.pdf",
+      "source_note": "Marking diagram '2A = Specific Device Code', p.1",
+      "datasheet_url": "https://www.onsemi.com/download/data-sheet/pdf/mmbt3906lt1-d.pdf",
+      "notes_pt": ""
+    },
+    {
+      "part_number": "MMBT3906",
+      "manufacturer": "JSCJ (Jiangsu Changjiang)",
+      "type": "Transistor PNP",
+      "package": "SOT-23",
+      "pins": 3,
+      "pinout": "1 = Base, 2 = Emissor, 3 = Coletor",
+      "specs": {
+        "Vceo": "-40 V",
+        "Ic": "-200 mA",
+        "Pd": "200 mW"
+      },
+      "confidence": "alta",
+      "source": "datasheet",
+      "source_ref": "https://www.lcsc.com/datasheet/C2143.pdf",
+      "source_note": "'MARKING: 2A', p.1 (PDF do fabricante hospedado na LCSC, C2143)",
+      "datasheet_url": "https://www.lcsc.com/datasheet/C2143.pdf",
+      "notes_pt": ""
+    }
+  ],
+  "disambiguation_pt": "2A em SOT-23 de 3 pinos é o MMBT3906. É um transistor de sinal, usado para chavear pelo lado positivo, em espelhos de corrente e buffers. Se a placa tem um 1AM (MMBT3904) ao lado, é o par complementar. '2A' é um código curto e pode existir em outras famílias; confirme medindo a junção (PNP: base negativa em relação a emissor e coletor).",
+  "substitutes": [
+    {
+      "part_number": "MMBT4403",
+      "compatibility": "com_ressalva",
+      "notes_pt": "PNP em SOT-23 com a mesma pinagem e mais corrente (600 mA). Confira o ganho em circuitos analógicos."
+    },
+    {
+      "part_number": "MMBT2907A",
+      "compatibility": "com_ressalva",
+      "notes_pt": "PNP de 60 V e 600 mA em SOT-23. Confira a pinagem no datasheet do fabricante comprado."
+    },
+    {
+      "part_number": "BC807-25",
+      "compatibility": "com_ressalva",
+      "notes_pt": "-45 V e -500 mA, pinagem igual. Bom para chaveamento."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Qual transistor é o 2A SMD?",
+      "a": "Em SOT-23 é o MMBT3906, PNP de -40 V e -200 mA. A onsemi e a JSCJ trazem o código 2A no datasheet."
+    },
+    {
+      "q": "O 2A é a versão SMD do 2N3906?",
+      "a": "Sim, é a mesma família. A pinagem do SOT-23 é 1 base, 2 emissor e 3 coletor."
+    },
+    {
+      "q": "Qual o NPN complementar do 2A?",
+      "a": "O MMBT3904, que vem marcado 1AM."
+    }
+  ],
+  "related": [
+    "1am",
+    "2ty",
+    "2l",
+    "a7"
+  ],
+  "verified_at": "2026-11-23",
+  "verified_by": "curadoria inicial (IA) — pendente revisão humana"
+}

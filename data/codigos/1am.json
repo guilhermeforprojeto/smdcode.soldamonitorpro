@@ -1,0 +1,94 @@
+{
+  "code": "1AM",
+  "slug": "1am",
+  "variants": [
+    "1AM",
+    "1am",
+    "1 AM"
+  ],
+  "search_volume": 260,
+  "status": "published",
+  "type_hint": "transistor",
+  "summary_pt": "O código 1AM em SOT-23 é o transistor NPN de uso geral MMBT3904, versão SMD do 2N3904. Pelo datasheet da onsemi: Vceo de 40 V, corrente de coletor de 200 mA e 225 mW de dissipação. Pinagem: 1 base, 2 emissor, 3 coletor. O complementar PNP é o MMBT3906, marcado 2A.",
+  "candidates": [
+    {
+      "part_number": "MMBT3904L",
+      "manufacturer": "onsemi",
+      "type": "Transistor NPN",
+      "package": "SOT-23",
+      "pins": 3,
+      "pinout": "1 = Base, 2 = Emissor, 3 = Coletor",
+      "specs": {
+        "Vceo": "40 V",
+        "Vcbo": "60 V",
+        "Ic": "200 mA",
+        "Pd": "225 mW (placa FR-5)"
+      },
+      "confidence": "alta",
+      "source": "datasheet",
+      "source_ref": "https://www.onsemi.com/download/data-sheet/pdf/mmbt3904lt1-d.pdf",
+      "source_note": "Marking diagram '1AM = Specific Device Code', p.1; tabela de pedidos, p.7",
+      "datasheet_url": "https://www.onsemi.com/download/data-sheet/pdf/mmbt3904lt1-d.pdf",
+      "notes_pt": "Na onsemi, a letra após 1A pode ser o código de data (M). Na leitura de bancada vale '1AM' ou só '1A' seguido de uma letra."
+    },
+    {
+      "part_number": "MMBT3904",
+      "manufacturer": "JSCJ (Jiangsu Changjiang)",
+      "type": "Transistor NPN",
+      "package": "SOT-23",
+      "pins": 3,
+      "pinout": "1 = Base, 2 = Emissor, 3 = Coletor",
+      "specs": {
+        "Vceo": "40 V",
+        "Ic": "200 mA",
+        "Pd": "200 mW"
+      },
+      "confidence": "alta",
+      "source": "datasheet",
+      "source_ref": "https://www.lcsc.com/datasheet/C20526.pdf",
+      "source_note": "'1AM = Device code', p.1 (PDF do fabricante hospedado na LCSC, C20526)",
+      "datasheet_url": "https://www.lcsc.com/datasheet/C20526.pdf",
+      "notes_pt": ""
+    }
+  ],
+  "disambiguation_pt": "1AM em SOT-23 de 3 pinos é o MMBT3904 nos principais fabricantes. Atenção: a Diodes Inc. marca o mesmo MMBT3904 como K1N, então o código muda de fabricante para fabricante. É um transistor de sinal: aparece em drivers de LED, buffers e chaveamento leve. Se o circuito puxa mais de 200 mA (relé grande, solenoide), provavelmente não é ele.",
+  "substitutes": [
+    {
+      "part_number": "MMBT4401",
+      "compatibility": "com_ressalva",
+      "notes_pt": "NPN em SOT-23 com mesma pinagem e mais corrente (600 mA). Serve em chaveamento; em áudio ou oscilador confira o ganho."
+    },
+    {
+      "part_number": "MMBT2222A",
+      "compatibility": "com_ressalva",
+      "notes_pt": "NPN em SOT-23, mesma pinagem, mais corrente. Confira Vceo e hFE no datasheet do fabricante comprado."
+    },
+    {
+      "part_number": "BC817-25",
+      "compatibility": "com_ressalva",
+      "notes_pt": "45 V e 500 mA, pinagem igual. Ganho e frequência de transição diferentes; ok para chaveamento."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Qual transistor é o 1AM?",
+      "a": "É o MMBT3904, NPN em SOT-23. A onsemi e a JSCJ trazem '1AM' como código do dispositivo no datasheet."
+    },
+    {
+      "q": "O 1AM é o mesmo que o 2N3904?",
+      "a": "É a mesma pastilha em encapsulamento SMD: 40 V e 200 mA. A pinagem do SOT-23 (1 base, 2 emissor, 3 coletor) é diferente da do TO-92."
+    },
+    {
+      "q": "Qual o PNP complementar do 1AM?",
+      "a": "O MMBT3906, que vem marcado 2A em SOT-23."
+    }
+  ],
+  "related": [
+    "2a",
+    "j3y",
+    "bc817",
+    "g1"
+  ],
+  "verified_at": "2026-11-23",
+  "verified_by": "curadoria inicial (IA) — pendente revisão humana"
+}

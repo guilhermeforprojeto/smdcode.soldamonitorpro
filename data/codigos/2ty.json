@@ -1,0 +1,71 @@
+{
+  "code": "2TY",
+  "slug": "2ty",
+  "variants": [
+    "2TY",
+    "2ty",
+    "2T Y"
+  ],
+  "search_volume": 250,
+  "status": "published",
+  "type_hint": "transistor",
+  "summary_pt": "O código 2TY em SOT-23 é o transistor PNP S8550, complementar do S8050 (J3Y). Pelo datasheet da JSCJ (Changjiang): Vceo de -25 V, corrente de coletor de -0,5 A e dissipação de 0,3 W. Pinagem: 1 base, 2 emissor, 3 coletor. É comum em estágios push-pull e no acionamento de cargas pelo lado positivo.",
+  "candidates": [
+    {
+      "part_number": "S8550",
+      "manufacturer": "JSCJ (Jiangsu Changjiang)",
+      "type": "Transistor PNP",
+      "package": "SOT-23",
+      "pins": 3,
+      "pinout": "1 = Base, 2 = Emissor, 3 = Coletor",
+      "specs": {
+        "Vceo": "-25 V",
+        "Vcbo": "-40 V",
+        "Ic": "-500 mA",
+        "Pd": "300 mW",
+        "hFE": "120–400 @ -50 mA"
+      },
+      "confidence": "alta",
+      "source": "datasheet",
+      "source_ref": "https://www.lcsc.com/datasheet/C2147.pdf",
+      "source_note": "'MARKING : 2TY', p.1 (PDF do fabricante hospedado na LCSC, C2147)",
+      "datasheet_url": "https://www.lcsc.com/datasheet/C2147.pdf",
+      "notes_pt": ""
+    }
+  ],
+  "disambiguation_pt": "2TY é o S8550 em SOT-23 de 3 pinos. Costuma aparecer junto de um J3Y (S8050) em par push-pull, ou sozinho chaveando o positivo de um LED, display ou sensor. Se o emissor (pino 2) está ligado ao positivo da alimentação, combina com um PNP como este.",
+  "substitutes": [
+    {
+      "part_number": "BC807-25",
+      "compatibility": "com_ressalva",
+      "notes_pt": "PNP em SOT-23, -45 V e -500 mA, mesma pinagem. Confira a faixa de ganho."
+    },
+    {
+      "part_number": "SS8550",
+      "compatibility": "com_ressalva",
+      "notes_pt": "PNP da mesma família, com mais corrente de coletor. Confira no datasheet do lote a marcação (Y2 na JSCJ) e a pinagem."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Qual transistor é o 2TY?",
+      "a": "É o S8550, PNP em SOT-23. O datasheet da JSCJ traz 'MARKING: 2TY', com -25 V, -0,5 A e 0,3 W."
+    },
+    {
+      "q": "Qual a diferença entre 2TY e J3Y?",
+      "a": "O 2TY (S8550) é PNP e o J3Y (S8050) é NPN. Os dois têm a mesma pinagem e são pares complementares."
+    },
+    {
+      "q": "Posso trocar 2TY por outro PNP SMD?",
+      "a": "Pode, se for PNP em SOT-23 com pinagem 1 B, 2 E, 3 C, Vce de 25 V ou mais e corrente de 500 mA ou mais. O BC807-25 é uma opção comum."
+    }
+  ],
+  "related": [
+    "j3y",
+    "y1",
+    "2a",
+    "2l"
+  ],
+  "verified_at": "2026-11-23",
+  "verified_by": "curadoria inicial (IA) — pendente revisão humana"
+}

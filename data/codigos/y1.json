@@ -1,0 +1,70 @@
+{
+  "code": "Y1",
+  "slug": "y1",
+  "variants": [
+    "Y1",
+    "y1",
+    "Y 1"
+  ],
+  "search_volume": 170,
+  "status": "published",
+  "type_hint": "transistor",
+  "summary_pt": "O código Y1 em SOT-23 é o SS8050, transistor NPN de 1,5 A. Pelo datasheet da JSCJ (Changjiang): Vceo de 25 V, corrente de coletor de 1,5 A e 300 mW de dissipação. Pinagem: 1 base, 2 emissor, 3 coletor. É a versão de mais corrente do S8050 (J3Y), usada para acionar relés, motores pequenos e buzzers.",
+  "candidates": [
+    {
+      "part_number": "SS8050",
+      "manufacturer": "JSCJ (Jiangsu Changjiang)",
+      "type": "Transistor NPN",
+      "package": "SOT-23",
+      "pins": 3,
+      "pinout": "1 = Base, 2 = Emissor, 3 = Coletor",
+      "specs": {
+        "Vceo": "25 V",
+        "Vcbo": "40 V",
+        "Ic": "1,5 A",
+        "Pd": "300 mW",
+        "hFE": "120–400 @ 100 mA"
+      },
+      "confidence": "alta",
+      "source": "datasheet",
+      "source_ref": "https://www.lcsc.com/datasheet/C2150.pdf",
+      "source_note": "'MARKING: Y1' e 'Y1 = Device code', p.1 (PDF do fabricante hospedado na LCSC, C2150)",
+      "datasheet_url": "https://www.lcsc.com/datasheet/C2150.pdf",
+      "notes_pt": ""
+    }
+  ],
+  "disambiguation_pt": "Y1 em SOT-23 de 3 pinos é o SS8050. Ele costuma acionar relé, motor de passo pequeno, buzzer ou fita de LED, e o par PNP vem marcado Y2 (SS8550). Mesmo com 1,5 A de coletor, a dissipação é de só 300 mW: trabalha bem como chave saturada, mas não como regulador linear.",
+  "substitutes": [
+    {
+      "part_number": "S8050",
+      "compatibility": "com_ressalva",
+      "notes_pt": "Mesmo SOT-23 e mesma pinagem, mas só 500 mA. Serve se a carga for leve (relé pequeno, LED)."
+    },
+    {
+      "part_number": "BC817-40",
+      "compatibility": "com_ressalva",
+      "notes_pt": "45 V e 500 mA, pinagem igual. Só serve se a corrente real do circuito couber em 500 mA."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Qual transistor é o Y1?",
+      "a": "É o SS8050, NPN em SOT-23 com 25 V e 1,5 A. O datasheet da JSCJ traz 'MARKING: Y1'."
+    },
+    {
+      "q": "Qual a diferença entre Y1 (SS8050) e J3Y (S8050)?",
+      "a": "Os dois são NPN de 25 V com a mesma pinagem, mas o SS8050 aguenta 1,5 A de coletor e o S8050 aguenta 500 mA."
+    },
+    {
+      "q": "Qual a pinagem do Y1?",
+      "a": "Pino 1 base, pino 2 emissor e pino 3 coletor (o pino sozinho do lado oposto)."
+    }
+  ],
+  "related": [
+    "j3y",
+    "2ty",
+    "bc817"
+  ],
+  "verified_at": "2026-11-23",
+  "verified_by": "curadoria inicial (IA) — pendente revisão humana"
+}

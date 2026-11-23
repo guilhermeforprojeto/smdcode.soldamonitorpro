@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const label = TYPE_LABEL[c.type_hint].toLowerCase();
   const path = `/codigo-smd/${c.slug}/`;
   return {
-    title: `Código SMD ${c.code}: ${label} ${top.part_number} (${top.package})`,
+    title: c.seo_title ?? `Código SMD ${c.code}: ${label} ${top.part_number} (${top.package.replace(/\s*\(.*\)$/, "")})`,
     description: c.summary_pt.length > 158 ? c.summary_pt.slice(0, 155).replace(/\s+\S*$/, "") + "…" : c.summary_pt,
     alternates: { canonical: path },
     openGraph: { title: `Código SMD ${c.code}: qual componente é?`, description: c.summary_pt, url: abs(path) },
@@ -37,7 +37,8 @@ export default async function CodePage({ params }: Props) {
   if (!c) notFound();
   const published = new Set(getCodes().map((x) => x.slug));
   const related = c.related.filter((r) => published.has(r) && r !== c.slug);
-  const parts = [...new Set([...c.candidates.map((k) => k.part_number), ...c.substitutes.map((s) => s.part_number)])];
+  const isPart = (s: string) => /^[A-Za-z0-9][A-Za-z0-9-]+$/.test(s);
+  const parts = [...new Set([...c.candidates.map((k) => k.part_number), ...c.substitutes.map((s) => s.part_number)].map((s) => s.replace(/\s*\(.*?\)/g, "").trim()))].filter(isPart);
   const hub =
     c.type_hint === "diodo"
       ? { name: "Diodos SMD", path: "/diodo-smd/" }
@@ -98,14 +99,14 @@ export default async function CodePage({ params }: Props) {
         <>
           <h2>Qual o substituto do {c.code}?</h2>
           <div className="table-wrap">
-            <table>
+            <table className="stack">
               <thead><tr><th>Substituto</th><th>Compatibilidade</th><th>O que conferir</th></tr></thead>
               <tbody>
                 {c.substitutes.map((s) => (
                   <tr key={s.part_number}>
-                    <td className="mono"><b>{s.part_number}</b></td>
-                    <td>{s.compatibility === "direta" ? "Direta" : "Com ressalva"}</td>
-                    <td>{s.notes_pt}</td>
+                    <td data-label="Substituto" className="mono"><div><b>{s.part_number}</b></div></td>
+                    <td data-label="Compatibilidade"><div>{s.compatibility === "direta" ? "Direta" : "Com ressalva"}</div></td>
+                    <td data-label="O que conferir"><div>{s.notes_pt}</div></td>
                   </tr>
                 ))}
               </tbody>

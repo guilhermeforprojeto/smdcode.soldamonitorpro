@@ -1,0 +1,71 @@
+{
+  "code": "M7",
+  "slug": "m7",
+  "variants": [
+    "M7",
+    "m7",
+    "M 7"
+  ],
+  "search_volume": 830,
+  "status": "published",
+  "type_hint": "diodo",
+  "summary_pt": "O código M7 em encapsulamento SMA (DO-214AC) é um diodo retificador de uso geral de 1 A e 1000 V, a versão SMD do clássico 1N4007. Aparece muito na entrada de fontes, carregadores e placas de eletrodomésticos. A faixa no corpo marca o cátodo e a queda direta máxima é de 1,1 V a 1 A.",
+  "seo_title": "Código SMD M7: diodo retificador 1 A (SMA)",
+  "candidates": [
+    {
+      "part_number": "M7",
+      "manufacturer": "MDD (Microdiode)",
+      "type": "Diodo retificador",
+      "package": "SMA (DO-214AC)",
+      "pins": 2,
+      "pinout": "Faixa no corpo = cátodo",
+      "specs": {
+        "Vrrm": "1000 V",
+        "If(av)": "1 A",
+        "Ifsm": "30 A",
+        "Vf": "1,1 V @ 1 A"
+      },
+      "confidence": "alta",
+      "source": "datasheet",
+      "source_ref": "https://www.lcsc.com/datasheet/C95872.pdf",
+      "source_note": "Tabela 'Maximum Ratings', linha 'Marking Code' = M7, p.1 (PDF do fabricante hospedado na LCSC, C95872)",
+      "datasheet_url": "https://www.lcsc.com/datasheet/C95872.pdf",
+      "notes_pt": "Série M1 a M7: só muda a tensão reversa (M1 = 50 V ... M7 = 1000 V). Outros fabricantes chineses usam a mesma marcação para a mesma faixa."
+    }
+  ],
+  "disambiguation_pt": "Se a peça tem dois terminais, corpo SMA (cerca de 4,3 × 2,6 mm) e está logo depois do conector de rede ou na ponte retificadora, é quase certo o M7 de 1 A/1000 V. Cuidado com diodos rápidos parecidos: em saída de fonte chaveada ou no snubber do transformador costuma ir um diodo de recuperação rápida (marcações como RS1M ou US1M), que não deve ser trocado por M7. Confira se a marcação não tem letras antes do M (ex.: 'RS', 'US').",
+  "substitutes": [
+    {
+      "part_number": "S1M",
+      "compatibility": "com_ressalva",
+      "notes_pt": "Também é 1 A/1000 V em SMA na maioria dos fabricantes; confira no datasheet do lote que for comprar a tensão e a corrente."
+    },
+    {
+      "part_number": "1N4007",
+      "compatibility": "com_ressalva",
+      "notes_pt": "Mesma função elétrica, mas é PTH (axial). Só serve como gambiarra de bancada, soldando por cima das ilhas; não é troca definitiva."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Qual diodo é o M7 SMD?",
+      "a": "Na maioria das placas é um retificador de 1 A e 1000 V em SMA, o equivalente SMD do 1N4007. Confirmamos no datasheet da MDD, que lista M7 como código de marcação."
+    },
+    {
+      "q": "Posso trocar o diodo M7 por 1N4007?",
+      "a": "Eletricamente sim, os dois são 1 A/1000 V. Na prática o 1N4007 é de furo passante, então só vale como solução provisória. O ideal é usar outro M7 ou um S1M em SMA."
+    },
+    {
+      "q": "Como testar o diodo M7 na placa?",
+      "a": "Na escala de diodo do multímetro, a leitura direta fica entre 0,4 V e 0,7 V e na inversa deve dar aberto. Se marcar baixo nos dois sentidos, está em curto; levante um terminal para confirmar antes de condenar."
+    }
+  ],
+  "related": [
+    "ss14",
+    "ss24",
+    "ss34",
+    "t4"
+  ],
+  "verified_at": "2026-11-23",
+  "verified_by": "curadoria inicial (IA) — pendente revisão humana"
+}

@@ -1,0 +1,94 @@
+{
+  "code": "T4",
+  "slug": "t4",
+  "variants": [
+    "T4",
+    "t4",
+    "T 4"
+  ],
+  "search_volume": 150,
+  "status": "published",
+  "type_hint": "diodo",
+  "summary_pt": "O código T4 em SOD-123 é o diodo de sinal 1N4148W, versão SMD do 1N4148. A Diodes Inc. usa o mesmo T4 também no BAV16W, que tem as mesmas especificações. Pelo datasheet: 100 V, 300 mA contínuos, recuperação reversa de no máximo 4 ns e queda direta de até 1,25 V a 150 mA.",
+  "candidates": [
+    {
+      "part_number": "1N4148W",
+      "manufacturer": "Diodes Inc.",
+      "type": "Diodo de sinal (chaveamento rápido)",
+      "package": "SOD-123",
+      "pins": 2,
+      "pinout": "Faixa no corpo = cátodo",
+      "specs": {
+        "Vrrm": "100 V",
+        "If": "300 mA",
+        "Vf": "1,25 V @ 150 mA",
+        "trr": "4 ns",
+        "Pd": "400 mW"
+      },
+      "confidence": "alta",
+      "source": "datasheet",
+      "source_ref": "https://www.diodes.com/assets/Datasheets/ds30086.pdf",
+      "source_note": "Marking Information 'Product Type Marking Code (T4)', p.1; ratings p.2",
+      "datasheet_url": "https://www.diodes.com/assets/Datasheets/ds30086.pdf",
+      "notes_pt": ""
+    },
+    {
+      "part_number": "BAV16W",
+      "manufacturer": "Diodes Inc.",
+      "type": "Diodo de sinal (chaveamento rápido)",
+      "package": "SOD-123",
+      "pins": 2,
+      "pinout": "Faixa no corpo = cátodo",
+      "specs": {
+        "Vrrm": "100 V",
+        "If": "300 mA",
+        "trr": "4 ns"
+      },
+      "confidence": "alta",
+      "source": "datasheet",
+      "source_ref": "https://www.diodes.com/assets/Datasheets/ds30086.pdf",
+      "source_note": "Mesmo datasheet DS30086 (BAV16W/1N4148W), código T4, p.1",
+      "datasheet_url": "https://www.diodes.com/assets/Datasheets/ds30086.pdf",
+      "notes_pt": "Para efeito de reparo, BAV16W e 1N4148W são intercambiáveis: o datasheet traz as mesmas especificações para os dois."
+    }
+  ],
+  "disambiguation_pt": "T4 em corpo SOD-123 (dois terminais, cerca de 2,7 × 1,6 mm) é o 1N4148W. Se o corpo for menor (SOD-323), pode ser o 1N4148WS; confira o tamanho antes de comprar. Ele aparece em grampeamento de sinal, proteção de base de transistor, snubber de relé de baixa corrente e lógica com diodos.",
+  "substitutes": [
+    {
+      "part_number": "BAV16W",
+      "compatibility": "direta",
+      "notes_pt": "Mesmo datasheet e mesmo código T4 na Diodes Inc., com as mesmas especificações."
+    },
+    {
+      "part_number": "1N4148WS",
+      "compatibility": "com_ressalva",
+      "notes_pt": "Mesmo diodo em SOD-323, que é menor: só serve se as ilhas permitirem."
+    },
+    {
+      "part_number": "1N4148",
+      "compatibility": "com_ressalva",
+      "notes_pt": "Versão PTH (axial). Só como reparo provisório."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Qual diodo é o T4 SMD?",
+      "a": "Em SOD-123 é o 1N4148W, diodo rápido de 100 V. A Diodes Inc. confirma o código T4 no datasheet, que vale também para o BAV16W."
+    },
+    {
+      "q": "Posso usar o diodo T4 como retificador de fonte?",
+      "a": "Não. Ele aguenta só 300 mA e é feito para sinal. Para retificar, use um retificador como o M7."
+    },
+    {
+      "q": "Como saber o lado do cátodo do T4?",
+      "a": "É o lado da faixa no corpo."
+    }
+  ],
+  "related": [
+    "a7",
+    "m7",
+    "ss14"
+  ],
+  "verified_at": "2026-11-23",
+  "verified_by": "curadoria inicial (IA) — pendente revisão humana"
+}

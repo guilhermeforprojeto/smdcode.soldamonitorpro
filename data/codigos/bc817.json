@@ -1,0 +1,76 @@
+{
+  "code": "BC817",
+  "slug": "bc817",
+  "variants": [
+    "BC817",
+    "bc817",
+    "BC 817"
+  ],
+  "search_volume": 120,
+  "status": "published",
+  "type_hint": "transistor",
+  "summary_pt": "BC817 é um transistor NPN de uso geral em SOT-23, com 45 V e 500 mA. No corpo ele não vem escrito BC817: a onsemi marca 6A (BC817-16), 6B (BC817-25) ou 6C (BC817-40), e o sufixo indica a faixa de ganho. Pinagem: 1 base, 2 emissor, 3 coletor. É muito usado para acionar relés e LEDs.",
+  "seo_title": "Código SMD BC817: marcação 6A, 6B e 6C",
+  "candidates": [
+    {
+      "part_number": "BC817-16L (6A) / BC817-25L (6B) / BC817-40L (6C)",
+      "manufacturer": "onsemi",
+      "type": "Transistor NPN",
+      "package": "SOT-23",
+      "pins": 3,
+      "pinout": "1 = Base, 2 = Emissor, 3 = Coletor",
+      "specs": {
+        "Vceo": "45 V",
+        "Vcbo": "50 V",
+        "Ic": "500 mA",
+        "Pd": "225 mW (placa FR-5)",
+        "hFE @100 mA": "-16: 100–250 · -25: 160–400 · -40: 250–600"
+      },
+      "confidence": "alta",
+      "source": "datasheet",
+      "source_ref": "https://www.onsemi.com/download/data-sheet/pdf/bc817-16lt1-d.pdf",
+      "source_note": "Marking diagram '6x = Device Code, x = A, B ou C', p.1; tabela de pedidos com 6A/6B/6C, p.10",
+      "datasheet_url": "https://www.onsemi.com/download/data-sheet/pdf/bc817-16lt1-d.pdf",
+      "notes_pt": "Outros fabricantes podem acrescentar letras ou símbolos de fábrica ao código 6A/6B/6C; confira sempre no datasheet do fabricante."
+    }
+  ],
+  "disambiguation_pt": "Procure '6A', '6B' ou '6C' num SOT-23 de 3 pinos: é a família BC817, e a letra só muda o ganho. Para trocar, prefira o mesmo grupo ou um de ganho maior (6C serve onde havia 6A ou 6B em chaveamento). Em circuitos analógicos, como pré-amplificadores, mantenha o mesmo grupo. O PNP complementar é o BC807.",
+  "substitutes": [
+    {
+      "part_number": "BC817-40 (6C)",
+      "compatibility": "com_ressalva",
+      "notes_pt": "Mesmo transistor com ganho maior: substitui 6A/6B em chaveamento. Em circuito analógico, mantenha o grupo original."
+    },
+    {
+      "part_number": "SS8050 (Y1)",
+      "compatibility": "com_ressalva",
+      "notes_pt": "Mesma pinagem e mais corrente, mas Vceo de só 25 V. Só serve se a tensão do circuito ficar bem abaixo disso."
+    },
+    {
+      "part_number": "MMBT2222A",
+      "compatibility": "com_ressalva",
+      "notes_pt": "NPN em SOT-23 com 600 mA. Confira Vceo (40 V em muitos fabricantes) e a pinagem no datasheet do lote."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Qual a marcação SMD do BC817?",
+      "a": "Na onsemi: 6A para BC817-16, 6B para BC817-25 e 6C para BC817-40. Pode haver um código de data ao lado."
+    },
+    {
+      "q": "Qual a diferença entre BC817-16, -25 e -40?",
+      "a": "Só o ganho (hFE): 100–250, 160–400 e 250–600 a 100 mA, respectivamente. Tensão (45 V) e corrente (500 mA) são iguais."
+    },
+    {
+      "q": "Qual a pinagem do BC817?",
+      "a": "No SOT-23: pino 1 base, pino 2 emissor e pino 3 coletor."
+    }
+  ],
+  "related": [
+    "j3y",
+    "y1",
+    "1am"
+  ],
+  "verified_at": "2026-11-23",
+  "verified_by": "curadoria inicial (IA) — pendente revisão humana"
+}

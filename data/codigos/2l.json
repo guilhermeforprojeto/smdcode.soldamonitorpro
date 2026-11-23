@@ -1,0 +1,83 @@
+{
+  "code": "2L",
+  "slug": "2l",
+  "variants": [
+    "2L",
+    "2l",
+    "2 L"
+  ],
+  "search_volume": 200,
+  "status": "published",
+  "type_hint": "transistor",
+  "summary_pt": "O código 2L em SOT-23 é o MMBT5401, transistor PNP de alta tensão. Pelo datasheet da onsemi: Vceo de -150 V, corrente de coletor de -500 mA e 225 mW de dissipação. Pinagem: 1 base, 2 emissor, 3 coletor. É comum em fontes, reatores e circuitos ligados à rede. O complementar NPN é o MMBT5551 (G1).",
+  "candidates": [
+    {
+      "part_number": "MMBT5401L",
+      "manufacturer": "onsemi",
+      "type": "Transistor PNP (alta tensão)",
+      "package": "SOT-23",
+      "pins": 3,
+      "pinout": "1 = Base, 2 = Emissor, 3 = Coletor",
+      "specs": {
+        "Vceo": "-150 V",
+        "Vcbo": "-160 V",
+        "Ic": "-500 mA",
+        "Pd": "225 mW (placa FR-5)"
+      },
+      "confidence": "alta",
+      "source": "datasheet",
+      "source_ref": "https://www.onsemi.com/download/data-sheet/pdf/mmbt5401lt1-d.pdf",
+      "source_note": "Marking diagram '2L = Specific Device Code', p.1; tabela de pedidos, p.2",
+      "datasheet_url": "https://www.onsemi.com/download/data-sheet/pdf/mmbt5401lt1-d.pdf",
+      "notes_pt": ""
+    },
+    {
+      "part_number": "MMBT5401",
+      "manufacturer": "JSCJ (Jiangsu Changjiang)",
+      "type": "Transistor PNP (alta tensão)",
+      "package": "SOT-23",
+      "pins": 3,
+      "pinout": "1 = Base, 2 = Emissor, 3 = Coletor",
+      "specs": {
+        "Vceo": "-150 V",
+        "Ic": "-600 mA",
+        "Pd": "300 mW"
+      },
+      "confidence": "alta",
+      "source": "datasheet",
+      "source_ref": "https://www.lcsc.com/datasheet/C8326.pdf",
+      "source_note": "'MARKING: 2L', p.1 (PDF do fabricante hospedado na LCSC, C8326)",
+      "datasheet_url": "https://www.lcsc.com/datasheet/C8326.pdf",
+      "notes_pt": ""
+    }
+  ],
+  "disambiguation_pt": "2L em SOT-23 de 3 pinos é o MMBT5401. Ele aparece onde há tensão alta: partida de fonte chaveada, circuitos de reator, drivers de LED ligados à rede e linhas de telefone. Se a placa tem um G1 (MMBT5551) por perto, é o par complementar.",
+  "substitutes": [
+    {
+      "part_number": "MMBTA92",
+      "compatibility": "com_ressalva",
+      "notes_pt": "PNP de alta tensão (300 V) em SOT-23, com a mesma pinagem nos fabricantes mais comuns. Confira no datasheet do lote a corrente de coletor e o ganho."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Qual transistor é o 2L SMD?",
+      "a": "É o MMBT5401, PNP de -150 V em SOT-23. A onsemi e a JSCJ trazem o código 2L no datasheet."
+    },
+    {
+      "q": "O 2L é a versão SMD do 2N5401?",
+      "a": "Sim. É a mesma família em encapsulamento SOT-23, com pinagem 1 base, 2 emissor e 3 coletor."
+    },
+    {
+      "q": "Posso trocar o 2L por um S8550 (2TY)?",
+      "a": "Não. O S8550 aguenta só 25 V e queima num circuito de alta tensão. Use outro PNP de 150 V ou mais."
+    }
+  ],
+  "related": [
+    "g1",
+    "2a",
+    "2ty"
+  ],
+  "verified_at": "2026-11-23",
+  "verified_by": "curadoria inicial (IA) — pendente revisão humana"
+}

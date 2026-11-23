@@ -73,3 +73,22 @@ O bloco "onde comprar" gera links de busca no Mercado Livre e na Shopee, com `re
 - `npm run check`: validação dos dados.
 - Para testar o build sem a base real: `SMD_DATA_DIR=/caminho/fixture npm run build`.
 - Servidor local com PHP: `cd out && php -S 127.0.0.1:8765`.
+
+## Formato de `data/codigos/{slug}.json`
+
+| Campo | Regra |
+|---|---|
+| `code`, `slug` | Código como impresso; slug minúsculo sem espaço (igual ao nome do arquivo). |
+| `variants` | Formas de escrita que redirecionam (301) para a página. Não incluir abreviações que levem a outra peça. |
+| `status` | `published` só com pelo menos um candidato `confidence: "alta"` (o build falha caso contrário). `draft` não gera página. |
+| `type_hint` | `transistor`, `diodo`, `regulador`, `ci` ou `outro` (define o hub e o texto). |
+| `summary_pt` | Resposta direta de 40–60 palavras (snippet / IA). Também vira a meta description. |
+| `seo_title` | Opcional. Usar quando o título automático passar de ~60 caracteres. |
+| `candidates[]` | `part_number`, `manufacturer`, `type`, `package`, `pins`, `pinout`, `specs`, `confidence`, `source`, `source_ref` (URL), `source_note`, `datasheet_url`, `notes_pt`. |
+| `disambiguation_pt` | Como diferenciar na bancada (encapsulamento, pinos, circuito). |
+| `substitutes[]` | `part_number`, `compatibility` (`direta`/`com_ressalva`), `notes_pt`. Máx. 3. |
+| `faq[]` | 3 perguntas em linguagem natural; geram o `FAQPage`. |
+| `related[]` | Slugs de outros códigos (só os publicados viram link). |
+| `verified_at`, `verified_by` | Data e responsável da última revisão (aparece na página). |
+
+Para incluir um código: crie o JSON, rode `npm run check`, depois `npm run build && npm run deploy`. Priorize os códigos que aparecem com `sem_resultado` no relatório `/api/relatorio.php?tipo=buscas`.

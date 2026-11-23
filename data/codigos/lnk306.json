@@ -1,0 +1,92 @@
+{
+  "code": "LNK306",
+  "slug": "lnk306",
+  "variants": [
+    "LNK306",
+    "lnk306",
+    "LNK 306",
+    "LNK306PN",
+    "LNK306GN",
+    "LNK306DN"
+  ],
+  "search_volume": 140,
+  "status": "published",
+  "type_hint": "ci",
+  "summary_pt": "LNK306 é um CI chaveador off-line da família LinkSwitch-TN, da Power Integrations, com MOSFET de 700 V integrado. É usado em fontes sem transformador (buck) de placas de ar-condicionado, máquina de lavar e eletrodomésticos. Fornece até cerca de 360 mA de saída típica e existe em DIP-8B (PN), SMD-8B (GN) e SO-8C (DN).",
+  "seo_title": "LNK306: marcação, pinagem e substituto",
+  "candidates": [
+    {
+      "part_number": "LNK306PN / LNK306GN",
+      "manufacturer": "Power Integrations",
+      "type": "CI chaveador off-line (LinkSwitch-TN)",
+      "package": "DIP-8B (P) / SMD-8B (G)",
+      "pins": 7,
+      "pinout": "1 = S, 2 = S, 3 = BP, 4 = FB, 5 = D, 7 = S, 8 = S (pino 6 ausente)",
+      "specs": {
+        "Vds": "700 V (MOSFET interno)",
+        "Corrente de pico no dreno (máx.)": "1400 mA",
+        "Saída típica (buck)": "225 mA MDCM / 360 mA CCM",
+        "Frequência": "66 kHz"
+      },
+      "confidence": "alta",
+      "source": "datasheet",
+      "source_ref": "https://www.power.com/sites/default/files/documents/linkswitch-tn_family_datasheet.pdf",
+      "source_note": "Tabela 'Output Current' e nota de encapsulamentos, p.1; Figura 3 'Pin Configuration', p.3; 'Part Ordering Information', p.14",
+      "datasheet_url": "https://www.power.com/sites/default/files/documents/linkswitch-tn_family_datasheet.pdf",
+      "notes_pt": "O datasheet não mostra o desenho da marcação de topo. Pela codificação de pedido, o sufixo P/G/D indica o encapsulamento e o N indica material sem halogênio. Na peça costuma aparecer LNK306PN, LNK306GN ou LNK306DN com código de data."
+    },
+    {
+      "part_number": "LNK306DN",
+      "manufacturer": "Power Integrations",
+      "type": "CI chaveador off-line (LinkSwitch-TN)",
+      "package": "SO-8C (D)",
+      "pins": 7,
+      "pinout": "1 = BP, 2 = FB, 4 = D, 5 = S, 6 = S, 7 = S, 8 = S (pino 3 ausente)",
+      "specs": {
+        "Vds": "700 V (MOSFET interno)",
+        "Corrente de pico no dreno (máx.)": "1400 mA",
+        "Saída típica (buck)": "225 mA MDCM / 360 mA CCM",
+        "Frequência": "66 kHz"
+      },
+      "confidence": "alta",
+      "source": "datasheet",
+      "source_ref": "https://www.power.com/sites/default/files/documents/linkswitch-tn_family_datasheet.pdf",
+      "source_note": "Figura 3b 'Pin Configuration', p.3; 'Part Ordering Information', p.14",
+      "datasheet_url": "https://www.power.com/sites/default/files/documents/linkswitch-tn_family_datasheet.pdf",
+      "notes_pt": "Atenção: a pinagem do SO-8C é diferente da do DIP-8B/SMD-8B."
+    }
+  ],
+  "disambiguation_pt": "Leia o sufixo: PN é DIP (furo passante), GN é a mesma pinagem em SMD de 8 pinos largos e DN é SO-8 estreito, com pinagem diferente. Nas placas de eletrodoméstico, o LNK306 fica logo após o retificador de entrada, com um indutor e um diodo rápido formando a fonte buck sem transformador que gera 12 V ou 5 V para relés e microcontrolador. Os números menores da família (LNK302, LNK304, LNK305) têm a mesma pinagem, mas fornecem menos corrente.",
+  "substitutes": [
+    {
+      "part_number": "LNK306GN",
+      "compatibility": "com_ressalva",
+      "notes_pt": "Mesmo CI e mesma pinagem do LNK306PN, mas em SMD. Serve para PN↔GN se o layout permitir, dobrando ou adaptando os terminais."
+    },
+    {
+      "part_number": "LNK306DN",
+      "compatibility": "com_ressalva",
+      "notes_pt": "Mesmo CI em SO-8C, com pinagem diferente (BP no pino 1, D no pino 4). Só use se a placa foi desenhada para SO-8C."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Para que serve o LNK306?",
+      "a": "É um CI de fonte chaveada com MOSFET de 700 V integrado. Gera a baixa tensão (12 V/5 V) direto da rede, sem transformador, em placas de eletrodomésticos."
+    },
+    {
+      "q": "Qual a pinagem do LNK306PN?",
+      "a": "No DIP-8B: pinos 1, 2, 7 e 8 são SOURCE; 3 é BYPASS; 4 é FEEDBACK; 5 é DRAIN. O pino 6 não existe. A versão SO-8C (DN) tem pinagem diferente."
+    },
+    {
+      "q": "Posso trocar LNK306 por LNK304?",
+      "a": "Só se o consumo da placa couber no LNK304, que fornece menos corrente (cerca de 170 mA contra 360 mA em CCM, pelo datasheet). Na dúvida, use outro LNK306."
+    }
+  ],
+  "related": [
+    "m7",
+    "ss14"
+  ],
+  "verified_at": "2026-11-23",
+  "verified_by": "curadoria inicial (IA) — pendente revisão humana"
+}
