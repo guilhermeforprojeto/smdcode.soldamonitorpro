@@ -13,11 +13,12 @@ export default function Privacidade() {
     <>
       <Crumbs items={[{ name: "Privacidade", path: "/privacidade/" }]} />
       <h1>Política de privacidade</h1>
-      <p>Última atualização: 23/11/2026.</p>
+      <p>Última atualização: 24/11/2026.</p>
       <h2>O que coletamos</h2>
       <ul>
         <li><b>Buscas:</b> o código digitado, já normalizado, e quantos resultados houve. Não guardamos IP, nome nem qualquer identificador. Serve para descobrir quais códigos faltam na base.</li>
         <li><b>Páginas visitadas:</b> qual página foi aberta, o site de onde você veio (só o domínio, ex.: google.com), se é celular, tablet ou computador, e se foi a primeira página da visita. Não guardamos IP, navegador nem identificador, e não seguimos você entre visitas. Serve para saber quais páginas são úteis.</li>
+        <li><b>Identificação pela foto:</b> a foto e o texto que você envia são analisados por inteligência artificial (Anthropic, empresa que fornece o modelo Claude), que os processa só para responder e não os usa para treinar modelos. Guardamos o resultado (código lido e peça identificada), sem identificar você. <b>A foto só fica guardada se você marcar a autorização</b>, para melhorar a identificação; sem ela, a foto é descartada depois da análise. Para pedir a exclusão de uma foto autorizada, escreva para o contato abaixo.</li>
         <li><b>Cliques em "onde comprar":</b> qual loja e qual peça foram clicadas, sem identificar quem clicou.</li>
         <li><b>Lista de espera do Pro:</b> e-mail, perfil (técnico, loja ou hobby) e a data do seu consentimento.</li>
       </ul>

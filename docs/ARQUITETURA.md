@@ -27,6 +27,9 @@ data/codigos/*.json  ──►  next build (output: "export")  ──►  out/  
 | `lib/site.ts` | URL canônica, nome, IDs de afiliado (`NEXT_PUBLIC_ML_AFFILIATE`, `NEXT_PUBLIC_SHOPEE_AFFILIATE`). |
 | `public/api/` | PHP: `espera.php`, `evento.php`, `relatorio.php`; `_db.php` cria o SQLite. |
 | `public/admin/` | Painel de gestão em PHP (login por senha). Ver [PAINEL.md](PAINEL.md). |
+| `public/api/identificar.php`, `_ia.php` | Identificação por foto/texto com IA (Claude + busca de datasheet). Ver [IA.md](IA.md). |
+| `server/` | `composer.json` do SDK PHP da Anthropic; `server/vendor` vai para `out/api/vendor` no build. |
+| `app/identificar/`, `components/Identifier.tsx`, `lib/enhance.ts` | Tela de identificação e tratamento da foto no navegador. |
 | `scripts/check-data.mjs` | Valida os JSON (roda antes do build e falha se houver página publicada sem fonte). |
 | `scripts/postbuild.mjs` | Gera `out/.htaccess` (HTTPS, 404, cache, cabeçalhos, 301 das variações de código) e copia os segmentos de prefetch do Next com nome achatado (`__next.pro.__PAGE__.txt`), que o export grava em pastas. |
 | `scripts/deploy.mjs` | Envia `out/` por FTPS. |

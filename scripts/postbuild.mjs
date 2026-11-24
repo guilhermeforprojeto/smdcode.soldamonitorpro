@@ -105,4 +105,25 @@ function flatten(dir) {
 }
 flatten(out);
 console.log(`${flat} segmentos de prefetch copiados com nome achatado`);
+
+// Base verificada para a identificação por IA (lida só pelo PHP; api/data/ é negado na web).
+const base = codes.map((c) => ({
+  code: c.code,
+  slug: c.slug,
+  variants: c.variants,
+  parts: [...new Set(c.candidates.filter((k) => k.confidence === "alta").map((k) => k.part_number))],
+  package: [...new Set(c.candidates.map((k) => k.package))].join("/"),
+}));
+fs.mkdirSync(path.join(out, "api", "data"), { recursive: true });
+fs.writeFileSync(path.join(out, "api", "data", "base-codigos.json"), JSON.stringify(base));
+
+// SDK PHP da Anthropic (server/vendor, instalado com composer) vai junto, com acesso web negado.
+const vendor = path.join(process.cwd(), "server", "vendor");
+if (fs.existsSync(path.join(vendor, "autoload.php"))) {
+  fs.cpSync(vendor, path.join(out, "api", "vendor"), { recursive: true });
+  fs.writeFileSync(path.join(out, "api", "vendor", ".htaccess"), "Require all denied\n");
+  console.log("SDK PHP copiado para out/api/vendor");
+} else {
+  console.warn("Aviso: server/vendor não existe (rode `composer install` em server/); a identificação por IA fica desativada.");
+}
 console.log(`out/.htaccess gerado (${redirects.length} regras de redirecionamento)`);

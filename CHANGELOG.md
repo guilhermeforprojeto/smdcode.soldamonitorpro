@@ -1,6 +1,7 @@
 # Changelog
 
 ## Em andamento
+- **Identificação por foto e texto com IA** (`/identificar/`): tratamento da foto no aparelho (recorte com zoom, realce, Laser com contraste local, nitidez, cinza, inverter, giro); `api/identificar.php` com Claude (`claude-opus-5-5`, SDK PHP oficial em `server/`), busca de datasheet restrita a fabricantes e distribuidores, perguntas guiadas quando a leitura é incerta e explicação (função, aplicações, pinagem, parâmetros, substitutos, cuidados). Teto de gasto mensal e limite por minuto; foto guardada só com consentimento; aba "Identificações" no painel com custo e fotos autorizadas. `npm run ia:chave` grava a chave no servidor. Destaque na home e no menu; política de privacidade atualizada. Ver docs/IA.md.
 - Painel de gestão em `/admin/` (PHP): login por senha (bcrypt) com limite de tentativas; visão geral com metas (visitas, CTR de afiliado, conversão Pro), gráfico diário, buscas sem resultado, páginas, origens, cliques e aparelho; lista de espera com busca, CSV e exclusão (LGPD). `npm run admin:senha` define a senha no servidor. Ver docs/PAINEL.md.
 - Analytics próprio, sem cookie nem IP: tabela `pageview` (página, domínio de origem, utm_source, aparelho, visita nova), evento `visita` em `evento.php`, robôs descartados; relatórios CSV `visitas`, `paginas` e `origens`. Política de privacidade atualizada.
 - Deploy nunca envia um `api/config.php` local (evita sobrescrever o token do servidor).

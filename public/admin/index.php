@@ -72,7 +72,7 @@ $pdo = db();
 // ---- Período ----
 $days = in_array((int)($_GET['d'] ?? 30), [7, 30, 90, 365], true) ? (int)($_GET['d'] ?? 30) : 30;
 $since = gmdate('Y-m-d\TH:i:s\Z', time() - $days * 86400);
-$view = in_array($_GET['v'] ?? '', ['painel', 'espera'], true) ? $_GET['v'] : 'painel';
+$view = in_array($_GET['v'] ?? '', ['painel', 'espera', 'ia'], true) ? $_GET['v'] : 'painel';
 
 // ---- Exportar CSV ----
 $exports = [
@@ -108,17 +108,43 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && ($_POST['acao'] ?? '') === 
 }
 $msg = $_SESSION['msg'] ?? ''; unset($_SESSION['msg']);
 
+// ---- Foto autorizada de uma identificação (só logado) ----
+if (isset($_GET['foto'])) {
+    $st = $pdo->prepare('SELECT photo_file FROM ia_consulta WHERE id = ?');
+    $st->execute([(int)$_GET['foto']]);
+    $file = (string)($st->fetchColumn() ?: '');
+    $path = ($CONFIG['data_dir'] ?? (__DIR__ . '/../api/data')) . '/fotos/' . $file;
+    if ($file === '' || !preg_match('#^\d{4}-\d{2}/[a-f0-9]{24}\.(jpg|png|webp)$#', $file) || !is_file($path)) { http_response_code(404); exit('Foto não encontrada.'); }
+    header('Content-Type: ' . (mime_content_type($path) ?: 'image/jpeg'));
+    header('Content-Length: ' . filesize($path));
+    readfile($path);
+    exit;
+}
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && ($_POST['acao'] ?? '') === 'excluir_foto') {
+    check_csrf();
+    $st = $pdo->prepare('SELECT photo_file FROM ia_consulta WHERE id = ?');
+    $st->execute([(int)($_POST['id'] ?? 0)]);
+    $file = (string)($st->fetchColumn() ?: '');
+    if ($file !== '' && preg_match('#^\d{4}-\d{2}/[a-f0-9]{24}\.(jpg|png|webp)$#', $file)) {
+        @unlink(($CONFIG['data_dir'] ?? (__DIR__ . '/../api/data')) . '/fotos/' . $file);
+        $pdo->prepare('UPDATE ia_consulta SET photo_file = NULL WHERE id = ?')->execute([(int)$_POST['id']]);
+        $_SESSION['msg'] = 'Foto excluída.';
+    }
+    go('/admin/?v=ia');
+}
+
 function q(PDO $pdo, string $sql, array $p = []): array { $st = $pdo->prepare($sql); $st->execute($p); return $st->fetchAll(PDO::FETCH_ASSOC); }
 function one(PDO $pdo, string $sql, array $p = []): array { return q($pdo, $sql, $p)[0] ?? []; }
 $s = [':s' => $since];
 
-page_head($view === 'espera' ? 'Lista de espera' : 'Visão geral');
+page_head(['espera' => 'Lista de espera', 'ia' => 'Identificações'][$view] ?? 'Visão geral');
 ?>
 <header class="bar">
   <div class="wrap row">
     <a class="brand" href="/admin/">Código <span>SMD</span> BR <small>painel</small></a>
     <nav>
       <a href="/admin/?d=<?= $days ?>" <?= $view === 'painel' ? 'aria-current="page"' : '' ?>>Visão geral</a>
+      <a href="/admin/?v=ia&d=<?= $days ?>" <?= $view === 'ia' ? 'aria-current="page"' : '' ?>>Identificações</a>
       <a href="/admin/?v=espera&d=<?= $days ?>" <?= $view === 'espera' ? 'aria-current="page"' : '' ?>>Lista de espera</a>
       <a href="/" target="_blank" rel="noopener">Ver site</a>
       <a href="/admin/?v=sair">Sair</a>
@@ -127,7 +153,7 @@ page_head($view === 'espera' ? 'Lista de espera' : 'Visão geral');
 </header>
 <main class="wrap">
   <div class="row head">
-    <h1><?= $view === 'espera' ? 'Lista de espera do Pro' : 'Visão geral' ?></h1>
+    <h1><?= ['espera' => 'Lista de espera do Pro', 'ia' => 'Identificações por IA'][$view] ?? 'Visão geral' ?></h1>
     <div class="seg" role="group" aria-label="Período">
       <?php foreach ([7 => '7 dias', 30 => '30 dias', 90 => '90 dias', 365 => '12 meses'] as $k => $l): ?>
         <a href="/admin/?v=<?= $view ?>&d=<?= $k ?>" <?= $k === $days ? 'aria-current="true"' : '' ?>><?= $l ?></a>
@@ -235,6 +261,59 @@ page_head($view === 'espera' ? 'Lista de espera' : 'Visão geral');
       });
     })();
   </script>
+
+<?php elseif ($view === 'ia'):
+    $k = one($pdo, "SELECT COUNT(*) AS total, COALESCE(SUM(has_photo),0) AS fotos, COALESCE(SUM(status = 'identificado'),0) AS ok,
+        COALESCE(SUM(status = 'precisa_info'),0) AS perg, COALESCE(SUM(error IS NOT NULL),0) AS erros, COALESCE(SUM(cost_usd),0) AS custo,
+        COALESCE(AVG(ms),0) AS ms, COALESCE(SUM(photo_file IS NOT NULL),0) AS guardadas FROM ia_consulta WHERE created_at >= :s", $s);
+    $mes = (float)(one($pdo, "SELECT COALESCE(SUM(cost_usd),0) AS c FROM ia_consulta WHERE created_at >= :m", [':m' => gmdate('Y-m-01\T00:00:00\Z')])['c'] ?? 0);
+    $teto = (float)($CONFIG['ia_limite_mensal_usd'] ?? 100);
+    $ativa = !empty($CONFIG['anthropic_api_key']) && is_file(__DIR__ . '/../api/vendor/autoload.php');
+    $total = (int)$k['total'];
+    $iaKpis = [
+        ['Identificações', n($total), n($k['fotos']) . ' com foto', ''],
+        ['Identificadas', pct((float)$k['ok'], (float)$total), n($k['perg']) . ' pediram mais informação', ''],
+        ['Erros', n($k['erros']), 'falha da IA ou da conexão', (int)$k['erros'] > 0 ? 'warn' : ''],
+        ['Tempo médio', number_format($k['ms'] / 1000, 1, ',', '.') . ' s', 'por identificação', ''],
+        ['Custo no período', 'US$ ' . number_format((float)$k['custo'], 2, ',', '.'), $total ? 'US$ ' . number_format($k['custo'] / $total, 3, ',', '.') . ' por consulta' : '—', ''],
+        ['Custo do mês', 'US$ ' . number_format($mes, 2, ',', '.'), 'teto US$ ' . number_format($teto, 0, ',', '.') . ' (' . pct($mes, $teto) . ')', $mes >= $teto * 0.8 ? 'warn' : ''],
+    ];
+    $lista = q($pdo, 'SELECT id, created_at, has_photo, text_in, status, reading, part, confidence, photo_file, cost_usd, ms, error
+        FROM ia_consulta WHERE created_at >= :s ORDER BY id DESC LIMIT 200', $s);
+    $nomeStatus = ['identificado' => 'Identificado', 'precisa_info' => 'Pediu mais info', 'nao_identificado' => 'Não identificado'];
+?>
+  <?php if (!$ativa): ?><p class="err card">A identificação por IA está <b>desativada</b>: falta a chave da API (<code>npm run ia:chave</code>) ou o SDK PHP no deploy (<code>server/vendor</code>). Ver docs/IA.md.</p><?php endif; ?>
+  <section class="kpis">
+    <?php foreach ($iaKpis as [$label, $value, $sub, $tone]): ?>
+      <div class="card kpi <?= $tone ?>"><span><?= h($label) ?></span><strong><?= $value ?></strong><small><?= h($sub) ?></small></div>
+    <?php endforeach; ?>
+  </section>
+  <section class="card">
+    <div class="row"><h2>Últimas identificações</h2><span class="hint"><?= n($k['guardadas']) ?> fotos guardadas com autorização</span></div>
+    <?php if (!$lista): ?><p class="empty">Nenhuma identificação no período.</p><?php else: ?>
+    <div class="scroll"><table>
+      <thead><tr><th>Data</th><th>Entrada</th><th>Leitura</th><th>Peça</th><th>Resultado</th><th class="num">Custo</th><th>Foto</th></tr></thead>
+      <tbody>
+      <?php foreach ($lista as $r): ?>
+        <tr>
+          <td data-l="Data"><?= h(date('d/m H:i', strtotime($r['created_at']) - 3 * 3600)) ?></td>
+          <td data-l="Entrada"><?= $r['has_photo'] ? '📷 ' : '' ?><?= h($r['text_in'] ?? '') ?></td>
+          <td data-l="Leitura"><code><?= h($r['reading'] ?? '') ?></code></td>
+          <td data-l="Peça"><b><?= h($r['part'] ?? '') ?></b></td>
+          <td data-l="Resultado"><?= $r['error'] ? '<span class="err">erro: ' . h($r['error']) . '</span>' : h(($nomeStatus[$r['status']] ?? $r['status']) . ($r['confidence'] ? ' · ' . $r['confidence'] : '')) ?></td>
+          <td class="num" data-l="Custo"><?= number_format((float)$r['cost_usd'], 3, ',', '.') ?></td>
+          <td data-l="Foto"><?php if ($r['photo_file']): ?>
+            <a href="/admin/?foto=<?= (int)$r['id'] ?>" target="_blank" rel="noopener">ver</a>
+            <form method="post" style="display:inline" onsubmit="return confirm('Excluir esta foto? Não dá para desfazer.')">
+              <input type="hidden" name="csrf" value="<?= csrf() ?>"><input type="hidden" name="acao" value="excluir_foto"><input type="hidden" name="id" value="<?= (int)$r['id'] ?>">
+              <button class="danger" type="submit">excluir</button></form>
+          <?php else: ?>—<?php endif; ?></td>
+        </tr>
+      <?php endforeach; ?>
+      </tbody>
+    </table></div>
+    <?php endif; ?>
+  </section>
 
 <?php else:
     $busca = strtolower(trim((string)($_GET['q'] ?? '')));

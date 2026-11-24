@@ -1,0 +1,43 @@
+# Identificação por foto e texto (IA)
+
+Página: `/identificar/`. O técnico tira uma foto (ou digita o código, o part number ou uma dúvida como "como funciona o 3845") e recebe:
+
+1. **Qual é a peça**, com a leitura da marcação, a confiança e outros candidatos possíveis.
+2. **O datasheet**: links oficiais achados pela busca na web, só em domínios de fabricantes e distribuidores, mais links de busca na Mouser, na Digi-Key e na LCSC.
+3. **A explicação**: o que é, como funciona, onde é usada, pinagem com a função de cada pino, parâmetros, substitutos e cuidados na troca.
+
+Quando a foto não permite uma leitura segura, a IA responde com `precisa_info`: mostra o que leu (com `?` nos caracteres incertos), faz de 1 a 3 perguntas com opções clicáveis ("O primeiro caractere é J, I ou 1?") e dá dicas de foto. As respostas voltam na próxima chamada junto com a mesma foto.
+
+## Fluxo
+```
+celular: foto → lib/enhance.ts (recorte/zoom, realce, Laser, nitidez, cinza, inverter, giro) → JPEG ≤ 1568 px
+      → POST /api/identificar.php {imagem, texto, respostas, leitura_anterior, consentimento_foto}
+PHP:  limites (teto mensal em US$ e por minuto) → Claude (claude-opus-5-5, effort medium)
+      ferramentas: web_search (domínios de fabricantes/distribuidores, máx. 3 buscas) + entregar_resultado (strict)
+      → limpa datasheets (só https de domínio permitido que apareceu na busca) → grava ia_consulta → JSON
+```
+- **Modelo:** `claude-opus-5-5` pelo SDK oficial PHP (`anthropic-ai/sdk`, em `server/`). O prompt e o esquema da resposta ficam em `public/api/_ia.php`.
+- **Base verificada:** o postbuild gera `api/data/base-codigos.json` a partir dos códigos publicados; ela entra no prompt e, se a leitura bater, a resposta inclui o link para a página do código no site.
+- **Tratamento de imagem (no aparelho, nada no servidor):** o realce estica o contraste global entre os percentis 1% e 99%. O **Laser** normaliza o contraste local (média e desvio numa janela) e é o melhor para gravação a laser em CI preto. Nitidez é uma máscara 3x3. O toque na foto centraliza o recorte.
+
+## Custos e limites
+- Preço usado no cálculo (em `_ia.php`): US$ 4/M tokens de entrada, US$ 20/M de saída, US$ 0,01 por busca. Estimativa: US$ 0,03 a 0,08 por identificação com foto e busca.
+- `ia_limite_mensal_usd` (padrão 100) em `api/config.php`: ao atingir o teto, a identificação para até o mês seguinte.
+- `ia_limite_por_minuto` (padrão 20): limite global por minuto, sem IP, contra abuso.
+- O painel (`/admin/?v=ia`) mostra quantidade, % identificada, erros, tempo médio, custo do período, custo do mês contra o teto e a lista das consultas.
+
+## Privacidade (LGPD)
+- O que fica gravado: data, se teve foto, o texto digitado, a leitura, a peça, a confiança, tokens, custo e tempo. Sem IP nem identificador.
+- **Foto só com consentimento** (checkbox desmarcado por padrão): fica em `{data_dir}/fotos/AAAA-MM/<aleatório>.jpg`, fora da pasta pública, e só pode ser vista ou excluída pelo painel. Sem consentimento, a foto não é gravada.
+- A política de privacidade cita a Anthropic como processadora.
+
+## Ativar (uma vez)
+1. Instalar o Composer e o SDK: `cd server && composer install` (gera `server/vendor`, fora do git; o build copia para `out/api/vendor` com acesso web negado).
+2. Criar a chave em console.anthropic.com → API Keys, salvar em `ia-chave.local.txt` (fora do git) e rodar `npm run ia:chave` (teto opcional: `npm run ia:chave -- 50`).
+3. `npm run build && npm run deploy`.
+
+Sem a chave ou sem o SDK, a página aparece, mas responde "A identificação ainda não foi ativada" e o painel mostra um aviso.
+
+## Limites conhecidos
+- O PHP espera a resposta inteira (até ~170 s): `set_time_limit(170)`. Se o servidor cortar antes, o próximo passo é streaming.
+- Os links de datasheet dependem do que a busca acha nos domínios permitidos (lista em `IA_DATASHEET_DOMAINS`).

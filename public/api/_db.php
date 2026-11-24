@@ -41,6 +41,12 @@ function db(): PDO {
         id INTEGER PRIMARY KEY, path TEXT NOT NULL, ref TEXT, utm TEXT, device TEXT,
         new_visit INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL)');
     $pdo->exec('CREATE INDEX IF NOT EXISTS pageview_created ON pageview (created_at)');
+    // Identificações por foto/texto (IA). Sem IP. photo_file só existe com consentimento explícito.
+    $pdo->exec('CREATE TABLE IF NOT EXISTS ia_consulta (
+        id INTEGER PRIMARY KEY, created_at TEXT NOT NULL, has_photo INTEGER NOT NULL, text_in TEXT,
+        status TEXT, reading TEXT, part TEXT, confidence TEXT, photo_file TEXT,
+        input_tokens INTEGER, output_tokens INTEGER, searches INTEGER, cost_usd REAL, ms INTEGER, error TEXT)');
+    $pdo->exec('CREATE INDEX IF NOT EXISTS ia_consulta_created ON ia_consulta (created_at)');
     return $pdo;
 }
 

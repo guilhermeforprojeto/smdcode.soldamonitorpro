@@ -10,7 +10,8 @@
     "test": "node --experimental-strip-types --no-warnings scripts/test-calc.mts",
     "deploy": "node scripts/deploy.mjs && node scripts/indexnow.mjs",
     "indexnow": "node scripts/indexnow.mjs",
-    "admin:senha": "node scripts/admin-senha.mjs"
+    "admin:senha": "node scripts/admin-senha.mjs",
+    "ia:chave": "node scripts/ia-chave.mjs"
   },
   "dependencies": {
     "next": "^16.4.6",

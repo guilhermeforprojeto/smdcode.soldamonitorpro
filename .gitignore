@@ -13,3 +13,7 @@ deploy-*.tar.gz
 *.local.txt
 # atalho local (symlink absoluto) criado por `npx skills`; recriar com `npx skills install`
 .claude/skills/cantos-apple
+
+# dependências PHP (instalar com: cd server && composer install)
+server/vendor/
+ia-chave.local.txt

@@ -30,6 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="wrap">
             <Link href="/" className="logo">Código <span>SMD</span> BR</Link>
             <nav className="nav" aria-label="Principal">
+              <Link href="/identificar/">Identificar</Link>
               <Link href="/codigo-smd/">Códigos</Link>
               <Link href="/calculadora-resistor-smd/">Resistor</Link>
               <Link href="/calculadora-capacitor-smd/">Capacitor</Link>
@@ -51,6 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <nav aria-label="Ferramentas">
                 <h2>Ferramentas</h2>
                 <ul>
+                  <li><Link href="/identificar/">Identificar pela foto</Link></li>
                   <li><Link href="/codigo-smd/">Buscar código SMD</Link></li>
                   <li><Link href="/calculadora-resistor-smd/">Calculadora de resistor</Link></li>
                   <li><Link href="/calculadora-capacitor-smd/">Calculadora de capacitor</Link></li>

@@ -27,6 +27,14 @@ export default function Home() {
         são ignoradas.
       </p>
 
+      <div className="card cta-photo">
+        <div>
+          <p><b>Não consegue ler a marcação? Tire uma foto.</b></p>
+          <p className="small muted">A inteligência artificial lê o código, acha o datasheet e explica para que serve a peça: SMD, CI, transistor, IGBT.</p>
+        </div>
+        <Link className="btn" href="/identificar/">📷 Identificar pela foto</Link>
+      </div>
+
       <h2>Códigos mais buscados</h2>
       <CodeGrid codes={codes} />
       <p><Link href="/codigo-smd/">Ver todos os códigos</Link></p>

@@ -1,0 +1,13 @@
+{
+    "name": "smdcode/api",
+    "description": "Dependências PHP da API (vai para out/api/vendor no build; acesso web negado).",
+    "type": "project",
+    "require": {
+        "php": ">=8.1",
+        "anthropic-ai/sdk": "^1.0"
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "platform": { "php": "8.3" }
+    }
+}
