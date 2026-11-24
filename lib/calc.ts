@@ -33,9 +33,24 @@ export function formatOhms(v: number): string {
   return `${fmt(v)} Ω`;
 }
 
+const RES_TOL: Record<string, string> = { F: "1%", G: "2%", J: "5%", K: "10%" };
+
 export function decodeResistor(raw: string): Decoded | null {
-  const s = raw.toUpperCase().replace(/[\s.,-]/g, "");
+  let s = raw.toUpperCase().replace(/[\s.,-]/g, "");
   if (!s) return null;
+  // Letra de tolerância depois de 3 ou 4 dígitos (103J = 10 kΩ ±5%)
+  const tol = s.match(/^(\d{3,4})([FGJK])$/);
+  if (tol) {
+    const base = decodeResistor(tol[1]);
+    return base && { ...base, tolerance: RES_TOL[tol[2]], explain: `${base.explain} A letra ${tol[2]} indica tolerância de ${RES_TOL[tol[2]]}.` };
+  }
+  // Notação K (quilo-ohm, comum no esquema e em resistores maiores): 2K2 = 2,2 kΩ, 10K = 10 kΩ
+  if (/^\d+K\d*$|^K\d+$/.test(s)) {
+    const v = parseFloat(s.replace("K", ".")) * 1000;
+    if (Number.isNaN(v)) return null;
+    return { value: v, format: "Notação K", explain: `O "K" marca a vírgula em quilo-ohms: ${s} = ${fmt(v / 1000)} kΩ.` };
+  }
+  s = s.replace(/Ω|OHMS?$/g, "");
   if (/^0+$/.test(s)) return { value: 0, format: "Jumper", explain: "Código 0, 00 ou 000: resistor de 0 Ω (jumper)." };
   // Notação R (ponto decimal): 4R7, R010, 10R
   if (/^\d*R\d*$/.test(s) && s !== "R") {
@@ -88,6 +103,20 @@ export const VOLT_LETTER: Record<string, string> = {
 export function decodeCapacitor(raw: string): (Decoded & { voltage?: string }) | null {
   let s = raw.toUpperCase().replace(/[\s.,-]/g, "");
   if (!s) return null;
+  // Notação com unidade no lugar da vírgula: 2p2, 4n7, 1u0 (µ também vale)
+  const unit = s.replace("µ", "U").match(/^(\d*)([PNU])(\d*)F?$/);
+  if (unit && (unit[1] || unit[3])) {
+    const k = { P: 1, N: 1e3, U: 1e6 }[unit[2] as "P" | "N" | "U"];
+    const v = parseFloat(`${unit[1] || "0"}.${unit[3] || "0"}`) * k;
+    return { value: v, format: "Notação com unidade", explain: `A letra ${unit[2].toLowerCase()} marca a vírgula e a unidade: ${formatFarads(v)}.` };
+  }
+  // Letra de tolerância de cerâmico depois dos 3 dígitos: 104K (±10%), 104M (±20%), 104Z (+80/−20%)
+  const tol = s.match(/^(\d{3})([KMZ])$/);
+  if (tol) {
+    const base = decodeCapacitor(tol[1]);
+    const t = { K: "±10%", M: "±20%", Z: "+80/−20%" }[tol[2] as "K" | "M" | "Z"];
+    return base && { ...base, tolerance: t, explain: `${base.explain} A letra ${tol[2]} indica tolerância de ${t}.` };
+  }
   let voltage: string | undefined;
   const lead = s.match(/^([GJACDEVH])(\d.*)$/);
   const tail = s.match(/^(\d.*?)([GJACDEVH])$/);

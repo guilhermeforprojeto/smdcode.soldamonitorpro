@@ -45,10 +45,13 @@ export default function SearchResults({ index }: { index: SearchItem[] }) {
         <div className="card" style={{ marginTop: 16 }}>
           <p><b>Ainda não temos o código {norm} revisado.</b></p>
           <p className="muted">
-            Registramos esta busca (sem nenhum dado pessoal) para priorizar os próximos códigos. Confira se não há
-            confusão de leitura (O e 0, I e 1, S e 5) e se as letras do fim não são código de data.
+            Registramos esta busca (sem nenhum dado pessoal) para priorizar os próximos códigos. Confira se não há confusão de leitura (O e 0, I e 1, S e 5) e se as letras do fim não são código de data.
+            Se for um CI ou part number (ex.: 3845, IRF540), a identificação com IA acha o datasheet e explica a peça.
           </p>
-          <p><Link href="/codigo-smd/">Ver os códigos já revisados</Link></p>
+          <p className="row">
+            <Link className="btn" href={`/identificar/?q=${encodeURIComponent(q.trim())}`}>Identificar {norm} com IA</Link>
+            <Link href="/codigo-smd/">Ver os códigos já revisados</Link>
+          </p>
         </div>
       )}
     </>

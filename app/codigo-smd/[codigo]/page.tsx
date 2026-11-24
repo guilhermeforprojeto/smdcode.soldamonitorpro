@@ -155,6 +155,9 @@ export default async function CodePage({ params }: Props) {
 
       <h2>Buscar outro código</h2>
       <SearchBox />
+      <p className="small muted" style={{ marginTop: 10 }}>
+        A marcação não bate ou está apagada? <Link href="/identificar/">Identifique pela foto</Link>.
+      </p>
 
       <JsonLd
         data={{
