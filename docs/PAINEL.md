@@ -13,6 +13,8 @@ Endereço: `{SITE.url}/admin/` (hoje https://smdcode.soldamonitorpro.com.br/admi
 - **Lista de espera:** total e perfis, busca por e-mail, CSV do período ou completo e **exclusão** (pedido LGPD), com confirmação e token CSRF.
 
 - **Conteúdo**: agenda (ligar/pausar, páginas por dia, janela de horário, publicar sozinho ou revisar), "Criar a próxima agora", páginas criadas com prévia/publicar/tirar do ar/rejeitar, fila de pautas (pôr códigos na frente, tentar de novo), histórico e custo do mês. Ver [CONTEUDO.md](CONTEUDO.md).
+- **Reportes**: o que os visitantes mandam pelo "Reportar um problema" (rodapé de todas as páginas, link "Viu algo errado?" em cada página de código, e a página `/reportar/` para quem está sem JavaScript). Cada reporte mostra assunto, texto, página, aparelho e tela, e-mail se a pessoa quis resposta e o print, se ela autorizou guardar. Dá para mudar a situação (novo, em análise, resolvido, descartado), anotar e excluir. O número de novos aparece no menu. Os prints são apagados sozinhos depois de 90 dias. Sem IP nem dados do navegador.
+- **IA e custos**: se a IA está ligada, o gasto do mês, o custo real por foto e por página (depois dos primeiros usos), o que funciona sem IA, a tabela de custos estimados, as travas de gasto, o passo a passo para ligar e como gastar menos.
 
 ## Acesso e segurança
 - Login só com senha. O hash bcrypt fica em `api/config.php` (`admin_password_hash`), no servidor e fora do git.

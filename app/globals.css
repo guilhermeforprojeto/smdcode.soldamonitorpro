@@ -216,3 +216,40 @@ main .row, main .cta-photo p { max-width: none; }
   .nav { margin-inline: -4px; width: calc(100% + 8px); }
 }
 .foot ul a { display: inline-block; padding: 3px 0; }
+
+/* Reportar um problema (diálogo sobre a página e /reportar/). Bloco de fora com --radius; tudo dentro com --radius-in. */
+.report-dialog {
+  width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: auto;
+  padding: var(--pad); border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); color: var(--text); box-shadow: 0 12px 32px rgb(0 0 0 / 0.18);
+}
+.report-dialog::backdrop { background: rgb(15 20 27 / 0.55); }
+.report-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+.report-head h2 { margin: 0; font-size: 1.2rem; }
+.report-close {
+  display: grid; place-items: center; width: 44px; height: 44px; margin: -8px -8px -8px 0; border: 0;
+  border-radius: var(--radius-in); background: transparent; color: var(--muted); cursor: pointer;
+}
+.report-close:hover { color: var(--text); background: var(--code-bg); }
+.report textarea {
+  font: inherit; width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-in);
+  background: var(--surface); color: var(--text); resize: vertical; min-height: 96px; caret-color: var(--accent);
+}
+.report :is(select, input[type="email"], .btn) { border-radius: var(--radius-in); }
+.report > .btn { margin-top: 16px; width: 100%; }
+.report-print { margin-top: 12px; }
+.report-label { display: block; font-weight: 600; margin-bottom: 6px; }
+.report-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.report-actions .btn { padding: 10px 14px; }
+.report-print figure { margin: 0; display: grid; gap: 8px; justify-items: start; }
+.report-print img { max-width: 100%; max-height: 220px; border: 1px solid var(--border); border-radius: var(--radius-in); background: var(--code-bg); }
+.report-check { display: flex; gap: 8px; align-items: flex-start; font-weight: 400; font-size: 0.92rem; margin: 10px 0 0; }
+.report-check input { width: 20px; height: 20px; margin: 1px 0 0; flex: none; accent-color: var(--brand); }
+.report-hint { color: var(--muted); font-size: 0.86rem; margin: 6px 0 0; }
+.report-err { color: var(--bad); font-weight: 600; margin: 12px 0 0; }
+.report-done h2 { margin-top: 0; }
+.report > label:first-child { margin-top: 0; }
+.report-card { max-width: 600px; margin-bottom: 32px; }
+@supports (corner-shape: squircle) {
+  .report-dialog, .report textarea, .report-print img, .report-close { corner-shape: squircle; }
+}

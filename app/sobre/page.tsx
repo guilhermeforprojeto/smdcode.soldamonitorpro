@@ -32,12 +32,10 @@ export default function Sobre() {
       <p>Só publicamos uma página de código quando ela tem pelo menos um candidato com confiança alta.</p>
       <h2>Achou um erro?</h2>
       <p>
-        {SITE.contactEmail ? (
-          <>Escreva para <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a> com </>
-        ) : (
-          <>Em breve teremos um canal para receber correções. Quando existir, envie </>
-        )}
-        o código, a foto do componente e o aparelho. Corrigimos e registramos a data da revisão na página.
+        Use o <a href="/reportar/" data-reportar>Reportar um problema</a> (também no rodapé de todas as páginas): conte o
+        código, a peça que estava na placa e o aparelho, e anexe um print se ajudar. Corrigimos e registramos a data da
+        revisão na página.
+        {SITE.contactEmail && <> Se preferir, escreva para <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.</>}
       </p>
     </>
   );

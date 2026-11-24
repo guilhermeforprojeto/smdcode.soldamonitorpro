@@ -4,6 +4,7 @@ import "./globals.css";
 import { SITE } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
 import Analytics from "@/components/Analytics";
+import ReportDialog from "@/components/ReportDialog";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -74,13 +75,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   <li><Link href="/sobre/">Sobre e metodologia</Link></li>
                   <li><Link href="/privacidade/">Política de privacidade</Link></li>
                   <li><Link href="/termos/">Termos de uso</Link></li>
+                  <li><a href="/reportar/" data-reportar>Reportar um problema</a></li>
                   {SITE.contactEmail && <li><a href={`mailto:${SITE.contactEmail}`}>Fale conosco</a></li>}
                 </ul>
               </nav>
             </div>
             <p className="foot-note">
               As informações vêm de datasheets de fabricantes e são revisadas, mas podem conter erros. Confirme sempre no
-              datasheet antes de substituir uma peça. Links para lojas podem ser de afiliado.
+              datasheet antes de substituir uma peça. Links para lojas podem ser de afiliado.{" "}
+              <a href="/reportar/" data-reportar>Achou um erro? Reporte aqui.</a>
             </p>
             <div className="foot-credits">
               <p>© {new Date().getFullYear()} {SITE.name}. Todos os direitos reservados.</p>
@@ -98,6 +101,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
           </div>
         </footer>
+        <ReportDialog />
         <Analytics />
         <JsonLd
           data={{

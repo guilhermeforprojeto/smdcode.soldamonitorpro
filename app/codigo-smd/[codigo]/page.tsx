@@ -131,7 +131,8 @@ export default async function CodePage({ params }: Props) {
       </ul>
       <p className="warn">
         Confirme a marcação, o encapsulamento e a pinagem no datasheet antes de trocar a peça. Marcações iguais podem
-        ser de componentes diferentes conforme o fabricante. Última revisão: {new Date(c.verified_at + "T12:00:00").toLocaleDateString("pt-BR")}.
+        ser de componentes diferentes conforme o fabricante. Última revisão: {new Date(c.verified_at + "T12:00:00").toLocaleDateString("pt-BR")}.{" "}
+        <a href={`/reportar/?de=/codigo-smd/${c.slug}/`} data-reportar>Viu algo errado? Reporte.</a>
       </p>
 
       <h2>Perguntas frequentes sobre o {c.code}</h2>

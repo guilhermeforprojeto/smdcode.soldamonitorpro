@@ -63,6 +63,7 @@ Variações como `/codigo-smd/J3Y`, `/codigo-smd/j3-y` e `/codigo-smd/j3y` (sem 
 |---|---|---|---|
 | `/api/espera.php` | POST JSON | `email, perfil, consentimento, origem` (+ honeypot `site`) | `waitlist` |
 | `/api/evento.php` | POST JSON | `{tipo:"busca", q, resultados}`, `{tipo:"clique", codigo, loja, peca}` ou `{tipo:"visita", pagina, origem, utm, aparelho, nova}` | `search_log`, `outbound_click`, `pageview` |
+| `/api/reporte.php` | POST JSON | `tipo, mensagem, pagina, tela, aparelho, email?, print?` (base64) `, autoriza_print` (+ honeypot `site`); máx. 30 por hora no site | `reporte` (+ print em `data/reportes/AAAA-MM/`, só com autorização, apagado em 90 dias) |
 | `/api/relatorio.php?token=…&tipo=buscas\|espera\|cliques\|visitas\|paginas\|origens` | GET | — | CSV (`;`, UTF-8 BOM) |
 
 - Nenhuma tabela guarda IP, user-agent ou cookie (LGPD).

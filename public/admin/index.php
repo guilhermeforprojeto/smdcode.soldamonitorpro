@@ -73,7 +73,7 @@ $pdo = db();
 // ---- Período ----
 $days = in_array((int)($_GET['d'] ?? 30), [7, 30, 90, 365], true) ? (int)($_GET['d'] ?? 30) : 30;
 $since = gmdate('Y-m-d\TH:i:s\Z', time() - $days * 86400);
-$view = in_array($_GET['v'] ?? '', ['painel', 'espera', 'ia', 'conteudo'], true) ? $_GET['v'] : 'painel';
+$view = in_array($_GET['v'] ?? '', ['painel', 'espera', 'ia', 'conteudo', 'reportes', 'custos'], true) ? $_GET['v'] : 'painel';
 
 // ---- Exportar CSV ----
 $exports = [
@@ -133,6 +133,40 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && ($_POST['acao'] ?? '') === 
     }
     go('/admin/?v=ia');
 }
+
+// ---- Reportes dos visitantes: print (só logado), situação, nota e exclusão ----
+const RP_FILE = '#^\d{4}-\d{2}/[a-f0-9]{24}\.(jpg|png|webp)$#';
+$rpDir = ($CONFIG['data_dir'] ?? (__DIR__ . '/../api/data')) . '/reportes/';
+if (isset($_GET['print'])) {
+    $st = $pdo->prepare('SELECT print_file FROM reporte WHERE id = ?');
+    $st->execute([(int)$_GET['print']]);
+    $file = (string)($st->fetchColumn() ?: '');
+    if ($file === '' || !preg_match(RP_FILE, $file) || !is_file($rpDir . $file)) { http_response_code(404); exit('Print não encontrado.'); }
+    header('Content-Type: ' . (mime_content_type($rpDir . $file) ?: 'image/jpeg'));
+    header('Content-Length: ' . filesize($rpDir . $file));
+    readfile($rpDir . $file);
+    exit;
+}
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && str_starts_with((string)($_POST['acao'] ?? ''), 'rp_')) {
+    check_csrf();
+    $id = (int)($_POST['id'] ?? 0);
+    $acao = (string)$_POST['acao'];
+    if ($acao === 'rp_salvar') {
+        $status = in_array($_POST['status'] ?? '', ['novo', 'analise', 'resolvido', 'descartado'], true) ? $_POST['status'] : 'novo';
+        $nota = trim(mb_substr((string)($_POST['nota'] ?? ''), 0, 1000));
+        $pdo->prepare('UPDATE reporte SET status = ?, nota = ?, updated_at = ? WHERE id = ?')->execute([$status, $nota !== '' ? $nota : null, now(), $id]);
+        $_SESSION['msg'] = 'Reporte atualizado.';
+    } elseif ($acao === 'rp_excluir') {
+        $st = $pdo->prepare('SELECT print_file FROM reporte WHERE id = ?');
+        $st->execute([$id]);
+        $file = (string)($st->fetchColumn() ?: '');
+        if ($file !== '' && preg_match(RP_FILE, $file)) @unlink($rpDir . $file);
+        $pdo->prepare('DELETE FROM reporte WHERE id = ?')->execute([$id]);
+        $_SESSION['msg'] = 'Reporte excluído (com o print, se havia).';
+    }
+    go('/admin/?v=reportes' . (isset($_POST['f']) ? '&f=' . urlencode((string)$_POST['f']) : ''));
+}
+$rpNovos = (int)$pdo->query("SELECT COUNT(*) FROM reporte WHERE status = 'novo'")->fetchColumn();
 
 // ---- Conteúdo automático: ajustes, fila, aprovação e prévia ----
 require_once __DIR__ . '/../api/_render.php';
@@ -194,7 +228,8 @@ function q(PDO $pdo, string $sql, array $p = []): array { $st = $pdo->prepare($s
 function one(PDO $pdo, string $sql, array $p = []): array { return q($pdo, $sql, $p)[0] ?? []; }
 $s = [':s' => $since];
 
-page_head(['espera' => 'Lista de espera', 'ia' => 'Identificações', 'conteudo' => 'Conteúdo'][$view] ?? 'Visão geral');
+$titulos = ['espera' => 'Lista de espera do Pro', 'ia' => 'Identificações por IA', 'conteudo' => 'Conteúdo automático', 'reportes' => 'Reportes dos visitantes', 'custos' => 'IA e custos'];
+page_head(['espera' => 'Lista de espera', 'ia' => 'Identificações', 'conteudo' => 'Conteúdo', 'reportes' => 'Reportes', 'custos' => 'IA e custos'][$view] ?? 'Visão geral');
 ?>
 <header class="bar">
   <div class="wrap row">
@@ -203,7 +238,9 @@ page_head(['espera' => 'Lista de espera', 'ia' => 'Identificações', 'conteudo'
       <a href="/admin/?d=<?= $days ?>" <?= $view === 'painel' ? 'aria-current="page"' : '' ?>>Visão geral</a>
       <a href="/admin/?v=ia&d=<?= $days ?>" <?= $view === 'ia' ? 'aria-current="page"' : '' ?>>Identificações</a>
       <a href="/admin/?v=conteudo&d=<?= $days ?>" <?= $view === 'conteudo' ? 'aria-current="page"' : '' ?>>Conteúdo</a>
+      <a href="/admin/?v=reportes&d=<?= $days ?>" <?= $view === 'reportes' ? 'aria-current="page"' : '' ?>>Reportes<?= $rpNovos ? ' <span class="count" aria-label="' . $rpNovos . ' novos">' . $rpNovos . '</span>' : '' ?></a>
       <a href="/admin/?v=espera&d=<?= $days ?>" <?= $view === 'espera' ? 'aria-current="page"' : '' ?>>Lista de espera</a>
+      <a href="/admin/?v=custos&d=<?= $days ?>" <?= $view === 'custos' ? 'aria-current="page"' : '' ?>>IA e custos</a>
       <a href="/" target="_blank" rel="noopener">Ver site</a>
       <a href="/admin/?v=sair">Sair</a>
     </nav>
@@ -211,12 +248,12 @@ page_head(['espera' => 'Lista de espera', 'ia' => 'Identificações', 'conteudo'
 </header>
 <main class="wrap">
   <div class="row head">
-    <h1><?= ['espera' => 'Lista de espera do Pro', 'ia' => 'Identificações por IA', 'conteudo' => 'Conteúdo automático'][$view] ?? 'Visão geral' ?></h1>
-    <div class="seg" role="group" aria-label="Período">
+    <h1><?= $titulos[$view] ?? 'Visão geral' ?></h1>
+    <?php if ($view !== 'custos'): ?><div class="seg" role="group" aria-label="Período">
       <?php foreach ([7 => '7 dias', 30 => '30 dias', 90 => '90 dias', 365 => '12 meses'] as $k => $l): ?>
         <a href="/admin/?v=<?= $view ?>&d=<?= $k ?>" <?= $k === $days ? 'aria-current="true"' : '' ?>><?= $l ?></a>
       <?php endforeach; ?>
-    </div>
+    </div><?php endif; ?>
   </div>
   <?php if ($msg): ?><p class="ok"><?= h($msg) ?></p><?php endif; ?>
 
@@ -340,7 +377,7 @@ page_head(['espera' => 'Lista de espera', 'ia' => 'Identificações', 'conteudo'
         FROM ia_consulta WHERE created_at >= :s ORDER BY id DESC LIMIT 200', $s);
     $nomeStatus = ['identificado' => 'Identificado', 'precisa_info' => 'Pediu mais info', 'nao_identificado' => 'Não identificado'];
 ?>
-  <?php if (!$ativa): ?><p class="err card">A identificação por IA está <b>desativada</b>: falta a chave da API (<code>npm run ia:chave</code>) ou o SDK PHP no deploy (<code>server/vendor</code>). Ver docs/IA.md.</p><?php endif; ?>
+  <?php if (!$ativa): ?><p class="err card">A identificação por IA está <b>desligada</b> (sem chave da API, custo zero). O que isso muda, quanto custa ligar e o passo a passo estão em <a href="/admin/?v=custos">IA e custos</a>.</p><?php endif; ?>
   <section class="kpis">
     <?php foreach ($iaKpis as [$label, $value, $sub, $tone]): ?>
       <div class="card kpi <?= $tone ?>"><span><?= h($label) ?></span><strong><?= $value ?></strong><small><?= h($sub) ?></small></div>
@@ -390,8 +427,8 @@ page_head(['espera' => 'Lista de espera', 'ia' => 'Identificações', 'conteudo'
     $origem = ['demanda' => 'busca no Google', 'busca' => 'busca no site', 'foto' => 'identificação', 'painel' => 'você'];
     $aguardando = (int)(one($pdo, "SELECT COUNT(*) AS c FROM pauta WHERE status = 'fila'")['c'] ?? 0);
 ?>
-  <?php if (!ct_ia_pronta()): ?><p class="err card">A criação automática está pronta, mas <b>espera a chave da IA</b> (<code>npm run ativar</code>). Assim que a chave for gravada, ela começa sozinha.</p><?php endif; ?>
-  <?php if (!$cronOk): ?><p class="err card">O agendador do servidor ainda não rodou<?= $cronUlt ? ' desde ' . h($fmtData($aj['cron_ultimo'])) : '' ?>. Ele é instalado por <code>npm run cron:instalar</code> (roda a cada 5 minutos). Enquanto isso, use "Criar a próxima agora".</p><?php endif; ?>
+  <?php if (!ct_ia_pronta()): ?><p class="err card">A criação automática está pronta, mas <b>parada sem a chave da IA</b> (custo zero). Enquanto isso, as páginas novas são feitas nas sessões com o Claude Code e publicadas pelo deploy. Detalhes em <a href="/admin/?v=custos">IA e custos</a>.</p><?php endif; ?>
+  <?php if (!$cronOk && ct_ia_pronta()): ?><p class="err card">O agendador do servidor ainda não rodou<?= $cronUlt ? ' desde ' . h($fmtData($aj['cron_ultimo'])) : '' ?>. Ele é instalado por <code>npm run cron:instalar</code> (roda a cada 5 minutos). Enquanto isso, use "Criar a próxima agora".</p><?php endif; ?>
   <section class="kpis">
     <div class="card kpi <?= $aj['ativo'] === '1' ? 'good' : 'warn' ?>"><span>Automação</span><strong><?= $aj['ativo'] === '1' ? 'Ligada' : 'Pausada' ?></strong><small><?= h($motivo) ?></small></div>
     <div class="card kpi"><span>Páginas no ar</span><strong><?= n($cont['pub']) ?></strong><small><?= n($pub30) ?> no período · <?= n($cont['rasc']) ?> em revisão</small></div>
@@ -483,6 +520,163 @@ page_head(['espera' => 'Lista de espera', 'ia' => 'Identificações', 'conteudo'
       </tbody>
     </table></div>
     <?php endif; ?>
+  </section>
+  </div>
+
+<?php elseif ($view === 'reportes'):
+    $filtro = in_array($_GET['f'] ?? '', ['novo', 'analise', 'resolvido', 'descartado', 'todos'], true) ? $_GET['f'] : 'abertos';
+    $nomeRp = ['novo' => 'Novo', 'analise' => 'Em análise', 'resolvido' => 'Resolvido', 'descartado' => 'Descartado'];
+    $tipoRp = ['informacao' => 'Informação errada', 'defeito' => 'Algo não funciona', 'identificacao' => 'Identificação errou', 'sugestao' => 'Sugestão / código que falta', 'outro' => 'Outro'];
+    $whereRp = ['abertos' => "status IN ('novo','analise')", 'todos' => '1=1'][$filtro] ?? 'status = :f';
+    $pRp = in_array($filtro, ['abertos', 'todos'], true) ? [] : [':f' => $filtro];
+    $rps = q($pdo, "SELECT * FROM reporte WHERE $whereRp ORDER BY status = 'novo' DESC, id DESC LIMIT 200", $pRp);
+    $kr = one($pdo, "SELECT COALESCE(SUM(status = 'novo'),0) AS novo, COALESCE(SUM(status = 'analise'),0) AS analise,
+        COALESCE(SUM(status = 'resolvido' AND created_at >= :s),0) AS resolvido, COUNT(*) AS total, COALESCE(SUM(print_file IS NOT NULL),0) AS prints FROM reporte", $s);
+    $porTipo = q($pdo, 'SELECT tipo AS a, COUNT(*) AS b FROM reporte WHERE created_at >= :s GROUP BY tipo ORDER BY b DESC', $s);
+    $porPagina = q($pdo, "SELECT COALESCE(pagina, '(sem página)') AS a, COUNT(*) AS b FROM reporte WHERE created_at >= :s GROUP BY a ORDER BY b DESC LIMIT 8", $s);
+?>
+  <section class="kpis">
+    <div class="card kpi <?= (int)$kr['novo'] > 0 ? 'warn' : '' ?>"><span>Novos</span><strong><?= n($kr['novo']) ?></strong><small>ainda não lidos</small></div>
+    <div class="card kpi"><span>Em análise</span><strong><?= n($kr['analise']) ?></strong><small>marcados por você</small></div>
+    <div class="card kpi <?= (int)$kr['resolvido'] > 0 ? 'good' : '' ?>"><span>Resolvidos</span><strong><?= n($kr['resolvido']) ?></strong><small>no período</small></div>
+    <div class="card kpi"><span>Total recebido</span><strong><?= n($kr['total']) ?></strong><small><?= n($kr['prints']) ?> com print guardado</small></div>
+  </section>
+
+  <section class="card">
+    <div class="row"><h2>Reportes</h2>
+      <div class="seg" role="group" aria-label="Filtro">
+        <?php foreach (['abertos' => 'Abertos', 'novo' => 'Novos', 'resolvido' => 'Resolvidos', 'descartado' => 'Descartados', 'todos' => 'Todos'] as $k => $l): ?>
+          <a href="/admin/?v=reportes&f=<?= $k ?>&d=<?= $days ?>" <?= $k === $filtro ? 'aria-current="true"' : '' ?>><?= $l ?></a>
+        <?php endforeach; ?>
+      </div>
+    </div>
+    <p class="hint">Chegam pelo link "Reportar um problema" do rodapé e de cada página de código. Erro de dado: confira no datasheet, corrija em <code>data/codigos</code> (ou na aba Conteúdo) e marque como resolvido. Os prints são apagados sozinhos depois de 90 dias.</p>
+    <?php if (!$rps): ?><p class="empty">Nenhum reporte <?= $filtro === 'todos' ? 'ainda' : 'neste filtro' ?>.</p><?php else: ?>
+    <div class="rps">
+      <?php foreach ($rps as $r): ?>
+        <article class="rp <?= $r['status'] === 'novo' ? 'is-new' : '' ?>">
+          <div class="rp-meta">
+            <span class="tag"><?= h($nomeRp[$r['status']] ?? $r['status']) ?></span>
+            <b><?= h($tipoRp[$r['tipo']] ?? $r['tipo']) ?></b>
+            <span class="muted small"><?= h(date('d/m/Y H:i', strtotime($r['created_at']) - 3 * 3600)) ?> · <?= h($r['aparelho'] ?? '—') ?><?= $r['tela'] ? ' · tela ' . h($r['tela']) : '' ?></span>
+          </div>
+          <p class="rp-msg"><?= nl2br(h($r['mensagem'])) ?></p>
+          <p class="small">
+            <?php if ($r['pagina']): ?>Página: <a href="<?= h($r['pagina']) ?>" target="_blank" rel="noopener"><code><?= h($r['pagina']) ?></code></a><?php else: ?><span class="muted">Sem página</span><?php endif; ?>
+            <?php if ($r['email']): ?> · Responder: <a href="mailto:<?= h($r['email']) ?>?subject=<?= rawurlencode('Seu reporte no Código SMD BR') ?>"><?= h($r['email']) ?></a><?php endif; ?>
+          </p>
+          <?php if ($r['print_file']): ?>
+            <a class="rp-print" href="/admin/?print=<?= (int)$r['id'] ?>" target="_blank" rel="noopener"><img src="/admin/?print=<?= (int)$r['id'] ?>" alt="Print enviado com o reporte <?= (int)$r['id'] ?>" loading="lazy"></a>
+          <?php endif; ?>
+          <form method="post" class="rp-form">
+            <input type="hidden" name="csrf" value="<?= csrf() ?>"><input type="hidden" name="id" value="<?= (int)$r['id'] ?>"><input type="hidden" name="f" value="<?= h($filtro) ?>">
+            <label>Situação <select name="status">
+              <?php foreach ($nomeRp as $k => $l): ?><option value="<?= $k ?>" <?= $r['status'] === $k ? 'selected' : '' ?>><?= $l ?></option><?php endforeach; ?>
+            </select></label>
+            <label class="grow">Nota interna <input type="text" name="nota" value="<?= h($r['nota'] ?? '') ?>" maxlength="1000" aria-label="Nota interna"></label>
+            <button type="submit" name="acao" value="rp_salvar" class="mini">Salvar</button>
+            <button type="submit" name="acao" value="rp_excluir" class="danger" onclick="return confirm('Excluir este reporte e o print? Não dá para desfazer.')">Excluir</button>
+          </form>
+        </article>
+      <?php endforeach; ?>
+    </div>
+    <?php endif; ?>
+  </section>
+
+  <div class="grid2">
+    <?php foreach ([['Por assunto', $porTipo, $tipoRp], ['Páginas mais reportadas', $porPagina, []]] as [$titulo, $rows, $map]):
+        $top = max(1, ...array_map(fn($r) => (int)$r['b'], $rows ?: [['b' => 1]])); ?>
+      <section class="card">
+        <h2><?= h($titulo) ?></h2>
+        <?php if (!$rows): ?><p class="empty">Sem reportes no período.</p><?php else: ?>
+        <table><tbody>
+          <?php foreach ($rows as $r): ?>
+            <tr><td><?= h($map[$r['a']] ?? $r['a']) ?><span class="bar-in" style="width:<?= round((int)$r['b'] / $top * 100) ?>%"></span></td><td class="num"><?= n($r['b']) ?></td></tr>
+          <?php endforeach; ?>
+        </tbody></table>
+        <?php endif; ?>
+      </section>
+    <?php endforeach; ?>
+  </div>
+
+<?php elseif ($view === 'custos'):
+    $temChave = ($CONFIG['anthropic_api_key'] ?? '') !== '';
+    $temSdk = is_file(__DIR__ . '/../api/vendor/autoload.php');
+    $teto = (float)($CONFIG['ia_limite_mensal_usd'] ?? 100);
+    $limCt = ct_limite_mensal();
+    $gId = ia_gasto_mes($pdo, 'identificacao');
+    $gCt = ia_gasto_mes($pdo, 'conteudo');
+    $mId = one($pdo, "SELECT COUNT(*) AS n, COALESCE(AVG(cost_usd),0) AS m FROM ia_consulta WHERE cost_usd > 0");
+    $mCt = one($pdo, "SELECT COUNT(*) AS n, COALESCE(AVG(custo_usd),0) AS m FROM pagina WHERE custo_usd > 0");
+    $usd = fn($v, $d = 2) => 'US$ ' . number_format((float)$v, $d, ',', '.');
+?>
+  <section class="kpis">
+    <div class="card kpi <?= $temChave && $temSdk ? 'good' : 'warn' ?>"><span>IA</span><strong><?= $temChave && $temSdk ? 'Ligada' : 'Desligada' ?></strong><small><?= $temChave ? ($temSdk ? 'chave e SDK instalados' : 'falta o SDK no deploy') : 'sem chave da API · custo zero' ?></small></div>
+    <div class="card kpi"><span>Gasto do mês</span><strong><?= $usd($gId + $gCt) ?></strong><small>teto geral <?= $usd($teto, 0) ?></small></div>
+    <div class="card kpi"><span>Custo real por foto</span><strong><?= (int)$mId['n'] ? $usd($mId['m'], 3) : '—' ?></strong><small><?= (int)$mId['n'] ? 'média de ' . n($mId['n']) . ' identificações' : 'aparece depois do 1º uso' ?></small></div>
+    <div class="card kpi"><span>Custo real por página</span><strong><?= (int)$mCt['n'] ? $usd($mCt['m']) : '—' ?></strong><small><?= (int)$mCt['n'] ? 'média de ' . n($mCt['n']) . ' páginas' : 'aparece depois da 1ª página' ?></small></div>
+  </section>
+
+  <div class="guide">
+  <section class="card">
+    <h2>Situação agora</h2>
+    <?php if (!$temChave): ?>
+      <p>A IA está <b>desligada de propósito</b> para não gastar nada na fase de teste. A API da Anthropic é paga por uso, não tem plano gratuito e só funciona com crédito pré-pago na conta.</p>
+    <?php else: ?>
+      <p>A IA está ligada. O gasto aparece aqui e nas abas Identificações e Conteúdo; ao chegar no teto, ela para sozinha até o mês seguinte.</p>
+    <?php endif; ?>
+    <table class="kv"><tbody>
+      <tr><th>Funciona sem IA</th><td>Busca por código, páginas de código, calculadoras de resistor e capacitor, lista do Pro, reportes e este painel.</td></tr>
+      <tr><th>Fica parado sem IA</th><td><b>Identificar pela foto</b> (o site avisa que ainda não foi ativada e oferece a busca) e a <b>criação automática</b> de páginas (o agendador roda, vê que não há chave e não faz nada).</td></tr>
+      <tr><th>Como o conteúdo cresce agora</th><td>As páginas novas são feitas nas sessões com o Claude Code, com a mesma regra: marcação conferida no datasheet do fabricante antes de publicar. Custo zero além da assinatura. Peça "faz mais N códigos" e use a lista de buscas sem resultado da Visão geral.</td></tr>
+    </tbody></table>
+  </section>
+
+  <section class="card">
+    <h2>Quanto custa ligar</h2>
+    <p class="hint">Estimativas com o modelo atual (<code><?= h(IA_MODEL) ?></code>, o mais capaz). Os valores reais aparecem nos cartões acima depois dos primeiros usos. Não há mensalidade: paga só o que usar.</p>
+    <table>
+      <thead><tr><th>Uso</th><th>O que acontece</th><th class="num">Custo estimado</th></tr></thead>
+      <tbody>
+        <tr><td><b>1 foto identificada</b></td><td class="small">A IA lê a foto e busca o datasheet (até 3 buscas).</td><td class="num">US$ 0,10 a 0,20</td></tr>
+        <tr><td><b>1 página criada sozinha</b></td><td class="small">Pesquisa, escreve, baixa o PDF e confere a marcação nele.</td><td class="num">US$ 0,30 a 1,00</td></tr>
+        <tr><td>100 fotos por mês</td><td class="small">Movimento inicial de técnicos.</td><td class="num">US$ 10 a 20</td></tr>
+        <tr><td>1 página por dia</td><td class="small">~30 páginas por mês.</td><td class="num">US$ 9 a 30</td></tr>
+        <tr><td>3 páginas por dia</td><td class="small">~90 páginas por mês (padrão da agenda).</td><td class="num">US$ 27 a 90</td></tr>
+      </tbody>
+    </table>
+    <p class="hint">Cotação aproximada: US$ 1 ≈ R$ 5,50 a 6,00, mais IOF do cartão internacional.</p>
+  </section>
+
+  <section class="card">
+    <h2>Travas de gasto que já existem</h2>
+    <table class="kv"><tbody>
+      <tr><th>Teto geral do site</th><td><b><?= $usd($teto, 0) ?>/mês</b> somando fotos e páginas. Ao atingir, tudo de IA para até o mês seguinte. Muda com <code>npm run ia:chave -- 10</code> (exemplo: US$ 10).</td></tr>
+      <tr><th>Limite só do conteúdo</th><td><b><?= $usd($limCt, 0) ?>/mês</b>, para sobrar verba às fotos dos técnicos (<code>conteudo_limite_mensal_usd</code> em <code>api/config.php</code>).</td></tr>
+      <tr><th>Freio por minuto</th><td><?= n($CONFIG['ia_limite_por_minuto'] ?? 20) ?> identificações por minuto no site inteiro, contra abuso.</td></tr>
+      <tr><th>Na conta da Anthropic</th><td>Crédito pré-pago: se acabar, a IA para; não há cobrança surpresa. Em <b>Settings → Limits</b> dá para pôr um limite mensal extra.</td></tr>
+    </tbody></table>
+  </section>
+
+  <section class="card">
+    <h2>Passo a passo para ligar (quando decidir)</h2>
+    <ol class="steps">
+      <li>Em <a href="https://console.anthropic.com/settings/billing" target="_blank" rel="noopener">console.anthropic.com → Billing</a>, coloque crédito. <b>US$ 5 a 10</b> bastam para testar.</li>
+      <li>Em <b>Settings → Limits</b>, ponha o mesmo valor como limite mensal (trava extra).</li>
+      <li>Em <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">API Keys</a>, clique em <b>Create Key</b> (nome <code>codigo-smd-br</code>) e copie a chave <code>sk-ant-…</code>. Ela só aparece uma vez.</li>
+      <li>No computador do projeto, cole a chave no arquivo <code>ia-chave.local.txt</code> (fica fora do git) e rode <code>npm run ia:chave -- 10</code> para gravar com teto de US$ 10/mês.</li>
+      <li>Na aba <a href="/admin/?v=conteudo">Conteúdo</a>, comece com <b>1 página por dia</b> e "guardar como rascunho para eu revisar"; aumente quando os custos reais estiverem claros.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>Como gastar menos</h2>
+    <ul class="steps">
+      <li><b>Ligue primeiro só a foto</b> e deixe o conteúdo com o Claude Code: a foto é o que o técnico usa; as páginas dá para fazer sem a API.</li>
+      <li><b>Modelo menor na foto:</b> trocar <code>IA_MODEL</code> em <code>api/_ia.php</code> por um modelo Sonnet ou Haiku custa uma fração por foto. Teste com fotos reais antes, porque ler marcação gasta e borrada é o caso difícil.</li>
+      <li><b>Teto baixo no começo:</b> com US$ 10/mês o pior caso é conhecido. Quando passar perto do teto, o cartão de gasto fica laranja.</li>
+      <li><b>Acompanhe aqui:</b> com 20 a 30 usos reais, os cartões de custo real mostram se a estimativa acima está alta ou baixa.</li>
+    </ul>
   </section>
   </div>
 
@@ -621,7 +815,29 @@ button.danger:hover { border-color:var(--bad); }
 .login h1 { margin:6px 0 18px; }
 .login label { display:grid; gap:6px; font-weight:600; font-size:0.9rem; margin-bottom:16px; }
 .login button { width:100%; padding:11px; }
+/* Reportes e guia de IA. Dentro do card (raio 12, padding 16) os blocos usam raio 6. */
+.count { display:inline-block; min-width:20px; padding:0 6px; margin-left:4px; border-radius:99px; background:var(--accent); color:#fff; font-size:0.75rem; font-weight:700; text-align:center; font-variant-numeric:tabular-nums; }
+.rps { display:grid; gap:10px; margin-top:8px; }
+.rp { border:1px solid var(--border); border-radius:6px; padding:12px; }
+.rp.is-new { border-color:var(--accent); background:color-mix(in srgb, var(--accent) 5%, var(--surface)); }
+.rp-meta { display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; }
+.rp-msg { margin:8px 0; white-space:normal; max-width:75ch; }
+.rp p.small { margin:4px 0 8px; }
+.rp-print img { display:block; max-width:min(100%, 420px); max-height:260px; border:1px solid var(--border); border-radius:4px; }
+.rp-form { display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; margin-top:10px; }
+.rp-form label { display:flex; gap:6px; align-items:center; font-size:0.88rem; }
+.rp-form .grow { flex:1; min-width:200px; }
+.rp-form .grow input { flex:1; min-width:0; }
+input[type=text] { font:inherit; padding:7px 9px; border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--text); }
+.guide .card p, .guide .card li { max-width:75ch; }
+.kv th { width:190px; text-transform:none; letter-spacing:0; font-size:0.88rem; color:var(--text); vertical-align:top; }
+.kv td { vertical-align:top; }
+.steps { padding-left:20px; margin:8px 0 0; display:grid; gap:8px; }
+.guide td.num { white-space:nowrap; width:auto; }
+:focus-visible { outline:2px solid var(--brand); outline-offset:2px; }
 @media (max-width:640px) {
+  .kv tr { display:grid; padding:8px 0; border-bottom:1px solid var(--border); } .kv th, .kv td { border:0; padding:2px 0; width:auto; }
+  .bar nav a { padding:8px 10px; }
   .head { align-items:flex-start; flex-direction:column; }
   .seg { width:100%; } .seg a { flex:1; text-align:center; padding:6px 4px; }
   .kpis { grid-template-columns:1fr 1fr; }

@@ -61,6 +61,13 @@ function db(): PDO {
         custo_usd REAL NOT NULL DEFAULT 0, ms INTEGER, msg TEXT)');
     $pdo->exec('CREATE INDEX IF NOT EXISTS execucao_created ON execucao (created_at)');
     $pdo->exec('CREATE TABLE IF NOT EXISTS ajuste (chave TEXT PRIMARY KEY, valor TEXT NOT NULL)');
+    // Reportes de problema enviados pelos visitantes (ver docs/PAINEL.md). Sem IP nem navegador.
+    // print_file só com autorização marcada; email só se a pessoa quiser resposta.
+    $pdo->exec('CREATE TABLE IF NOT EXISTS reporte (
+        id INTEGER PRIMARY KEY, created_at TEXT NOT NULL, tipo TEXT NOT NULL, mensagem TEXT NOT NULL, pagina TEXT,
+        tela TEXT, aparelho TEXT, email TEXT, print_file TEXT, status TEXT NOT NULL DEFAULT \'novo\', nota TEXT,
+        updated_at TEXT NOT NULL)');
+    $pdo->exec('CREATE INDEX IF NOT EXISTS reporte_created ON reporte (created_at)');
     return $pdo;
 }
 
