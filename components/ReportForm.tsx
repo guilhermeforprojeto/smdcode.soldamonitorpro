@@ -4,7 +4,9 @@
 // Envia para /api/reporte.php; aparece no painel em /admin/?v=reportes.
 import { useEffect, useRef, useState } from "react";
 
-const TIPOS = [
+export const TIPOS = [
+  ["melhoria", "O que falta ou pode melhorar"],
+  ["comparacao", "Outro site faz melhor (diga qual e o quê)"],
   ["informacao", "Informação errada numa página"],
   ["defeito", "Algo não funciona no site"],
   ["identificacao", "A identificação pela foto errou"],
@@ -14,6 +16,7 @@ const TIPOS = [
 
 type Props = {
   pagina: string;
+  tipoInicial?: string;
   /** Esconde o diálogo enquanto o navegador captura a tela (para o print mostrar a página, não o formulário). */
   onCaptureStart?: () => void;
   onCaptureEnd?: () => void;
@@ -57,8 +60,8 @@ async function captureScreen(): Promise<string> {
   }
 }
 
-export default function ReportForm({ pagina, onCaptureStart, onCaptureEnd, onDone }: Props) {
-  const [tipo, setTipo] = useState<string>("informacao");
+export default function ReportForm({ pagina, tipoInicial, onCaptureStart, onCaptureEnd, onDone }: Props) {
+  const [tipo, setTipo] = useState<string>(TIPOS.some(([v]) => v === tipoInicial) ? tipoInicial! : "informacao");
   const [mensagem, setMensagem] = useState("");
   const [email, setEmail] = useState("");
   const [print, setPrint] = useState<string | null>(null);
@@ -149,12 +152,12 @@ export default function ReportForm({ pagina, onCaptureStart, onCaptureEnd, onDon
 
   return (
     <form className="report" onSubmit={enviar} onPaste={colar} noValidate>
-      <label htmlFor="rp-tipo">O que aconteceu?</label>
+      <label htmlFor="rp-tipo">Assunto</label>
       <select id="rp-tipo" value={tipo} onChange={(e) => setTipo(e.target.value)}>
         {TIPOS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
       </select>
 
-      <label htmlFor="rp-msg">Conte o que viu</label>
+      <label htmlFor="rp-msg">{tipo === "melhoria" || tipo === "comparacao" ? "Conte o que sentiu falta" : "Conte o que viu"}</label>
       <textarea
         id="rp-msg"
         rows={4}
@@ -162,7 +165,7 @@ export default function ReportForm({ pagina, onCaptureStart, onCaptureEnd, onDon
         required
         value={mensagem}
         onChange={(e) => setMensagem(e.target.value)}
-        placeholder="Ex.: o código J3Y mostra o S8050, mas na minha placa era outra peça."
+        placeholder={tipo === "melhoria" || tipo === "comparacao" ? "Ex.: no outro site eu filtro por encapsulamento; aqui não achei." : "Ex.: o código J3Y mostra o S8050, mas na minha placa era outra peça."}
       />
 
       <div className="report-print">

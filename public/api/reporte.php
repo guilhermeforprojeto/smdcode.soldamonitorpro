@@ -12,7 +12,7 @@ $in = json_decode($raw, true);
 if (!is_array($in)) json_out(400, ['erro' => 'Pedido inválido.']);
 if (!empty($in['site'])) json_out(200, ['ok' => true]); // honeypot: robô
 
-const REPORTE_TIPOS = ['informacao', 'defeito', 'identificacao', 'sugestao', 'outro'];
+const REPORTE_TIPOS = ['melhoria', 'comparacao', 'informacao', 'defeito', 'identificacao', 'sugestao', 'outro'];
 const REPORTE_DIAS_PRINT = 90;
 
 $tipo = in_array($in['tipo'] ?? '', REPORTE_TIPOS, true) ? $in['tipo'] : 'outro';

@@ -526,7 +526,7 @@ page_head(['espera' => 'Lista de espera', 'ia' => 'Identificações', 'conteudo'
 <?php elseif ($view === 'reportes'):
     $filtro = in_array($_GET['f'] ?? '', ['novo', 'analise', 'resolvido', 'descartado', 'todos'], true) ? $_GET['f'] : 'abertos';
     $nomeRp = ['novo' => 'Novo', 'analise' => 'Em análise', 'resolvido' => 'Resolvido', 'descartado' => 'Descartado'];
-    $tipoRp = ['informacao' => 'Informação errada', 'defeito' => 'Algo não funciona', 'identificacao' => 'Identificação errou', 'sugestao' => 'Sugestão / código que falta', 'outro' => 'Outro'];
+    $tipoRp = ['melhoria' => 'Melhoria', 'comparacao' => 'Outro site faz melhor', 'informacao' => 'Informação errada', 'defeito' => 'Algo não funciona', 'identificacao' => 'Identificação errou', 'sugestao' => 'Sugestão / código que falta', 'outro' => 'Outro'];
     $whereRp = ['abertos' => "status IN ('novo','analise')", 'todos' => '1=1'][$filtro] ?? 'status = :f';
     $pRp = in_array($filtro, ['abertos', 'todos'], true) ? [] : [':f' => $filtro];
     $rps = q($pdo, "SELECT * FROM reporte WHERE $whereRp ORDER BY status = 'novo' DESC, id DESC LIMIT 200", $pRp);

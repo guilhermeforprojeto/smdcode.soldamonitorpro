@@ -139,7 +139,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 JS;
     $js = str_replace('"CODE"', json_encode($code), $js);
     return '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-        . $css . '<title>' . h($title) . '</title><meta name="description" content="' . h($desc) . '">'
+        . '<script src="/tema.js"></script>' . $css . '<title>' . h($title) . '</title><meta name="description" content="' . h($desc) . '">'
         . '<meta name="robots" content="' . ($noindex ? 'noindex, nofollow' : 'index, follow') . '">'
         . '<link rel="canonical" href="' . h($url) . '">'
         . '<meta property="og:title" content="' . h($ogTitle) . '"><meta property="og:description" content="' . h($ogDesc) . '"><meta property="og:url" content="' . h($url) . '">'

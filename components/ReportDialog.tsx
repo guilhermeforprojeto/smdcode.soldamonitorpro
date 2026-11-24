@@ -8,6 +8,7 @@ import ReportForm from "./ReportForm";
 export default function ReportDialog() {
   const ref = useRef<HTMLDialogElement>(null);
   const [pagina, setPagina] = useState("");
+  const [tipo, setTipo] = useState("");
   const [chave, setChave] = useState(0); // remonta o formulário a cada abertura nova
 
   useEffect(() => {
@@ -16,6 +17,7 @@ export default function ReportDialog() {
       if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
       e.preventDefault();
       setPagina(location.pathname + location.search);
+      setTipo(a.getAttribute("data-reportar-tipo") ?? "");
       setChave((k) => k + 1);
       ref.current?.showModal();
     }
@@ -28,7 +30,7 @@ export default function ReportDialog() {
   return (
     <dialog ref={ref} className="report-dialog" aria-labelledby="rp-titulo" onClick={(e) => e.target === ref.current && fechar()}>
       <div className="report-head">
-        <h2 id="rp-titulo">Reportar um problema</h2>
+        <h2 id="rp-titulo">{tipo === "melhoria" ? "O que podemos melhorar?" : "Reportar um problema"}</h2>
         <button type="button" className="report-close" onClick={fechar} aria-label="Fechar">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
             <path d="M6 6l12 12M18 6L6 18" />
@@ -39,6 +41,7 @@ export default function ReportDialog() {
         <ReportForm
           key={chave}
           pagina={pagina}
+          tipoInicial={tipo || undefined}
           onCaptureStart={() => ref.current?.close()}
           onCaptureEnd={() => ref.current?.showModal()}
           onDone={fechar}

@@ -25,6 +25,7 @@ data/codigos/*.json  ──►  next build (output: "export")  ──►  out/  
 | `lib/search.ts` | Ordem de resultados: exato > part number > sem código de data > troca de leitura. |
 | `lib/calc.ts` | Decodificação de resistor (3/4 dígitos, EIA-96, R, M) e capacitor (pF, letra de tensão de tântalo). |
 | `lib/site.ts` | URL canônica, nome, IDs de afiliado (`NEXT_PUBLIC_ML_AFFILIATE`, `NEXT_PUBLIC_SHOPEE_AFFILIATE`). |
+| `public/tema.js` | Tema claro/escuro/automático (localStorage `smd_tema`), carregado no `<head>` do site e das páginas do `api/pagina.php`. |
 | `public/api/` | PHP: `espera.php`, `evento.php`, `relatorio.php`; `_db.php` cria o SQLite. |
 | `public/admin/` | Painel de gestão em PHP (login por senha). Ver [PAINEL.md](PAINEL.md). |
 | `public/api/identificar.php`, `_ia.php` | Identificação por foto/texto com IA (Claude + busca de datasheet). Ver [IA.md](IA.md). |

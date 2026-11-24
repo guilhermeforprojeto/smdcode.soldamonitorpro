@@ -5,8 +5,11 @@ import ReportForm from "@/components/ReportForm";
 
 export default function ReportPage() {
   const [pagina, setPagina] = useState("/reportar/");
+  const [tipo, setTipo] = useState<string | undefined>();
   useEffect(() => {
-    const de = new URLSearchParams(location.search).get("de");
+    const qs = new URLSearchParams(location.search);
+    const de = qs.get("de");
+    setTipo(qs.get("tipo") ?? undefined);
     let ref = "";
     try {
       const u = document.referrer ? new URL(document.referrer) : null;
@@ -15,5 +18,5 @@ export default function ReportPage() {
     if (de && de.startsWith("/")) setPagina(de);
     else if (ref) setPagina(ref);
   }, []);
-  return <ReportForm pagina={pagina} />;
+  return <ReportForm key={tipo ?? ""} pagina={pagina} tipoInicial={tipo} />;
 }

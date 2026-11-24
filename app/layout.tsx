@@ -1,10 +1,16 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import { SITE } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
 import Analytics from "@/components/Analytics";
 import ReportDialog from "@/components/ReportDialog";
+import { IconAuto, IconLock, IconMessage, IconMoon, IconSun, LogoMark } from "@/components/Icons";
+import IconCamera from "@/components/IconCamera";
+
+// Identidade visual da Arbeltec: Inter com pesos fortes nos títulos.
+const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -19,36 +25,65 @@ export const viewport: Viewport = {
   initialScale: 1,
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#161d27" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b1220" },
   ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR">
+    // data-theme e data-tema-atual são definidos pelo /tema.js antes da pintura.
+    <html lang="pt-BR" className={inter.variable} suppressHydrationWarning>
+      <head>
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+        <script src="/tema.js" />
+      </head>
       <body>
+        <a className="skip" href="#conteudo">Pular para o conteúdo</a>
         <header className="top">
-          <div className="wrap">
-            <Link href="/" className="logo">Código <span>SMD</span> BR</Link>
+          <div className="wrap top-row">
+            <Link href="/" className="logo" aria-label={`${SITE.name}, página inicial`}>
+              <LogoMark />
+              <span className="logo-text">
+                <span className="logo-name">Código <b>SMD</b> BR</span>
+                <span className="logo-tag">Identificador de componentes</span>
+              </span>
+            </Link>
             <nav className="nav" aria-label="Principal">
-              <Link href="/identificar/">Identificar</Link>
               <Link href="/codigo-smd/">Códigos</Link>
               <Link href="/calculadora-resistor-smd/">Resistor</Link>
               <Link href="/calculadora-capacitor-smd/">Capacitor</Link>
               <Link href="/pro/">Pro</Link>
             </nav>
+            <div className="top-actions">
+              <button type="button" className="icon-btn" data-tema-alternar aria-label="Alternar tema claro ou escuro" title="Tema claro ou escuro">
+                <IconSun className="i-sun" size={20} />
+                <IconMoon className="i-moon" size={20} />
+              </button>
+              <Link href="/identificar/" className="btn btn-sm top-cta"><IconCamera /> <span>Identificar<span className="hide-sm"> pela foto</span></span></Link>
+            </div>
           </div>
         </header>
-        <main className="wrap">{children}</main>
+        <main className="wrap" id="conteudo">{children}</main>
         <footer className="foot">
           <div className="wrap">
             <div className="foot-grid">
               <div className="foot-brand">
-                <Link href="/" className="logo">Código <span>SMD</span> BR</Link>
+                <Link href="/" className="logo">
+                  <LogoMark />
+                  <span className="logo-text">
+                    <span className="logo-name">Código <b>SMD</b> BR</span>
+                    <span className="logo-tag">Identificador de componentes</span>
+                  </span>
+                </Link>
                 <p>{SITE.description}</p>
                 {SITE.contactEmail && (
                   <p><a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a></p>
                 )}
+                <div className="theme-pick" role="group" aria-label="Tema do site">
+                  <button type="button" data-tema="claro" suppressHydrationWarning><IconSun size={16} /> Claro</button>
+                  <button type="button" data-tema="escuro" suppressHydrationWarning><IconMoon size={16} /> Escuro</button>
+                  <button type="button" data-tema="auto" suppressHydrationWarning><IconAuto size={16} /> Automático</button>
+                </div>
               </div>
               <nav aria-label="Ferramentas">
                 <h2>Ferramentas</h2>
@@ -77,6 +112,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   <li><Link href="/termos/">Termos de uso</Link></li>
                   <li><a href="/reportar/" data-reportar>Reportar um problema</a></li>
                   {SITE.contactEmail && <li><a href={`mailto:${SITE.contactEmail}`}>Fale conosco</a></li>}
+                  <li><a href="/admin/" rel="nofollow" className="foot-admin"><IconLock /> Área restrita</a></li>
                 </ul>
               </nav>
             </div>
@@ -100,6 +136,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </p>
             </div>
           </div>
+          {/* Botão flutuante de melhorias (fase de teste com quem já usa outros sites de código SMD).
+              Fica dentro do rodapé para aparecer também nas páginas montadas pelo servidor. */}
+          <a href="/reportar/?tipo=melhoria" className="fab" data-reportar data-reportar-tipo="melhoria">
+            <IconMessage size={20} />
+            <span>O que melhorar?</span>
+          </a>
         </footer>
         <ReportDialog />
         <Analytics />
