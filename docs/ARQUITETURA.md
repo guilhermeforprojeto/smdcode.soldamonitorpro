@@ -27,7 +27,7 @@ data/codigos/*.json  ──►  next build (output: "export")  ──►  out/  
 | `lib/site.ts` | URL canônica, nome, IDs de afiliado (`NEXT_PUBLIC_ML_AFFILIATE`, `NEXT_PUBLIC_SHOPEE_AFFILIATE`). |
 | `public/api/` | PHP: `espera.php`, `evento.php`, `relatorio.php`; `_db.php` cria o SQLite. |
 | `scripts/check-data.mjs` | Valida os JSON (roda antes do build e falha se houver página publicada sem fonte). |
-| `scripts/postbuild.mjs` | Gera `out/.htaccess` (HTTPS, 404, cache, cabeçalhos, 301 das variações de código). |
+| `scripts/postbuild.mjs` | Gera `out/.htaccess` (HTTPS, 404, cache, cabeçalhos, 301 das variações de código) e copia os segmentos de prefetch do Next com nome achatado (`__next.pro.__PAGE__.txt`), que o export grava em pastas. |
 | `scripts/deploy.mjs` | Envia `out/` por FTPS. |
 | `data/codigos/` | Base curada, um JSON por código. Formato em [data/CURADORIA.md](../data/CURADORIA.md). |
 

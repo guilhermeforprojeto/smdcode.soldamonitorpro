@@ -3,6 +3,8 @@
 ## Em andamento
 - Analytics próprio, sem cookie nem IP: tabela `pageview` (página, domínio de origem, utm_source, aparelho, visita nova), evento `visita` em `evento.php`, robôs descartados; relatórios CSV `visitas`, `paginas` e `origens`. Política de privacidade atualizada.
 - Deploy nunca envia um `api/config.php` local (evita sobrescrever o token do servidor).
+- Prefetch do Next deixa de dar 404: o postbuild copia os segmentos `__next.*` com nome achatado (navegação interna sem recarregar a página).
+- Favicon (`app/icon.svg`).
 - `fputcsv` com `escape` explícito (aviso de depreciação no PHP 8.4).
 
 ## 0.1.0 · 2026-11-23

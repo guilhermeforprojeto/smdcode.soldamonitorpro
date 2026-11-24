@@ -76,4 +76,30 @@ AddOutputFilterByType DEFLATE text/html text/css application/javascript applicat
 `;
 
 fs.writeFileSync(path.join(out, ".htaccess"), htaccess);
+
+// Next 16 grava os segmentos de prefetch em pastas (`__next.pro/__PAGE__.txt`), mas o navegador
+// pede o nome achatado (`__next.pro.__PAGE__.txt`). Sem a cópia achatada, todo prefetch dá 404
+// e a navegação interna vira recarga completa.
+let flat = 0;
+function flatten(dir) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, e.name);
+    if (!e.isDirectory()) continue;
+    if (e.name.startsWith("__next.")) {
+      const walk = (d, prefix) => {
+        for (const f of fs.readdirSync(d, { withFileTypes: true })) {
+          const p = path.join(d, f.name);
+          if (f.isDirectory()) walk(p, `${prefix}.${f.name}`);
+          else {
+            fs.copyFileSync(p, path.join(dir, `${prefix}.${f.name}`));
+            flat++;
+          }
+        }
+      };
+      walk(full, e.name);
+    } else flatten(full);
+  }
+}
+flatten(out);
+console.log(`${flat} segmentos de prefetch copiados com nome achatado`);
 console.log(`out/.htaccess gerado (${redirects.length} regras de redirecionamento)`);
