@@ -12,6 +12,7 @@
 3. **Token de API** (ver abaixo). O FTP da hospedagem não tem TLS, por isso não é usado no deploy.
 4. **MultiPHP Manager**: PHP **8.1 ou superior** para o subdomínio. Confirme a extensão `pdo_sqlite` em "Select PHP Version → Extensions".
 5. Depois do primeiro deploy, crie `api/config.php` no Gerenciador de Arquivos a partir de `api/config.example.php`, com um `admin_token` forte. Recomendado: `data_dir` fora do `public_html` (ex.: `/home/USUARIO/smdcode-data`).
+6. Senha do painel `/admin/`: `npm run admin:senha` (ver [PAINEL.md](PAINEL.md)).
 
 ## Credenciais locais
 

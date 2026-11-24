@@ -26,7 +26,7 @@ for (const c of codes) {
 
 const htaccess = `# Gerado por scripts/postbuild.mjs. Não editar no servidor.
 Options -Indexes
-DirectoryIndex index.html
+DirectoryIndex index.html index.php
 ErrorDocument 404 /404.html
 AddDefaultCharset utf-8
 
@@ -39,6 +39,9 @@ RewriteCond %{HTTP:X-Forwarded-Proto} !=https
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 RewriteCond %{HTTP_HOST} ^www\\.(.+)$ [NC]
 RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+# Painel: /admin → /admin/
+RewriteRule ^admin$ /admin/ [R=301,L]
 
 # Variações de escrita do código → URL canônica
 ${redirects.join("\n")}

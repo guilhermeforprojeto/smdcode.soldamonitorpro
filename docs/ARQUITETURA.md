@@ -26,6 +26,7 @@ data/codigos/*.json  ──►  next build (output: "export")  ──►  out/  
 | `lib/calc.ts` | Decodificação de resistor (3/4 dígitos, EIA-96, R, M) e capacitor (pF, letra de tensão de tântalo). |
 | `lib/site.ts` | URL canônica, nome, IDs de afiliado (`NEXT_PUBLIC_ML_AFFILIATE`, `NEXT_PUBLIC_SHOPEE_AFFILIATE`). |
 | `public/api/` | PHP: `espera.php`, `evento.php`, `relatorio.php`; `_db.php` cria o SQLite. |
+| `public/admin/` | Painel de gestão em PHP (login por senha). Ver [PAINEL.md](PAINEL.md). |
 | `scripts/check-data.mjs` | Valida os JSON (roda antes do build e falha se houver página publicada sem fonte). |
 | `scripts/postbuild.mjs` | Gera `out/.htaccess` (HTTPS, 404, cache, cabeçalhos, 301 das variações de código) e copia os segmentos de prefetch do Next com nome achatado (`__next.pro.__PAGE__.txt`), que o export grava em pastas. |
 | `scripts/deploy.mjs` | Envia `out/` por FTPS. |

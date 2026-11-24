@@ -3,7 +3,7 @@
 Buscador de códigos SMD em português: o técnico digita a marcação impressa (ex.: `J3Y`, `M7`) e descobre qual peça é, o substituto e onde comprar no Brasil.
 
 - **Contexto de produto, SEO e dados:** [CONTEXTO_DESENVOLVIMENTO.md](CONTEXTO_DESENVOLVIMENTO.md). Leia antes de decidir qualquer coisa.
-- **Arquitetura e operação:** [docs/ARQUITETURA.md](docs/ARQUITETURA.md) · **Deploy:** [docs/DEPLOY.md](docs/DEPLOY.md) · **Dados/curadoria:** [data/CURADORIA.md](data/CURADORIA.md) · **Histórico:** [CHANGELOG.md](CHANGELOG.md)
+- **Arquitetura e operação:** [docs/ARQUITETURA.md](docs/ARQUITETURA.md) · **Painel:** [docs/PAINEL.md](docs/PAINEL.md) · **Deploy:** [docs/DEPLOY.md](docs/DEPLOY.md) · **Dados/curadoria:** [data/CURADORIA.md](data/CURADORIA.md) · **Histórico:** [CHANGELOG.md](CHANGELOG.md)
 
 ## Status
 - **GO dado pelo dono em 23/11/2026** para construir e publicar a v1 (o contexto ainda lista KD/DR como pendência do Gate 1).
