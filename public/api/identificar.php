@@ -42,8 +42,7 @@ if ($img === null && $texto === '') json_out(422, ['erro' => 'Envie uma foto ou 
 // ---- Proteções de custo (sem IP: limites globais) ----
 $pdo = db();
 $cfgLimit = (float)($CONFIG['ia_limite_mensal_usd'] ?? 100);
-$month = gmdate('Y-m-01\T00:00:00\Z');
-$spent = (float)$pdo->query("SELECT COALESCE(SUM(cost_usd),0) FROM ia_consulta WHERE created_at >= '$month'")->fetchColumn();
+$spent = ia_gasto_mes($pdo); // identificações + conteúdo automático
 if ($spent >= $cfgLimit) json_out(503, ['erro' => 'A identificação por foto atingiu o limite deste mês. Use a busca por código enquanto isso.']);
 $perMin = (int)($CONFIG['ia_limite_por_minuto'] ?? 20);
 $since = gmdate('Y-m-d\TH:i:s\Z', time() - 60);

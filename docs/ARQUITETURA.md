@@ -69,6 +69,9 @@ Variações como `/codigo-smd/J3Y`, `/codigo-smd/j3-y` e `/codigo-smd/j3y` (sem 
 - `config.php` (fora do git) define `admin_token` e, opcionalmente, `data_dir` fora do `public_html`.
 - `api/data/` e os arquivos internos têm acesso negado por `.htaccess`.
 
+## Conteúdo automático
+Páginas de código criadas no servidor (fila → IA com busca em datasheets → conferência no PDF → publicação), servidas por `api/pagina.php` via `.htaccess` quando não há página estática; busca (`api/codigos.php`) e sitemap (`/sitemap-codigos.xml`) incluem essas páginas. Detalhes em [CONTEUDO.md](CONTEUDO.md).
+
 ## Analytics (próprio, sem cookie)
 Não usamos GA4 nem serviço de terceiros: sem cookie, sem IP e sem banner de consentimento.
 - `components/Analytics.tsx` (no layout) envia `{tipo:"visita"}` a cada página, inclusive nas navegações internas (`usePathname`).

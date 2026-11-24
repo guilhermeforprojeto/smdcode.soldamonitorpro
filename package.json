@@ -11,7 +11,9 @@
     "deploy": "node scripts/deploy.mjs && node scripts/indexnow.mjs",
     "indexnow": "node scripts/indexnow.mjs",
     "admin:senha": "node scripts/admin-senha.mjs",
-    "ia:chave": "node scripts/ia-chave.mjs"
+    "ia:chave": "node scripts/ia-chave.mjs",
+    "cron:instalar": "node scripts/cron-instalar.mjs",
+    "ativar": "node scripts/ia-chave.mjs && node scripts/cron-instalar.mjs"
   },
   "dependencies": {
     "next": "^16.4.6",

@@ -73,7 +73,7 @@ $pdo = db();
 // ---- Período ----
 $days = in_array((int)($_GET['d'] ?? 30), [7, 30, 90, 365], true) ? (int)($_GET['d'] ?? 30) : 30;
 $since = gmdate('Y-m-d\TH:i:s\Z', time() - $days * 86400);
-$view = in_array($_GET['v'] ?? '', ['painel', 'espera', 'ia'], true) ? $_GET['v'] : 'painel';
+$view = in_array($_GET['v'] ?? '', ['painel', 'espera', 'ia', 'conteudo'], true) ? $_GET['v'] : 'painel';
 
 // ---- Exportar CSV ----
 $exports = [
@@ -134,11 +134,67 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && ($_POST['acao'] ?? '') === 
     go('/admin/?v=ia');
 }
 
+// ---- Conteúdo automático: ajustes, fila, aprovação e prévia ----
+require_once __DIR__ . '/../api/_render.php';
+if (isset($_GET['previa'])) {
+    $st = $pdo->prepare('SELECT json, status, verificacao FROM pagina WHERE id = ?');
+    $st->execute([(int)$_GET['previa']]);
+    $row = $st->fetch(PDO::FETCH_ASSOC);
+    if (!$row) { http_response_code(404); exit('Página não encontrada.'); }
+    header('Content-Type: text/html; charset=utf-8');
+    // A prévia usa o CSS do site: libera a folha de estilos e o script inline de medição (que aqui não envia nada).
+    header("Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'none'; img-src 'self' data:; frame-ancestors 'none'");
+    echo rd_pagina(json_decode($row['json'], true), true, 'Status: ' . $row['status'] . '. ' . str_replace("\n", ' · ', (string)$row['verificacao']));
+    exit;
+}
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && str_starts_with((string)($_POST['acao'] ?? ''), 'ct_')) {
+    check_csrf();
+    $acao = (string)$_POST['acao'];
+    if ($acao === 'ct_ajustes') {
+        ct_ajustar([
+            'ativo' => !empty($_POST['ativo']) ? '1' : '0',
+            'modo' => ($_POST['modo'] ?? '') === 'revisao' ? 'revisao' : 'auto',
+            'por_dia' => (string)max(1, min(24, (int)($_POST['por_dia'] ?? 3))),
+            'hora_inicio' => (string)max(0, min(23, (int)($_POST['hora_inicio'] ?? 6))),
+            'hora_fim' => (string)max(1, min(24, (int)($_POST['hora_fim'] ?? 22))),
+        ]);
+        $_SESSION['msg'] = 'Agenda salva.';
+    } elseif ($acao === 'ct_agora') {
+        ct_ajustar(['gerar_agora' => '1']);
+        // Dispara o cron em segundo plano (não espera a geração terminar).
+        $tok = (string)($CONFIG['admin_token'] ?? '');
+        if (strlen($tok) >= 24 && function_exists('curl_init')) {
+            $self = (($_SERVER['HTTPS'] ?? '') !== '' ? 'https' : 'http') . '://' . ($_SERVER['HTTP_HOST'] ?? 'localhost') . '/api/cron.php';
+            $ch = curl_init($self);
+            curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT_MS => 1500, CURLOPT_NOSIGNAL => true, CURLOPT_HTTPHEADER => ['X-Cron-Token: ' . $tok]]);
+            curl_exec($ch);
+            curl_close($ch);
+        }
+        $_SESSION['msg'] = 'Pedido enviado: a próxima página começa a ser criada agora e aparece aqui em alguns minutos.';
+    } elseif ($acao === 'ct_pauta') {
+        $res = [];
+        foreach (preg_split('/[\s,;]+/', (string)($_POST['codigos'] ?? '')) ?: [] as $c) if (trim($c) !== '') $res[] = strtoupper($c) . ': ' . ['ok' => 'na fila', 'existe' => 'já tem página', 'invalido' => 'inválido'][ct_enfileirar($c, 'painel', 1000)];
+        $_SESSION['msg'] = $res ? implode(' · ', array_slice($res, 0, 20)) : 'Nenhum código informado.';
+    } elseif ($acao === 'ct_tirar') {
+        $pdo->prepare("DELETE FROM pauta WHERE id = ? AND status != 'gerando'")->execute([(int)($_POST['id'] ?? 0)]);
+        $_SESSION['msg'] = 'Pauta removida.';
+    } elseif ($acao === 'ct_refazer') {
+        $pdo->prepare("UPDATE pauta SET status = 'fila', tentativas = 0, erro = NULL, updated_at = ? WHERE id = ?")->execute([now(), (int)($_POST['id'] ?? 0)]);
+        $_SESSION['msg'] = 'Pauta de volta à fila.';
+    } elseif (in_array($acao, ['ct_publicar', 'ct_despublicar', 'ct_rejeitar'], true)) {
+        $novo = ['ct_publicar' => 'publicada', 'ct_despublicar' => 'rascunho', 'ct_rejeitar' => 'rejeitada'][$acao];
+        $ok = ct_mudar_status((int)($_POST['id'] ?? 0), $novo);
+        $_SESSION['msg'] = $ok ? ['publicada' => 'Página publicada.', 'rascunho' => 'Página tirada do ar (virou rascunho).', 'rejeitada' => 'Página rejeitada.'][$novo]
+            : 'Não dá para publicar: a página não tem candidato de confiança alta com fonte. Veja a verificação.';
+    }
+    go('/admin/?v=conteudo');
+}
+
 function q(PDO $pdo, string $sql, array $p = []): array { $st = $pdo->prepare($sql); $st->execute($p); return $st->fetchAll(PDO::FETCH_ASSOC); }
 function one(PDO $pdo, string $sql, array $p = []): array { return q($pdo, $sql, $p)[0] ?? []; }
 $s = [':s' => $since];
 
-page_head(['espera' => 'Lista de espera', 'ia' => 'Identificações'][$view] ?? 'Visão geral');
+page_head(['espera' => 'Lista de espera', 'ia' => 'Identificações', 'conteudo' => 'Conteúdo'][$view] ?? 'Visão geral');
 ?>
 <header class="bar">
   <div class="wrap row">
@@ -146,6 +202,7 @@ page_head(['espera' => 'Lista de espera', 'ia' => 'Identificações'][$view] ?? 
     <nav>
       <a href="/admin/?d=<?= $days ?>" <?= $view === 'painel' ? 'aria-current="page"' : '' ?>>Visão geral</a>
       <a href="/admin/?v=ia&d=<?= $days ?>" <?= $view === 'ia' ? 'aria-current="page"' : '' ?>>Identificações</a>
+      <a href="/admin/?v=conteudo&d=<?= $days ?>" <?= $view === 'conteudo' ? 'aria-current="page"' : '' ?>>Conteúdo</a>
       <a href="/admin/?v=espera&d=<?= $days ?>" <?= $view === 'espera' ? 'aria-current="page"' : '' ?>>Lista de espera</a>
       <a href="/" target="_blank" rel="noopener">Ver site</a>
       <a href="/admin/?v=sair">Sair</a>
@@ -154,7 +211,7 @@ page_head(['espera' => 'Lista de espera', 'ia' => 'Identificações'][$view] ?? 
 </header>
 <main class="wrap">
   <div class="row head">
-    <h1><?= ['espera' => 'Lista de espera do Pro', 'ia' => 'Identificações por IA'][$view] ?? 'Visão geral' ?></h1>
+    <h1><?= ['espera' => 'Lista de espera do Pro', 'ia' => 'Identificações por IA', 'conteudo' => 'Conteúdo automático'][$view] ?? 'Visão geral' ?></h1>
     <div class="seg" role="group" aria-label="Período">
       <?php foreach ([7 => '7 dias', 30 => '30 dias', 90 => '90 dias', 365 => '12 meses'] as $k => $l): ?>
         <a href="/admin/?v=<?= $view ?>&d=<?= $k ?>" <?= $k === $days ? 'aria-current="true"' : '' ?>><?= $l ?></a>
@@ -316,6 +373,119 @@ page_head(['espera' => 'Lista de espera', 'ia' => 'Identificações'][$view] ?? 
     <?php endif; ?>
   </section>
 
+<?php elseif ($view === 'conteudo'):
+    $aj = ct_ajustes();
+    [$vaiRodar, $motivo] = ct_deve_rodar($aj);
+    $cronUlt = $aj['cron_ultimo'] !== '' ? strtotime($aj['cron_ultimo']) : 0;
+    $cronOk = $cronUlt && time() - $cronUlt < 20 * 60;
+    $gastoCt = ia_gasto_mes($pdo, 'conteudo');
+    $limCt = ct_limite_mensal();
+    $cont = one($pdo, "SELECT COALESCE(SUM(status = 'publicada'),0) AS pub, COALESCE(SUM(status = 'rascunho'),0) AS rasc, COUNT(*) AS total FROM pagina");
+    $pub30 = (int)(one($pdo, "SELECT COUNT(*) AS c FROM pagina WHERE status = 'publicada' AND published_at >= :s", $s)['c'] ?? 0);
+    $fila = q($pdo, "SELECT * FROM pauta WHERE status IN ('fila','gerando','falhou','sem_fonte') ORDER BY status = 'gerando' DESC, status = 'fila' DESC, prioridade DESC, created_at LIMIT 100");
+    $paginas = q($pdo, "SELECT id, slug, code, status, verificado, verificacao, custo_usd, created_at, published_at FROM pagina WHERE status != 'rejeitada' ORDER BY id DESC LIMIT 100");
+    $log = q($pdo, 'SELECT * FROM execucao ORDER BY id DESC LIMIT 30');
+    $fmtData = fn($t) => $t ? date('d/m H:i', strtotime($t) - 3 * 3600) : '—';
+    $nomePauta = ['fila' => 'na fila', 'gerando' => 'criando agora', 'falhou' => 'falhou 3 vezes', 'sem_fonte' => 'sem fonte primária'];
+    $origem = ['demanda' => 'busca no Google', 'busca' => 'busca no site', 'foto' => 'identificação', 'painel' => 'você'];
+    $aguardando = (int)(one($pdo, "SELECT COUNT(*) AS c FROM pauta WHERE status = 'fila'")['c'] ?? 0);
+?>
+  <?php if (!ct_ia_pronta()): ?><p class="err card">A criação automática está pronta, mas <b>espera a chave da IA</b> (<code>npm run ativar</code>). Assim que a chave for gravada, ela começa sozinha.</p><?php endif; ?>
+  <?php if (!$cronOk): ?><p class="err card">O agendador do servidor ainda não rodou<?= $cronUlt ? ' desde ' . h($fmtData($aj['cron_ultimo'])) : '' ?>. Ele é instalado por <code>npm run cron:instalar</code> (roda a cada 5 minutos). Enquanto isso, use "Criar a próxima agora".</p><?php endif; ?>
+  <section class="kpis">
+    <div class="card kpi <?= $aj['ativo'] === '1' ? 'good' : 'warn' ?>"><span>Automação</span><strong><?= $aj['ativo'] === '1' ? 'Ligada' : 'Pausada' ?></strong><small><?= h($motivo) ?></small></div>
+    <div class="card kpi"><span>Páginas no ar</span><strong><?= n($cont['pub']) ?></strong><small><?= n($pub30) ?> no período · <?= n($cont['rasc']) ?> em revisão</small></div>
+    <div class="card kpi"><span>Na fila</span><strong><?= n($aguardando) ?></strong><small><?= n($aj['por_dia']) ?> por dia, das <?= (int)$aj['hora_inicio'] ?> h às <?= (int)$aj['hora_fim'] ?> h</small></div>
+    <div class="card kpi <?= $gastoCt >= $limCt * 0.8 ? 'warn' : '' ?>"><span>Custo do mês</span><strong>US$ <?= number_format($gastoCt, 2, ',', '.') ?></strong><small>limite US$ <?= number_format($limCt, 0, ',', '.') ?> (<?= pct($gastoCt, $limCt) ?>)</small></div>
+  </section>
+
+  <section class="card">
+    <div class="row"><h2>Agenda</h2>
+      <form method="post"><input type="hidden" name="csrf" value="<?= csrf() ?>"><input type="hidden" name="acao" value="ct_agora"><button type="submit" <?= ct_ia_pronta() ? '' : 'disabled' ?>>Criar a próxima agora</button></form>
+    </div>
+    <p class="hint">Cada página nova é pesquisada em datasheets de fabricantes, conferida no PDF original (o servidor baixa o PDF e a IA cita o trecho com a marcação) e só então publicada. Sem confirmação, vira rascunho para você revisar.</p>
+    <form method="post" class="ajustes">
+      <input type="hidden" name="csrf" value="<?= csrf() ?>"><input type="hidden" name="acao" value="ct_ajustes">
+      <label class="check"><input type="checkbox" name="ativo" value="1" <?= $aj['ativo'] === '1' ? 'checked' : '' ?>> Criar páginas sozinho</label>
+      <label>Páginas por dia <input type="number" name="por_dia" min="1" max="24" value="<?= (int)$aj['por_dia'] ?>"></label>
+      <label>Das <input type="number" name="hora_inicio" min="0" max="23" value="<?= (int)$aj['hora_inicio'] ?>"> h</label>
+      <label>às <input type="number" name="hora_fim" min="1" max="24" value="<?= (int)$aj['hora_fim'] ?>"> h</label>
+      <label>Ao terminar <select name="modo"><option value="auto" <?= $aj['modo'] === 'auto' ? 'selected' : '' ?>>publicar se a verificação passar</option><option value="revisao" <?= $aj['modo'] === 'revisao' ? 'selected' : '' ?>>guardar como rascunho para eu revisar</option></select></label>
+      <button type="submit">Salvar agenda</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="row"><h2>Páginas criadas</h2><span class="hint">As publicadas entram no sitemap e são avisadas ao Bing (IndexNow).</span></div>
+    <?php if (!$paginas): ?><p class="empty">Nenhuma página criada ainda. A primeira sai no próximo horário da agenda.</p><?php else: ?>
+    <div class="scroll"><table>
+      <thead><tr><th>Código</th><th>Situação</th><th>Verificação</th><th class="num">Custo</th><th>Data</th><th></th></tr></thead>
+      <tbody>
+      <?php foreach ($paginas as $p): ?>
+        <tr>
+          <td data-l="Código"><b><code><?= h($p['code']) ?></code></b></td>
+          <td data-l="Situação"><?= $p['status'] === 'publicada' ? '<a href="/codigo-smd/' . h($p['slug']) . '/" target="_blank" rel="noopener">no ar</a>' : 'rascunho' ?> <?= $p['verificado'] ? '<span class="tag">conferida</span>' : '' ?></td>
+          <td data-l="Verificação" class="small"><?= nl2br(h(mb_substr((string)$p['verificacao'], 0, 400))) ?></td>
+          <td class="num" data-l="Custo"><?= number_format((float)$p['custo_usd'], 2, ',', '.') ?></td>
+          <td data-l="Data"><?= h($fmtData($p['published_at'] ?? $p['created_at'])) ?></td>
+          <td class="acoes">
+            <a href="/admin/?previa=<?= (int)$p['id'] ?>" target="_blank" rel="noopener">prévia</a>
+            <form method="post"><input type="hidden" name="csrf" value="<?= csrf() ?>"><input type="hidden" name="id" value="<?= (int)$p['id'] ?>">
+            <?php if ($p['status'] === 'publicada'): ?><button class="danger" name="acao" value="ct_despublicar">tirar do ar</button>
+            <?php else: ?><button class="mini" name="acao" value="ct_publicar">publicar</button> <button class="danger" name="acao" value="ct_rejeitar" onclick="return confirm('Rejeitar esta página? Ela sai da lista.')">rejeitar</button><?php endif; ?>
+            </form>
+          </td>
+        </tr>
+      <?php endforeach; ?>
+      </tbody>
+    </table></div>
+    <?php endif; ?>
+  </section>
+
+  <div class="grid2">
+  <section class="card">
+    <div class="row"><h2>Fila de pautas</h2></div>
+    <p class="hint">Entram sozinhas: códigos com busca no Google, buscas sem resultado no site e leituras das identificações. Você também pode pedir:</p>
+    <form method="post" class="search"><input type="hidden" name="csrf" value="<?= csrf() ?>"><input type="hidden" name="acao" value="ct_pauta">
+      <input type="search" name="codigos" placeholder="Ex.: A4, 2X, SS16" aria-label="Códigos para a fila"><button type="submit">Pôr na frente da fila</button></form>
+    <?php if (!$fila): ?><p class="empty">Fila vazia.</p><?php else: ?>
+    <div class="scroll"><table>
+      <thead><tr><th>Código</th><th>Origem</th><th>Situação</th><th></th></tr></thead>
+      <tbody>
+      <?php foreach ($fila as $p): ?>
+        <tr>
+          <td data-l="Código"><b><code><?= h($p['code']) ?></code></b></td>
+          <td data-l="Origem" class="small"><?= h($origem[$p['origem']] ?? $p['origem']) ?></td>
+          <td data-l="Situação" class="small"><?= h($nomePauta[$p['status']] ?? $p['status']) ?><?= $p['erro'] ? '<br><span class="muted">' . h(mb_substr($p['erro'], 0, 140)) . '</span>' : '' ?></td>
+          <td class="acoes"><form method="post"><input type="hidden" name="csrf" value="<?= csrf() ?>"><input type="hidden" name="id" value="<?= (int)$p['id'] ?>">
+            <?php if (in_array($p['status'], ['falhou', 'sem_fonte'], true)): ?><button class="mini" name="acao" value="ct_refazer">tentar de novo</button><?php endif; ?>
+            <?php if ($p['status'] !== 'gerando'): ?><button class="danger" name="acao" value="ct_tirar">tirar</button><?php endif; ?></form></td>
+        </tr>
+      <?php endforeach; ?>
+      </tbody>
+    </table></div>
+    <?php endif; ?>
+  </section>
+  <section class="card">
+    <div class="row"><h2>Histórico</h2></div>
+    <?php if (!$log): ?><p class="empty">Nada rodou ainda.</p><?php else: ?>
+    <div class="scroll"><table>
+      <thead><tr><th>Quando</th><th>Etapa</th><th>Resultado</th><th class="num">Custo</th></tr></thead>
+      <tbody>
+      <?php foreach ($log as $l): ?>
+        <tr>
+          <td data-l="Quando"><?= h($fmtData($l['created_at'])) ?></td>
+          <td data-l="Etapa"><?= h(['gerar' => 'pesquisar e escrever', 'verificar' => 'conferir no PDF', 'indexnow' => 'avisar buscadores'][$l['etapa']] ?? $l['etapa']) ?> <code><?= h($l['code'] ?? '') ?></code></td>
+          <td data-l="Resultado" class="small"><?= $l['status'] === 'ok' ? 'ok' : '<span class="err">falhou</span>' ?><?= $l['msg'] ? ' · ' . h(mb_substr($l['msg'], 0, 160)) : '' ?></td>
+          <td class="num" data-l="Custo"><?= number_format((float)$l['custo_usd'], 2, ',', '.') ?></td>
+        </tr>
+      <?php endforeach; ?>
+      </tbody>
+    </table></div>
+    <?php endif; ?>
+  </section>
+  </div>
+
 <?php else:
     $busca = strtolower(trim((string)($_GET['q'] ?? '')));
     $p = $s;
@@ -427,6 +597,14 @@ td { position:relative; word-break:break-word; }
 .bar-in { position:absolute; left:0; top:4px; bottom:4px; background:var(--brand); opacity:0.1; border-radius:6px; pointer-events:none; } /* barra de proporção atrás do texto */
 .tag { font-size:0.75rem; font-weight:600; color:var(--muted); border:1px solid var(--border); border-radius:99px; padding:0 6px; }
 .scroll { overflow-x:auto; }
+.small { font-size:0.85rem; } .muted { color:var(--muted); }
+.acoes { white-space:nowrap; } .acoes form { display:inline; }
+button.mini { padding:5px 10px; font-size:0.85rem; }
+button:disabled { opacity:0.5; cursor:not-allowed; }
+.ajustes { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; }
+.ajustes label { display:flex; gap:6px; align-items:center; font-size:0.9rem; }
+.ajustes input[type=number] { width:64px; }
+input[type=number], select { font:inherit; padding:7px 9px; border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--text); }
 input[type=password], input[type=search] { font:inherit; padding:9px 11px; border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--text); }
 button { font:inherit; font-weight:600; padding:9px 14px; border:0; border-radius:8px; background:var(--brand); color:var(--surface); cursor:pointer; }
 button.danger { background:transparent; color:var(--bad); border:1px solid var(--border); padding:5px 10px; font-size:0.85rem; }

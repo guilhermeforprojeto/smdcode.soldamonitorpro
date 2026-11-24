@@ -57,6 +57,9 @@ O deploy **não apaga** nada no servidor, para preservar `api/config.php` e o ba
 - Contas FTP `deploy@` e `publicar@` excluídas em 23/11/2026 (FTP sem TLS; deploy é pela API).
 - E-mail: encaminhador `contato@smdcode.soldamonitorpro.com.br` → equipe (cPanel → Encaminhadores). Sem registro MX próprio; a entrega usa o registro A do subdomínio (mesmo servidor).
 
+## Ativar a IA e o conteúdo automático
+`npm run ativar` (depois do deploy): grava a chave de `ia-chave.local.txt` em `api/config.php` e instala o cron `*/5` do `api/cron.php` pela API do cPanel. Opcional em `api/config.php`: `conteudo_limite_mensal_usd` (padrão 40). Ver [CONTEUDO.md](CONTEUDO.md).
+
 ## Conferir depois do deploy
 - `https://smdcode.soldamonitorpro.com.br/` responde 200 e `http://` redireciona para `https://`.
 - `/codigo-smd/J3Y` redireciona (301) para `/codigo-smd/j3y/`.

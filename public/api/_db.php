@@ -47,6 +47,20 @@ function db(): PDO {
         status TEXT, reading TEXT, part TEXT, confidence TEXT, photo_file TEXT,
         input_tokens INTEGER, output_tokens INTEGER, searches INTEGER, cost_usd REAL, ms INTEGER, error TEXT)');
     $pdo->exec('CREATE INDEX IF NOT EXISTS ia_consulta_created ON ia_consulta (created_at)');
+    // Conteúdo automático (ver docs/CONTEUDO.md): fila de pautas, páginas geradas, histórico e ajustes.
+    $pdo->exec('CREATE TABLE IF NOT EXISTS pauta (
+        id INTEGER PRIMARY KEY, code TEXT UNIQUE NOT NULL, origem TEXT NOT NULL, prioridade INTEGER NOT NULL DEFAULT 0,
+        status TEXT NOT NULL DEFAULT \'fila\', tentativas INTEGER NOT NULL DEFAULT 0, erro TEXT,
+        created_at TEXT NOT NULL, updated_at TEXT NOT NULL)');
+    $pdo->exec('CREATE TABLE IF NOT EXISTS pagina (
+        id INTEGER PRIMARY KEY, slug TEXT UNIQUE NOT NULL, code TEXT NOT NULL, json TEXT NOT NULL,
+        status TEXT NOT NULL, verificado INTEGER NOT NULL DEFAULT 0, verificacao TEXT, custo_usd REAL NOT NULL DEFAULT 0,
+        created_at TEXT NOT NULL, published_at TEXT, updated_at TEXT NOT NULL)');
+    $pdo->exec('CREATE TABLE IF NOT EXISTS execucao (
+        id INTEGER PRIMARY KEY, created_at TEXT NOT NULL, code TEXT, etapa TEXT NOT NULL, status TEXT NOT NULL,
+        custo_usd REAL NOT NULL DEFAULT 0, ms INTEGER, msg TEXT)');
+    $pdo->exec('CREATE INDEX IF NOT EXISTS execucao_created ON execucao (created_at)');
+    $pdo->exec('CREATE TABLE IF NOT EXISTS ajuste (chave TEXT PRIMARY KEY, valor TEXT NOT NULL)');
     return $pdo;
 }
 

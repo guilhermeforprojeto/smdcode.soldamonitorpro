@@ -21,6 +21,14 @@ const IA_DATASHEET_DOMAINS = [
     'sanken-ele.co.jp',
 ];
 
+/** Gasto do mês (UTC) com IA: identificações + criação de conteúdo. O teto mensal vale para a soma. */
+function ia_gasto_mes(PDO $pdo, string $tipo = 'total'): float {
+    $mes = gmdate('Y-m-01');
+    $id = (float)$pdo->query("SELECT COALESCE(SUM(cost_usd),0) FROM ia_consulta WHERE created_at >= '$mes'")->fetchColumn();
+    $ct = (float)$pdo->query("SELECT COALESCE(SUM(custo_usd),0) FROM execucao WHERE created_at >= '$mes'")->fetchColumn();
+    return $tipo === 'identificacao' ? $id : ($tipo === 'conteudo' ? $ct : $id + $ct);
+}
+
 function ia_system_prompt(string $base): string {
     return <<<TXT
 Você é o identificador de componentes eletrônicos do Código SMD BR, usado por técnicos de reparo e engenheiros no Brasil.

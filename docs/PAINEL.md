@@ -12,6 +12,8 @@ Endereço: `{SITE.url}/admin/` (hoje https://smdcode.soldamonitorpro.com.br/admi
   - "Não contar minhas visitas neste navegador": grava `localStorage.smd_ignorar = "1"`, que o analytics respeita.
 - **Lista de espera:** total e perfis, busca por e-mail, CSV do período ou completo e **exclusão** (pedido LGPD), com confirmação e token CSRF.
 
+- **Conteúdo**: agenda (ligar/pausar, páginas por dia, janela de horário, publicar sozinho ou revisar), "Criar a próxima agora", páginas criadas com prévia/publicar/tirar do ar/rejeitar, fila de pautas (pôr códigos na frente, tentar de novo), histórico e custo do mês. Ver [CONTEUDO.md](CONTEUDO.md).
+
 ## Acesso e segurança
 - Login só com senha. O hash bcrypt fica em `api/config.php` (`admin_password_hash`), no servidor e fora do git.
 - Sessão em cookie `smdadm`: `HttpOnly`, `Secure`, `SameSite=Strict`, válido só em `/admin/`. Expira após 8 h sem uso.

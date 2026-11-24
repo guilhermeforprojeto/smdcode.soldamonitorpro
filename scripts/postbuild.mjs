@@ -46,6 +46,13 @@ RewriteRule ^admin$ /admin/ [R=301,L]
 # Variações de escrita do código → URL canônica
 ${redirects.join("\n")}
 
+# Sitemap das páginas criadas pelo conteúdo automático
+RewriteRule ^sitemap-codigos\\.xml$ /api/sitemap-codigos.php [L]
+
+# Páginas de código criadas pelo conteúdo automático (painel): quando não há página estática, o PHP responde.
+RewriteCond %{DOCUMENT_ROOT}/codigo-smd/$1/index.html !-f
+RewriteRule ^codigo-smd/([A-Za-z0-9]{1,8})/?$ /api/pagina.php?slug=$1 [L,QSA]
+
 # Barra final nas páginas (o export gera pasta/index.html)
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_URI} !\\.[a-zA-Z0-9]{2,5}$
@@ -116,6 +123,24 @@ const base = codes.map((c) => ({
 }));
 fs.mkdirSync(path.join(out, "api", "data"), { recursive: true });
 fs.writeFileSync(path.join(out, "api", "data", "base-codigos.json"), JSON.stringify(base));
+
+// Casca do site para as páginas criadas pelo conteúdo automático (api/pagina.php): CSS, ícone,
+// cabeçalho e rodapé do build, sem os scripts do React.
+{
+  const ref = fs.readFileSync(path.join(out, "codigo-smd", codes[0].slug, "index.html"), "utf8");
+  const pick = (re) => (ref.match(re) || [])[0] ?? "";
+  const canonical = (ref.match(/<link rel="canonical" href="([^"]+)"/) || [])[1] ?? "";
+  const casca = {
+    site: canonical ? new URL(canonical).origin : (process.env.NEXT_PUBLIC_SITE_URL ?? ""),
+    css: [...ref.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map((m) => m[1]),
+    icon: (ref.match(/<link rel="icon" href="([^"]+)"/) || [])[1] ?? "",
+    header: pick(/<header class="top">[\s\S]*?<\/header>/),
+    footer: pick(/<footer class="foot">[\s\S]*?<\/footer>/).replace(/<!-- -->/g, ""),
+    afiliado: { mercadolivre: process.env.NEXT_PUBLIC_ML_AFFILIATE ?? "", shopee: process.env.NEXT_PUBLIC_SHOPEE_AFFILIATE ?? "" },
+  };
+  if (!casca.css.length || !casca.header || !casca.footer) throw new Error("postbuild: não achei CSS/cabeçalho/rodapé para a casca");
+  fs.writeFileSync(path.join(out, "api", "data", "casca.json"), JSON.stringify(casca));
+}
 
 // SDK PHP da Anthropic (server/vendor, instalado com composer) vai junto, com acesso web negado.
 const vendor = path.join(process.cwd(), "server", "vendor");
