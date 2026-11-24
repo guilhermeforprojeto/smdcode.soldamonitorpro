@@ -80,7 +80,10 @@ $result = null;
 $error = null;
 
 try {
-    $client = new Anthropic\Client(apiKey: $key);
+    // Tempo máximo por chamada abaixo do set_time_limit(170); 1 nova tentativa em erro de rede/5xx.
+    // ia_base_url: só para teste local com uma API simulada; em produção fica vazio.
+    $client = new Anthropic\Client(apiKey: $key, baseUrl: ($CONFIG['ia_base_url'] ?? null) ?: null,
+        requestOptions: ['timeout' => 150.0, 'maxRetries' => 1]);
     $messages = [['role' => 'user', 'content' => $content]];
     for ($turn = 0; $turn < 4 && $result === null; $turn++) {
         $msg = $client->messages->create(
@@ -88,6 +91,7 @@ try {
             maxTokens: 16000,
             system: $system,
             tools: $tools,
+            thinking: ['type' => 'adaptive'],
             outputConfig: ['effort' => 'medium'],
             messages: $messages,
         );

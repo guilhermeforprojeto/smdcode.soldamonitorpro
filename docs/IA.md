@@ -38,6 +38,12 @@ PHP:  limites (teto mensal em US$ e por minuto) → Claude (claude-opus-5-5, eff
 
 Sem a chave ou sem o SDK, a página aparece, mas responde "A identificação ainda não foi ativada" e o painel mostra um aviso.
 
+## Dependências e testes
+- `server/composer.json`: `anthropic-ai/sdk` + `guzzlehttp/guzzle` (cliente HTTP PSR-18 que o SDK precisa; o plugin de descoberta fica desligado). `composer.lock` vai para o git; `vendor/` não.
+- Sem Composer instalado: baixar o instalador oficial, conferir o SHA-384 de https://composer.github.io/installer.sig e rodar `php composer.phar install --no-dev` dentro de `server/`.
+- Chamada: `timeout` 150 s, 1 nova tentativa, `thinking: adaptive`, `effort: medium`.
+- **Teste sem gastar:** `ia_base_url` no `api/config.php` aponta o SDK para uma API simulada local (em produção, não defina). Testado: pausa da busca, histórico com raciocínio, filtro de datasheet (barra link inventado e agregador), foto com consentimento, custo gravado.
+
 ## Limites conhecidos
 - O PHP espera a resposta inteira (até ~170 s): `set_time_limit(170)`. Se o servidor cortar antes, o próximo passo é streaming.
 - Os links de datasheet dependem do que a busca acha nos domínios permitidos (lista em `IA_DATASHEET_DOMAINS`).
