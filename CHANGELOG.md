@@ -5,6 +5,8 @@
 - Deploy nunca envia um `api/config.php` local (evita sobrescrever o token do servidor).
 - Prefetch do Next deixa de dar 404: o postbuild copia os segmentos `__next.*` com nome achatado (navegação interna sem recarregar a página).
 - Favicon (`app/icon.svg`).
+- Rodapé profissional: colunas Ferramentas, Componentes e Institucional, e-mail de contato, aviso, © e créditos (Arbeltec, Solda Monitor Pro, ExpertLP, SystemBee) em `SITE.credits`.
+- Página `/termos/` (termos de uso); `/privacidade/` e `/termos/` no sitemap.
 - `fputcsv` com `escape` explícito (aviso de depreciação no PHP 8.4).
 
 ## 0.1.0 · 2026-11-23

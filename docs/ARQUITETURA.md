@@ -39,7 +39,7 @@ data/codigos/*.json  ──►  next build (output: "export")  ──►  out/  
 | `/codigo-smd/` e `/codigo-smd/{codigo}/` | sim | índice e páginas programáticas |
 | `/diodo-smd/`, `/transistor-smd/` | sim | hubs por tipo |
 | `/calculadora-resistor-smd/`, `/calculadora-capacitor-smd/` | sim | ferramentas |
-| `/pro/`, `/sobre/`, `/privacidade/` | sim | lista de espera, E-E-A-T, LGPD |
+| `/pro/`, `/sobre/`, `/privacidade/`, `/termos/` | sim | lista de espera, E-E-A-T, LGPD, termos de uso |
 | `/buscar/?q=` | **não** | resultados de busca |
 | `/sitemap.xml`, `/robots.txt` | — | gerados no build |
 

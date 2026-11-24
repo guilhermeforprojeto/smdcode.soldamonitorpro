@@ -7,7 +7,7 @@ Buscador de códigos SMD em português: o técnico digita a marcação impressa 
 
 ## Status
 - **GO dado pelo dono em 23/11/2026** para construir e publicar a v1 (o contexto ainda lista KD/DR como pendência do Gate 1).
-- **Produto independente.** Não tem relação com o Solda Monitor Pro (outra empresa/produto). Nunca citar Solda Monitor Pro no site, nos textos, no JSON-LD nem em e-mails.
+- **Produto independente.** Não tem relação com o Solda Monitor Pro (outra empresa/produto). Nunca citar Solda Monitor Pro no site, nos textos, no JSON-LD nem em e-mails. **Única exceção** (pedido do dono, 23/11/2026): a linha de créditos do rodapé ("Conheça o Solda Monitor Pro", junto de Arbeltec, ExpertLP e SystemBee), configurada em `SITE.credits` (`lib/site.ts`).
 - **Hospedagem temporária** (fase de teste e implementação): cPanel `cpanel.soldamonitorpro.com.br`, subdomínio `smdcode.soldamonitorpro.com.br`. Depois migra para domínio próprio (ver docs/DEPLOY.md → Migração). Nada no código pode depender desse domínio: use `SITE.url` (`NEXT_PUBLIC_SITE_URL`).
 - Sem Node no servidor: o site é **export estático** + PHP mínimo em `public/api/`.
 

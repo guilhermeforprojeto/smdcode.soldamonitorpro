@@ -40,14 +40,60 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main className="wrap">{children}</main>
         <footer className="foot">
           <div className="wrap">
-            <p>
-              <Link href="/sobre/">Sobre e metodologia</Link> · <Link href="/privacidade/">Privacidade</Link> ·{" "}
-              <Link href="/diodo-smd/">Diodos SMD</Link> · <Link href="/transistor-smd/">Transistores SMD</Link>
-            </p>
-            <p>
+            <div className="foot-grid">
+              <div className="foot-brand">
+                <Link href="/" className="logo">Código <span>SMD</span> BR</Link>
+                <p>{SITE.description}</p>
+                {SITE.contactEmail && (
+                  <p><a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a></p>
+                )}
+              </div>
+              <nav aria-label="Ferramentas">
+                <h2>Ferramentas</h2>
+                <ul>
+                  <li><Link href="/codigo-smd/">Buscar código SMD</Link></li>
+                  <li><Link href="/calculadora-resistor-smd/">Calculadora de resistor</Link></li>
+                  <li><Link href="/calculadora-capacitor-smd/">Calculadora de capacitor</Link></li>
+                  <li><Link href="/pro/">Plano Pro</Link></li>
+                </ul>
+              </nav>
+              <nav aria-label="Componentes">
+                <h2>Componentes</h2>
+                <ul>
+                  <li><Link href="/diodo-smd/">Diodos SMD</Link></li>
+                  <li><Link href="/transistor-smd/">Transistores SMD</Link></li>
+                  <li><Link href="/codigo-smd/m7/">Diodo M7</Link></li>
+                  <li><Link href="/codigo-smd/j3y/">Transistor J3Y</Link></li>
+                </ul>
+              </nav>
+              <nav aria-label="Institucional">
+                <h2>Institucional</h2>
+                <ul>
+                  <li><Link href="/sobre/">Sobre e metodologia</Link></li>
+                  <li><Link href="/privacidade/">Política de privacidade</Link></li>
+                  <li><Link href="/termos/">Termos de uso</Link></li>
+                  {SITE.contactEmail && <li><a href={`mailto:${SITE.contactEmail}`}>Fale conosco</a></li>}
+                </ul>
+              </nav>
+            </div>
+            <p className="foot-note">
               As informações vêm de datasheets de fabricantes e são revisadas, mas podem conter erros. Confirme sempre no
-              datasheet antes de substituir uma peça.
+              datasheet antes de substituir uma peça. Links para lojas podem ser de afiliado.
             </p>
+            <div className="foot-credits">
+              <p>© {new Date().getFullYear()} {SITE.name}. Todos os direitos reservados.</p>
+              <p>
+                Ferramenta desenvolvida por{" "}
+                <a href={SITE.credits.devBy.url} target="_blank" rel="noopener">{SITE.credits.devBy.name}</a>
+                {" · "}Conheça o{" "}
+                <a href={SITE.credits.partner.url} target="_blank" rel="noopener">{SITE.credits.partner.name}</a>
+                {" · "}Site feito por{" "}
+                <a href={SITE.credits.siteBy.url} target="_blank" rel="noopener">{SITE.credits.siteBy.name}</a>
+                {" · "}Hospedado por{" "}
+                <a href={SITE.credits.host.url} target="_blank" rel="noopener">{SITE.credits.host.name}</a>
+                {" ("}<a href={SITE.credits.host.hosting} target="_blank" rel="noopener">hospedagem de sites</a>{")"}
+              </p>
+            </div>
           </div>
         </footer>
         <Analytics />
