@@ -17,3 +17,4 @@ deploy-*.tar.gz
 # dependências PHP (instalar com: cd server && composer install)
 server/vendor/
 ia-chave.local.txt
+*.tsbuildinfo
