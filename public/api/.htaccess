@@ -1,4 +1,4 @@
 Options -Indexes
-<FilesMatch "^(_db|_ia|_conteudo|_render|config|config\.example)\.php$">
+<FilesMatch "^(_db|_ia|_conteudo|_render|_auth|_mail|config|config\.example)\.php$">
   Require all denied
 </FilesMatch>

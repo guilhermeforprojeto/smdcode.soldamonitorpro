@@ -14,25 +14,26 @@ Endereço: `{SITE.url}/admin/` (hoje https://smdcode.soldamonitorpro.com.br/admi
 
 - **Conteúdo**: agenda (ligar/pausar, páginas por dia, janela de horário, publicar sozinho ou revisar), "Criar a próxima agora", páginas criadas com prévia/publicar/tirar do ar/rejeitar, fila de pautas (pôr códigos na frente, tentar de novo), histórico e custo do mês. Ver [CONTEUDO.md](CONTEUDO.md).
 - **Reportes**: o que os visitantes mandam pelo "Reportar um problema" (rodapé de todas as páginas, link "Viu algo errado?" em cada página de código, e a página `/reportar/` para quem está sem JavaScript). Cada reporte mostra assunto, texto, página, aparelho e tela, e-mail se a pessoa quis resposta e o print, se ela autorizou guardar. Dá para mudar a situação (novo, em análise, resolvido, descartado), anotar e excluir. O número de novos aparece no menu. Os prints são apagados sozinhos depois de 90 dias. Sem IP nem dados do navegador.
+- **Usuários**: quem tem acesso, situação (convite enviado, ativo, desativado), último acesso e computadores confiáveis; convidar, reenviar convite, desativar e desconectar aparelhos.
 - **IA e custos**: se a IA está ligada, o gasto do mês, o custo real por foto e por página (depois dos primeiros usos), o que funciona sem IA, a tabela de custos estimados, as travas de gasto, o passo a passo para ligar e como gastar menos.
 
 ## Acesso e segurança
-- Login só com senha. O hash bcrypt fica em `api/config.php` (`admin_password_hash`), no servidor e fora do git.
-- Sessão em cookie `smdadm`: `HttpOnly`, `Secure`, `SameSite=Strict`, válido só em `/admin/`. Expira após 8 h sem uso.
-- 5 senhas erradas em 15 minutos bloqueiam o login por 15 minutos. O bloqueio é global: não guardamos IP.
-- O painel envia CSP, `X-Frame-Options: DENY` e `Cache-Control: no-store`.
+- **Usuários próprios**, convidados por e-mail. Cada um entra com e-mail, senha (mín. 10 caracteres, hash bcrypt no SQLite) e um **código de 6 dígitos** que chega por e-mail (vale 10 min, 5 tentativas, no máximo 5 códigos a cada 15 min).
+- **"Confiar neste computador"** no passo do código: o navegador fica 14 dias sem pedir código e a sessão dura os mesmos 14 dias. Sem marcar, o cookie some ao fechar o navegador e a sessão expira em **12 horas** no servidor.
+- **Esqueci a senha:** link por e-mail que vale 1 hora (no máximo 3 a cada 15 min). A resposta é a mesma para e-mail cadastrado ou não. Trocar a senha encerra todas as sessões e os computadores confiáveis daquele usuário.
+- **Convite:** link que vale 7 dias e só funciona uma vez. Pela aba **Usuários** (convidar, reenviar convite, desativar, reativar, desconectar aparelhos) ou pela linha de comando: `npm run admin:convidar -- email@exemplo.com "Nome"` (usa o `admin_token` de `admin-token.local.txt`).
+- **Senha única antiga** (`admin_password_hash` em `api/config.php`): só vale enquanto ninguém criou a senha pelo convite; depois disso o login é só por usuário.
+- Sessões, códigos, convites e computadores confiáveis ficam no SQLite só como hash (sha256); os cookies (`smdadm_s`, `smdadm_d`, `smdadm_2fa`) são `HttpOnly`, `Secure`, `SameSite=Lax` e valem só em `/admin/`. Não depende da coleta de sessões do PHP.
+- 8 erros (senha ou código) em 15 minutos bloqueiam o login por 15 minutos. O bloqueio é global: não guardamos IP.
+- E-mails saem pelo `mail()` do cPanel, de `nao-responda@<domínio do site>` (ou `mail_from` no config), com SPF e DKIM do domínio. Em teste local, `mail_log` no config grava os e-mails num arquivo em vez de enviar.
+- O painel envia CSP, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer` e `Cache-Control: no-store`.
 - O relatório antigo por token (`/api/relatorio.php?token=…`) continua funcionando para automações.
 
-## Definir ou trocar a senha
-```
-npm run admin:senha                      # gera uma senha aleatória
-npm run admin:senha -- "senha escolhida" # mínimo 12 caracteres
-```
-O script gera o hash com o PHP local, grava em `api/config.php` no servidor pela API do cPanel (as mesmas credenciais do deploy) e salva a senha em `admin-senha.local.txt`, que fica fora do git.
-
 ## Arquivos
-- `public/admin/index.php`: o painel inteiro (login, visão geral, lista, CSV). Usa `public/api/_db.php`.
-- `scripts/admin-senha.mjs`: define a senha.
+- `public/admin/index.php`: o painel inteiro (telas de entrada, abas, CSV).
+- `public/api/_auth.php`: usuários, sessões, código por e-mail, convites, computadores confiáveis.
+- `public/api/_mail.php`: envio de e-mail e modelo HTML.
+- `scripts/admin-convidar.mjs`: convite pela linha de comando. `scripts/admin-senha.mjs`: senha única antiga (legado).
 - `scripts/postbuild.mjs`: `DirectoryIndex index.html index.php` e o 301 de `/admin` para `/admin/`.
 
 ## Próximos passos (fora desta versão)

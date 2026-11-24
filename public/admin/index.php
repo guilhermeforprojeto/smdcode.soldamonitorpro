@@ -1,79 +1,208 @@
 <?php
-// Painel de gestão do Código SMD BR: números do site (visitas, buscas, cliques, lista Pro)
-// e gestão da lista de espera (LGPD). Login por senha (hash em api/config.php, fora do git).
+// Painel de gestão do Código SMD BR: números do site, identificações, conteúdo, reportes, lista Pro e usuários.
+// Login: e-mail + senha + código de 6 dígitos por e-mail; "confiar neste computador" por 14 dias (api/_auth.php).
+// Enquanto ninguém tiver criado a senha pelo convite, vale a senha única antiga (admin_password_hash no config.php).
 declare(strict_types=1);
-require __DIR__ . '/../api/_db.php';
+require __DIR__ . '/../api/_auth.php';
 
 header('X-Robots-Tag: noindex, nofollow');
 header('Cache-Control: no-store');
 header("Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; form-action 'self'");
 header('X-Frame-Options: DENY');
+header('Referrer-Policy: no-referrer'); // os links de convite e de senha não vazam para outros sites
 
+// Sessão do PHP só para mensagens rápidas e o CSRF das telas de entrada; o login fica em admin_sessao (SQLite).
 session_name('smdadm');
-session_set_cookie_params(['lifetime' => 0, 'path' => '/admin/', 'secure' => ($_SERVER['HTTPS'] ?? '') !== '' || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https', 'httponly' => true, 'samesite' => 'Strict']);
+session_set_cookie_params(['lifetime' => 0, 'path' => '/admin/', 'secure' => auth_https(), 'httponly' => true, 'samesite' => 'Lax']);
 session_start();
 
-const IDLE = 8 * 3600;
 const TZ = '-3 hours'; // Brasília (sem horário de verão)
 
 function h(mixed $v): string { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
 function n(mixed $v): string { return number_format((float)$v, 0, ',', '.'); }
 function pct(float $a, float $b): string { return $b > 0 ? number_format(100 * $a / $b, 1, ',', '.') . '%' : '—'; }
-function csrf(): string { return $_SESSION['csrf'] ??= bin2hex(random_bytes(16)); }
+function csrf(): string {
+    global $U;
+    if (!empty($U['csrf'])) return (string)$U['csrf'];
+    return $_SESSION['csrf'] ??= bin2hex(random_bytes(16));
+}
 function check_csrf(): void {
-    if (!hash_equals($_SESSION['csrf'] ?? '', (string)($_POST['csrf'] ?? ''))) { http_response_code(400); exit('Sessão expirada. Recarregue a página.'); }
+    if (!hash_equals(csrf(), (string)($_POST['csrf'] ?? ''))) { http_response_code(400); exit('Sessão expirada. Recarregue a página.'); }
 }
 function go(string $to): never { header('Location: ' . $to, true, 303); exit; }
+function flash(string $m): void { $_SESSION['msg'] = $m; }
 
-// ---- Login (limite global de tentativas: 5 erros em 15 min bloqueiam por 15 min; sem guardar IP) ----
-$hash = $CONFIG['admin_password_hash'] ?? '';
-$logged = !empty($_SESSION['ok']) && (time() - ($_SESSION['seen'] ?? 0)) < IDLE;
+$pdo = auth_db();
+$post = ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST';
 
-if (($_GET['v'] ?? '') === 'sair') { $_SESSION = []; session_destroy(); go('/admin/'); }
+// ---- Convite pela linha de comando (npm run admin:convidar): POST JSON com o cabeçalho X-Admin-Token ----
+if (($_GET['api'] ?? '') === 'convidar') {
+    $tok = (string)($CONFIG['admin_token'] ?? '');
+    if (!$post || strlen($tok) < 24 || !hash_equals($tok, (string)($_SERVER['HTTP_X_ADMIN_TOKEN'] ?? ''))) { http_response_code(404); exit; }
+    $in = json_decode((string)file_get_contents('php://input', false, null, 0, 4096), true) ?: [];
+    json_out(200, ['email' => (string)($in['email'] ?? ''), 'resultado' => auth_convidar((string)($in['email'] ?? ''), (string)($in['nome'] ?? ''))]);
+}
 
-if (!$logged) {
+if (($_GET['v'] ?? '') === 'sair') { auth_sair(); $_SESSION = []; session_destroy(); go('/admin/'); }
+
+// ---- Quem está logado ----
+$U = auth_atual();
+$legado = !auth_tem_usuarios();
+if (!$U && $legado && !empty($_SESSION['ok']) && (time() - ($_SESSION['seen'] ?? 0)) < AUTH_SESSAO_CURTA) {
+    $U = ['id' => 0, 'nome' => 'Administrador', 'email' => '', 'csrf' => csrf(), 'confiavel' => 0, 'expira' => time() + AUTH_SESSAO_CURTA];
+    $_SESSION['seen'] = time();
+}
+
+if (!$U) {
     $erro = '';
-    if ($hash === '') $erro = 'Painel não configurado: defina admin_password_hash em api/config.php (ver docs/PAINEL.md).';
-    elseif (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
-        $pdo = db();
-        $pdo->exec('CREATE TABLE IF NOT EXISTS admin_fail (id INTEGER PRIMARY KEY, created_at TEXT NOT NULL)');
-        $since = gmdate('Y-m-d\TH:i:s\Z', time() - 900);
-        $fails = (int)$pdo->query("SELECT COUNT(*) FROM admin_fail WHERE created_at >= '$since'")->fetchColumn();
-        if ($fails >= 5) $erro = 'Muitas tentativas. Aguarde 15 minutos.';
-        elseif (password_verify((string)($_POST['senha'] ?? ''), $hash)) {
-            session_regenerate_id(true);
-            $_SESSION = ['ok' => true, 'seen' => time()];
-            $pdo->exec('DELETE FROM admin_fail');
-            go('/admin/');
-        } else {
-            $pdo->prepare('INSERT INTO admin_fail (created_at) VALUES (?)')->execute([now()]);
-            usleep(600000);
+    $info = $_SESSION['msg'] ?? ''; unset($_SESSION['msg']);
+    $tela = 'entrar';
+    $tokenLink = (string)($_GET['convite'] ?? $_GET['senha'] ?? '');
+    $d = auth_desafio();
+
+    if ($tokenLink !== '') {
+        // Criar senha (convite) ou nova senha (esqueci).
+        $t = auth_token($tokenLink);
+        $tela = $t ? 'definir' : 'link_invalido';
+        if ($t && $post) {
+            check_csrf();
+            $senha = (string)($_POST['senha'] ?? '');
+            $erro = auth_validar_senha($senha, (string)($_POST['senha2'] ?? ''), (string)$t['email']) ?? '';
+            if ($erro === '') {
+                auth_definir_senha($t, $senha);
+                $_SESSION = [];
+                flash('Senha criada. Agora entre com seu e-mail e a senha.');
+                go('/admin/');
+            }
+        }
+    } elseif (($_GET['v'] ?? '') === 'esqueci') {
+        $tela = 'esqueci';
+        if ($post) {
+            check_csrf();
+            $u = auth_usuario_por_email((string)($_POST['email'] ?? ''));
+            if ($u && (int)$u['ativo'] === 1) {
+                // No máximo 3 links por usuário a cada 15 min.
+                $st = $pdo->prepare('SELECT COUNT(*) FROM admin_token WHERE usuario_id = ? AND criado_em >= ?');
+                $st->execute([$u['id'], gmdate('Y-m-dTH:i:sZ', time() - 900)]);
+                if ((int)$st->fetchColumn() < 3) auth_enviar_link($u, $u['senha_hash'] ? 'senha' : 'convite');
+            }
+            usleep(300000);
+            flash('Se o e-mail tiver acesso ao painel, chega em instantes um link para criar a senha. Ele vale por 1 hora.');
+            go('/admin/?v=esqueci');
+        }
+    } elseif ($d && ($_GET['v'] ?? '') === 'codigo') {
+        $tela = 'codigo';
+        if ($post) {
+            check_csrf();
+            if (($_POST['acao'] ?? '') === 'reenviar') {
+                $u = auth_usuario_por_email((string)$d['email']);
+                flash($u && auth_iniciar_desafio($u) ? 'Enviamos um código novo.' : 'Muitos códigos pedidos. Aguarde alguns minutos.');
+                go('/admin/?v=codigo');
+            }
+            $ok = auth_conferir_codigo($d, (string)($_POST['codigo'] ?? ''));
+            if ($ok === true) {
+                $confiar = !empty($_POST['confiar']);
+                $exp = $confiar ? auth_confiar_dispositivo((int)$d['usuario_id']) : time() + AUTH_SESSAO_CURTA;
+                session_regenerate_id(true);
+                auth_criar_sessao((int)$d['usuario_id'], $confiar, $exp);
+                go('/admin/');
+            }
+            auth_falhou();
+            $erro = $ok;
+            $d = auth_desafio();
+            if (!$d) { flash($erro); go('/admin/'); }
+        }
+    } elseif ($post) {
+        check_csrf();
+        if (auth_bloqueado()) $erro = 'Muitas tentativas. Aguarde 15 minutos.';
+        elseif ($legado && ($CONFIG['admin_password_hash'] ?? '') !== '' && (string)($_POST['email'] ?? '') === '') {
+            // Senha única antiga (só até o primeiro usuário criar a senha pelo convite).
+            if (password_verify((string)($_POST['senha'] ?? ''), (string)$CONFIG['admin_password_hash'])) {
+                session_regenerate_id(true);
+                $_SESSION = ['ok' => true, 'seen' => time()];
+                $pdo->exec('DELETE FROM admin_fail');
+                go('/admin/');
+            }
+            auth_falhou();
             $erro = 'Senha incorreta.';
+        } else {
+            $u = auth_usuario_por_email((string)($_POST['email'] ?? ''));
+            $senhaOk = password_verify((string)($_POST['senha'] ?? ''), (string)($u['senha_hash'] ?? password_hash('tempo-igual', PASSWORD_DEFAULT)));
+            if ($u && $u['senha_hash'] && (int)$u['ativo'] === 1 && $senhaOk) {
+                $pdo->exec('DELETE FROM admin_fail');
+                $exp = auth_dispositivo_confiavel((int)$u['id']);
+                if ($exp) { // computador confiável: entra sem código até o fim dos 14 dias
+                    session_regenerate_id(true);
+                    auth_criar_sessao((int)$u['id'], true, $exp);
+                    go('/admin/');
+                }
+                if (!auth_iniciar_desafio($u)) $erro = 'Muitos códigos pedidos. Aguarde alguns minutos.';
+                else go('/admin/?v=codigo');
+            } else {
+                auth_falhou();
+                $erro = 'E-mail ou senha incorretos.';
+            }
         }
     }
-    page_head('Entrar');
+    if ($tela === 'entrar' && ($_GET['v'] ?? '') === 'codigo' && !$d) $info = $info ?: 'O código expirou. Entre de novo.';
+
+    page_head(['definir' => 'Criar senha', 'link_invalido' => 'Link expirado', 'esqueci' => 'Esqueci a senha', 'codigo' => 'Código de acesso'][$tela] ?? 'Entrar');
     ?>
     <main class="login">
-      <form method="post" class="card">
+      <form method="post" class="card" autocomplete="on">
         <div class="brand">Código <span>SMD</span> BR</div>
-        <h1>Painel</h1>
-        <?php if ($erro): ?><p class="err"><?= h($erro) ?></p><?php endif; ?>
-        <input type="text" name="usuario" value="admin" autocomplete="username" hidden aria-hidden="true">
-        <label>Senha<input type="password" name="senha" autocomplete="current-password" required autofocus></label>
-        <button type="submit">Entrar</button>
+        <input type="hidden" name="csrf" value="<?= h(csrf()) ?>">
+        <?php if ($tela === 'definir'): ?>
+          <h1><?= isset($_GET['convite']) ? 'Criar sua senha' : 'Nova senha' ?></h1>
+          <p class="hint">Para <b><?= h($t['email']) ?></b>. Use pelo menos <?= AUTH_SENHA_MIN ?> caracteres; uma frase curta é fácil de lembrar e difícil de adivinhar.</p>
+          <?php if ($erro): ?><p class="err" role="alert"><?= h($erro) ?></p><?php endif; ?>
+          <input type="email" name="usuario" value="<?= h($t['email']) ?>" autocomplete="username" hidden aria-hidden="true">
+          <label>Senha<input type="password" name="senha" autocomplete="new-password" minlength="<?= AUTH_SENHA_MIN ?>" required autofocus></label>
+          <label>Repita a senha<input type="password" name="senha2" autocomplete="new-password" minlength="<?= AUTH_SENHA_MIN ?>" required></label>
+          <button type="submit">Salvar senha</button>
+        <?php elseif ($tela === 'link_invalido'): ?>
+          <h1>Link expirado</h1>
+          <p class="hint">Este link já foi usado ou passou da validade. Peça um novo em "Esqueci a senha" ou a quem convidou você.</p>
+          <p><a class="linkbtn" href="/admin/?v=esqueci">Pedir um link novo</a></p>
+        <?php elseif ($tela === 'esqueci'): ?>
+          <h1>Esqueci a senha</h1>
+          <?php if ($info): ?><p class="ok" role="status"><?= h($info) ?></p><?php endif; ?>
+          <p class="hint">Digite seu e-mail. Se ele tiver acesso ao painel, você recebe um link para criar uma senha nova.</p>
+          <label>E-mail<input type="email" name="email" autocomplete="username" required autofocus></label>
+          <button type="submit">Enviar link</button>
+          <p class="alt"><a href="/admin/">Voltar para entrar</a></p>
+        <?php elseif ($tela === 'codigo'): ?>
+          <h1>Código de acesso</h1>
+          <?php if ($info): ?><p class="ok" role="status"><?= h($info) ?></p><?php endif; ?>
+          <p class="hint">Enviamos um código de 6 dígitos para <b><?= h(preg_replace('/(?<=.).(?=[^@]*@)/u', '•', (string)$d['email'])) ?></b>. Ele vale por 10 minutos.</p>
+          <?php if ($erro): ?><p class="err" role="alert"><?= h($erro) ?></p><?php endif; ?>
+          <label>Código<input type="text" name="codigo" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,7}" maxlength="7" required autofocus class="code"></label>
+          <label class="check"><input type="checkbox" name="confiar" value="1"> Confiar neste computador por 14 dias</label>
+          <p class="hint small">Marcado: você não precisa de código neste navegador por 14 dias. Sem marcar: o acesso expira em até 12 horas. Não marque em computador compartilhado.</p>
+          <button type="submit">Entrar</button>
+          <p class="alt"><button type="submit" name="acao" value="reenviar" class="link" formnovalidate>Reenviar código</button> · <a href="/admin/">Usar outra conta</a></p>
+        <?php else: ?>
+          <h1>Painel</h1>
+          <?php if ($info): ?><p class="ok" role="status"><?= h($info) ?></p><?php endif; ?>
+          <?php if ($erro): ?><p class="err" role="alert"><?= h($erro) ?></p><?php endif; ?>
+          <?php if ($legado && ($CONFIG['admin_password_hash'] ?? '') === ''): ?><p class="err">Painel sem usuários. Convide alguém com <code>npm run admin:convidar</code> (ver docs/PAINEL.md).</p><?php endif; ?>
+          <label>E-mail<input type="email" name="email" autocomplete="username" <?= $legado ? '' : 'required' ?> autofocus></label>
+          <label>Senha<input type="password" name="senha" autocomplete="current-password" required></label>
+          <?php if ($legado): ?><p class="hint small">Enquanto os convites não forem aceitos, a senha única antiga funciona com o e-mail em branco.</p><?php endif; ?>
+          <button type="submit">Continuar</button>
+          <p class="alt"><a href="/admin/?v=esqueci">Esqueci a senha</a></p>
+        <?php endif; ?>
       </form>
     </main>
     <?php
     page_foot();
     exit;
 }
-$_SESSION['seen'] = time();
-$pdo = db();
 
 // ---- Período ----
 $days = in_array((int)($_GET['d'] ?? 30), [7, 30, 90, 365], true) ? (int)($_GET['d'] ?? 30) : 30;
 $since = gmdate('Y-m-d\TH:i:s\Z', time() - $days * 86400);
-$view = in_array($_GET['v'] ?? '', ['painel', 'espera', 'ia', 'conteudo', 'reportes', 'custos'], true) ? $_GET['v'] : 'painel';
+$view = in_array($_GET['v'] ?? '', ['painel', 'espera', 'ia', 'conteudo', 'reportes', 'custos', 'usuarios'], true) ? $_GET['v'] : 'painel';
 
 // ---- Exportar CSV ----
 $exports = [
@@ -166,6 +295,30 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && str_starts_with((string)($_
     }
     go('/admin/?v=reportes' . (isset($_POST['f']) ? '&f=' . urlencode((string)$_POST['f']) : ''));
 }
+// ---- Usuários do painel: convidar, reenviar, desativar, desconectar ----
+if ($post && str_starts_with((string)($_POST['acao'] ?? ''), 'us_')) {
+    check_csrf();
+    $acao = (string)$_POST['acao'];
+    $uid = (int)($_POST['id'] ?? 0);
+    if ($acao === 'us_convidar') {
+        $r = auth_convidar((string)($_POST['email'] ?? ''), (string)($_POST['nome'] ?? ''));
+        flash(['ok' => 'Convite enviado para ' . trim((string)$_POST['email']) . '. O link vale por 7 dias.', 'existe' => 'Esse e-mail já tem acesso.',
+            'invalido' => 'E-mail inválido.', 'falha_email' => 'Usuário criado, mas o e-mail não saiu. Tente reenviar.'][$r]);
+    } elseif ($acao === 'us_reenviar') {
+        $st = $pdo->prepare('SELECT * FROM admin_usuario WHERE id = ?'); $st->execute([$uid]); $u = $st->fetch(PDO::FETCH_ASSOC);
+        flash($u && !$u['senha_hash'] && auth_enviar_link($u, 'convite') ? 'Convite reenviado.' : 'Não foi possível reenviar.');
+    } elseif (in_array($acao, ['us_desativar', 'us_ativar'], true) && $uid !== (int)$U['id']) {
+        $pdo->prepare('UPDATE admin_usuario SET ativo = ? WHERE id = ?')->execute([$acao === 'us_ativar' ? 1 : 0, $uid]);
+        if ($acao === 'us_desativar') { $pdo->prepare('DELETE FROM admin_sessao WHERE usuario_id = ?')->execute([$uid]); $pdo->prepare('DELETE FROM admin_dispositivo WHERE usuario_id = ?')->execute([$uid]); }
+        flash($acao === 'us_ativar' ? 'Acesso reativado.' : 'Acesso desativado e sessões encerradas.');
+    } elseif ($acao === 'us_desconectar') {
+        $pdo->prepare('DELETE FROM admin_dispositivo WHERE usuario_id = ?')->execute([$uid]);
+        $pdo->prepare('DELETE FROM admin_sessao WHERE usuario_id = ? AND id != ?')->execute([$uid, (int)($U['sessao_id'] ?? 0)]);
+        flash('Os outros aparelhos foram desconectados e vão pedir código de novo.');
+    }
+    go('/admin/?v=usuarios');
+}
+
 $rpNovos = (int)$pdo->query("SELECT COUNT(*) FROM reporte WHERE status = 'novo'")->fetchColumn();
 
 // ---- Conteúdo automático: ajustes, fila, aprovação e prévia ----
@@ -228,8 +381,8 @@ function q(PDO $pdo, string $sql, array $p = []): array { $st = $pdo->prepare($s
 function one(PDO $pdo, string $sql, array $p = []): array { return q($pdo, $sql, $p)[0] ?? []; }
 $s = [':s' => $since];
 
-$titulos = ['espera' => 'Lista de espera do Pro', 'ia' => 'Identificações por IA', 'conteudo' => 'Conteúdo automático', 'reportes' => 'Reportes dos visitantes', 'custos' => 'IA e custos'];
-page_head(['espera' => 'Lista de espera', 'ia' => 'Identificações', 'conteudo' => 'Conteúdo', 'reportes' => 'Reportes', 'custos' => 'IA e custos'][$view] ?? 'Visão geral');
+$titulos = ['espera' => 'Lista de espera do Pro', 'ia' => 'Identificações por IA', 'conteudo' => 'Conteúdo automático', 'reportes' => 'Reportes dos visitantes', 'custos' => 'IA e custos', 'usuarios' => 'Usuários do painel'];
+page_head(['espera' => 'Lista de espera', 'ia' => 'Identificações', 'conteudo' => 'Conteúdo', 'reportes' => 'Reportes', 'custos' => 'IA e custos', 'usuarios' => 'Usuários'][$view] ?? 'Visão geral');
 ?>
 <header class="bar">
   <div class="wrap row">
@@ -242,14 +395,15 @@ page_head(['espera' => 'Lista de espera', 'ia' => 'Identificações', 'conteudo'
       <a href="/admin/?v=espera&d=<?= $days ?>" <?= $view === 'espera' ? 'aria-current="page"' : '' ?>>Lista de espera</a>
       <a href="/admin/?v=custos&d=<?= $days ?>" <?= $view === 'custos' ? 'aria-current="page"' : '' ?>>IA e custos</a>
       <a href="/" target="_blank" rel="noopener">Ver site</a>
-      <a href="/admin/?v=sair">Sair</a>
+      <a href="/admin/?v=usuarios&d=<?= $days ?>" <?= $view === 'usuarios' ? 'aria-current="page"' : '' ?>>Usuários</a>
+      <a href="/admin/?v=sair" title="<?= h($U['email'] ?: $U['nome']) ?>">Sair</a>
     </nav>
   </div>
 </header>
 <main class="wrap">
   <div class="row head">
     <h1><?= $titulos[$view] ?? 'Visão geral' ?></h1>
-    <?php if ($view !== 'custos'): ?><div class="seg" role="group" aria-label="Período">
+    <?php if (!in_array($view, ['custos', 'usuarios'], true)): ?><div class="seg" role="group" aria-label="Período">
       <?php foreach ([7 => '7 dias', 30 => '30 dias', 90 => '90 dias', 365 => '12 meses'] as $k => $l): ?>
         <a href="/admin/?v=<?= $view ?>&d=<?= $k ?>" <?= $k === $days ? 'aria-current="true"' : '' ?>><?= $l ?></a>
       <?php endforeach; ?>
@@ -680,6 +834,49 @@ page_head(['espera' => 'Lista de espera', 'ia' => 'Identificações', 'conteudo'
   </section>
   </div>
 
+<?php elseif ($view === 'usuarios'):
+    $usuarios = q($pdo, "SELECT u.*, (SELECT COUNT(*) FROM admin_dispositivo d WHERE d.usuario_id = u.id AND d.expira > :t) AS aparelhos,
+        (SELECT MAX(t.expira) FROM admin_token t WHERE t.usuario_id = u.id AND t.tipo = 'convite' AND t.usado_em IS NULL) AS convite_expira
+        FROM admin_usuario u ORDER BY u.ativo DESC, u.nome", [':t' => time()]);
+    $fmt = fn($t) => $t ? date('d/m/Y H:i', strtotime((string)$t) - 3 * 3600) : '—';
+?>
+  <?php if ($legado): ?><p class="err card">Ninguém criou a senha pelo convite ainda, então a <b>senha única antiga</b> continua valendo. Ela deixa de funcionar assim que o primeiro convidado criar a senha.</p><?php endif; ?>
+  <section class="card">
+    <h2>Convidar</h2>
+    <p class="hint">A pessoa recebe um e-mail com um link para criar a senha (vale 7 dias). Para entrar: e-mail, senha e um código de 6 dígitos que chega por e-mail. Quem marca "confiar neste computador" fica 14 dias sem pedir código naquele navegador; sem marcar, o acesso expira em 12 horas.</p>
+    <form method="post" class="invite">
+      <input type="hidden" name="csrf" value="<?= h(csrf()) ?>"><input type="hidden" name="acao" value="us_convidar">
+      <label>Nome <input type="text" name="nome" maxlength="80" required autocomplete="off"></label>
+      <label class="grow">E-mail <input type="email" name="email" maxlength="254" required autocomplete="off"></label>
+      <button type="submit">Enviar convite</button>
+    </form>
+  </section>
+  <section class="card">
+    <h2>Quem tem acesso</h2>
+    <?php if (!$usuarios): ?><p class="empty">Nenhum usuário ainda.</p><?php else: ?>
+    <div class="scroll"><table>
+      <thead><tr><th>Nome</th><th>E-mail</th><th>Situação</th><th>Último acesso</th><th></th></tr></thead>
+      <tbody>
+      <?php foreach ($usuarios as $u):
+          $eu = (int)$u['id'] === (int)$U['id'];
+          $sit = !(int)$u['ativo'] ? 'desativado' : ($u['senha_hash'] ? 'ativo' : ((int)$u['convite_expira'] > time() ? 'convite enviado' : 'convite expirado')); ?>
+        <tr>
+          <td data-l="Nome"><b><?= h($u['nome']) ?></b><?= $eu ? ' <span class="tag">você</span>' : '' ?></td>
+          <td data-l="E-mail"><?= h($u['email']) ?></td>
+          <td data-l="Situação" class="small"><?= h($sit) ?><?= (int)$u['aparelhos'] ? ' · ' . n($u['aparelhos']) . ' ' . ((int)$u['aparelhos'] === 1 ? 'computador confiável' : 'computadores confiáveis') : '' ?></td>
+          <td data-l="Último acesso" class="small"><?= h($fmt($u['ultimo_login'])) ?></td>
+          <td class="acoes"><form method="post"><input type="hidden" name="csrf" value="<?= h(csrf()) ?>"><input type="hidden" name="id" value="<?= (int)$u['id'] ?>">
+            <?php if (!$u['senha_hash'] && (int)$u['ativo']): ?><button class="mini" name="acao" value="us_reenviar">reenviar convite</button><?php endif; ?>
+            <?php if ((int)$u['aparelhos'] || $eu): ?><button class="danger" name="acao" value="us_desconectar" onclick="return confirm('Desconectar os outros aparelhos desta pessoa? Eles vão pedir código de novo.')">desconectar aparelhos</button><?php endif; ?>
+            <?php if (!$eu): ?><?php if ((int)$u['ativo']): ?><button class="danger" name="acao" value="us_desativar" onclick="return confirm('Tirar o acesso de <?= h($u['nome']) ?>?')">desativar</button><?php else: ?><button class="mini" name="acao" value="us_ativar">reativar</button><?php endif; ?><?php endif; ?>
+          </form></td>
+        </tr>
+      <?php endforeach; ?>
+      </tbody>
+    </table></div>
+    <?php endif; ?>
+  </section>
+
 <?php else:
     $busca = strtolower(trim((string)($_GET['q'] ?? '')));
     $p = $s;
@@ -738,11 +935,14 @@ function page_head(string $title): void { ?>
 <meta name="robots" content="noindex, nofollow">
 <title><?= h($title) ?> · Painel Código SMD BR</title>
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
+<script src="/tema.js"></script>
 <style>
-:root { --bg:#f6f7f9; --surface:#fff; --text:#16202e; --muted:#5a6677; --border:#dde2e9; --brand:#1f3a68; --brand-soft:#c9d6ec; --accent:#c76a00; --ok:#16794a; --ok-soft:#e5f4ec; --warn:#a15c00; --bad:#b42318; --r:12px; color-scheme:light; }
-@media (prefers-color-scheme: dark) { :root { --bg:#0f141b; --surface:#161d27; --text:#e6ebf2; --muted:#9aa6b6; --border:#2a3442; --brand:#8fb3ef; --brand-soft:#2c3c57; --accent:#f0a040; --ok:#4cc38a; --ok-soft:#12291e; --warn:#f0a040; --bad:#f0786b; color-scheme:dark; } }
+/* Cores da identidade (Arbeltec): azul #2563EB e marinho #0B1220. Tema: o mesmo escolhido no site (/tema.js). */
+:root { --bg:#f5f7fb; --surface:#fff; --text:#0b1220; --muted:#55627a; --border:#dde4ee; --brand:#2563eb; --brand-soft:#c7d7fb; --accent:#2563eb; --ok:#15803d; --ok-soft:#e6f4ea; --warn:#b45309; --bad:#b91c1c; --r:12px; color-scheme:light; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0b1220; --surface:#111a2c; --text:#e8eef8; --muted:#a0aec4; --border:#23314a; --brand:#6f9bff; --brand-soft:#1d2d55; --accent:#6f9bff; --ok:#4ade80; --ok-soft:#0f2a1b; --warn:#f5a524; --bad:#f87171; color-scheme:dark; } }
+:root[data-theme="dark"] { --bg:#0b1220; --surface:#111a2c; --text:#e8eef8; --muted:#a0aec4; --border:#23314a; --brand:#6f9bff; --brand-soft:#1d2d55; --accent:#6f9bff; --ok:#4ade80; --ok-soft:#0f2a1b; --warn:#f5a524; --bad:#f87171; color-scheme:dark; }
 * { box-sizing:border-box; }
-body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; }
+body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; }
 a { color:var(--brand); }
 code { font-family:ui-monospace,Consolas,monospace; }
 .wrap { max-width:1120px; margin:0 auto; padding:0 16px; }
@@ -815,8 +1015,20 @@ button.danger:hover { border-color:var(--bad); }
 .login h1 { margin:6px 0 18px; }
 .login label { display:grid; gap:6px; font-weight:600; font-size:0.9rem; margin-bottom:16px; }
 .login button { width:100%; padding:11px; }
+.login .hint { margin:0 0 14px; } .login .small { font-size:0.82rem; margin-top:-6px; }
+.login .check { display:flex; gap:8px; align-items:center; font-weight:400; margin:4px 0 8px; } .login .check input { width:18px; height:18px; }
+.login input.code { font:600 1.4rem/1.2 ui-monospace,Consolas,monospace; letter-spacing:0.3em; text-align:center; }
+.login input[type=email], .login input[type=text] { font:inherit; padding:9px 11px; border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--text); }
+.login .alt { text-align:center; margin:14px 0 0; font-size:0.9rem; color:var(--muted); }
+.login button.link { width:auto; padding:0; background:none; color:var(--brand); font-weight:400; text-decoration:underline; }
+.login .linkbtn { display:block; text-align:center; padding:11px; border-radius:8px; background:var(--brand); color:var(--surface); font-weight:600; text-decoration:none; }
+.login .ok { margin:0 0 14px; }
+.invite { display:flex; flex-wrap:wrap; gap:10px 14px; align-items:flex-end; }
+.invite label { display:grid; gap:4px; font-size:0.88rem; font-weight:600; }
+.invite .grow { flex:1; min-width:220px; }
+.invite input { font:inherit; font-weight:400; padding:9px 11px; border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--text); }
 /* Reportes e guia de IA. Dentro do card (raio 12, padding 16) os blocos usam raio 6. */
-.count { display:inline-block; min-width:20px; padding:0 6px; margin-left:4px; border-radius:99px; background:var(--accent); color:#fff; font-size:0.75rem; font-weight:700; text-align:center; font-variant-numeric:tabular-nums; }
+.count { display:inline-block; min-width:20px; padding:0 6px; margin-left:4px; border-radius:99px; background:var(--accent); color:var(--surface); font-size:0.75rem; font-weight:700; text-align:center; font-variant-numeric:tabular-nums; }
 .rps { display:grid; gap:10px; margin-top:8px; }
 .rp { border:1px solid var(--border); border-radius:6px; padding:12px; }
 .rp.is-new { border-color:var(--accent); background:color-mix(in srgb, var(--accent) 5%, var(--surface)); }
