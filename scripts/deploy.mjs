@@ -77,7 +77,7 @@ async function deployApi() {
     }
     console.log(`Deploy concluído em ${api.host}:${api.dir}`);
   } catch (e) {
-    console.error("Falha no deploy:", e.message);
+    console.error("Falha no deploy:", e.message, e.cause?.message ?? e.cause ?? "");
     process.exitCode = 1;
   } finally {
     fs.rmSync(local, { force: true });
@@ -101,7 +101,7 @@ async function deployFtp() {
     await client.uploadFromDir(out, cfg.dir);
     console.log(`Deploy concluído em ${cfg.host}:${cfg.dir}`);
   } catch (e) {
-    console.error("Falha no deploy:", e.message);
+    console.error("Falha no deploy:", e.message, e.cause?.message ?? e.cause ?? "");
     process.exitCode = 1;
   } finally {
     client.close();
