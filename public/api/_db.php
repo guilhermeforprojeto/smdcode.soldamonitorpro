@@ -35,6 +35,12 @@ function db(): PDO {
         id INTEGER PRIMARY KEY, query_norm TEXT NOT NULL, results_count INTEGER NOT NULL, created_at TEXT NOT NULL)');
     $pdo->exec('CREATE TABLE IF NOT EXISTS outbound_click (
         id INTEGER PRIMARY KEY, code TEXT, store TEXT, part TEXT, created_at TEXT NOT NULL)');
+    // Visitas: uma linha por página vista. Sem IP, user-agent, cookie ou identificador (LGPD).
+    // new_visit = 1 na primeira página da aba (sessionStorage): é assim que contamos "visitas".
+    $pdo->exec('CREATE TABLE IF NOT EXISTS pageview (
+        id INTEGER PRIMARY KEY, path TEXT NOT NULL, ref TEXT, utm TEXT, device TEXT,
+        new_visit INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL)');
+    $pdo->exec('CREATE INDEX IF NOT EXISTS pageview_created ON pageview (created_at)');
     return $pdo;
 }
 

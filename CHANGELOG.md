@@ -1,5 +1,10 @@
 # Changelog
 
+## Em andamento
+- Analytics próprio, sem cookie nem IP: tabela `pageview` (página, domínio de origem, utm_source, aparelho, visita nova), evento `visita` em `evento.php`, robôs descartados; relatórios CSV `visitas`, `paginas` e `origens`. Política de privacidade atualizada.
+- Deploy nunca envia um `api/config.php` local (evita sobrescrever o token do servidor).
+- `fputcsv` com `escape` explícito (aviso de depreciação no PHP 8.4).
+
 ## 0.1.0 · 2026-11-23
 - Produto separado do Solda Monitor Pro: removidas as menções no site e no JSON-LD; URL e e-mail de contato configuráveis (`NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_CONTACT_EMAIL`) para a futura migração de domínio.
 - Site estático em Next.js 16 (export) para cPanel: home com busca, páginas `/codigo-smd/{codigo}`, índice, hubs de diodo e transistor.

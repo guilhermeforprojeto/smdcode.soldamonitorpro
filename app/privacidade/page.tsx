@@ -17,11 +17,12 @@ export default function Privacidade() {
       <h2>O que coletamos</h2>
       <ul>
         <li><b>Buscas:</b> o código digitado, já normalizado, e quantos resultados houve. Não guardamos IP, nome nem qualquer identificador. Serve para descobrir quais códigos faltam na base.</li>
+        <li><b>Páginas visitadas:</b> qual página foi aberta, o site de onde você veio (só o domínio, ex.: google.com), se é celular, tablet ou computador, e se foi a primeira página da visita. Não guardamos IP, navegador nem identificador, e não seguimos você entre visitas. Serve para saber quais páginas são úteis.</li>
         <li><b>Cliques em "onde comprar":</b> qual loja e qual peça foram clicadas, sem identificar quem clicou.</li>
         <li><b>Lista de espera do Pro:</b> e-mail, perfil (técnico, loja ou hobby) e a data do seu consentimento.</li>
       </ul>
       <h2>Cookies</h2>
-      <p>Este site não usa cookies próprios de rastreamento. As lojas para onde os links levam têm as próprias políticas.</p>
+      <p>Este site não usa cookies. Para não contar a mesma visita duas vezes, guardamos uma marca temporária no seu navegador (sessionStorage), sem nenhum identificador, que some quando você fecha a aba. As lojas para onde os links levam têm as próprias políticas.</p>
       <h2>Seus direitos (LGPD)</h2>
       <p>
         Você pode pedir acesso, correção ou exclusão do seu e-mail a qualquer momento

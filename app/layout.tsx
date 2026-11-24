@@ -3,6 +3,7 @@ import Link from "next/link";
 import "./globals.css";
 import { SITE } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
+import Analytics from "@/components/Analytics";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </p>
           </div>
         </footer>
+        <Analytics />
         <JsonLd
           data={{
             "@context": "https://schema.org",

@@ -22,7 +22,8 @@ if (!fs.existsSync(path.join(out, "index.html")) || !fs.existsSync(path.join(out
   console.error("Rode `npm run build` antes do deploy.");
   process.exit(1);
 }
-// Nunca enviar o banco local de testes.
+// Nunca enviar o banco local de testes nem um config.php local (sobrescreveria o token do servidor).
+fs.rmSync(path.join(out, "api", "config.php"), { force: true });
 for (const f of ["smdcode.sqlite", "smdcode.sqlite-wal", "smdcode.sqlite-shm"]) fs.rmSync(path.join(out, "api", "data", f), { force: true });
 
 if (api.host && api.user && api.token && api.dir) await deployApi();

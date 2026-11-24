@@ -58,12 +58,22 @@ Variações como `/codigo-smd/J3Y`, `/codigo-smd/j3-y` e `/codigo-smd/j3y` (sem 
 | Endpoint | Método | Corpo | Grava |
 |---|---|---|---|
 | `/api/espera.php` | POST JSON | `email, perfil, consentimento, origem` (+ honeypot `site`) | `waitlist` |
-| `/api/evento.php` | POST JSON | `{tipo:"busca", q, resultados}` ou `{tipo:"clique", codigo, loja, peca}` | `search_log`, `outbound_click` |
-| `/api/relatorio.php?token=…&tipo=buscas\|espera\|cliques` | GET | — | CSV (`;`, UTF-8 BOM) |
+| `/api/evento.php` | POST JSON | `{tipo:"busca", q, resultados}`, `{tipo:"clique", codigo, loja, peca}` ou `{tipo:"visita", pagina, origem, utm, aparelho, nova}` | `search_log`, `outbound_click`, `pageview` |
+| `/api/relatorio.php?token=…&tipo=buscas\|espera\|cliques\|visitas\|paginas\|origens` | GET | — | CSV (`;`, UTF-8 BOM) |
 
 - Nenhuma tabela guarda IP, user-agent ou cookie (LGPD).
 - `config.php` (fora do git) define `admin_token` e, opcionalmente, `data_dir` fora do `public_html`.
 - `api/data/` e os arquivos internos têm acesso negado por `.htaccess`.
+
+## Analytics (próprio, sem cookie)
+Não usamos GA4 nem serviço de terceiros: sem cookie, sem IP e sem banner de consentimento.
+- `components/Analytics.tsx` (no layout) envia `{tipo:"visita"}` a cada página, inclusive nas navegações internas (`usePathname`).
+- **Visita** = 1ª página da aba (marca `smd_v` no `sessionStorage`, sem identificador). Página vista = cada linha de `pageview`.
+- `origem` é só o domínio do referrer externo (ex.: `google.com`); `utm` é o `utm_source`. Os dois só são enviados na entrada.
+- `aparelho` vem da largura da janela: < 768 px celular, < 1100 px tablet, senão desktop.
+- Robôs (user-agent com bot, crawl, spider, headless etc.) são descartados no PHP; o user-agent não é gravado.
+- Não conta em `localhost` nem quando `localStorage.smd_ignorar = "1"` (para a equipe não contar as próprias visitas).
+- Tráfego de busca do Google (impressões, posição) continua no Search Console; este analytics mede o que acontece no site.
 
 ## Afiliados
 O bloco "onde comprar" gera links de busca no Mercado Livre e na Shopee, com `rel="sponsored nofollow"`. Quando os programas forem aprovados, defina `NEXT_PUBLIC_ML_AFFILIATE` / `NEXT_PUBLIC_SHOPEE_AFFILIATE` (query string a anexar) no build; o aviso na página muda para "links de afiliado" automaticamente. Não há preço na v1 (evita manter `offer.price_brl` atualizado).
