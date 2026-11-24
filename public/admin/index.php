@@ -58,6 +58,7 @@ if (!$logged) {
         <div class="brand">Código <span>SMD</span> BR</div>
         <h1>Painel</h1>
         <?php if ($erro): ?><p class="err"><?= h($erro) ?></p><?php endif; ?>
+        <input type="text" name="usuario" value="admin" autocomplete="username" hidden aria-hidden="true">
         <label>Senha<input type="password" name="senha" autocomplete="current-password" required autofocus></label>
         <button type="submit">Entrar</button>
       </form>
@@ -289,7 +290,7 @@ page_head(['espera' => 'Lista de espera', 'ia' => 'Identificações'][$view] ?? 
     <?php endforeach; ?>
   </section>
   <section class="card">
-    <div class="row"><h2>Últimas identificações</h2><span class="hint"><?= n($k['guardadas']) ?> fotos guardadas com autorização</span></div>
+    <div class="row"><h2>Últimas identificações</h2><span class="hint"><?= n($k['guardadas']) ?> <?= (int)$k['guardadas'] === 1 ? 'foto guardada' : 'fotos guardadas' ?> com autorização</span></div>
     <?php if (!$lista): ?><p class="empty">Nenhuma identificação no período.</p><?php else: ?>
     <div class="scroll"><table>
       <thead><tr><th>Data</th><th>Entrada</th><th>Leitura</th><th>Peça</th><th>Resultado</th><th class="num">Custo</th><th>Foto</th></tr></thead>
@@ -297,7 +298,7 @@ page_head(['espera' => 'Lista de espera', 'ia' => 'Identificações'][$view] ?? 
       <?php foreach ($lista as $r): ?>
         <tr>
           <td data-l="Data"><?= h(date('d/m H:i', strtotime($r['created_at']) - 3 * 3600)) ?></td>
-          <td data-l="Entrada"><?= $r['has_photo'] ? '📷 ' : '' ?><?= h($r['text_in'] ?? '') ?></td>
+          <td data-l="Entrada"><?= $r['has_photo'] ? '<span class="tag">foto</span> ' : '' ?><?= h($r['text_in'] ?? '') ?></td>
           <td data-l="Leitura"><code><?= h($r['reading'] ?? '') ?></code></td>
           <td data-l="Peça"><b><?= h($r['part'] ?? '') ?></b></td>
           <td data-l="Resultado"><?= $r['error'] ? '<span class="err">erro: ' . h($r['error']) . '</span>' : h(($nomeStatus[$r['status']] ?? $r['status']) . ($r['confidence'] ? ' · ' . $r['confidence'] : '')) ?></td>
@@ -423,7 +424,8 @@ th { color:var(--muted); font-weight:600; font-size:0.78rem; text-transform:uppe
 tbody tr:last-child td { border-bottom:0; }
 td { position:relative; word-break:break-word; }
 .num { text-align:right; font-variant-numeric:tabular-nums; width:80px; }
-.bar-in { position:absolute; left:0; bottom:0; height:2px; background:var(--brand); opacity:0.5; border-radius:2px; }
+.bar-in { position:absolute; left:0; top:4px; bottom:4px; background:var(--brand); opacity:0.1; border-radius:6px; pointer-events:none; } /* barra de proporção atrás do texto */
+.tag { font-size:0.75rem; font-weight:600; color:var(--muted); border:1px solid var(--border); border-radius:99px; padding:0 6px; }
 .scroll { overflow-x:auto; }
 input[type=password], input[type=search] { font:inherit; padding:9px 11px; border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--text); }
 button { font:inherit; font-weight:600; padding:9px 14px; border:0; border-radius:8px; background:var(--brand); color:var(--surface); cursor:pointer; }

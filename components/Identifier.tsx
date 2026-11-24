@@ -104,7 +104,11 @@ export default function Identifier({ initialText = "" }: { initialText?: string 
       if (bitmap) body.imagem = toBase64Jpeg(render(bitmap, opts));
       if (res?.resultado.leitura) body.leitura_anterior = res.resultado.leitura;
       const r = await fetch("/api/identificar.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-      const j = await r.json().catch(() => ({ erro: "Resposta inválida do servidor." }));
+      const j = await r.json().catch(() => ({
+        erro: r.status === 504 || r.status === 502 || r.status === 524
+          ? "A análise demorou mais que o servidor aguenta. Tente de novo; com foto, aproxime só o componente."
+          : "O servidor respondeu de um jeito inesperado. Tente de novo em instantes.",
+      }));
       if (!r.ok || !j.ok) throw new Error(j.erro || "Não foi possível identificar agora.");
       setHistory(respostas);
       setAnswers({});
@@ -134,6 +138,9 @@ export default function Identifier({ initialText = "" }: { initialText?: string 
 
   const r = res?.resultado;
   const comp = r?.componente;
+  // "Outras possibilidades" não repete a peça já identificada.
+  const principal = (comp?.part_number || r?.leitura || "").toUpperCase();
+  const outros = (r?.candidatos ?? []).filter((c) => r?.status !== "identificado" || c.part_number.toUpperCase() !== principal);
 
   return (
     <div className="ident">
@@ -246,17 +253,17 @@ export default function Identifier({ initialText = "" }: { initialText?: string 
                 {r.confianca !== "alta" && <p className="warn">Confirme no datasheet antes de trocar a peça: a leitura ou a marcação podem levar a mais de um componente.</p>}
               </section>
 
-              {r.candidatos.length > 1 && (
+              {outros.length > 0 && (
                 <section className="card">
                   <h2>Outras possibilidades</h2>
                   <div className="table-wrap"><table className="stack">
                     <thead><tr><th>Peça</th><th>Tipo</th><th>Encapsulamento</th><th>Por quê</th></tr></thead>
-                    <tbody>{r.candidatos.map((c) => (
+                    <tbody>{outros.map((c) => (
                       <tr key={c.part_number + c.fabricante}>
-                        <td data-label="Peça"><b>{c.part_number}</b>{c.fabricante && <> · {c.fabricante}</>}</td>
+                        <td data-label="Peça"><span><b>{c.part_number}</b>{c.fabricante && <> · {c.fabricante}</>}</span></td>
                         <td data-label="Tipo">{c.tipo}</td>
                         <td data-label="Encapsulamento">{c.encapsulamento}</td>
-                        <td data-label="Por quê">{c.motivo} <span className="muted small">({CONF_LABEL[c.confianca].toLowerCase()})</span></td>
+                        <td data-label="Por quê"><span>{c.motivo} <span className="muted small">({CONF_LABEL[c.confianca].toLowerCase()})</span></span></td>
                       </tr>
                     ))}</tbody>
                   </table></div>
@@ -266,7 +273,7 @@ export default function Identifier({ initialText = "" }: { initialText?: string 
               <section className="card">
                 <h2>Datasheet</h2>
                 {r.datasheets.length > 0 ? (
-                  <ul className="links">{r.datasheets.map((d) => <li key={d.url}><a href={d.url} target="_blank" rel="noopener nofollow">📄 {d.titulo}</a></li>)}</ul>
+                  <ul className="links">{r.datasheets.map((d) => <li key={d.url}><a href={d.url} target="_blank" rel="noopener nofollow">{d.titulo} (PDF)</a></li>)}</ul>
                 ) : <p className="muted">Não achei o PDF oficial automaticamente. Procure nos distribuidores abaixo.</p>}
                 {res.links_busca.length > 0 && (
                   <p className="small">Buscar em: {res.links_busca.map((l, i) => <span key={l.url}>{i > 0 && " · "}<a href={l.url} target="_blank" rel="noopener nofollow">{l.titulo}</a></span>)}</p>

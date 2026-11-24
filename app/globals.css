@@ -95,7 +95,7 @@ th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--bo
 th { background: var(--code-bg); font-weight: 600; white-space: nowrap; }
 tr:last-child td { border-bottom: 0; }
 
-.badge { display: inline-block; font-size: 0.78rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; border: 1px solid currentColor; white-space: nowrap; }
+.badge { display: inline-block; justify-self: start; width: fit-content; font-size: 0.78rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; border: 1px solid currentColor; white-space: nowrap; }
 .badge.alta { color: var(--ok); } .badge.media { color: var(--warn); } .badge.baixa { color: var(--bad); }
 
 .warn { border: 1px solid color-mix(in srgb, var(--warn) 40%, var(--border)); background: color-mix(in srgb, var(--warn) 7%, var(--surface)); padding: 12px var(--pad); border-radius: var(--radius); font-size: 0.93rem; }
@@ -184,7 +184,7 @@ select, input[type="email"], input[type="text"] {
 /* ---- Regras de design (claude-web-designer + cantos-apple) ---- */
 
 /* Concêntrico: tudo que fica dentro de um card usa o raio de dentro. Pílulas continuam pílulas. */
-.card :is(.btn, select, .search input, .ident-text input, .ask input, .table-wrap),
+.card :is(.btn, select, .search input, .ident-text input, .ask input, .table-wrap, details, .answer, .warn),
 .card input:is([type="email"], [type="text"]) { border-radius: var(--radius-in); }
 
 /* Cantos contínuos (squircle) onde o navegador suporta (Chrome/Edge 139+); nos outros fica o arredondado comum. */
@@ -212,6 +212,7 @@ main .row, main .cta-photo p { max-width: none; }
 @media (max-width: 600px) {
   .top .wrap { gap: 0 16px; padding-top: 6px; }
   .nav { margin-left: 0; width: 100%; justify-content: space-between; gap: 0; }
-  .nav a { padding: 10px 0; }
+  .nav a { padding: 10px 4px; min-width: 32px; text-align: center; }
+  .nav { margin-inline: -4px; width: calc(100% + 8px); }
 }
 .foot ul a { display: inline-block; padding: 3px 0; }
