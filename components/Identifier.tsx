@@ -2,6 +2,7 @@
 // Identificação por foto ou texto: trata a imagem no aparelho, manda para /api/identificar.php,
 // faz perguntas guiadas quando a leitura não é segura e mostra peça, datasheet e explicação.
 import Link from "next/link";
+import IconCamera from "./IconCamera";
 import { useEffect, useRef, useState } from "react";
 import { DEFAULT_ENHANCE, type EnhanceOptions, loadImage, render, toBase64Jpeg } from "@/lib/enhance";
 
@@ -44,6 +45,12 @@ export default function Identifier({ initialText = "" }: { initialText?: string 
   const fileCam = useRef<HTMLInputElement>(null);
   const fileGal = useRef<HTMLInputElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
+
+  // Vindo da busca sem resultado (/identificar/?q=3845): já preenche o texto.
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("q");
+    if (q && !initialText) setTexto(q.slice(0, 300));
+  }, [initialText]);
 
   // Prévia da foto tratada
   useEffect(() => {
@@ -102,7 +109,8 @@ export default function Identifier({ initialText = "" }: { initialText?: string 
       setHistory(respostas);
       setAnswers({});
       setRes(j as Resposta);
-      setTimeout(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+      const calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      setTimeout(() => resultRef.current?.scrollIntoView({ behavior: calmo ? "auto" : "smooth", block: "start" }), 50);
     } catch (e) {
       setErro(e instanceof Error ? e.message : "Erro de conexão. Tente de novo.");
     } finally {
@@ -132,7 +140,7 @@ export default function Identifier({ initialText = "" }: { initialText?: string 
       {/* 1. Foto e texto */}
       <section className="card ident-input">
         <div className="row">
-          <button type="button" className="btn" onClick={() => fileCam.current?.click()}>📷 Tirar foto</button>
+          <button type="button" className="btn" onClick={() => fileCam.current?.click()}><IconCamera /> Tirar foto</button>
           <button type="button" className="btn ghost" onClick={() => fileGal.current?.click()}>Escolher da galeria</button>
           <input ref={fileCam} type="file" accept="image/*" capture="environment" hidden onChange={(e) => onFile(e.target.files?.[0])} />
           <input ref={fileGal} type="file" accept="image/*" hidden onChange={(e) => onFile(e.target.files?.[0])} />
@@ -150,7 +158,7 @@ export default function Identifier({ initialText = "" }: { initialText?: string 
               {([["contrast", "Realce"], ["laser", "Laser"], ["sharpen", "Nitidez"], ["gray", "Cinza"], ["invert", "Inverter"]] as const).map(([k, label]) => (
                 <button key={k} type="button" className="chip-toggle" aria-pressed={opts[k]} onClick={() => setOpts({ ...opts, [k]: !opts[k] })}>{label}</button>
               ))}
-              <button type="button" className="chip-toggle" onClick={() => setOpts({ ...opts, rotate: (((opts.rotate + 90) % 360) as EnhanceOptions["rotate"]) })}>Girar ↻</button>
+              <button type="button" className="chip-toggle" onClick={() => setOpts({ ...opts, rotate: (((opts.rotate + 90) % 360) as EnhanceOptions["rotate"]) })}>Girar 90°</button>
               <button type="button" className="chip-toggle" onClick={() => setOpts(DEFAULT_ENHANCE)}>Desfazer</button>
             </div>
           </div>

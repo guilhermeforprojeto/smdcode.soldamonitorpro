@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getCodes } from "@/lib/data";
 import SearchBox from "@/components/SearchBox";
 import CodeGrid from "@/components/CodeGrid";
+import IconCamera from "@/components/IconCamera";
 import JsonLd from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
 
@@ -32,7 +33,7 @@ export default function Home() {
           <p><b>Não consegue ler a marcação? Tire uma foto.</b></p>
           <p className="small muted">A inteligência artificial lê o código, acha o datasheet e explica para que serve a peça: SMD, CI, transistor, IGBT.</p>
         </div>
-        <Link className="btn" href="/identificar/">📷 Identificar pela foto</Link>
+        <Link className="btn" href="/identificar/"><IconCamera /> Identificar pela foto</Link>
       </div>
 
       <h2>Códigos mais buscados</h2>

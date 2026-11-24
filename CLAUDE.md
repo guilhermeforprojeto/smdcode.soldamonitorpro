@@ -22,6 +22,13 @@ Buscador de códigos SMD em português: o técnico digita a marcação impressa 
 - Links de afiliado sempre identificados como tal.
 - Não commitar credenciais (`.env*`, `deploy.config.*` ficam no `.gitignore`).
 
+## Regras de design (obrigatórias em qualquer mudança de interface)
+Fontes: [claude-web-designer](https://github.com/guilhermeforprojeto/claude-web-designer) e [cantos-apple](https://github.com/guilhermeforprojeto/cantos-apple).
+- **Fluxo:** construir → print com o Playwright em **390 px e 1440 px** → `impeccable detect --viewport 390x844` e `1440x900` nas páginas alteradas (com o build servido) → corrigir, no máximo 3 rodadas → entregar com os prints e as decisões.
+- **Cantos (cantos-apple):** tokens em `app/globals.css`: `--radius` (16px, blocos), `--pad` (16px), `--radius-in` = `max(--radius − --pad, 4px)` para tudo **dentro** de um card, `--radius-ctl` (10px) para controles soltos. Pílulas continuam pílulas. `corner-shape: squircle` dentro de `@supports`. Nunca o mesmo raio dentro e fora.
+- **Nunca:** barra colorida num lado só de caixa arredondada (use borda inteira + tinta), emoji ou caractere Unicode no lugar de ícone (ícones em SVG, traço 2px, ex.: `components/IconCamera.tsx`), gradiente roxo/azul, neon, glassmorphism, sombras gigantes, chips coloridos em tudo, texto de exemplo, animação sem motivo (respeitar `prefers-reduced-motion`).
+- **Sempre:** contraste AA (placeholder inclusive), foco visível, área de toque ≥ 24 px (ideal 44), texto de leitura até ~75 caracteres por linha, títulos com `text-wrap: balance`, números de tabela em `tabular-nums`, textos em português do Brasil natural.
+
 ## Comandos
 ```
 npm install
