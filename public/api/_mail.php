@@ -42,8 +42,55 @@ function enviar_email(string $para, string $assunto, string $texto, string $html
     $corpo = "--$b\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($texto))
         . "--$b\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($html))
         . "--$b--\r\n";
-    $ok = @mail($para, '=?UTF-8?B?' . base64_encode($assunto) . '?=', $corpo, $headers, '-f' . $from);
+    $assuntoCod = '=?UTF-8?B?' . base64_encode($assunto) . '?=';
+    // Na hospedagem atual o mail() do PHP está desativado: envia por SMTP com a conta configurada em $CONFIG['smtp'].
+    if (!empty($CONFIG['smtp']['user'])) {
+        $ok = smtp_enviar((array)$CONFIG['smtp'], $from, $para, $assuntoCod, $headers, $corpo);
+    } else {
+        $ok = function_exists('mail') && @mail($para, $assuntoCod, $corpo, $headers, '-f' . $from);
+    }
     if (!$ok) error_log("mail: falhou para $para ($assunto)");
+    return $ok;
+}
+
+/**
+ * Cliente SMTP mínimo (TLS implícito na 465 ou STARTTLS na 587, AUTH LOGIN). Sem dependências.
+ * $cfg: host (padrão localhost), port (465), user, pass. Em localhost o certificado não bate com o nome:
+ * a conexão fica na própria máquina, então a verificação de nome é desligada só nesse caso.
+ */
+function smtp_enviar(array $cfg, string $from, string $para, string $assunto, string $headers, string $corpo): bool {
+    $host = (string)($cfg['host'] ?? 'localhost');
+    $port = (int)($cfg['port'] ?? 465);
+    $local = in_array($host, ['localhost', '127.0.0.1'], true);
+    $ctx = stream_context_create(['ssl' => ['verify_peer' => !$local, 'verify_peer_name' => !$local, 'allow_self_signed' => $local]]);
+    $s = @stream_socket_client(($port === 465 ? 'ssl://' : 'tcp://') . "$host:$port", $errno, $errstr, 15, STREAM_CLIENT_CONNECT, $ctx);
+    if (!$s) { error_log("smtp: conexão falhou ($errstr)"); return false; }
+    stream_set_timeout($s, 20);
+    $ler = function () use ($s): string {
+        $r = '';
+        while (($l = fgets($s, 1024)) !== false) { $r .= $l; if (strlen($l) < 4 || $l[3] === ' ') break; }
+        return $r;
+    };
+    $cmd = function (string $c, array $esperado) use ($s, $ler): bool {
+        if ($c !== '') fwrite($s, $c . "\r\n");
+        $r = $ler();
+        if (!in_array(substr($r, 0, 3), $esperado, true)) { error_log('smtp: ' . trim(preg_replace('/AUTH.*/', 'AUTH ***', $c) ?? '') . ' => ' . trim($r)); return false; }
+        return true;
+    };
+    $ehlo = preg_replace('/[^A-Za-z0-9.\-]/', '', explode('@', $from)[1] ?? 'localhost');
+    $ok = $cmd('', ['220']) && $cmd("EHLO $ehlo", ['250']);
+    if ($ok && $port !== 465) {
+        $ok = $cmd('STARTTLS', ['220']) && stream_socket_enable_crypto($s, true, STREAM_CRYPTO_METHOD_TLS_CLIENT) && $cmd("EHLO $ehlo", ['250']);
+    }
+    $ok = $ok && $cmd('AUTH LOGIN', ['334']) && $cmd(base64_encode((string)$cfg['user']), ['334']) && $cmd(base64_encode((string)$cfg['pass']), ['235'])
+        && $cmd("MAIL FROM:<$from>", ['250']) && $cmd("RCPT TO:<$para>", ['250', '251']) && $cmd('DATA', ['354']);
+    if ($ok) {
+        $msg = 'To: <' . $para . ">\r\nSubject: $assunto\r\nDate: " . date('r') . "\r\nMessage-ID: <" . bin2hex(random_bytes(12)) . '@' . $ehlo . ">\r\n" . $headers . "\r\n\r\n" . $corpo;
+        $msg = preg_replace('/^\./m', '..', str_replace(["\r\n", "\n"], ["\n", "\r\n"], $msg)) ?? $msg; // dot-stuffing
+        $ok = $cmd($msg . "\r\n.", ['250']);
+    }
+    @fwrite($s, "QUIT\r\n");
+    fclose($s);
     return $ok;
 }
 

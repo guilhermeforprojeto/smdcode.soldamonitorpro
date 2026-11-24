@@ -25,7 +25,7 @@ Endereço: `{SITE.url}/admin/` (hoje https://smdcode.soldamonitorpro.com.br/admi
 - **Senha única antiga** (`admin_password_hash` em `api/config.php`): só vale enquanto ninguém criou a senha pelo convite; depois disso o login é só por usuário.
 - Sessões, códigos, convites e computadores confiáveis ficam no SQLite só como hash (sha256); os cookies (`smdadm_s`, `smdadm_d`, `smdadm_2fa`) são `HttpOnly`, `Secure`, `SameSite=Lax` e valem só em `/admin/`. Não depende da coleta de sessões do PHP.
 - 8 erros (senha ou código) em 15 minutos bloqueiam o login por 15 minutos. O bloqueio é global: não guardamos IP.
-- E-mails saem pelo `mail()` do cPanel, de `nao-responda@<domínio do site>` (ou `mail_from` no config), com SPF e DKIM do domínio. Em teste local, `mail_log` no config grava os e-mails num arquivo em vez de enviar.
+- E-mails saem por **SMTP** (a hospedagem desativa o `mail()` do PHP) pela conta `nao-responda@<domínio do site>`, criada e gravada em `api/config.php` (`smtp`, `mail_from`) por `npm run email:configurar` (senha aleatória, só no servidor). Em teste local, `mail_log` no config grava os e-mails num arquivo em vez de enviar.
 - O painel envia CSP, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer` e `Cache-Control: no-store`.
 - O relatório antigo por token (`/api/relatorio.php?token=…`) continua funcionando para automações.
 
@@ -33,6 +33,7 @@ Endereço: `{SITE.url}/admin/` (hoje https://smdcode.soldamonitorpro.com.br/admi
 - `public/admin/index.php`: o painel inteiro (telas de entrada, abas, CSV).
 - `public/api/_auth.php`: usuários, sessões, código por e-mail, convites, computadores confiáveis.
 - `public/api/_mail.php`: envio de e-mail e modelo HTML.
+- `scripts/email-configurar.mjs`: cria a conta de envio no cPanel e grava o SMTP no servidor.
 - `scripts/admin-convidar.mjs`: convite pela linha de comando. `scripts/admin-senha.mjs`: senha única antiga (legado).
 - `scripts/postbuild.mjs`: `DirectoryIndex index.html index.php` e o 301 de `/admin` para `/admin/`.
 

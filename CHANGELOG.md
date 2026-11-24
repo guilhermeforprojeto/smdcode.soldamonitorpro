@@ -1,6 +1,7 @@
 # Changelog
 
 ## Em andamento
+- **E-mail por SMTP**: a hospedagem desativa o `mail()` do PHP; `_mail.php` agora envia por SMTP (cliente mínimo, sem dependências) pela conta `nao-responda@`, criada com `npm run email:configurar`. Convites enviados para os dois administradores.
 - **Login do painel com usuários e 2 etapas**: convite por e-mail com link para criar a senha, "esqueci a senha", código de 6 dígitos por e-mail a cada login, "confiar neste computador" por 14 dias (sem isso, expira em 12 h). Sessões no SQLite (não caem mais por inatividade do PHP). Aba **Usuários** e `npm run admin:convidar`. A senha única antiga só vale até o primeiro convite aceito. Painel com as cores novas e o mesmo tema do site.
 - **Redesign com a identidade da Arbeltec**: Inter, azul #2563EB e marinho #0B1220; cabeçalho com marca (chip em SVG), botão de tema e "Identificar pela foto"; home com faixa marinho (busca, exemplos, chamada da foto), cards de código com peça e encapsulamento separados (2 colunas no celular), dicas e calculadoras; rodapé marinho. Tema **claro, escuro ou automático** à escolha (`public/tema.js`, sem piscar; vale também nas páginas montadas pelo servidor). Ícones novos em `components/Icons.tsx`; favicon novo. Corrigido: o `main` perdia o espaço de cima (a classe `.wrap` anulava o padding).
 - **Botão flutuante "O que melhorar?"** em todas as páginas (fase de teste com quem usa outros sites de código SMD): abre o reporte com os assuntos novos "O que falta ou pode melhorar" e "Outro site faz melhor"; aparece no painel em Reportes.
