@@ -1,6 +1,7 @@
 # Changelog
 
 ## Em andamento
+- **E-mails do painel saem de `nao-responda@consultcibr.arbeltec.com.br`** (SPF e DKIM do subdomínio já publicados; SMTP conferido).
 - **Busca sem resultado com a IA desligada** (reporte #2, ULN2003): o botão "Identificar com IA" levava para /identificar/, que devolvia para a busca (laço). Agora, com a IA desligada, a tela oferece "Pedir o código" (reporte já com tipo sugestão) e, para part numbers, "Procurar o datasheet"; o botão da IA só aparece com a IA ligada.
 - **Códigos de recuperação do painel:** botões Baixar (.txt), Copiar e Imprimir, gerados no navegador (nada volta ao servidor).
 - **Piloto da base de marcações pelos PDFs dos fabricantes** (`scripts/marcacoes-extrair.mjs`, `data/fontes-pdf.json`, saída em `data/marcacoes/`, PDFs em `.cache/pdf/` fora do git). 28 PDFs oficiais (onsemi, Diodes, TI; a Nexperia bloqueia download automático e não foi contornada): 176 pares, só 23 de confiança alta. Ver data/CURADORIA.md → "Extração automática".
