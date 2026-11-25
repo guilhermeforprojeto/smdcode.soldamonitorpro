@@ -1,0 +1,72 @@
+{
+  "status": "published",
+  "verified_at": "2026-11-24",
+  "verified_by": "curadoria (IA) em sessão, conferida no PDF da onsemi — pendente revisão humana",
+  "code": "1P",
+  "slug": "1p",
+  "variants": [
+    "1P",
+    "1p",
+    "1 P"
+  ],
+  "type_hint": "transistor",
+  "summary_pt": "O código 1P em SOT-23 é o MMBT2222A, transistor NPN de uso geral de 40 V e 600 mA, a versão SMD do clássico 2N2222A. Aparece em acionamento de relé, LED e pequenas cargas, e como chave em placas de controle.",
+  "seo_title": "Código SMD 1P: transistor MMBT2222A (SOT-23)",
+  "candidates": [
+    {
+      "pins": 3,
+      "confidence": "alta",
+      "source": "datasheet",
+      "datasheet_url": "https://www.onsemi.com/download/data-sheet/pdf/mmbt2222lt1-d.pdf",
+      "part_number": "MMBT2222A",
+      "manufacturer": "onsemi",
+      "type": "Transistor NPN",
+      "package": "SOT-23",
+      "pinout": "1 = Base, 2 = Emissor, 3 = Coletor",
+      "specs": {
+        "Vceo": "40 V",
+        "Vcbo": "75 V",
+        "Ic": "600 mA",
+        "Pd": "225 mW",
+        "hFE": "100–300 @ 150 mA"
+      },
+      "source_ref": "https://www.onsemi.com/download/data-sheet/pdf/mmbt2222lt1-d.pdf",
+      "source_note": "Tabela 'Ordering Information': MMBT2222ALT1G, Specific Marking Code 1P, SOT-23; Maximum Ratings p.1 (MMBT2222LT1/D, Rev. 13)",
+      "notes_pt": "A versão sem A (MMBT2222, 30 V) usa outra marcação (M1B) no mesmo datasheet."
+    }
+  ],
+  "disambiguation_pt": "Com três terminais e corpo SOT-23 (cerca de 2,9 × 1,3 mm), 1P é quase sempre o MMBT2222A. Confira se não há letras antes (ex.: 'W1P' ou '1Pt' de outros fabricantes): a letra extra costuma ser data ou fábrica, mas vale medir: na escala de diodo, base para emissor e base para coletor conduzem (0,5 a 0,7 V) com a ponta vermelha na base.",
+  "substitutes": [
+    {
+      "part_number": "MMBT4401",
+      "compatibility": "com_ressalva",
+      "notes_pt": "Também NPN de 40 V/600 mA em SOT-23 (marcação 2X) e mesma pinagem. Serve na maioria das chaves de relé e LED; em circuito de alta frequência confira o fT.",
+      "source_ref": "https://www.onsemi.com/download/data-sheet/pdf/mmbt4401lt1-d.pdf"
+    },
+    {
+      "part_number": "2N2222A",
+      "compatibility": "com_ressalva",
+      "notes_pt": "Mesma pastilha em encapsulamento PTH (TO-92 ou metálico). Só como solução de bancada: a pinagem é outra e o corpo não cabe nas ilhas SMD."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Qual transistor é o 1P SMD?",
+      "a": "É o MMBT2222A, NPN de 40 V e 600 mA em SOT-23. A onsemi lista 1P como código de marcação do MMBT2222ALT1G no datasheet."
+    },
+    {
+      "q": "Qual a pinagem do 1P?",
+      "a": "Olhando a peça com a marcação para cima e o pino único em cima: 1 = base, 2 = emissor, 3 = coletor (o pino sozinho é o coletor)."
+    },
+    {
+      "q": "Posso trocar o 1P pelo 2X (MMBT4401)?",
+      "a": "Na maioria dos casos sim: os dois são NPN de 40 V e 600 mA em SOT-23 com a mesma pinagem. Em circuito de RF ou muito rápido, confira o fT antes."
+    }
+  ],
+  "related": [
+    "2x",
+    "2t",
+    "1am",
+    "j3y"
+  ]
+}

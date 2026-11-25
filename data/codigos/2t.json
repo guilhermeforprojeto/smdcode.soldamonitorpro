@@ -1,0 +1,71 @@
+{
+  "status": "published",
+  "verified_at": "2026-11-24",
+  "verified_by": "curadoria (IA) em sessão, conferida no PDF da onsemi — pendente revisão humana",
+  "code": "2T",
+  "slug": "2t",
+  "variants": [
+    "2T",
+    "2t",
+    "2 T"
+  ],
+  "type_hint": "transistor",
+  "summary_pt": "O código 2T em SOT-23 é o MMBT4403, transistor PNP de 40 V e 600 mA, a versão SMD do 2N4403. É o complementar do 2X (MMBT4401) e aparece em chaveamento de carga pelo positivo e em estágios push-pull.",
+  "seo_title": "Código SMD 2T: transistor MMBT4403 PNP (SOT-23)",
+  "candidates": [
+    {
+      "pins": 3,
+      "confidence": "alta",
+      "source": "datasheet",
+      "datasheet_url": "https://www.onsemi.com/download/data-sheet/pdf/mmbt4403lt1-d.pdf",
+      "part_number": "MMBT4403",
+      "manufacturer": "onsemi",
+      "type": "Transistor PNP",
+      "package": "SOT-23",
+      "pinout": "1 = Base, 2 = Emissor, 3 = Coletor",
+      "specs": {
+        "Vceo": "−40 V",
+        "Vcbo": "−40 V",
+        "Ic": "−600 mA",
+        "Pd": "225 mW",
+        "hFE": "100–300 @ 150 mA"
+      },
+      "source_ref": "https://www.onsemi.com/download/data-sheet/pdf/mmbt4403lt1-d.pdf",
+      "source_note": "Marking Diagram: '2T = Specific Device Code'; Ordering Information e Maximum Ratings p.1–2 (MMBT4403LT1/D, Rev. 15)",
+      "notes_pt": "PNP: a corrente sai pelo coletor; não troque por um NPN."
+    }
+  ],
+  "disambiguation_pt": "2T em SOT-23 de três terminais é o MMBT4403 (PNP). Cuidado com 2TY: essa marcação é do S8550, outro PNP, de 25 V e 500 mA. Se depois do 2T vier mais uma letra que não pareça data, consulte também a página do 2TY. Na escala de diodo, o PNP conduz com a ponta preta na base.",
+  "substitutes": [
+    {
+      "part_number": "S8550 (2TY)",
+      "compatibility": "com_ressalva",
+      "notes_pt": "PNP em SOT-23 com a mesma pinagem, mas 25 V e 500 mA. Serve em circuitos de 5 a 12 V; acima disso, use outro MMBT4403."
+    },
+    {
+      "part_number": "2N4403",
+      "compatibility": "com_ressalva",
+      "notes_pt": "Mesma função em TO-92 (PTH). Só como solução de bancada."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Qual transistor é o 2T SMD?",
+      "a": "É o MMBT4403, PNP de 40 V e 600 mA em SOT-23. A onsemi lista 2T como código do MMBT4403LT1G."
+    },
+    {
+      "q": "2T e 2TY são a mesma peça?",
+      "a": "Não. 2TY é o S8550 (PNP de 25 V e 500 mA). Os dois são PNP em SOT-23 com a mesma pinagem, mas o 2T aguenta mais tensão."
+    },
+    {
+      "q": "Posso trocar o 2T pelo 2X?",
+      "a": "Não: o 2X (MMBT4401) é NPN, polaridade oposta. Ele é o par complementar do 2T, não um substituto."
+    }
+  ],
+  "related": [
+    "2x",
+    "2ty",
+    "2a",
+    "2l"
+  ]
+}

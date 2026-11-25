@@ -1,0 +1,78 @@
+{
+  "status": "published",
+  "verified_at": "2026-11-24",
+  "verified_by": "curadoria (IA) em sessão, conferida no PDF da onsemi — pendente revisão humana",
+  "code": "3F",
+  "slug": "3f",
+  "variants": [
+    "3F",
+    "3f",
+    "3 F"
+  ],
+  "type_hint": "transistor",
+  "summary_pt": "O código 3F em SOT-23 é o BC857B, transistor PNP de sinal de −45 V e −100 mA com ganho alto (grupo B). É o complementar do 1F (BC847B) e aparece em fontes de corrente, espelhos e chaveamento pelo positivo.",
+  "seo_title": "Código SMD 3F: transistor BC857B PNP (SOT-23)",
+  "candidates": [
+    {
+      "pins": 3,
+      "confidence": "alta",
+      "source": "datasheet",
+      "datasheet_url": "https://www.onsemi.com/download/data-sheet/pdf/bc856alt1-d.pdf",
+      "part_number": "BC857B",
+      "manufacturer": "onsemi",
+      "type": "Transistor PNP",
+      "package": "SOT-23",
+      "pinout": "1 = Base, 2 = Emissor, 3 = Coletor",
+      "specs": {
+        "Vceo": "−45 V",
+        "Vcbo": "−50 V",
+        "Ic": "−100 mA",
+        "Pd": "225 mW",
+        "hFE": "220–475 @ 2 mA"
+      },
+      "source_ref": "https://www.onsemi.com/download/data-sheet/pdf/bc856alt1-d.pdf",
+      "source_note": "Ordering Information: BC857BLT1G, marcação 3F, SOT-23; Maximum Ratings e DC Current Gain (BC856ALT1/D, Rev. 18)",
+      "notes_pt": "Na mesma família: 3E = BC857A, 3G = BC857C, 3A/3B = BC856A/B (−65 V), 3J/3K/3L = BC858 (−30 V)."
+    }
+  ],
+  "disambiguation_pt": "3F em SOT-23 é o BC857B (PNP). O número 3 indica a família PNP (BC856 a BC858) e a letra o modelo e o ganho. Não confunda com 1F (BC847B, NPN): mesma pinagem, polaridade oposta.",
+  "substitutes": [
+    {
+      "part_number": "BC857C (3G)",
+      "compatibility": "direta",
+      "notes_pt": "Mesmo transistor com ganho maior (420–800). Troca segura na maioria dos circuitos.",
+      "source_ref": "https://www.onsemi.com/download/data-sheet/pdf/bc856alt1-d.pdf"
+    },
+    {
+      "part_number": "BC856B (3B)",
+      "compatibility": "direta",
+      "notes_pt": "Mesmo grupo de ganho e tensão maior (−65 V).",
+      "source_ref": "https://www.onsemi.com/download/data-sheet/pdf/bc856alt1-d.pdf"
+    },
+    {
+      "part_number": "MMBT3906 (2A)",
+      "compatibility": "com_ressalva",
+      "notes_pt": "PNP de 40 V e 200 mA, mesma pinagem e ganho menor. Bom como chave."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Qual transistor é o 3F SMD?",
+      "a": "É o BC857B, PNP de −45 V e −100 mA em SOT-23, ganho de 220 a 475. Confirmado na tabela de pedidos do datasheet da onsemi."
+    },
+    {
+      "q": "3F e 1F são a mesma peça?",
+      "a": "Não. 1F é o BC847B (NPN) e 3F é o BC857B (PNP). São o par complementar, com a mesma pinagem."
+    },
+    {
+      "q": "Como testar o 3F?",
+      "a": "Na escala de diodo, com a ponta preta na base: base→emissor e base→coletor entre 0,5 e 0,7 V. Coletor↔emissor deve ficar aberto nos dois sentidos."
+    }
+  ],
+  "related": [
+    "1f",
+    "2a",
+    "2ty",
+    "2t"
+  ]
+}

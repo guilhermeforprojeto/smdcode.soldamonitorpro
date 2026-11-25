@@ -1,0 +1,78 @@
+{
+  "status": "published",
+  "verified_at": "2026-11-24",
+  "verified_by": "curadoria (IA) em sessão, conferida no PDF da onsemi — pendente revisão humana",
+  "code": "1F",
+  "slug": "1f",
+  "variants": [
+    "1F",
+    "1f",
+    "1 F"
+  ],
+  "type_hint": "transistor",
+  "summary_pt": "O código 1F em SOT-23 é o BC847B, transistor NPN de sinal de 45 V e 100 mA com ganho alto (grupo B). Um dos transistores SMD mais comuns em áudio, sensores e lógica de placas de controle.",
+  "seo_title": "Código SMD 1F: transistor BC847B (SOT-23)",
+  "candidates": [
+    {
+      "pins": 3,
+      "confidence": "alta",
+      "source": "datasheet",
+      "datasheet_url": "https://www.onsemi.com/download/data-sheet/pdf/bc846alt1-d.pdf",
+      "part_number": "BC847B",
+      "manufacturer": "onsemi",
+      "type": "Transistor NPN",
+      "package": "SOT-23",
+      "pinout": "1 = Base, 2 = Emissor, 3 = Coletor",
+      "specs": {
+        "Vceo": "45 V",
+        "Vcbo": "50 V",
+        "Ic": "100 mA",
+        "Pd": "225 mW",
+        "hFE": "200–450 @ 2 mA"
+      },
+      "source_ref": "https://www.onsemi.com/download/data-sheet/pdf/bc846alt1-d.pdf",
+      "source_note": "Ordering Information: BC847BLT1G, marcação 1F, SOT-23; Maximum Ratings e DC Current Gain (BC846ALT1/D, Rev. 21)",
+      "notes_pt": "Na mesma família: 1E = BC847A (110–220), 1G = BC847C (420–800), 1A/1B = BC846A/B (65 V)."
+    }
+  ],
+  "disambiguation_pt": "1F em SOT-23 é o BC847B. A letra depois do 1 indica o modelo e o ganho: 1E, 1F e 1G são BC847 A, B e C; 1A e 1B são BC846 (65 V); 1J e seguintes são BC848 (30 V). Não confunda com 3F, que é o BC857B, PNP.",
+  "substitutes": [
+    {
+      "part_number": "BC847C (1G)",
+      "compatibility": "direta",
+      "notes_pt": "Mesmo transistor com ganho maior (420–800). Serve onde o circuito pede ganho mínimo; em polarização muito justa, prefira o mesmo grupo B.",
+      "source_ref": "https://www.onsemi.com/download/data-sheet/pdf/bc846alt1-d.pdf"
+    },
+    {
+      "part_number": "BC846B (1B)",
+      "compatibility": "direta",
+      "notes_pt": "Mesmo ganho (grupo B) e tensão maior (65 V). Troca segura.",
+      "source_ref": "https://www.onsemi.com/download/data-sheet/pdf/bc846alt1-d.pdf"
+    },
+    {
+      "part_number": "MMBT3904 (1AM)",
+      "compatibility": "com_ressalva",
+      "notes_pt": "NPN de 40 V e 200 mA com a mesma pinagem e ganho menor. Funciona como chave; em pré-amplificador o ganho muda."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Qual transistor é o 1F SMD?",
+      "a": "É o BC847B, NPN de 45 V e 100 mA em SOT-23, ganho de 200 a 450. Confirmado na tabela de pedidos do datasheet da onsemi."
+    },
+    {
+      "q": "Qual a diferença entre 1E, 1F e 1G?",
+      "a": "São o BC847 nos grupos de ganho A, B e C (110–220, 200–450 e 420–800 a 2 mA). Tensão e corrente são as mesmas."
+    },
+    {
+      "q": "Qual o complementar PNP do 1F?",
+      "a": "O BC857B, marcado 3F, com os mesmos 45 V, 100 mA e grupo de ganho."
+    }
+  ],
+  "related": [
+    "3f",
+    "1am",
+    "j3y",
+    "bc817"
+  ]
+}

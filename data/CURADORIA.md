@@ -26,6 +26,21 @@ Regra aplicada: cada candidato foi conferido no datasheet do fabricante (PDF ofi
 
 Total: 15 páginas `published` e 26 candidatos, todos com confiança **alta**.
 
+## Lote 2 (24/11/2026) · marcações comuns em SOT-23
+
+Fonte única: datasheets oficiais da onsemi (PDF baixado de onsemi.com e conferido no texto: tabela "Ordering Information" ou "Specific Device Code"). Volume de busca ainda não medido para estes códigos (não estavam no Top 15 do Keyword Planner); escolhidos por serem marcações muito comuns em placas e pares de códigos já publicados.
+
+| Código | Status | Peça | Fonte (source_ref) |
+|---|---|---|---|
+| 1p | published | MMBT2222A NPN 40 V/600 mA | onsemi MMBT2222LT1/D Rev. 13 |
+| 2x | published | MMBT4401 NPN 40 V/600 mA | onsemi MMBT4401LT1/D Rev. 13 |
+| 2t | published | MMBT4403 PNP 40 V/600 mA | onsemi MMBT4403LT1/D Rev. 15 |
+| a6 | published | BAS16 diodo de chaveamento 100 V | onsemi BAS16LT1/D Rev. 16 |
+| 1f | published | BC847B NPN 45 V/100 mA | onsemi BC846ALT1/D Rev. 21 |
+| 3f | published | BC857B PNP 45 V/100 mA | onsemi BC856ALT1/D Rev. 18 |
+
+Total: 21 páginas published. Pendente revisão humana, como o lote 1.
+
 ## Dúvidas para revisão humana
 
 Segunda rodada em 2026-11-23 (curadoria IA, **pendente revisão humana**): substitutos conferidos em datasheet e troca de links da LCSC por PDF oficial quando ele existe.

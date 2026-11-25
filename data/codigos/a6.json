@@ -1,0 +1,69 @@
+{
+  "status": "published",
+  "verified_at": "2026-11-24",
+  "verified_by": "curadoria (IA) em sessão, conferida no PDF da onsemi — pendente revisão humana",
+  "code": "A6",
+  "slug": "a6",
+  "variants": [
+    "A6",
+    "a6",
+    "A 6"
+  ],
+  "type_hint": "diodo",
+  "summary_pt": "O código A6 em SOT-23 é o BAS16, diodo de chaveamento rápido de 100 V (recuperação de 6 ns), o equivalente SMD do 1N4148 em encapsulamento de três terminais. Usado em proteção de entrada, lógica com diodos e grampeamento.",
+  "seo_title": "Código SMD A6: diodo BAS16 (SOT-23)",
+  "candidates": [
+    {
+      "pins": 3,
+      "confidence": "alta",
+      "source": "datasheet",
+      "datasheet_url": "https://www.onsemi.com/download/data-sheet/pdf/bas16lt1-d.pdf",
+      "part_number": "BAS16",
+      "manufacturer": "onsemi",
+      "type": "Diodo de chaveamento",
+      "package": "SOT-23",
+      "pinout": "1 = Ânodo, 2 = sem ligação, 3 = Cátodo",
+      "specs": {
+        "Vr": "100 V",
+        "If": "200 mA (pico)",
+        "Vf": "1,0 V @ 50 mA (máx.)",
+        "trr": "6 ns"
+      },
+      "source_ref": "https://www.onsemi.com/download/data-sheet/pdf/bas16lt1-d.pdf",
+      "source_note": "Marking Diagram: 'A6 = Specific Device Code'; Ordering Information BAS16LT1G, marcação A6, SOT-23; pinagem CASE 318 Style 8 (BAS16LT1/D, Rev. 16)",
+      "notes_pt": "Só dois pinos são usados: o pino 2 não tem ligação interna."
+    }
+  ],
+  "disambiguation_pt": "A6 em SOT-23 com o pino 2 sem ligação (sem trilha) é o BAS16. Se os três pinos estiverem ligados, desconfie de outra peça: A7 é o BAV99 (dois diodos em série), com marcação parecida. Meça: pino 1 → pino 3 conduz ~0,6 V com a ponta vermelha no 1; o pino 2 fica aberto.",
+  "substitutes": [
+    {
+      "part_number": "1N4148W (T4)",
+      "compatibility": "com_ressalva",
+      "notes_pt": "Mesma função (chaveamento rápido de 100 V), mas em SOD-123 de dois terminais. Cabe só se der para adaptar às ilhas."
+    },
+    {
+      "part_number": "BAV99 (A7)",
+      "compatibility": "com_ressalva",
+      "notes_pt": "Também SOT-23, mas com dois diodos: usando só um deles, liga ânodo no pino 1 e cátodo no pino 3. Confira o datasheet antes, porque o pino 2 do BAV99 é ligado."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Qual diodo é o A6 SMD?",
+      "a": "É o BAS16, diodo de chaveamento de 100 V em SOT-23. A onsemi traz 'A6 = Specific Device Code' no datasheet."
+    },
+    {
+      "q": "Qual a pinagem do A6?",
+      "a": "Pino 1 = ânodo, pino 3 = cátodo, pino 2 sem ligação (SOT-23, Style 8 no datasheet)."
+    },
+    {
+      "q": "A6 é o mesmo que 1N4148?",
+      "a": "Eletricamente é muito parecido (100 V, recuperação rápida), mas em SOT-23. Em SMD de dois terminais o equivalente é o 1N4148W, marcado T4."
+    }
+  ],
+  "related": [
+    "a7",
+    "t4",
+    "m7"
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "status": "published",
+  "verified_at": "2026-11-24",
+  "verified_by": "curadoria (IA) em sessão, conferida no PDF da onsemi — pendente revisão humana",
+  "code": "2X",
+  "slug": "2x",
+  "variants": [
+    "2X",
+    "2x",
+    "2 X"
+  ],
+  "type_hint": "transistor",
+  "summary_pt": "O código 2X em SOT-23 é o MMBT4401, transistor NPN de 40 V e 600 mA para chaveamento e amplificação, a versão SMD do 2N4401. Comum em acionamento de relé, buzzer e LED.",
+  "seo_title": "Código SMD 2X: transistor MMBT4401 (SOT-23)",
+  "candidates": [
+    {
+      "pins": 3,
+      "confidence": "alta",
+      "source": "datasheet",
+      "datasheet_url": "https://www.onsemi.com/download/data-sheet/pdf/mmbt4401lt1-d.pdf",
+      "part_number": "MMBT4401",
+      "manufacturer": "onsemi",
+      "type": "Transistor NPN",
+      "package": "SOT-23",
+      "pinout": "1 = Base, 2 = Emissor, 3 = Coletor",
+      "specs": {
+        "Vceo": "40 V",
+        "Vcbo": "60 V",
+        "Ic": "600 mA",
+        "Pd": "225 mW",
+        "hFE": "100–300 @ 150 mA",
+        "fT": "250 MHz (mín.)"
+      },
+      "source_ref": "https://www.onsemi.com/download/data-sheet/pdf/mmbt4401lt1-d.pdf",
+      "source_note": "Marking Diagram: '2X = Specific Device Code'; Maximum Ratings p.1 (MMBT4401LT1/D, Rev. 13)",
+      "notes_pt": "O par complementar (PNP) é o MMBT4403, marcado 2T."
+    }
+  ],
+  "disambiguation_pt": "Três terminais em SOT-23 com 2X: é o MMBT4401. Não confunda com 2T (o PNP MMBT4403, polaridade oposta) nem com 2A (MMBT3906, PNP). Na escala de diodo, um NPN conduz com a ponta vermelha na base.",
+  "substitutes": [
+    {
+      "part_number": "MMBT2222A",
+      "compatibility": "com_ressalva",
+      "notes_pt": "NPN de 40 V/600 mA em SOT-23 (marcação 1P), mesma pinagem. Troca comum em chave de relé e LED.",
+      "source_ref": "https://www.onsemi.com/download/data-sheet/pdf/mmbt2222lt1-d.pdf"
+    },
+    {
+      "part_number": "2N4401",
+      "compatibility": "com_ressalva",
+      "notes_pt": "Mesma função em TO-92 (PTH). Só como solução provisória de bancada."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Qual transistor é o 2X SMD?",
+      "a": "É o MMBT4401, NPN de 40 V e 600 mA em SOT-23. O datasheet da onsemi traz '2X = Specific Device Code'."
+    },
+    {
+      "q": "Qual o complementar do 2X?",
+      "a": "O MMBT4403, PNP de 40 V e 600 mA, marcado 2T. Os dois aparecem juntos em estágios push-pull."
+    },
+    {
+      "q": "Como testar o 2X na placa?",
+      "a": "Na escala de diodo: base→emissor e base→coletor entre 0,5 e 0,7 V com a ponta vermelha na base; coletor↔emissor aberto nos dois sentidos. Leitura baixa entre coletor e emissor indica curto."
+    }
+  ],
+  "related": [
+    "2t",
+    "1p",
+    "1am",
+    "2a"
+  ]
+}
