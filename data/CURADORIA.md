@@ -107,3 +107,5 @@ Fontes em `data/fontes-pdf.json`: TI (`ti.com/lit/ds/symlink/<peça>.pdf`), onse
   (um PDF por vez, meio segundo entre downloads; ~2 a 3 s por PDF).
 
 **Painel local da coleta:** `npm run coleta` abre http://127.0.0.1:8790 (só no próprio computador) com Iniciar, Parar, progresso por fabricante, velocidade, tempo restante, pares e motivos de PDF não aproveitado. Roda o extrator em lotes de 300 sobre `data/fontes-catalogo.json` (`npm run coleta:descobrir` atualiza a lista) e continua de onde parou. Parar no meio é seguro: o extrator grava em `.tmp` e troca o nome. Fechar o terminal do painel também para a coleta. Os dados novos só vão para o site com `npm run build` e o deploy.
+
+**Fila do site (25/11/2026):** peça buscada no site que não está na base é procurada na hora nos fabricantes (`api/datasheet.php`) e entra na `fila_coleta`. O painel local (`npm run coleta`) baixa a fila a cada 5 minutos com o `admin-token.local.txt`, grava `data/fontes-pedidos.json` (fora do git) e lê esses PDFs antes do catálogo. Assim a base cresce primeiro pelo que as pessoas procuram.

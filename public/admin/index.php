@@ -89,6 +89,13 @@ if (isset($_GET['api'])) {
         $ex->execute([$since]);
         json_out(200, ['resumo' => $st->fetch(PDO::FETCH_ASSOC), 'corrigidas' => $ex->fetchAll(PDO::FETCH_ASSOC)]);
     }
+    if ($api === 'fila') {
+        // Peças buscadas no site sem resultado (api/datasheet.php): o painel local da coleta baixa esta lista.
+        try {
+            $rows = $pdo->query('SELECT q, url, fabricante, vezes, updated_at FROM fila_coleta ORDER BY vezes DESC, updated_at DESC LIMIT 5000')->fetchAll(PDO::FETCH_ASSOC);
+        } catch (Throwable) { $rows = []; } // tabela ainda não criada: ninguém buscou nada novo
+        json_out(200, $rows);
+    }
     if ($api === 'buscas') {
         // Buscas dos últimos N dias (só o código digitado e quantos resultados; sem IP nem dado pessoal).
         $since = gmdate('Y-m-d\TH:i:s\Z', time() - 86400 * max(1, min(365, (int)($_GET['dias'] ?? 30))));

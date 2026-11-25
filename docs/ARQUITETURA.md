@@ -79,9 +79,12 @@ A busca (`/buscar/?q=`) junta duas fontes: as páginas revisadas (`data/codigos/
 | `/api/identificar.php?status=1` | GET | — | — (diz se a IA está ativa; o site só oferece a IA quando está) |
 | `/api/evento.php` `tipo: ocr` | POST JSON | `lida, confirmada, achou, ms` | `ocr_log` (acerto da leitura grátis; sem foto, sem IP) |
 | `/api/reporte.php` | POST JSON | `tipo, mensagem, pagina, tela, aparelho, email?, print?` (base64) `, autoriza_print` (+ honeypot `site`); máx. 30 por hora no site | `reporte` (+ print em `data/reportes/AAAA-MM/`, só com autorização, apagado em 90 dias) |
+| `/api/datasheet.php?q=PEÇA` | GET | — | `datasheet_busca` (30 dias se achou, 7 se não), `fila_coleta`, `robots_cache`. Peça fora da base: testa em paralelo os endereços previsíveis da TI, onsemi, Infineon e AOS (lê só 1 KB, respeita robots.txt), tira sufixos de rolo/encapsulamento (LM358DR → lm358). Máx. 150 buscas novas por hora |
 | `/api/relatorio.php?token=…&tipo=buscas\|espera\|cliques\|visitas\|paginas\|origens` | GET | — | CSV (`;`, UTF-8 BOM) |
 
 - Nenhuma tabela guarda IP, user-agent ou cookie (LGPD).
+- SQLite com `busy_timeout` de 5 s antes de qualquer comando. Depois de um `fetch()` de uma linha, feche o cursor (`closeCursor()`) antes de escrever na mesma conexão: com a leitura aberta, a escrita falha na hora com "database is locked" quando outra requisição escreveu (aconteceu com a busca + registro da busca, 25/11/2026).
+- **Busca sem resultado:** a tela de busca chama `/api/datasheet.php` quando o texto parece nome de peça (4 a 24 letras e números, com número). Achando, mostra "Datasheet oficial de X" com o link do PDF do fabricante (o site encaminha; não guarda cópia). Toda peça buscada entra na `fila_coleta`, que o painel local da coleta baixa (`/admin/?api=fila`) e lê antes do catálogo.
 - `config.php` (fora do git) define `admin_token` e, opcionalmente, `data_dir` fora do `public_html`.
 - `api/data/` e os arquivos internos têm acesso negado por `.htaccess`.
 

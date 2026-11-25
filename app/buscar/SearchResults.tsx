@@ -63,6 +63,24 @@ export default function SearchResults({ index }: { index: SearchItem[] }) {
   const pronto = !norm || ((estaticos.length > 0 || extra?.q === norm) && ds?.q === norm);
   const results = estaticos.length ? estaticos : (extra?.q === norm ? extra.itens.map((item) => ({ item, kind: "exato" as MatchKind })) : []);
 
+  // Nada na base e parece nome de peça: o servidor procura o datasheet oficial nos sites dos fabricantes
+  // (api/datasheet.php) e põe a peça na fila da coleta. Marcação curta (J3Y) não tem datasheet próprio.
+  const semNada = !!norm && pronto && results.length === 0 && achados.length === 0;
+  const pedeOnline = semNada && /^(?=.*\d)[A-Z0-9]{4,24}$/.test(norm);
+  const [online, setOnline] = useState<{ q: string; achou: boolean; url?: string; fabricante?: string } | null>(null);
+  useEffect(() => {
+    if (!pedeOnline) return;
+    let vivo = true;
+    fetch(`/api/datasheet.php?q=${encodeURIComponent(norm)}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null)
+      .then((j) => { if (vivo) setOnline({ q: norm, achou: j?.achou === true && typeof j.url === "string", url: j?.url, fabricante: j?.fabricante }); });
+    return () => { vivo = false; };
+  }, [pedeOnline, norm]);
+  const onlineAqui = online?.q === norm ? online : null;
+  const procurando = pedeOnline && !onlineAqui;
+  const achouOnline = pedeOnline && onlineAqui?.achou;
+
   useEffect(() => {
     if (norm && pronto) track({ tipo: "busca", q: norm.slice(0, 24), resultados: results.length + achados.length });
   }, [norm, pronto, results.length, achados.length]);
@@ -137,11 +155,32 @@ export default function SearchResults({ index }: { index: SearchItem[] }) {
           </ul>
         </section>
       )}
-      {norm && pronto && results.length === 0 && achados.length === 0 && (
+      {procurando && (
+        <div className="card" style={{ marginTop: 16 }} role="status">
+          <p><b>Procurando o datasheet de {norm} nos sites dos fabricantes…</b></p>
+          <p className="muted">Ainda não temos esta peça na base. Leva alguns segundos.</p>
+        </div>
+      )}
+      {achouOnline && onlineAqui?.url && (
+        <section className="ds" aria-labelledby="dso-tit">
+          <h2 id="dso-tit">Datasheet oficial de {norm}</h2>
+          <p className="muted">Achamos agora no site do fabricante. Vamos ler este PDF e colocar as marcações de {norm} na nossa base.</p>
+          <ul className="ds-lista">
+            <li>
+              <div>
+                <span className="ds-peca">{norm}</span>
+                <small>{onlineAqui.fabricante} · PDF do fabricante</small>
+              </div>
+              <a href={onlineAqui.url} target="_blank" rel="noopener noreferrer">Abrir o PDF</a>
+            </li>
+          </ul>
+        </section>
+      )}
+      {semNada && !procurando && !achouOnline && (
         <div className="card" style={{ marginTop: 16 }}>
           <p><b>Ainda não temos o código {norm} revisado.</b></p>
           <p className="muted">
-            Registramos esta busca (sem nenhum dado pessoal) para priorizar os próximos códigos. Confira se não há confusão de leitura (O e 0, I e 1, S e 5) e se as letras do fim não são código de data.
+            {pedeOnline ? "Procuramos nos sites dos fabricantes e ainda não achamos o datasheet. A peça entrou na nossa fila de coleta." : "Registramos esta busca (sem nenhum dado pessoal) para priorizar os próximos códigos."} Confira se não há confusão de leitura (O e 0, I e 1, S e 5) e se as letras do fim não são código de data.
             {pareceCI && !iaAtiva && <> Se {norm} for o nome da peça (e não a marcação), o datasheet do fabricante traz a pinagem e a função. Peça o código e a gente coloca na base.</>}
             {iaAtiva && <> Se for um CI ou part number (ex.: 3845, IRF540), a identificação com IA acha o datasheet e explica a peça.</>}
           </p>

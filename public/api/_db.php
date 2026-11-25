@@ -26,7 +26,10 @@ function db(): PDO {
     global $CONFIG;
     $dir = $CONFIG['data_dir'] ?? (__DIR__ . '/data');
     if (!is_dir($dir)) mkdir($dir, 0750, true);
-    $pdo = new PDO('sqlite:' . $dir . '/smdcode.sqlite', null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+    $pdo = new PDO('sqlite:' . $dir . '/smdcode.sqlite', null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_TIMEOUT => 5]);
+    // Espera de até 5 s quando outra requisição está escrevendo (busca + registro da busca chegam juntos). Tem de vir
+    // antes de qualquer comando: até o PRAGMA journal_mode falha com "database is locked" sem ela.
+    $pdo->exec('PRAGMA busy_timeout=5000');
     $pdo->exec('PRAGMA journal_mode=WAL');
     $pdo->exec('CREATE TABLE IF NOT EXISTS waitlist (
         id INTEGER PRIMARY KEY, email TEXT UNIQUE NOT NULL, profile TEXT NOT NULL,

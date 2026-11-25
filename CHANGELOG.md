@@ -1,6 +1,9 @@
 # Changelog
 
 ## Em andamento
+- **Busca sem resultado procura o datasheet nos fabricantes na hora** (`api/datasheet.php`, sem IA): TI, onsemi, Infineon e AOS, em paralelo, respeitando robots.txt; 1 a 4 s. A tela mostra "Procurando…" e depois "Datasheet oficial de X" com o link do PDF; sem PDF, diz que procurou e que a peça entrou na fila. Toda peça buscada entra na `fila_coleta` e o painel local da coleta lê esses PDFs primeiro. Testado no ar: TPS62130, OPA2134, LMR51430, TPS7A20, LP5907, TPS2113A, IRLZ44N, AO4800, LM358DR acham; TP4056 (fabricante chinês) ainda não.
+- Corrigido: erro 500 intermitente ("database is locked") quando a busca e o registro da busca chegavam juntos (cursor de leitura aberto antes da escrita; `busy_timeout` agora antes do `journal_mode`).
+- Índice da busca divide arquivos grandes em quantos níveis precisar (maior arquivo: 149 KB). No ar: 18.173 datasheets pelo nome e 9.478 pares de marcação (parte da coleta do catálogo).
 - **Painel local da coleta** (`npm run coleta`, http://127.0.0.1:8790): iniciar, parar e ver o andamento da coleta do catálogo TI + onsemi pelo navegador. Extrator com gravação atômica (parar no meio não corrompe nada) e PDF ilegível não derruba o lote.
 - **Busca pelo nome da peça** (dono: "ainda não está funcionando"). Teste com 70 buscas comuns de técnico: antes 22 achavam algo, agora 57 (todas com o PDF oficial). BC547, IRF540, AMS1117, 7805, 78L05, LM2596, AO3400 e outras abrem o datasheet do fabricante; datasheet de série (MC7800, UA78L00) responde por 7805, 7812, 78L05. 52 PDFs novos (Vishay, Infineon, AOS, AMS, onsemi, TI).
 - Corrigido: BC547 mostrava "BC5 → BZX84C18" (a regra de código de data cortava o nome da peça); "6 peças usam esta marcação" quando a pessoa digitou o nome; SI2302 casava com DMG2302U e HT7333 com AP7333 (prefixo do fabricante ignorado).

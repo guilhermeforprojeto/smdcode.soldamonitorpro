@@ -25,15 +25,18 @@ function baixarParte(nome: string): Promise<Registro[]> {
   if (!cache.has(nome)) cache.set(nome, fetch(`/m/${nome}.json`).then((r) => (r.ok ? r.json() : [])).catch(() => []));
   return cache.get(nome)!;
 }
-/** tipo "" (por marcação) ou "p-" (por nome); chave = texto buscado. Arquivos grandes são divididos pela 3ª letra. */
+/** tipo "" (por marcação) ou "p-" (por nome); chave = texto buscado. Arquivos grandes são divididos pelas
+ *  letras seguintes (p-AD → p-ADS → p-ADS1…): usa a parte mais específica que existir. */
 async function carregarPor(tipo: "" | "p-", chave: string): Promise<Registro[]> {
   const p = await listaPartes();
-  const de2 = tipo + shard(chave);
-  if (!p) return baixarParte(de2);
-  if (p.has(de2)) return baixarParte(de2);
-  if (chave.length >= 3) return p.has(de2 + chave[2]) ? baixarParte(de2 + chave[2]) : [];
-  // Busca de 2 caracteres numa parte dividida: junta as sub-partes.
-  const subs = [...p].filter((n) => n.length === de2.length + 1 && n.startsWith(de2));
+  if (!p) return baixarParte(tipo + shard(chave));
+  for (let n = Math.min(chave.length, 6); n >= 2; n--) {
+    const nome = tipo + chave.slice(0, n).padEnd(2, "_");
+    if (p.has(nome)) return baixarParte(nome);
+  }
+  // Busca mais curta que a divisão (ex.: "AD" com p-ADS, p-ADC…): junta as partes (até 40).
+  const prefixo = tipo + shard(chave);
+  const subs = [...p].filter((n) => n.startsWith(prefixo)).slice(0, 40);
   return (await Promise.all(subs.map(baixarParte))).flat();
 }
 

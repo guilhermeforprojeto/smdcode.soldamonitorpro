@@ -65,14 +65,19 @@ for (const r of regs) {
   if (sem !== norm(r.p) && shard(sem) !== shard(norm(r.p))) add("p-", sem, r);
 }
 const finais = new Map();
-for (const [nome, lista] of grupos) {
+// Divide pela letra seguinte enquanto passar de ~150 KB (p-AD → p-ADS → p-ADS1…), até 6 caracteres de chave.
+const LIMITE_KB = 150_000;
+function dividir(nome, lista, nivel) {
   const so = lista.map(([, r]) => r);
-  if (JSON.stringify(so).length <= 150_000) { finais.set(nome, so); continue; }
-  for (const [chave, r] of lista) {
-    const sub = nome + (chave[2] ?? "_");
-    (finais.get(sub) ?? finais.set(sub, []).get(sub)).push(r);
+  if (JSON.stringify(so).length <= LIMITE_KB || nivel >= 6) { finais.set(nome, so); return; }
+  const subs = new Map();
+  for (const item of lista) {
+    const sub = nome + (item[0][nivel] ?? "_");
+    (subs.get(sub) ?? subs.set(sub, []).get(sub)).push(item);
   }
+  for (const [sub, l] of subs) dividir(sub, l, nivel + 1);
 }
+for (const [nome, lista] of grupos) dividir(nome, lista, 2);
 for (const [nome, lista] of finais) fs.writeFileSync(path.join(out, `${nome}.json`), JSON.stringify(lista));
 // Lista das partes que existem: a busca não pede arquivo que não há (sem 404) e sabe quais foram divididas.
 fs.writeFileSync(path.join(out, "_partes.json"), JSON.stringify([...finais.keys()].sort()));

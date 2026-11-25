@@ -14,6 +14,25 @@ const LOTE = 300;
 const catalogoFile = path.join(root, "data", "fontes-catalogo.json");
 const dsFile = path.join(root, "data", "datasheets.json");
 const outDir = path.join(root, "data", "marcacoes");
+// Fila do site: peças buscadas sem resultado (api/datasheet.php). Baixada com o admin_token do painel do site
+// (admin-token.local.txt, fora do git) e lida antes do catálogo.
+const pedidosFile = path.join(root, "data", "fontes-pedidos.json");
+const SITE = (process.env.SITE_URL ?? "https://consultcibr.arbeltec.com.br").replace(/\/$/, "");
+let filaSite = { buscadas: 0, comPdf: 0, sincronizado: null, erro: null };
+async function sincronizarFila() {
+  const tf = path.join(root, "admin-token.local.txt");
+  const token = (process.env.ADMIN_TOKEN ?? (fs.existsSync(tf) ? fs.readFileSync(tf, "utf8") : "")).trim();
+  if (token.length < 24) { filaSite.erro = "sem admin-token.local.txt"; return; }
+  try {
+    const r = await fetch(`${SITE}/admin/?api=fila`, { headers: { "X-Admin-Token": token }, signal: AbortSignal.timeout(30_000) });
+    const lista = await r.json();
+    if (!Array.isArray(lista)) throw new Error("HTTP " + r.status);
+    const fontes = lista.filter((x) => x.url).map((x) => ({ fabricante: x.fabricante, url: x.url, pedido: x.q, vezes: x.vezes }));
+    fs.writeFileSync(pedidosFile + ".tmp", JSON.stringify(fontes, null, 1) + "\n");
+    fs.renameSync(pedidosFile + ".tmp", pedidosFile);
+    filaSite = { buscadas: lista.length, comPdf: fontes.length, sincronizado: new Date().toISOString(), erro: null };
+  } catch (e) { filaSite.erro = String(e.message ?? e).slice(0, 120); }
+}
 
 // Mesmo nome de saída do extrator (tagDe + nome do arquivo), para saber o que já foi processado.
 const tagDe = (url) => (new URL(url).hostname.match(/(ti|onsemi|diodes|keccorp|kec)\.co/)?.[1] ?? new URL(url).hostname.split(".").slice(-2, -1)[0].replace(/[^a-z]/g, ""));
@@ -65,6 +84,8 @@ function estado() {
     if (d?.erro) erros[d.erro] = (erros[d.erro] ?? 0) + 1;
     else if (d?.pecas?.length) comPecas++;
   }
+  const pedidos = lerJson(pedidosFile, []);
+  const pedidosPendentes = pedidos.filter((f) => !ds[f.url] && !arquivos.has(nomeSaida(f.url) + ".json")).length;
   const agora = Date.now();
   amostras.push([agora, feitos]);
   while (amostras.length && agora - amostras[0][0] > 10 * 60_000) amostras.shift();
@@ -72,7 +93,7 @@ function estado() {
   const porMin = filho && agora - t0 > 60_000 ? ((feitos - f0) / (agora - t0)) * 60_000 : null;
   const faltam = catalogo.length - feitos;
   cacheEstado = {
-    rodando: !!filho, parando, lote, inicio, total: catalogo.length, feitos, faltam, comPecas, erros, porFab, pares,
+    rodando: !!filho || !!inicio, parando, lote, inicio, filaSite, pedidosPendentes, total: catalogo.length, feitos, faltam, comPecas, erros, porFab, pares,
     porMin: porMin && porMin > 0 ? Math.round(porMin * 10) / 10 : null,
     restanteMin: porMin && porMin > 0 ? Math.round(faltam / porMin) : null,
     log: log.slice(-60),
@@ -81,13 +102,29 @@ function estado() {
   return cacheEstado;
 }
 
-function proximoLote() {
-  if (parando) { parando = false; registrar("Coleta parada."); return; }
+let ultimaSinc = 0;
+async function proximoLote() {
+  if (parando) { parando = false; inicio = null; cacheHora = 0; registrar("Coleta parada."); return; }
+  if (Date.now() - ultimaSinc > 5 * 60_000) {
+    ultimaSinc = Date.now();
+    await sincronizarFila();
+    if (filaSite.erro) registrar("Fila do site: " + filaSite.erro);
+  }
+  if (parando) { parando = false; inicio = null; cacheHora = 0; registrar("Coleta parada."); return; }
   const e = (cacheHora = 0, estado());
+  if (e.pedidosPendentes > 0) {
+    lote++;
+    registrar(`Lote ${lote}: ${e.pedidosPendentes} peça(s) pedida(s) no site primeiro.`);
+    rodarLote(pedidosFile);
+    return;
+  }
   if (e.faltam <= 0) { registrar("Catálogo inteiro processado. Rode npm run build e o deploy para publicar."); inicio = null; return; }
   lote++;
   registrar(`Lote ${lote} começou (até ${LOTE} PDFs; faltam ${e.faltam.toLocaleString("pt-BR")}).`);
-  filho = spawn(process.execPath, [path.join(root, "scripts", "marcacoes-extrair.mjs"), catalogoFile], {
+  rodarLote(catalogoFile);
+}
+function rodarLote(arquivo) {
+  filho = spawn(process.execPath, [path.join(root, "scripts", "marcacoes-extrair.mjs"), arquivo], {
     cwd: root, env: { ...process.env, RETOMAR: "1", SEM_CACHE: "1", LIMITE: String(LOTE) }, windowsHide: true,
   });
   cacheHora = 0; // o estado calculado antes do spawn dizia "parado"
@@ -117,7 +154,7 @@ function proximoLote() {
 }
 
 function iniciar() {
-  if (filho) return "já está rodando";
+  if (filho || inicio) return "já está rodando";
   if (!fs.existsSync(catalogoFile)) return "falta data/fontes-catalogo.json (rode node scripts/catalogo-descobrir.mjs)";
   parando = false;
   falhasSeguidas = 0;
@@ -128,8 +165,9 @@ function iniciar() {
   return "ok";
 }
 function parar() {
-  if (!filho) return "não está rodando";
+  if (!filho && !inicio) return "não está rodando";
   parando = true;
+  if (!filho) { registrar("Parando…"); cacheHora = 0; return "ok"; }
   registrar("Parando… (o PDF em andamento é descartado; o resto fica salvo)");
   filho.kill();
   cacheHora = 0;
@@ -202,6 +240,7 @@ p { max-width: 70ch; margin: 0; }
     <div><small>Tempo restante</small><b id="eta">—</b></div>
     <div><small>Pares marcação → peça</small><b id="pares">—</b></div>
     <div><small>Datasheets com peças</small><b id="pecas">—</b></div>
+    <div><small>Pedidos do site (a ler)</small><b id="pedidos">—</b></div>
   </section>
   <section class="card"><h2>Por fabricante</h2><table><thead><tr><th>Fabricante</th><th>Lidos</th><th>%</th></tr></thead><tbody id="fabs"></tbody></table></section>
   <section class="card"><h2>Não aproveitados</h2><table><thead><tr><th>Motivo</th><th>PDFs</th></tr></thead><tbody id="erros"></tbody></table>
@@ -239,6 +278,7 @@ async function atualizar() {
   $("vel").textContent = e.porMin == null ? "—" : String(e.porMin).replace(".", ",") + "/min";
   $("eta").textContent = tempo(e.restanteMin);
   $("pares").textContent = fmt(e.pares); $("pecas").textContent = fmt(e.comPecas);
+  $("pedidos").textContent = e.filaSite.sincronizado ? fmt(e.pedidosPendentes) + " de " + fmt(e.filaSite.buscadas) : (e.filaSite.erro ? "sem acesso" : "—");
   $("fabs").innerHTML = Object.entries(e.porFab).map(([f, x]) => "<tr><td>" + f + "</td><td>" + fmt(x.feitos) + " / " + fmt(x.total) + "</td><td>" + (100 * x.feitos / x.total).toFixed(1).replace(".", ",") + "%</td></tr>").join("");
   const er = Object.entries(e.erros).sort((a, b) => b[1] - a[1]);
   $("erros").innerHTML = er.length ? er.map(([m, n]) => "<tr><td>" + m.replace(/</g, "&lt;") + "</td><td>" + fmt(n) + "</td></tr>").join("") : "<tr><td class=muted>Nenhum</td><td></td></tr>";

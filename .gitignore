@@ -27,3 +27,4 @@ public/admin/qrcode.js
 
 # arquivos temporários da gravação atômica da coleta
 *.tmp
+data/fontes-pedidos.json
