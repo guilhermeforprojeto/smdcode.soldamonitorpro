@@ -8,6 +8,9 @@ Página: `/identificar/`. O técnico tira uma foto (ou digita o código, o part 
 
 Quando a foto não permite uma leitura segura, a IA responde com `precisa_info`: mostra o que leu (com `?` nos caracteres incertos), faz de 1 a 3 perguntas com opções clicáveis ("O primeiro caractere é J, I ou 1?") e dá dicas de foto. As respostas voltam na próxima chamada junto com a mesma foto.
 
+## Leitura grátis primeiro (sem IA)
+Decisão de 24/11/2026: gastar o mínimo que resolva. A foto passa primeiro pela **leitura grátis no aparelho** (`lib/ocr.ts`, Tesseract.js; ver docs/ARQUITETURA.md): acha o corpo da peça, binariza (Otsu), lê, e a pessoa confirma o texto antes da busca na base. A IA (abaixo) só aparece quando está ativa no servidor e é oferecida quando a leitura não achou o código. Se um dia for ligada, a recomendação é Claude Haiku 5.5 sem busca na web (~US$ 0,001 por foto) com teto mensal, em vez do Opus com busca (~US$ 0,04).
+
 ## Fluxo
 ```
 celular: foto → lib/enhance.ts (recorte/zoom, realce, Laser, nitidez, cinza, inverter, giro) → JPEG ≤ 1568 px

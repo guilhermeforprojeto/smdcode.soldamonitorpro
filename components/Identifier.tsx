@@ -1,10 +1,16 @@
 "use client";
-// Identificação por foto ou texto: trata a imagem no aparelho, manda para /api/identificar.php,
-// faz perguntas guiadas quando a leitura não é segura e mostra peça, datasheet e explicação.
+// Identificação por foto ou texto. 1º: leitura grátis da marcação no próprio aparelho (lib/ocr.ts), a pessoa
+// confirma o texto e buscamos na nossa base. 2º (só quando a IA está ativa no servidor): análise pela IA em
+// /api/identificar.php, com perguntas guiadas, datasheet e explicação.
 import Link from "next/link";
 import IconCamera from "./IconCamera";
 import { useEffect, useRef, useState } from "react";
 import { DEFAULT_ENHANCE, type EnhanceOptions, loadImage, render, toBase64Jpeg } from "@/lib/enhance";
+import { normalizeCode } from "@/lib/normalize";
+import { type Leitura, lerMarcacao } from "@/lib/ocr";
+import { search } from "@/lib/search";
+import { track } from "@/lib/track";
+import type { SearchItem } from "@/lib/types";
 
 type Conf = "alta" | "media" | "baixa";
 interface Resultado {
@@ -30,7 +36,16 @@ interface Resposta { ok: true; id: number; resultado: Resultado; links_busca: { 
 const CONF_LABEL: Record<Conf, string> = { alta: "Confiança alta", media: "Confiança média", baixa: "Confiança baixa" };
 const LOADING = ["Tratando a foto…", "Lendo a marcação…", "Comparando encapsulamento e pinos…", "Procurando o datasheet oficial…", "Escrevendo a explicação…"];
 
-export default function Identifier({ initialText = "" }: { initialText?: string }) {
+const TIPO: Record<string, string> = { transistor: "Transistor", diodo: "Diodo", regulador: "Regulador", ci: "CI", outro: "Componente" };
+
+export default function Identifier({ initialText = "", index = [] }: { initialText?: string; index?: SearchItem[] }) {
+  const [iaAtiva, setIaAtiva] = useState(false);
+  const [extraIndex, setExtraIndex] = useState<SearchItem[]>([]);
+  const [lendo, setLendo] = useState("");
+  const [leituras, setLeituras] = useState<Leitura[] | null>(null);
+  const [leitura, setLeitura] = useState("");
+  const lidoRef = useRef(""); // o que o leitor leu primeiro (para medir se a pessoa precisou corrigir)
+  const inicioRef = useRef(0);
   const [bitmap, setBitmap] = useState<ImageBitmap | null>(null);
   const [opts, setOpts] = useState<EnhanceOptions>(DEFAULT_ENHANCE);
   const [texto, setTexto] = useState(initialText);
@@ -51,6 +66,40 @@ export default function Identifier({ initialText = "" }: { initialText?: string 
     const q = new URLSearchParams(window.location.search).get("q");
     if (q && !initialText) setTexto(q.slice(0, 300));
   }, [initialText]);
+
+  // IA ligada no servidor? E códigos criados depois do build (páginas do servidor).
+  useEffect(() => {
+    fetch("/api/identificar.php?status=1").then((r) => (r.ok ? r.json() : null)).then((j) => setIaAtiva(j?.ativa === true)).catch(() => {});
+    fetch("/api/codigos.php").then((r) => (r.ok ? r.json() : [])).then((j) => Array.isArray(j) && setExtraIndex(j)).catch(() => {});
+  }, []);
+
+  const todos = [...index, ...extraIndex];
+  const existe = (t: string) => search(todos, t).some((m) => m.kind === "exato" || m.kind === "part_number");
+  const achados = leitura ? search(todos, leitura) : [];
+
+  async function ler() {
+    if (!bitmap) return;
+    setErro(""); setRes(null); setLeituras(null);
+    inicioRef.current = performance.now();
+    setLendo("Preparando o leitor (só na primeira vez demora um pouco)…");
+    try {
+      const out = await lerMarcacao(bitmap, opts, existe, (p) => setLendo(p >= 1 ? "Lendo a marcação…" : `Preparando o leitor… ${Math.round(p * 100)}%`));
+      setLeituras(out);
+      setLeitura(out[0]?.texto ?? "");
+      lidoRef.current = out[0]?.texto ?? "";
+      const calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      setTimeout(() => resultRef.current?.scrollIntoView({ behavior: calmo ? "auto" : "smooth", block: "start" }), 50);
+    } catch {
+      setErro("Não consegui carregar o leitor neste aparelho. Digite a marcação no campo abaixo.");
+    } finally {
+      setLendo("");
+    }
+  }
+
+  /** Mede o acerto da leitura grátis (anônimo): o que foi lido, o que a pessoa confirmou e se achou na base. */
+  function registrar(confirmado: string, achou: boolean) {
+    track({ tipo: "ocr", lida: lidoRef.current.slice(0, 14), confirmada: normalizeCode(confirmado).slice(0, 14), achou, ms: Math.round(performance.now() - inicioRef.current) });
+  }
 
   // Prévia da foto tratada
   useEffect(() => {
@@ -75,6 +124,8 @@ export default function Identifier({ initialText = "" }: { initialText?: string 
       setBitmap(await loadImage(f));
       setOpts(DEFAULT_ENHANCE);
       setRes(null);
+      setLeituras(null);
+      setLeitura("");
       setHistory([]);
     } catch {
       setErro("Não consegui abrir esta imagem. Tente outra foto (JPG ou PNG).");
@@ -122,6 +173,15 @@ export default function Identifier({ initialText = "" }: { initialText?: string 
     }
   }
 
+  function buscarTexto() {
+    const q = normalizeCode(texto);
+    if (!q) { setErro("Digite a marcação da peça ou tire uma foto."); return; }
+    const m = search(todos, q);
+    if (m.length === 1 && m[0].kind === "exato") { window.location.href = `/codigo-smd/${m[0].item.s}/`; return; }
+    if (!m.length && iaAtiva && texto.trim().length > 3) { send(); return; }
+    window.location.href = `/buscar/?q=${encodeURIComponent(q)}`;
+  }
+
   function answerAll() {
     const r = res?.resultado;
     if (!r) return;
@@ -131,7 +191,7 @@ export default function Identifier({ initialText = "" }: { initialText?: string 
   }
 
   function reset() {
-    setBitmap(null); setRes(null); setHistory([]); setAnswers({}); setTexto(""); setErro("");
+    setBitmap(null); setRes(null); setHistory([]); setAnswers({}); setTexto(""); setErro(""); setLeituras(null); setLeitura("");
     if (fileCam.current) fileCam.current.value = "";
     if (fileGal.current) fileGal.current.value = "";
   }
@@ -156,7 +216,7 @@ export default function Identifier({ initialText = "" }: { initialText?: string 
         {bitmap && (
           <div className="ident-editor">
             <canvas ref={preview} className="ident-preview" onClick={tapToCenter} aria-label="Prévia da foto tratada. Toque no componente para aproximar." />
-            <p className="small muted">Toque no componente para aproximar. A foto vai assim para a análise.</p>
+            <p className="small muted">Toque na marcação para aproximar: quanto mais a marcação ocupar o quadro, melhor a leitura. Se ela estiver de lado, use Girar.</p>
             <label className="ident-zoom">
               Zoom
               <input type="range" min={1} max={6} step={0.25} value={opts.zoom} onChange={(e) => setOpts({ ...opts, zoom: Number(e.target.value) })} />
@@ -171,18 +231,27 @@ export default function Identifier({ initialText = "" }: { initialText?: string 
           </div>
         )}
 
+        {!bitmap && (
         <label className="ident-text">
-          {bitmap ? "Quer acrescentar algo? (opcional)" : "Ou digite o código, o part number ou a sua dúvida"}
+          Ou digite a marcação ou o part number
           <input
             value={texto}
             onChange={(e) => setTexto(e.target.value)}
-            placeholder={bitmap ? "Ex.: está na fonte da TV, perto do trafo" : "Ex.: 3845, J3Y, IRF540, como funciona o TL494"}
+            placeholder="Ex.: J3Y, M7, 2TY"
             maxLength={300}
-            onKeyDown={(e) => { if (e.key === "Enter" && !loading) send(); }}
+            onKeyDown={(e) => { if (e.key === "Enter") buscarTexto(); }}
           />
         </label>
+        )}
 
-        {bitmap && (
+        {bitmap && iaAtiva && (
+        <label className="ident-text">
+          Quer acrescentar algo para a IA? (opcional)
+          <input value={texto} onChange={(e) => setTexto(e.target.value)} placeholder="Ex.: está na fonte da TV, perto do trafo" maxLength={300} />
+        </label>
+        )}
+
+        {bitmap && iaAtiva && (
           <label className="check small">
             <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
             <span>Autorizo guardar esta foto para melhorar a identificação (opcional). Sem a autorização, a foto é descartada depois da análise.</span>
@@ -190,14 +259,68 @@ export default function Identifier({ initialText = "" }: { initialText?: string 
         )}
 
         <div className="row">
-          <button type="button" className="btn" disabled={loading} onClick={() => send()}>{loading ? "Analisando…" : "Identificar"}</button>
-          {(bitmap || res) && <button type="button" className="btn ghost" onClick={reset} disabled={loading}>Começar de novo</button>}
+          {bitmap ? (
+            <button type="button" className="btn" disabled={!!lendo || loading} onClick={ler}>{lendo ? "Lendo…" : leituras ? "Ler de novo" : "Ler a marcação"}</button>
+          ) : (
+            <button type="button" className="btn" disabled={loading} onClick={buscarTexto}>Buscar</button>
+          )}
+          {bitmap && iaAtiva && <button type="button" className="btn ghost" disabled={loading || !!lendo} onClick={() => send()}>{loading ? "Analisando…" : "Analisar com IA"}</button>}
+          {(bitmap || res || leituras) && <button type="button" className="btn ghost" onClick={reset} disabled={loading || !!lendo}>Começar de novo</button>}
         </div>
+        {lendo && <p className="ident-loading" role="status"><span className="spinner" aria-hidden /> {lendo}</p>}
         {loading && <p className="ident-loading" role="status"><span className="spinner" aria-hidden /> {LOADING[step]} <span className="muted small">(pode levar até um minuto)</span></p>}
         {erro && <p className="ident-error" role="alert">{erro}</p>}
       </section>
 
-      {/* 2. Resultado */}
+      {/* 2. Leitura grátis: a pessoa confirma o texto e buscamos na base */}
+      {leituras && !r && (
+        <section ref={resultRef} className="card ident-read" aria-live="polite">
+          <h2>{leituras.length ? "Confira a leitura" : "Não consegui ler a marcação"}</h2>
+          {leituras.length ? (
+            <p>Compare com a peça e corrija se precisar. Letras parecidas, como O e 0 ou I e 1, costumam se confundir.</p>
+          ) : (
+            <p>Aproxime mais a marcação, tente os ajustes Laser ou Inverter e leia de novo. Ou digite o que você vê.</p>
+          )}
+          <label className="ident-text">
+            Marcação
+            <input className="reading-input" value={leitura} onChange={(e) => setLeitura(e.target.value.toUpperCase().slice(0, 14))} autoCapitalize="characters" autoComplete="off" spellCheck={false} />
+          </label>
+          {leituras.length > 1 && (
+            <div className="chips" role="group" aria-label="Outras leituras possíveis">
+              <span className="small muted">Ou talvez:</span>
+              {leituras.filter((l) => l.texto !== leitura).slice(0, 4).map((l) => (
+                <button key={l.texto} type="button" className="chip-toggle mono" onClick={() => setLeitura(l.texto)}>{l.texto}</button>
+              ))}
+            </div>
+          )}
+          {leitura && (achados.length ? (
+            <>
+              <h3>Encontrei na base</h3>
+              <ul className="results">
+                {achados.slice(0, 6).map((m) => (
+                  <li key={m.item.s}>
+                    <a className="chip" href={`/codigo-smd/${m.item.s}/`} onClick={() => registrar(m.item.c, true)}>
+                      <b>{m.item.c}</b> · {TIPO[m.item.t] ?? "Componente"} {m.item.p.join(", ")}
+                      {m.kind !== "exato" && <small>{m.kind === "leitura" ? "leitura parecida" : m.kind === "codigo_de_data" ? "sem o código de data" : "part number"}</small>}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : (
+            <div className="ident-miss">
+              <p>O código <code>{normalizeCode(leitura)}</code> ainda não está na nossa base.</p>
+              <div className="row">
+                <a className="btn ghost" href={`/buscar/?q=${encodeURIComponent(normalizeCode(leitura))}`} onClick={() => registrar(leitura, false)}>Buscar mesmo assim</a>
+                <a className="btn ghost" href={`/reportar/?tipo=identificacao`} data-reportar data-reportar-tipo="identificacao" onClick={() => registrar(leitura, false)}>Pedir este código</a>
+                {iaAtiva && <button type="button" className="btn ghost" disabled={loading} onClick={() => { registrar(leitura, false); send(); }}>Analisar com IA</button>}
+              </div>
+            </div>
+          ))}
+        </section>
+      )}
+
+      {/* 3. Resultado da IA */}
       {r && (
         <div ref={resultRef} className="ident-result">
           {r.status === "precisa_info" && (

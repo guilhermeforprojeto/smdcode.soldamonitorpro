@@ -1,5 +1,5 @@
 <?php
-// POST {tipo: "busca", q, resultados} | {tipo: "clique", codigo, loja, peca}
+// POST {tipo: "busca", q, resultados} | {tipo: "clique", codigo, loja, peca} | {tipo: "ocr", lida, confirmada, achou, ms}
 //    | {tipo: "visita", pagina, origem, utm, aparelho, nova}. Anônimo: sem IP, sem cookie.
 declare(strict_types=1);
 require __DIR__ . '/_db.php';
@@ -13,6 +13,11 @@ try {
         $q = clean($in['q'] ?? '', 24, '/[^A-Z0-9]/');
         if ($q !== '') db()->prepare('INSERT INTO search_log (query_norm, results_count, created_at) VALUES (?,?,?)')
             ->execute([$q, max(0, min(99, (int)($in['resultados'] ?? 0))), now()]);
+    } elseif (($in['tipo'] ?? '') === 'ocr') {
+        // Acerto da leitura grátis da foto: o que foi lido, o que a pessoa confirmou, se achou na base. Sem foto.
+        db()->prepare('INSERT INTO ocr_log (lida, confirmada, achou, ms, created_at) VALUES (?,?,?,?,?)')->execute([
+            clean($in['lida'] ?? '', 14, '/[^A-Z0-9]/'), clean($in['confirmada'] ?? '', 14, '/[^A-Z0-9]/'),
+            ($in['achou'] ?? false) === true ? 1 : 0, max(0, min(600000, (int)($in['ms'] ?? 0))), now()]);
     } elseif (($in['tipo'] ?? '') === 'clique') {
         $store = in_array($in['loja'] ?? '', ['mercadolivre', 'shopee'], true) ? $in['loja'] : 'outra';
         db()->prepare('INSERT INTO outbound_click (code, store, part, created_at) VALUES (?,?,?,?)')

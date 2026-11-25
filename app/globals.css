@@ -262,6 +262,11 @@ select, input[type="email"], input[type="text"] {
 .ask { display: grid; gap: 8px; padding-top: 4px; }
 .ask .q { font-weight: 600; }
 .reading { font-size: 1.2rem; letter-spacing: 0.06em; }
+.ident-read { scroll-margin-top: 12px; border-color: color-mix(in srgb, var(--brand) 35%, var(--border)); }
+.ident-read input.reading-input { font-family: var(--mono); font-size: 1.6rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; max-width: 16ch; }
+.ident-read .chips { align-items: center; }
+.ident .ident-read .results { margin: 0; padding: 0; }
+.ident-miss { display: grid; gap: 10px; }
 .ident-head h2 { font-size: 1.5rem !important; }
 .links { list-style: none; padding: 0 !important; }
 .params { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin: 0; }

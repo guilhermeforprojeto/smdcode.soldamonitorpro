@@ -25,6 +25,7 @@ data/codigos/*.json  ──►  next build (output: "export")  ──►  out/  
 | `lib/search.ts` | Ordem de resultados: exato > part number > sem código de data > troca de leitura. |
 | `lib/calc.ts` | Decodificação de resistor (3/4 dígitos, EIA-96, R, M) e capacitor (pF, letra de tensão de tântalo). |
 | `lib/site.ts` | URL canônica, nome, IDs de afiliado (`NEXT_PUBLIC_ML_AFFILIATE`, `NEXT_PUBLIC_SHOPEE_AFFILIATE`). |
+| `lib/ocr.ts`, `scripts/ocr-assets.mjs` | Leitura grátis da marcação no navegador (Tesseract.js). O script copia worker, núcleo WASM (LSTM) e o modelo `eng` best_int para `public/ocr/<versão>/` e o QR do painel para `public/admin/qrcode.js` (gerados, fora do git) e roda antes do build. |
 | `public/tema.js` | Tema claro/escuro/automático (localStorage `smd_tema`), carregado no `<head>` do site e das páginas do `api/pagina.php`. |
 | `public/api/` | PHP: `espera.php`, `evento.php`, `relatorio.php`; `_db.php` cria o SQLite. |
 | `public/admin/` | Painel de gestão em PHP (login por senha). Ver [PAINEL.md](PAINEL.md). |
@@ -64,6 +65,8 @@ Variações como `/codigo-smd/J3Y`, `/codigo-smd/j3-y` e `/codigo-smd/j3y` (sem 
 |---|---|---|---|
 | `/api/espera.php` | POST JSON | `email, perfil, consentimento, origem` (+ honeypot `site`) | `waitlist` |
 | `/api/evento.php` | POST JSON | `{tipo:"busca", q, resultados}`, `{tipo:"clique", codigo, loja, peca}` ou `{tipo:"visita", pagina, origem, utm, aparelho, nova}` | `search_log`, `outbound_click`, `pageview` |
+| `/api/identificar.php?status=1` | GET | — | — (diz se a IA está ativa; o site só oferece a IA quando está) |
+| `/api/evento.php` `tipo: ocr` | POST JSON | `lida, confirmada, achou, ms` | `ocr_log` (acerto da leitura grátis; sem foto, sem IP) |
 | `/api/reporte.php` | POST JSON | `tipo, mensagem, pagina, tela, aparelho, email?, print?` (base64) `, autoriza_print` (+ honeypot `site`); máx. 30 por hora no site | `reporte` (+ print em `data/reportes/AAAA-MM/`, só com autorização, apagado em 90 dias) |
 | `/api/relatorio.php?token=…&tipo=buscas\|espera\|cliques\|visitas\|paginas\|origens` | GET | — | CSV (`;`, UTF-8 BOM) |
 

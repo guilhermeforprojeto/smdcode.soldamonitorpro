@@ -1,7 +1,7 @@
 /**
  * Normalização da marcação digitada pelo técnico.
  * Regras (CONTEXTO §7): maiúsculas, sem espaço/hífen/ponto; confusões de leitura
- * O/0, I/1/L, S/5, Z/2, B/8; letras extras de código de data no fim (A7W → A7).
+ * O/0, I/1/L, S/5, Z/2, B/8 (e T/7, G/6, D/0, Q/0, comuns na leitura da foto); letras extras de código de data no fim (A7W → A7).
  */
 export function normalizeCode(raw: string): string {
   return raw.toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Z0-9]/g, "");
@@ -14,6 +14,8 @@ export function slugify(raw: string): string {
 const CONFUSIONS: Record<string, string[]> = {
   O: ["0"], "0": ["O"], I: ["1", "L"], "1": ["I", "L"], L: ["1", "I"],
   S: ["5"], "5": ["S"], Z: ["2"], "2": ["Z"], B: ["8"], "8": ["B"],
+  // confusões típicas da leitura automática da foto
+  T: ["7"], "7": ["T"], G: ["6"], "6": ["G"], D: ["0"], Q: ["0"],
 };
 
 /** Variações plausíveis de leitura, trocando um caractere por vez. */

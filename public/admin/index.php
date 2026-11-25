@@ -17,6 +17,7 @@ session_set_cookie_params(['lifetime' => 0, 'path' => '/admin/', 'secure' => aut
 session_start();
 
 const TZ = '-3 hours'; // Brasília (sem horário de verão)
+const RP_FILE = '#^\d{4}-\d{2}/[a-f0-9]{24}\.(jpg|png|webp)$#'; // prints dos reportes
 
 function h(mixed $v): string { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
 function n(mixed $v): string { return number_format((float)$v, 0, ',', '.'); }
@@ -35,12 +36,51 @@ function flash(string $m): void { $_SESSION['msg'] = $m; }
 $pdo = auth_db();
 $post = ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST';
 
-// ---- Convite pela linha de comando (npm run admin:convidar): POST JSON com o cabeçalho X-Admin-Token ----
-if (($_GET['api'] ?? '') === 'convidar') {
+// ---- API para a linha de comando (npm run admin:convidar, npm run reportes) ----
+// Autenticada pelo cabeçalho X-Admin-Token (admin_token do config.php, só por HTTPS). Sem token válido: 404.
+if (isset($_GET['api'])) {
     $tok = (string)($CONFIG['admin_token'] ?? '');
-    if (!$post || strlen($tok) < 24 || !hash_equals($tok, (string)($_SERVER['HTTP_X_ADMIN_TOKEN'] ?? ''))) { http_response_code(404); exit; }
-    $in = json_decode((string)file_get_contents('php://input', false, null, 0, 4096), true) ?: [];
-    json_out(200, ['email' => (string)($in['email'] ?? ''), 'resultado' => auth_convidar((string)($in['email'] ?? ''), (string)($in['nome'] ?? ''))]);
+    if (strlen($tok) < 24 || !hash_equals($tok, (string)($_SERVER['HTTP_X_ADMIN_TOKEN'] ?? ''))) { http_response_code(404); exit; }
+    $api = (string)$_GET['api'];
+    $in = $post ? (json_decode((string)file_get_contents('php://input', false, null, 0, 8192), true) ?: []) : [];
+    if ($api === 'convidar' && $post) {
+        json_out(200, ['email' => (string)($in['email'] ?? ''), 'resultado' => auth_convidar((string)($in['email'] ?? ''), (string)($in['nome'] ?? ''))]);
+    }
+    if ($api === 'reportes') {
+        // Só o necessário para triagem; ?todos=1 inclui resolvidos e descartados.
+        $where = !empty($_GET['todos']) ? '' : "WHERE status IN ('novo','analise')";
+        $rows = $pdo->query("SELECT id, created_at, tipo, status, pagina, tela, aparelho, mensagem, nota, print_file IS NOT NULL AND print_file != '' AS print FROM reporte $where ORDER BY id")->fetchAll(PDO::FETCH_ASSOC);
+        json_out(200, ['reportes' => $rows]);
+    }
+    if ($api === 'reporte' && $post) {
+        $status = in_array($in['status'] ?? '', ['novo', 'analise', 'resolvido', 'descartado'], true) ? $in['status'] : null;
+        if (!$status) json_out(400, ['erro' => 'status inválido']);
+        $nota = trim(mb_substr((string)($in['nota'] ?? ''), 0, 1000));
+        $st = $pdo->prepare('UPDATE reporte SET status = ?, nota = COALESCE(?, nota), updated_at = ? WHERE id = ?');
+        $st->execute([$status, $nota !== '' ? $nota : null, now(), (int)($in['id'] ?? 0)]);
+        json_out(200, ['ok' => $st->rowCount() === 1]);
+    }
+    if ($api === 'print') {
+        $st = $pdo->prepare('SELECT print_file FROM reporte WHERE id = ?');
+        $st->execute([(int)($_GET['id'] ?? 0)]);
+        $file = (string)($st->fetchColumn() ?: '');
+        $dir = ($CONFIG['data_dir'] ?? (__DIR__ . '/../api/data')) . '/reportes/';
+        if ($file === '' || !preg_match(RP_FILE, $file) || !is_file($dir . $file)) { http_response_code(404); exit; }
+        header('Content-Type: ' . ['jpg' => 'image/jpeg', 'png' => 'image/png', 'webp' => 'image/webp'][pathinfo($file, PATHINFO_EXTENSION)]);
+        readfile($dir . $file);
+        exit;
+    }
+    if ($api === 'ocr') {
+        // Acerto da leitura grátis da foto nos últimos N dias.
+        $since = gmdate('Y-m-d\TH:i:s\Z', time() - 86400 * max(1, min(365, (int)($_GET['dias'] ?? 30))));
+        $st = $pdo->prepare('SELECT COUNT(*) AS total, COALESCE(SUM(lida = confirmada),0) AS sem_correcao, COALESCE(SUM(length(lida) = 0),0) AS nada_lido,
+            COALESCE(SUM(achou),0) AS achou, CAST(COALESCE(AVG(ms),0) AS INTEGER) AS ms_medio FROM ocr_log WHERE created_at >= ?');
+        $st->execute([$since]);
+        $ex = $pdo->prepare('SELECT lida, confirmada, achou FROM ocr_log WHERE created_at >= ? AND lida != confirmada ORDER BY id DESC LIMIT 30');
+        $ex->execute([$since]);
+        json_out(200, ['resumo' => $st->fetch(PDO::FETCH_ASSOC), 'corrigidas' => $ex->fetchAll(PDO::FETCH_ASSOC)]);
+    }
+    json_out(404, ['erro' => 'api desconhecida']);
 }
 
 if (($_GET['v'] ?? '') === 'sair') { auth_sair(); $_SESSION = []; session_destroy(); go('/admin/'); }
@@ -96,7 +136,9 @@ if (!$U) {
             check_csrf();
             if (($_POST['acao'] ?? '') === 'reenviar') {
                 $u = auth_usuario_por_email((string)$d['email']);
-                flash($u && auth_iniciar_desafio($u) ? 'Enviamos um código novo.' : 'Muitos códigos pedidos. Aguarde alguns minutos.');
+                $enviado = $u && auth_iniciar_desafio($u);
+                if ($enviado) $_SESSION['2fa_email'] = true;
+                flash($enviado ? 'Enviamos um código para o seu e-mail.' : 'Muitos códigos pedidos. Aguarde alguns minutos.');
                 go('/admin/?v=codigo');
             }
             $ok = auth_conferir_codigo($d, (string)($_POST['codigo'] ?? ''));
@@ -136,7 +178,9 @@ if (!$U) {
                     auth_criar_sessao((int)$u['id'], true, $exp);
                     go('/admin/');
                 }
-                if (!auth_iniciar_desafio($u)) $erro = 'Muitos códigos pedidos. Aguarde alguns minutos.';
+                $app = (int)$u['totp_ativo'] === 1; // com o app, o código vem dele (sem e-mail)
+                $_SESSION['2fa_email'] = !$app;
+                if (!auth_iniciar_desafio($u, !$app)) $erro = 'Muitos códigos pedidos. Aguarde alguns minutos.';
                 else go('/admin/?v=codigo');
             } else {
                 auth_falhou();
@@ -174,13 +218,21 @@ if (!$U) {
         <?php elseif ($tela === 'codigo'): ?>
           <h1>Código de acesso</h1>
           <?php if ($info): ?><p class="ok" role="status"><?= h($info) ?></p><?php endif; ?>
-          <p class="hint">Enviamos um código de 6 dígitos para <b><?= h(preg_replace('/(?<=.).(?=[^@]*@)/u', '•', (string)$d['email'])) ?></b>. Ele vale por 10 minutos.</p>
+          <?php $app = (int)$d['totp_ativo'] === 1; $porEmail = !empty($_SESSION['2fa_email']); $mascara = preg_replace('/(?<=.).(?=[^@]*@)/u', '•', (string)$d['email']); ?>
+          <?php if ($app && !$porEmail): ?>
+            <p class="hint">Abra o <b>Google Authenticator</b> (ou o app que você configurou) e digite o código de 6 dígitos de <b>Código SMD BR</b>.</p>
+          <?php elseif ($app): ?>
+            <p class="hint">Digite o código que enviamos para <b><?= h($mascara) ?></b> (vale 10 minutos) ou o código do app autenticador.</p>
+          <?php else: ?>
+            <p class="hint">Enviamos um código de 6 dígitos para <b><?= h($mascara) ?></b>. Ele vale por 10 minutos.</p>
+          <?php endif; ?>
           <?php if ($erro): ?><p class="err" role="alert"><?= h($erro) ?></p><?php endif; ?>
-          <label>Código<input type="text" name="codigo" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,7}" maxlength="7" required autofocus class="code"></label>
+          <label>Código<input type="text" name="codigo" inputmode="<?= $app ? 'text' : 'numeric' ?>" autocomplete="one-time-code" pattern="<?= $app ? '[0-9A-Za-z \-]{6,12}' : '[0-9 ]{6,7}' ?>" maxlength="<?= $app ? 12 : 7 ?>" required autofocus class="code"></label>
+          <?php if ($app): ?><p class="hint small">Sem o celular? Use um dos códigos de recuperação (formato XXXXX-XXXXX) ou receba o código por e-mail.</p><?php endif; ?>
           <label class="check"><input type="checkbox" name="confiar" value="1"> Confiar neste computador por 14 dias</label>
           <p class="hint small">Marcado: você não precisa de código neste navegador por 14 dias. Sem marcar: o acesso expira em até 12 horas. Não marque em computador compartilhado.</p>
           <button type="submit">Entrar</button>
-          <p class="alt"><button type="submit" name="acao" value="reenviar" class="link" formnovalidate>Reenviar código</button> · <a href="/admin/">Usar outra conta</a></p>
+          <p class="alt"><button type="submit" name="acao" value="reenviar" class="link" formnovalidate><?= $app && !$porEmail ? 'Receber código por e-mail' : 'Reenviar código' ?></button> · <a href="/admin/">Usar outra conta</a></p>
         <?php else: ?>
           <h1>Painel</h1>
           <?php if ($info): ?><p class="ok" role="status"><?= h($info) ?></p><?php endif; ?>
@@ -202,7 +254,28 @@ if (!$U) {
 // ---- Período ----
 $days = in_array((int)($_GET['d'] ?? 30), [7, 30, 90, 365], true) ? (int)($_GET['d'] ?? 30) : 30;
 $since = gmdate('Y-m-d\TH:i:s\Z', time() - $days * 86400);
-$view = in_array($_GET['v'] ?? '', ['painel', 'espera', 'ia', 'conteudo', 'reportes', 'custos', 'usuarios'], true) ? $_GET['v'] : 'painel';
+$view = in_array($_GET['v'] ?? '', ['painel', 'espera', 'ia', 'conteudo', 'reportes', 'custos', 'usuarios', 'seguranca'], true) ? $_GET['v'] : 'painel';
+
+// ---- Verificação em 2 etapas pelo app autenticador ----
+// Quem ainda não configurou é levado ao passo a passo depois de entrar (pode adiar só nesta sessão).
+if ((int)$U['id'] > 0 && (int)($U['totp_ativo'] ?? 0) !== 1 && empty($_SESSION['totp_depois']) && $view !== 'seguranca' && !$post && !isset($_GET['csv'])) go('/admin/?v=seguranca');
+if ($view === 'seguranca' && (int)$U['id'] > 0 && $post && str_starts_with((string)($_POST['acao'] ?? ''), 'totp_')) {
+    check_csrf();
+    $acao = (string)$_POST['acao'];
+    if ($acao === 'totp_depois') { $_SESSION['totp_depois'] = true; go('/admin/'); }
+    if ($acao === 'totp_ativar') {
+        $cods = auth_totp_ativar((int)$U['id'], (string)($_POST['codigo'] ?? ''));
+        if ($cods) { $_SESSION['totp_cods'] = $cods; flash('Pronto: a verificação em 2 etapas pelo app está ativa.'); }
+        else flash('Código não confere. Confira se o relógio do celular está certo e digite o código que aparece agora no app.');
+    }
+    if (in_array($acao, ['totp_novos', 'totp_remover'], true)) {
+        $passo = totp_conferir((string)$U['totp_secret'], preg_replace('/\D/', '', (string)($_POST['codigo'] ?? '')) ?? '', (int)$U['totp_passo']);
+        if ($passo === null) flash('Código do app não confere.');
+        elseif ($acao === 'totp_remover') { auth_totp_remover((int)$U['id']); flash('App removido. Até configurar de novo, o código chega por e-mail.'); $_SESSION['totp_depois'] = true; }
+        else { $pdo->prepare('UPDATE admin_usuario SET totp_passo = ? WHERE id = ?')->execute([$passo, $U['id']]); $_SESSION['totp_cods'] = auth_totp_ativar_codigos((int)$U['id']); flash('Novos códigos de recuperação gerados. Os antigos não valem mais.'); }
+    }
+    go('/admin/?v=seguranca');
+}
 
 // ---- Exportar CSV ----
 $exports = [
@@ -264,7 +337,6 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && ($_POST['acao'] ?? '') === 
 }
 
 // ---- Reportes dos visitantes: print (só logado), situação, nota e exclusão ----
-const RP_FILE = '#^\d{4}-\d{2}/[a-f0-9]{24}\.(jpg|png|webp)$#';
 $rpDir = ($CONFIG['data_dir'] ?? (__DIR__ . '/../api/data')) . '/reportes/';
 if (isset($_GET['print'])) {
     $st = $pdo->prepare('SELECT print_file FROM reporte WHERE id = ?');
@@ -311,6 +383,9 @@ if ($post && str_starts_with((string)($_POST['acao'] ?? ''), 'us_')) {
         $pdo->prepare('UPDATE admin_usuario SET ativo = ? WHERE id = ?')->execute([$acao === 'us_ativar' ? 1 : 0, $uid]);
         if ($acao === 'us_desativar') { $pdo->prepare('DELETE FROM admin_sessao WHERE usuario_id = ?')->execute([$uid]); $pdo->prepare('DELETE FROM admin_dispositivo WHERE usuario_id = ?')->execute([$uid]); }
         flash($acao === 'us_ativar' ? 'Acesso reativado.' : 'Acesso desativado e sessões encerradas.');
+    } elseif ($acao === 'us_totp' && $uid !== (int)$U['id']) {
+        auth_totp_remover($uid);
+        flash('App autenticador reiniciado: no próximo acesso a pessoa recebe o código por e-mail e configura o app de novo.');
     } elseif ($acao === 'us_desconectar') {
         $pdo->prepare('DELETE FROM admin_dispositivo WHERE usuario_id = ?')->execute([$uid]);
         $pdo->prepare('DELETE FROM admin_sessao WHERE usuario_id = ? AND id != ?')->execute([$uid, (int)($U['sessao_id'] ?? 0)]);
@@ -381,8 +456,8 @@ function q(PDO $pdo, string $sql, array $p = []): array { $st = $pdo->prepare($s
 function one(PDO $pdo, string $sql, array $p = []): array { return q($pdo, $sql, $p)[0] ?? []; }
 $s = [':s' => $since];
 
-$titulos = ['espera' => 'Lista de espera do Pro', 'ia' => 'Identificações por IA', 'conteudo' => 'Conteúdo automático', 'reportes' => 'Reportes dos visitantes', 'custos' => 'IA e custos', 'usuarios' => 'Usuários do painel'];
-page_head(['espera' => 'Lista de espera', 'ia' => 'Identificações', 'conteudo' => 'Conteúdo', 'reportes' => 'Reportes', 'custos' => 'IA e custos', 'usuarios' => 'Usuários'][$view] ?? 'Visão geral');
+$titulos = ['espera' => 'Lista de espera do Pro', 'ia' => 'Identificações por IA', 'conteudo' => 'Conteúdo automático', 'reportes' => 'Reportes dos visitantes', 'custos' => 'IA e custos', 'usuarios' => 'Usuários do painel', 'seguranca' => 'Verificação em 2 etapas'];
+page_head(['espera' => 'Lista de espera', 'ia' => 'Identificações', 'conteudo' => 'Conteúdo', 'reportes' => 'Reportes', 'custos' => 'IA e custos', 'usuarios' => 'Usuários', 'seguranca' => 'Verificação em 2 etapas'][$view] ?? 'Visão geral');
 ?>
 <header class="bar">
   <div class="wrap row">
@@ -396,6 +471,7 @@ page_head(['espera' => 'Lista de espera', 'ia' => 'Identificações', 'conteudo'
       <a href="/admin/?v=custos&d=<?= $days ?>" <?= $view === 'custos' ? 'aria-current="page"' : '' ?>>IA e custos</a>
       <a href="/" target="_blank" rel="noopener">Ver site</a>
       <a href="/admin/?v=usuarios&d=<?= $days ?>" <?= $view === 'usuarios' ? 'aria-current="page"' : '' ?>>Usuários</a>
+      <?php if ((int)$U['id'] > 0): ?><a href="/admin/?v=seguranca" <?= $view === 'seguranca' ? 'aria-current="page"' : '' ?>>2 etapas</a><?php endif; ?>
       <a href="/admin/?v=sair" title="<?= h($U['email'] ?: $U['nome']) ?>">Sair</a>
     </nav>
   </div>
@@ -403,7 +479,7 @@ page_head(['espera' => 'Lista de espera', 'ia' => 'Identificações', 'conteudo'
 <main class="wrap">
   <div class="row head">
     <h1><?= $titulos[$view] ?? 'Visão geral' ?></h1>
-    <?php if (!in_array($view, ['custos', 'usuarios'], true)): ?><div class="seg" role="group" aria-label="Período">
+    <?php if (!in_array($view, ['custos', 'usuarios', 'seguranca'], true)): ?><div class="seg" role="group" aria-label="Período">
       <?php foreach ([7 => '7 dias', 30 => '30 dias', 90 => '90 dias', 365 => '12 meses'] as $k => $l): ?>
         <a href="/admin/?v=<?= $view ?>&d=<?= $k ?>" <?= $k === $days ? 'aria-current="true"' : '' ?>><?= $l ?></a>
       <?php endforeach; ?>
@@ -834,6 +910,70 @@ page_head(['espera' => 'Lista de espera', 'ia' => 'Identificações', 'conteudo'
   </section>
   </div>
 
+<?php elseif ($view === 'seguranca'):
+    $ativo = (int)($U['totp_ativo'] ?? 0) === 1;
+    $segredo = (string)($U['totp_secret'] ?? '');
+    if (!$ativo && (int)$U['id'] > 0 && $segredo === '') $segredo = auth_totp_preparar((int)$U['id']);
+    $cods = $_SESSION['totp_cods'] ?? null; unset($_SESSION['totp_cods']);
+?>
+  <?php if ((int)$U['id'] === 0): ?>
+    <section class="card"><p>Entre com o seu usuário (e-mail e senha do convite) para configurar a verificação em 2 etapas. A senha única antiga não tem essa opção.</p></section>
+  <?php elseif ($cods): ?>
+    <section class="card">
+      <h2>Guarde seus códigos de recuperação</h2>
+      <p class="hint">Se perder o celular, cada código abaixo entra no painel uma vez, no lugar do código do app. Anote ou imprima e guarde fora do computador. Eles não aparecem de novo.</p>
+      <ol class="rec"><?php foreach ($cods as $c): ?><li><code><?= h($c) ?></code></li><?php endforeach; ?></ol>
+      <p><a class="btnlink" href="/admin/">Já guardei, ir para o painel</a></p>
+    </section>
+  <?php elseif (!$ativo): ?>
+    <section class="card">
+      <h2>Proteja o painel com o app autenticador</h2>
+      <p class="hint">Leva 2 minutos. Depois disso, o código de entrada vem do app no seu celular, sem esperar e-mail. O código por e-mail continua como reserva.</p>
+      <ol class="steps">
+        <li><b>Instale o Google Authenticator</b> no celular:
+          <a href="https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2" target="_blank" rel="noopener">Android (Play Store)</a> ·
+          <a href="https://apps.apple.com/app/google-authenticator/id388497605" target="_blank" rel="noopener">iPhone (App Store)</a>.
+          Serve também o Microsoft Authenticator ou outro app de código.</li>
+        <li><b>No app, toque em "+" e em "Ler código QR"</b> e aponte a câmera para o quadrado abaixo.
+          <div class="qr" id="qr" data-uri="<?= h(totp_uri((string)$U['email'], $segredo)) ?>" role="img" aria-label="QR code para o app autenticador"></div>
+          <p class="hint small">Está abrindo o painel no próprio celular? <a href="<?= h(totp_uri((string)$U['email'], $segredo)) ?>">Toque aqui para abrir no app</a>.</p>
+          <details><summary>Não consegue ler o QR? Digite a chave</summary>
+            <p class="hint">No app, escolha "Inserir chave de configuração", conta <b><?= h($U['email']) ?></b>, chave:</p>
+            <p><code class="key"><?= h(trim(chunk_split($segredo, 4, ' '))) ?></code></p>
+          </details></li>
+        <li><b>Digite o código de 6 dígitos</b> que aparece no app para confirmar:
+          <form method="post" class="invite">
+            <input type="hidden" name="csrf" value="<?= h(csrf()) ?>"><input type="hidden" name="acao" value="totp_ativar">
+            <label>Código do app <input type="text" name="codigo" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,7}" maxlength="7" required class="code-in"></label>
+            <button type="submit">Ativar</button>
+          </form></li>
+      </ol>
+      <form method="post"><input type="hidden" name="csrf" value="<?= h(csrf()) ?>"><button type="submit" name="acao" value="totp_depois" class="link">Configurar depois</button></form>
+    </section>
+    <script src="/admin/qrcode.js"></script>
+    <script>
+      (function () {
+        var el = document.getElementById('qr');
+        if (!el || typeof qrcode !== 'function') return;
+        var q = qrcode(0, 'M'); q.addData(el.getAttribute('data-uri')); q.make();
+        el.innerHTML = q.createSvgTag(5, 4);
+      })();
+    </script>
+  <?php else: ?>
+    <section class="card">
+      <h2>Verificação em 2 etapas ativa</h2>
+      <p>Para entrar: e-mail, senha e o código do app autenticador. Sem o celular, use um código de recuperação ou peça o código por e-mail na tela de entrada.</p>
+      <p class="hint">Códigos de recuperação que ainda valem: <b><?= n(auth_recuperacao_restantes((int)$U['id'])) ?></b> de 8.</p>
+      <form method="post" class="invite">
+        <input type="hidden" name="csrf" value="<?= h(csrf()) ?>">
+        <label>Código do app <input type="text" name="codigo" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,7}" maxlength="7" required class="code-in"></label>
+        <button type="submit" name="acao" value="totp_novos" class="mini">Gerar novos códigos de recuperação</button>
+        <button type="submit" name="acao" value="totp_remover" class="danger" onclick="return confirm('Tirar o app autenticador? O código volta a chegar por e-mail.')">Tirar o app</button>
+      </form>
+      <p class="hint small">Trocou de celular? Tire o app aqui (com um código do celular antigo) e configure de novo. Perdeu o celular? Entre com um código de recuperação ou peça a outro administrador para "reiniciar app" na aba Usuários.</p>
+    </section>
+  <?php endif; ?>
+
 <?php elseif ($view === 'usuarios'):
     $usuarios = q($pdo, "SELECT u.*, (SELECT COUNT(*) FROM admin_dispositivo d WHERE d.usuario_id = u.id AND d.expira > :t) AS aparelhos,
         (SELECT MAX(t.expira) FROM admin_token t WHERE t.usuario_id = u.id AND t.tipo = 'convite' AND t.usado_em IS NULL) AS convite_expira
@@ -863,10 +1003,11 @@ page_head(['espera' => 'Lista de espera', 'ia' => 'Identificações', 'conteudo'
         <tr>
           <td data-l="Nome"><b><?= h($u['nome']) ?></b><?= $eu ? ' <span class="tag">você</span>' : '' ?></td>
           <td data-l="E-mail"><?= h($u['email']) ?></td>
-          <td data-l="Situação" class="small"><?= h($sit) ?><?= (int)$u['aparelhos'] ? ' · ' . n($u['aparelhos']) . ' ' . ((int)$u['aparelhos'] === 1 ? 'computador confiável' : 'computadores confiáveis') : '' ?></td>
+          <td data-l="Situação" class="small"><?= h($sit) ?><?= $u['senha_hash'] ? ' · ' . ((int)$u['totp_ativo'] ? 'app autenticador' : 'código por e-mail') : '' ?><?= (int)$u['aparelhos'] ? ' · ' . n($u['aparelhos']) . ' ' . ((int)$u['aparelhos'] === 1 ? 'computador confiável' : 'computadores confiáveis') : '' ?></td>
           <td data-l="Último acesso" class="small"><?= h($fmt($u['ultimo_login'])) ?></td>
           <td class="acoes"><form method="post"><input type="hidden" name="csrf" value="<?= h(csrf()) ?>"><input type="hidden" name="id" value="<?= (int)$u['id'] ?>">
             <?php if (!$u['senha_hash'] && (int)$u['ativo']): ?><button class="mini" name="acao" value="us_reenviar">reenviar convite</button><?php endif; ?>
+            <?php if (!$eu && (int)$u['totp_ativo']): ?><button class="mini" name="acao" value="us_totp" onclick="return confirm('Reiniciar o app autenticador de <?= h($u['nome']) ?>? Use quando a pessoa perder o celular.')">reiniciar app</button><?php endif; ?>
             <?php if ((int)$u['aparelhos'] || $eu): ?><button class="danger" name="acao" value="us_desconectar" onclick="return confirm('Desconectar os outros aparelhos desta pessoa? Eles vão pedir código de novo.')">desconectar aparelhos</button><?php endif; ?>
             <?php if (!$eu): ?><?php if ((int)$u['ativo']): ?><button class="danger" name="acao" value="us_desativar" onclick="return confirm('Tirar o acesso de <?= h($u['nome']) ?>?')">desativar</button><?php else: ?><button class="mini" name="acao" value="us_ativar">reativar</button><?php endif; ?><?php endif; ?>
           </form></td>
@@ -1026,6 +1167,12 @@ button.danger:hover { border-color:var(--bad); }
 .invite { display:flex; flex-wrap:wrap; gap:10px 14px; align-items:flex-end; }
 .invite label { display:grid; gap:4px; font-size:0.88rem; font-weight:600; }
 .invite .grow { flex:1; min-width:220px; }
+.qr { margin:12px 0; width:max-content; padding:8px; background:#fff; border-radius:8px; } .qr svg { display:block; width:200px; height:200px; }
+.steps > li { margin-bottom:14px; } code.key { font-size:1.05rem; letter-spacing:0.06em; user-select:all; }
+ol.rec { display:grid; grid-template-columns:repeat(2, max-content); gap:6px 28px; font-size:1.05rem; }
+.btnlink { display:inline-block; padding:9px 16px; border-radius:8px; background:var(--brand); color:var(--surface); font-weight:600; text-decoration:none; }
+button.link { background:none; border:0; padding:0; color:var(--brand); text-decoration:underline; cursor:pointer; font:inherit; }
+.code-in { width:9ch; letter-spacing:0.2em; font-family:ui-monospace,Consolas,monospace !important; }
 .invite input { font:inherit; font-weight:400; padding:9px 11px; border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--text); }
 /* Reportes e guia de IA. Dentro do card (raio 12, padding 16) os blocos usam raio 6. */
 .count { display:inline-block; min-width:20px; padding:0 6px; margin-left:4px; border-radius:99px; background:var(--accent); color:var(--surface); font-size:0.75rem; font-weight:700; text-align:center; font-variant-numeric:tabular-nums; }

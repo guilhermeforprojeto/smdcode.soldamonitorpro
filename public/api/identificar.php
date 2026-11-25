@@ -10,6 +10,11 @@ require __DIR__ . '/_ia.php';
 set_time_limit(170);
 header('X-Robots-Tag: noindex');
 
+// GET ?status=1 → {ativa}: o site só oferece a IA quando há chave (sem crédito, fica só a leitura grátis).
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET' && isset($_GET['status'])) {
+    header('Cache-Control: public, max-age=300');
+    json_out(200, ['ativa' => ($CONFIG['anthropic_api_key'] ?? '') !== '' && is_file(__DIR__ . '/vendor/autoload.php')]);
+}
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') json_out(405, ['erro' => 'Use POST.']);
 $raw = file_get_contents('php://input', false, null, 0, 8_000_000) ?: '';
 $in = json_decode($raw, true);

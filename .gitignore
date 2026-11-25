@@ -18,3 +18,8 @@ deploy-*.tar.gz
 server/vendor/
 ia-chave.local.txt
 *.tsbuildinfo
+
+# leitura grátis da foto (gerado por scripts/ocr-assets.mjs)
+public/ocr/
+reportes-prints.local/
+public/admin/qrcode.js

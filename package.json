@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "node scripts/ocr-assets.mjs && next dev",
     "check": "node scripts/check-data.mjs",
-    "build": "node scripts/check-data.mjs && next build && node scripts/postbuild.mjs",
+    "build": "node scripts/check-data.mjs && node scripts/ocr-assets.mjs && next build && node scripts/postbuild.mjs",
     "start": "npx serve out",
     "test": "node --experimental-strip-types --no-warnings scripts/test-calc.mts",
     "deploy": "node scripts/deploy.mjs && node scripts/indexnow.mjs",
@@ -14,17 +14,21 @@
     "admin:convidar": "node scripts/admin-convidar.mjs",
     "ia:chave": "node scripts/ia-chave.mjs",
     "cron:instalar": "node scripts/cron-instalar.mjs",
-    "ativar": "node scripts/ia-chave.mjs && node scripts/cron-instalar.mjs"
+    "ativar": "node scripts/ia-chave.mjs && node scripts/cron-instalar.mjs",
+    "reportes": "node scripts/reportes.mjs"
   },
   "dependencies": {
+    "@tesseract.js-data/eng": "1.0.0",
     "next": "^16.4.6",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "tesseract.js": "7.0.0"
   },
   "devDependencies": {
     "@types/node": "^22.18.6",
     "@types/react": "^19.1.13",
     "basic-ftp": "^6.2.6",
+    "qrcode-generator": "2.0.4",
     "typescript": "^5.9.3"
   },
   "type": "module"

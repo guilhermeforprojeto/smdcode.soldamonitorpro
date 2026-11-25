@@ -18,6 +18,7 @@ Endereço: `{SITE.url}/admin/` (hoje https://smdcode.soldamonitorpro.com.br/admi
 - **IA e custos**: se a IA está ligada, o gasto do mês, o custo real por foto e por página (depois dos primeiros usos), o que funciona sem IA, a tabela de custos estimados, as travas de gasto, o passo a passo para ligar e como gastar menos.
 
 ## Acesso e segurança
+- **Verificação em 2 etapas pelo app autenticador** (Google Authenticator, Microsoft Authenticator etc., TOTP de 6 dígitos a cada 30 s). Depois de entrar, quem ainda não configurou vai para **2 etapas** (`/admin/?v=seguranca`): instala o app, lê o QR code (gerado no navegador por `/admin/qrcode.js`; o segredo não passa por terceiros) ou digita a chave, confirma com um código e guarda os **8 códigos de recuperação** (cada um vale uma vez; só o hash fica no banco). Dá para adiar só naquela sessão. Com o app ativo, o login pede o código do app e **não manda e-mail**; "Receber código por e-mail" continua como reserva. Perdeu o celular: código de recuperação, ou outro administrador usa **reiniciar app** na aba Usuários.
 - **Usuários próprios**, convidados por e-mail. Cada um entra com e-mail, senha (mín. 10 caracteres, hash bcrypt no SQLite) e um **código de 6 dígitos** que chega por e-mail (vale 10 min, 5 tentativas, no máximo 5 códigos a cada 15 min).
 - **"Confiar neste computador"** no passo do código: o navegador fica 14 dias sem pedir código e a sessão dura os mesmos 14 dias. Sem marcar, o cookie some ao fechar o navegador e a sessão expira em **12 horas** no servidor.
 - **Esqueci a senha:** link por e-mail que vale 1 hora (no máximo 3 a cada 15 min). A resposta é a mesma para e-mail cadastrado ou não. Trocar a senha encerra todas as sessões e os computadores confiáveis daquele usuário.
@@ -31,6 +32,7 @@ Endereço: `{SITE.url}/admin/` (hoje https://smdcode.soldamonitorpro.com.br/admi
 
 ## Arquivos
 - `public/admin/index.php`: o painel inteiro (telas de entrada, abas, CSV).
+- `scripts/reportes.mjs` (`npm run reportes`): triagem dos reportes em texto curto: listar (`--todos` inclui fechados), `print ID` (baixa para `reportes-prints.local/`), `analise|resolver|descartar ID "nota"`, e `ocr [dias]` (acerto da leitura grátis da foto). Usa a API do painel com `X-Admin-Token`: `/admin/?api=reportes|reporte|print|ocr|convidar`; sem token válido responde 404.
 - `public/api/_auth.php`: usuários, sessões, código por e-mail, convites, computadores confiáveis.
 - `public/api/_mail.php`: envio de e-mail e modelo HTML.
 - `scripts/email-configurar.mjs`: cria a conta de envio no cPanel e grava o SMTP no servidor.

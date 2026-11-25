@@ -35,6 +35,14 @@ function auth_db(): PDO {
     $pdo->exec('CREATE TABLE IF NOT EXISTS admin_dispositivo (
         id INTEGER PRIMARY KEY, usuario_id INTEGER NOT NULL, hash TEXT UNIQUE NOT NULL, expira INTEGER NOT NULL, criado_em TEXT NOT NULL)');
     $pdo->exec('CREATE TABLE IF NOT EXISTS admin_fail (id INTEGER PRIMARY KEY, created_at TEXT NOT NULL)');
+    // App autenticador (Google Authenticator etc.): segredo TOTP por usuário e códigos de recuperação (só hash).
+    $pdo->exec('CREATE TABLE IF NOT EXISTS admin_recuperacao (id INTEGER PRIMARY KEY, usuario_id INTEGER NOT NULL, hash TEXT NOT NULL, usado_em TEXT)');
+    $cols = array_column($pdo->query('PRAGMA table_info(admin_usuario)')->fetchAll(PDO::FETCH_ASSOC), 'name');
+    if (!in_array('totp_secret', $cols, true)) {
+        $pdo->exec('ALTER TABLE admin_usuario ADD COLUMN totp_secret TEXT');
+        $pdo->exec('ALTER TABLE admin_usuario ADD COLUMN totp_ativo INTEGER NOT NULL DEFAULT 0');
+        $pdo->exec('ALTER TABLE admin_usuario ADD COLUMN totp_passo INTEGER NOT NULL DEFAULT 0');
+    }
     // Limpeza do que já expirou.
     $t = time();
     $pdo->exec("DELETE FROM admin_desafio WHERE expira < $t");
@@ -112,19 +120,23 @@ function auth_bloqueado(): bool {
 }
 function auth_falhou(): void { auth_db()->prepare('INSERT INTO admin_fail (created_at) VALUES (?)')->execute([now()]); usleep(500000); }
 
-/** Senha certa: cria o desafio, manda o código por e-mail e guarda o cookie do desafio. */
-function auth_iniciar_desafio(array $u): bool {
+/**
+ * Senha certa: cria o desafio e guarda o cookie dele. Com o app autenticador ativo, não manda e-mail
+ * (o código vem do app); $porEmail = true manda o código por e-mail (padrão, ou reserva de quem tem o app).
+ */
+function auth_iniciar_desafio(array $u, bool $porEmail = true): bool {
     $pdo = auth_db();
     // No máximo 5 códigos por usuário a cada 15 min.
     $st = $pdo->prepare('SELECT COUNT(*) FROM admin_desafio WHERE usuario_id = ? AND criado_em >= ?');
     $st->execute([$u['id'], gmdate('Y-m-d\TH:i:s\Z', time() - 900)]);
     if ((int)$st->fetchColumn() >= 5) return false;
     $tok = auth_aleatorio();
-    $codigo = str_pad((string)random_int(0, 999999), 6, '0', STR_PAD_LEFT);
+    $codigo = $porEmail ? str_pad((string)random_int(0, 999999), 6, '0', STR_PAD_LEFT) : bin2hex(random_bytes(16)); // sem e-mail: código inutilizável
     // Os desafios antigos continuam até expirar (contam no limite), mas só o cookie novo vale neste navegador.
     $pdo->prepare('INSERT INTO admin_desafio (usuario_id, hash, codigo_hash, expira, criado_em) VALUES (?,?,?,?,?)')
         ->execute([$u['id'], auth_hash($tok), auth_hash($tok . $codigo), time() + AUTH_CODIGO_VALIDADE, now()]);
     auth_cookie('smdadm_2fa', $tok, time() + AUTH_CODIGO_VALIDADE);
+    if (!$porEmail) return true;
     $primeiro = explode(' ', trim((string)$u['nome']))[0];
     enviar_email((string)$u['email'], "Seu código de acesso: $codigo",
         "Olá, $primeiro.\n\nSeu código para entrar no painel do Código SMD BR é: $codigo\n\nEle vale por 10 minutos. Se não foi você, ignore este e-mail e troque sua senha.",
@@ -136,18 +148,25 @@ function auth_iniciar_desafio(array $u): bool {
 function auth_desafio(): ?array {
     $c = (string)($_COOKIE['smdadm_2fa'] ?? '');
     if (strlen($c) !== 64) return null;
-    $st = auth_db()->prepare('SELECT d.*, u.email, u.nome FROM admin_desafio d JOIN admin_usuario u ON u.id = d.usuario_id WHERE d.hash = ? AND d.expira > ? AND u.ativo = 1');
+    $st = auth_db()->prepare('SELECT d.*, u.email, u.nome, u.totp_secret, u.totp_ativo, u.totp_passo FROM admin_desafio d JOIN admin_usuario u ON u.id = d.usuario_id WHERE d.hash = ? AND d.expira > ? AND u.ativo = 1');
     $st->execute([auth_hash($c), time()]);
     $d = $st->fetch(PDO::FETCH_ASSOC);
     return $d ? $d + ['cookie' => $c] : null;
 }
 
-/** Confere o código. true = certo (desafio apagado); string = mensagem de erro. */
+/** Confere o código (do app, do e-mail ou de recuperação). true = certo (desafio apagado); string = erro. */
 function auth_conferir_codigo(array $d, string $codigo): bool|string {
     $pdo = auth_db();
+    $bruto = strtoupper(preg_replace('/[^A-Za-z0-9]/', '', $codigo) ?? '');
     $codigo = preg_replace('/\D/', '', $codigo) ?? '';
     if ((int)$d['tentativas'] >= AUTH_CODIGO_TENTATIVAS) return 'Muitas tentativas. Entre de novo para receber outro código.';
-    if (strlen($codigo) === 6 && hash_equals((string)$d['codigo_hash'], auth_hash($d['cookie'] . $codigo))) {
+    $ok = strlen($codigo) === 6 && hash_equals((string)$d['codigo_hash'], auth_hash($d['cookie'] . $codigo));
+    if (!$ok && (int)$d['totp_ativo'] === 1 && strlen($codigo) === 6) {
+        $passo = totp_conferir((string)$d['totp_secret'], $codigo, (int)$d['totp_passo']);
+        if ($passo !== null) { $ok = true; $pdo->prepare('UPDATE admin_usuario SET totp_passo = ? WHERE id = ?')->execute([$passo, $d['usuario_id']]); }
+    }
+    if (!$ok && (int)$d['totp_ativo'] === 1 && strlen($bruto) === 10) $ok = auth_usar_recuperacao((int)$d['usuario_id'], $bruto);
+    if ($ok) {
         $pdo->prepare('DELETE FROM admin_desafio WHERE id = ?')->execute([$d['id']]);
         auth_cookie('smdadm_2fa', '', time() - 3600);
         return true;
@@ -224,6 +243,104 @@ function auth_convidar(string $email, string $nome): string {
 function auth_validar_senha(string $senha, string $conf, string $email): ?string {
     if (mb_strlen($senha) < AUTH_SENHA_MIN) return 'Use pelo menos ' . AUTH_SENHA_MIN . ' caracteres.';
     if ($senha !== $conf) return 'As duas senhas não são iguais.';
-    if (stripos($senha, explode('@', $email)[0]) !== false) return 'Não use o seu e-mail na senha.';
+    $nomeEmail = explode('@', $email)[0];
+    if (strlen($nomeEmail) >= 4 && stripos($senha, $nomeEmail) !== false) return 'Não use o seu e-mail na senha.';
     return null;
+}
+
+// ---------------------------------------------------------------------------------------------------
+// App autenticador (TOTP, RFC 6238: 6 dígitos, 30 s, HMAC-SHA1), compatível com Google Authenticator,
+// Microsoft Authenticator, Authy etc. O QR é gerado no navegador do painel; o segredo não passa por terceiros.
+
+const TOTP_ALFABETO = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+
+function totp_novo_segredo(): string {
+    $s = '';
+    $bits = ''; // 160 bits
+    foreach (str_split(random_bytes(20)) as $c) $bits .= str_pad(decbin(ord($c)), 8, '0', STR_PAD_LEFT);
+    foreach (str_split($bits, 5) as $chunk) $s .= TOTP_ALFABETO[bindec(str_pad($chunk, 5, '0'))];
+    return $s;
+}
+
+function totp_base32(string $s): string {
+    $bits = '';
+    foreach (str_split(strtoupper(preg_replace('/[^A-Z2-7]/i', '', $s) ?? '')) as $c) $bits .= str_pad(decbin(strpos(TOTP_ALFABETO, $c)), 5, '0', STR_PAD_LEFT);
+    $out = '';
+    foreach (str_split($bits, 8) as $b) if (strlen($b) === 8) $out .= chr(bindec($b));
+    return $out;
+}
+
+function totp_codigo(string $segredo, int $passo): string {
+    $h = hash_hmac('sha1', pack('J', $passo), totp_base32($segredo), true);
+    $o = ord($h[19]) & 0xf;
+    $n = ((ord($h[$o]) & 0x7f) << 24) | (ord($h[$o + 1]) << 16) | (ord($h[$o + 2]) << 8) | ord($h[$o + 3]);
+    return str_pad((string)($n % 1000000), 6, '0', STR_PAD_LEFT);
+}
+
+/** Código certo (tolerância de ±30 s) e ainda não usado? Devolve o passo usado (anti-reuso) ou null. */
+function totp_conferir(string $segredo, string $codigo, int $ultimoPasso): ?int {
+    if ($segredo === '' || !preg_match('/^\d{6}$/', $codigo)) return null;
+    $agora = intdiv(time(), 30);
+    foreach ([0, -1, 1] as $d) {
+        $p = $agora + $d;
+        if ($p > $ultimoPasso && hash_equals(totp_codigo($segredo, $p), $codigo)) return $p;
+    }
+    return null;
+}
+
+/** Endereço otpauth:// que o app lê no QR code. */
+function totp_uri(string $email, string $segredo): string {
+    $emissor = 'Código SMD BR';
+    return 'otpauth://totp/' . rawurlencode($emissor . ':' . $email) . '?secret=' . $segredo . '&issuer=' . rawurlencode($emissor) . '&algorithm=SHA1&digits=6&period=30';
+}
+
+/** Começa a configuração: guarda um segredo novo (ainda inativo) e devolve. */
+function auth_totp_preparar(int $usuarioId): string {
+    $s = totp_novo_segredo();
+    auth_db()->prepare('UPDATE admin_usuario SET totp_secret = ?, totp_ativo = 0, totp_passo = 0 WHERE id = ?')->execute([$s, $usuarioId]);
+    return $s;
+}
+
+/** Confirma com o primeiro código do app. Devolve os 8 códigos de recuperação (mostrados uma vez) ou null. */
+function auth_totp_ativar(int $usuarioId, string $codigo): ?array {
+    $pdo = auth_db();
+    $st = $pdo->prepare('SELECT totp_secret FROM admin_usuario WHERE id = ?');
+    $st->execute([$usuarioId]);
+    $passo = totp_conferir((string)$st->fetchColumn(), preg_replace('/\D/', '', $codigo) ?? '', 0);
+    if ($passo === null) return null;
+    $pdo->prepare('UPDATE admin_usuario SET totp_ativo = 1, totp_passo = ? WHERE id = ?')->execute([$passo, $usuarioId]);
+    return auth_totp_ativar_codigos($usuarioId);
+}
+
+/** Gera 8 códigos de recuperação novos (os antigos deixam de valer) e devolve para mostrar uma vez. */
+function auth_totp_ativar_codigos(int $usuarioId): array {
+    $pdo = auth_db();
+    $pdo->prepare('DELETE FROM admin_recuperacao WHERE usuario_id = ?')->execute([$usuarioId]);
+    $codigos = [];
+    for ($i = 0; $i < 8; $i++) {
+        $c = '';
+        for ($j = 0; $j < 10; $j++) $c .= TOTP_ALFABETO[random_int(0, 31)];
+        $codigos[] = substr($c, 0, 5) . '-' . substr($c, 5);
+        $pdo->prepare('INSERT INTO admin_recuperacao (usuario_id, hash) VALUES (?,?)')->execute([$usuarioId, auth_hash($c)]);
+    }
+    return $codigos;
+}
+
+/** Código de recuperação (10 caracteres, sem o hífen): vale uma vez. */
+function auth_usar_recuperacao(int $usuarioId, string $c): bool {
+    $st = auth_db()->prepare('UPDATE admin_recuperacao SET usado_em = ? WHERE usuario_id = ? AND hash = ? AND usado_em IS NULL');
+    $st->execute([now(), $usuarioId, auth_hash($c)]);
+    return $st->rowCount() === 1;
+}
+
+/** Tira o app (perdeu o celular): volta para o código por e-mail até configurar de novo. */
+function auth_totp_remover(int $usuarioId): void {
+    auth_db()->prepare('UPDATE admin_usuario SET totp_secret = NULL, totp_ativo = 0, totp_passo = 0 WHERE id = ?')->execute([$usuarioId]);
+    auth_db()->prepare('DELETE FROM admin_recuperacao WHERE usuario_id = ?')->execute([$usuarioId]);
+}
+
+function auth_recuperacao_restantes(int $usuarioId): int {
+    $st = auth_db()->prepare('SELECT COUNT(*) FROM admin_recuperacao WHERE usuario_id = ? AND usado_em IS NULL');
+    $st->execute([$usuarioId]);
+    return (int)$st->fetchColumn();
 }

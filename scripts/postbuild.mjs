@@ -67,6 +67,10 @@ Header always set Referrer-Policy "strict-origin-when-cross-origin"
 Header always set X-Frame-Options "SAMEORIGIN"
 Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 Header always set Strict-Transport-Security "max-age=31536000"
+# Leitura grátis da foto: arquivos versionados na pasta (/ocr/<versão>/), cache longo.
+<FilesMatch "\\.(traineddata\\.gz|wasm\\.js)$">
+  Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
 <FilesMatch "\\.(html)$">
   Header set Cache-Control "public, max-age=0, must-revalidate"
 </FilesMatch>

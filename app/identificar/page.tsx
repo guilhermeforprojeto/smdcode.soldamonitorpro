@@ -3,12 +3,13 @@ import Link from "next/link";
 import Crumbs from "@/components/Crumbs";
 import Identifier from "@/components/Identifier";
 import JsonLd from "@/components/JsonLd";
+import { getSearchIndex } from "@/lib/data";
 import { SITE, abs } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Identificar componente pela foto: código, datasheet e pinagem",
   description:
-    "Tire uma foto do componente (SMD, CI, transistor, IGBT) e descubra qual é a peça, o datasheet, a pinagem e para que serve. Também responde dúvidas como \"como funciona o 3845\".",
+    "Tire uma foto do componente SMD: o site lê a marcação no seu próprio celular, você confere o texto e vê qual é a peça, o substituto e onde comprar. Grátis.",
   alternates: { canonical: "/identificar/" },
 };
 
@@ -18,25 +19,25 @@ export default function Identificar() {
       <Crumbs items={[{ name: "Identificar pela foto", path: "/identificar/" }]} />
       <h1>Identificar componente pela foto</h1>
       <p className="lead">
-        Tire uma foto da peça na placa. A inteligência artificial lê a marcação, descobre qual é o componente, acha o
-        datasheet e explica como funciona e onde é usado. Se a marcação estiver difícil de ler, ela pergunta o que falta.
+        Tire uma foto da peça na placa e aproxime a marcação. O site lê o código no seu próprio celular, você confere o
+        texto e vê qual é o componente, o substituto e onde comprar. A foto não sai do aparelho.
       </p>
 
-      <Identifier />
+      <Identifier index={getSearchIndex()} />
 
       <h2>Como tirar uma foto que dá para ler</h2>
       <ul>
         <li><b>Luz de lado, não de frente.</b> Marcação a laser aparece com luz rasante; o flash direto costuma apagar o texto.</li>
-        <li><b>Aproxime até ficar em foco</b> e, na tela de ajuste, toque no componente para recortar.</li>
+        <li><b>Aproxime até ficar em foco</b> e, na tela de ajuste, toque na marcação até ela ocupar boa parte do quadro.</li>
+        <li><b>Marcação de lado ou de cabeça para baixo?</b> Use Girar antes de ler.</li>
         <li><b>Limpe o fluxo de solda</b> com álcool isopropílico. Giz ou talco esfregado sobre a marcação realça o laser.</li>
         <li><b>Fotografe a serigrafia da placa</b> (Q1, U3, D5) e diga em que aparelho a peça está: isso ajuda a desempatar.</li>
       </ul>
 
-      <h2>Também serve para tirar dúvidas</h2>
+      <h2>Não achou o código?</h2>
       <p>
-        Não precisa de foto para perguntar sobre uma peça que você já sabe o número. Digite, por exemplo, <code>3845</code>,{" "}
-        <code>TL494</code> ou <code>IRF540</code> para ver o que é, a pinagem, para que serve e os substitutos. Para
-        marcações SMD curtas já verificadas, veja também a <Link href="/codigo-smd/">lista de códigos SMD</Link>.
+        A base cresce toda semana, sempre conferida no datasheet do fabricante. Use <b>Pedir este código</b> depois da
+        leitura para entrar na fila, ou veja a <Link href="/codigo-smd/">lista de códigos SMD</Link> já verificados.
       </p>
 
       <JsonLd
