@@ -98,3 +98,10 @@ Resultado: 207 pares, **186 de confiança alta**, 176 marcações distintas, nen
 Fontes em `data/fontes-pdf.json`: TI (`ti.com/lit/ds/symlink/<peça>.pdf`), onsemi (`onsemi.com/download/data-sheet/pdf/<peça>-d.pdf`), Diodes (`diodes.com/assets/Datasheets/<peça>.pdf`) e KEC (página do produto). PDF que volta como HTML é descartado, inclusive do cache. A Nexperia bloqueia robô (403) e fica de fora.
 
 **Na busca do site:** `scripts/marcacoes-indice.mjs` (no fim do `npm run build`) gera `out/m/<2 letras>.json` (por marcação) e `out/m/p-<2 letras>.json` (por peça) só com pares de confiança alta; variantes de pedido da TI viram uma linha. `lib/marcacoes.ts` busca por marcação exata, marcação com uma letra a mais (A48 → A48A), nome da peça, sem código de data e trocas de leitura (O/0, I/1). Cada resultado tem o link para a página do PDF oficial (`#page=N`).
+
+**4ª rodada (25/11/2026): busca pelo nome da peça e catálogo inteiro.**
+- Além dos pares marcação → peça, o extrator grava `data/datasheets.json` (URL do PDF → peças que ele cobre, lidas nas 2 primeiras páginas e filtradas pela família do arquivo). Quem digita BC547, IRF540 ou AMS1117 recebe o PDF oficial, mesmo sem código SMD.
+- **robots.txt é respeitado** antes de cada download. A Diodes proíbe robôs em `/assets/Datasheets/`; os PDFs dela já baixados ficaram no cache, mas nenhum novo é baixado (decisão sobre os dados já extraídos: com o dono).
+- **Catálogo pelos sitemaps oficiais:** `node scripts/catalogo-descobrir.mjs` lê o sitemap de datasheets da TI (21.968 produtos) e os de documentos da onsemi (12.729 datasheets) e grava `data/fontes-catalogo.json`. Processar em lotes, retomando e sem guardar PDF:
+  `RETOMAR=1 SEM_CACHE=1 LIMITE=500 node scripts/marcacoes-extrair.mjs data/fontes-catalogo.json`
+  (um PDF por vez, meio segundo entre downloads; ~2 a 3 s por PDF).

@@ -89,6 +89,14 @@ if (isset($_GET['api'])) {
         $ex->execute([$since]);
         json_out(200, ['resumo' => $st->fetch(PDO::FETCH_ASSOC), 'corrigidas' => $ex->fetchAll(PDO::FETCH_ASSOC)]);
     }
+    if ($api === 'buscas') {
+        // Buscas dos últimos N dias (só o código digitado e quantos resultados; sem IP nem dado pessoal).
+        $since = gmdate('Y-m-d\TH:i:s\Z', time() - 86400 * max(1, min(365, (int)($_GET['dias'] ?? 30))));
+        $st = $pdo->prepare('SELECT query_norm AS q, COUNT(*) AS n, SUM(results_count = 0) AS zero, MAX(created_at) AS ultima
+            FROM search_log WHERE created_at >= ? GROUP BY query_norm ORDER BY zero DESC, n DESC LIMIT 300');
+        $st->execute([$since]);
+        json_out(200, $st->fetchAll(PDO::FETCH_ASSOC));
+    }
     json_out(404, ['erro' => 'api desconhecida']);
 }
 

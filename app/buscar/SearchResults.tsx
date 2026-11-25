@@ -19,6 +19,7 @@ const COMO: Record<ComoAchou, string> = {
   exato: "Marcação exata",
   comeca: "Marcação com uma letra a mais",
   peca: "Pelo nome da peça",
+  serie: "Datasheet da série",
   data: "Sem as letras finais (provável código de data)",
   leitura: "Leitura parecida (O/0, I/1, S/5…)",
 };
@@ -55,6 +56,10 @@ export default function SearchResults({ index }: { index: SearchItem[] }) {
     return () => { vivo = false; };
   }, [norm]);
   const achados = ds?.q === norm ? ds.itens : [];
+  const datasheets = achados.filter((a) => a.t === "d").slice(0, 8);
+  const marcados = achados.filter((a) => a.t !== "d");
+  // Busca pelo nome da peça (todas as marcações vieram pelo nome): muda o texto do bloco.
+  const porNome = marcados.length > 0 && marcados.every((a) => a.como === "peca");
   const pronto = !norm || ((estaticos.length > 0 || extra?.q === norm) && ds?.q === norm);
   const results = estaticos.length ? estaticos : (extra?.q === norm ? extra.itens.map((item) => ({ item, kind: "exato" as MatchKind })) : []);
 
@@ -86,15 +91,41 @@ export default function SearchResults({ index }: { index: SearchItem[] }) {
           ))}
         </ul>
       )}
-      {norm && achados.length > 0 && (
-        <section className="ds" aria-labelledby="ds-tit">
-          <h2 id="ds-tit">{results.length ? "Também nos datasheets dos fabricantes" : "Nos datasheets dos fabricantes"}</h2>
-          <p className="muted">
-            {achados.length === 1 ? "Uma peça usa" : `${new Set(achados.map((a) => a.p)).size} peças usam`} esta marcação segundo o PDF oficial.
-            {achados.length > 1 && " Confira o encapsulamento e o número de pinos para saber qual é a sua."}
-          </p>
+      {norm && datasheets.length > 0 && (
+        <section className="ds" aria-labelledby="dsp-tit">
+          <h2 id="dsp-tit">Datasheet oficial de {norm}</h2>
+          <p className="muted">PDF do fabricante, com pinagem, função e características elétricas.</p>
           <ul className="ds-lista">
-            {achados.map((a) => (
+            {datasheets.map((a) => (
+              <li key={`d-${a.p}-${a.u}`}>
+                <div>
+                  <span className="ds-peca">{a.p}</span>
+                  <small>{a.f}{a.como === "serie" ? " · datasheet da série" : ""}</small>
+                </div>
+                <a href={a.u} target="_blank" rel="noopener noreferrer">Abrir o PDF</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {norm && marcados.length > 0 && (
+        <section className="ds" aria-labelledby="ds-tit">
+          {porNome ? (
+            <>
+              <h2 id="ds-tit">Código impresso em cada versão de {norm}</h2>
+              <p className="muted">Segundo o PDF oficial. A marcação muda com o encapsulamento e a variante.</p>
+            </>
+          ) : (
+            <>
+              <h2 id="ds-tit">{results.length ? "Também nos datasheets dos fabricantes" : "Nos datasheets dos fabricantes"}</h2>
+              <p className="muted">
+                {new Set(marcados.map((a) => a.p)).size === 1 ? "Uma peça usa" : `${new Set(marcados.map((a) => a.p)).size} peças usam`} esta marcação segundo o PDF oficial.
+                {marcados.length > 1 && " Confira o encapsulamento e o número de pinos para saber qual é a sua."}
+              </p>
+            </>
+          )}
+          <ul className="ds-lista">
+            {marcados.map((a) => (
               <li key={`${a.m}-${a.p}-${a.f}`}>
                 <div>
                   <b className="mono">{a.m}</b> <span className="ds-peca">{a.p}</span>

@@ -11,6 +11,7 @@ const root = process.cwd();
 const dir = path.join(root, "data", "marcacoes");
 const out = path.join(root, "out", "m");
 const norm = (s) => String(s).toUpperCase().replace(/[^A-Z0-9]/g, "");
+const semPrefixo = (s) => s.replace(/^[A-Z]{1,3}(?=\d)/, "");
 const shard = (s) => (s.slice(0, 2) || "_").padEnd(2, "_");
 
 const vistos = new Map();
@@ -33,16 +34,46 @@ for (const f of fs.existsSync(dir) ? fs.readdirSync(dir).filter((x) => x.endsWit
   }
 }
 
+// Datasheets pelo nome da peça (data/datasheets.json, do extrator): registro sem marcação (m = ""), t = "d".
+const dsFile = path.join(root, "data", "datasheets.json");
+const dsVistos = new Set();
+let nDs = 0;
+if (fs.existsSync(dsFile)) for (const [u, d] of Object.entries(JSON.parse(fs.readFileSync(dsFile, "utf8")))) for (const p of d.pecas) {
+  const k = norm(p) + "|" + u;
+  if (dsVistos.has(k)) continue;
+  dsVistos.add(k);
+  regs.push({ m: "", p, f: d.fabricante, k: "", u, g: 1, t: "d" });
+  nDs++;
+}
+
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
+// Cada registro entra pela chave (marcação, nome, nome sem prefixo). Arquivo de 2 letras acima de ~150 KB
+// é dividido pela 3ª letra (p-LM → p-LM2, p-LM3…), para a busca nunca baixar arquivo grande.
 const grupos = new Map();
-const add = (nome, r) => (grupos.get(nome) ?? grupos.set(nome, []).get(nome)).push(r);
+const add = (tipo, chave, r) => {
+  const nome = tipo + shard(chave);
+  (grupos.get(nome) ?? grupos.set(nome, []).get(nome)).push([chave, r]);
+};
 for (const r of regs) {
-  add(shard(r.m), r);
-  add("p-" + shard(norm(r.p)), r);
+  if (r.m) add("", r.m, r);
+  add("p-", norm(r.p), r);
+  // Também pelo nome sem o prefixo do fabricante (UA78L05 → 78L05, LM7805 → 7805), que é como o técnico digita.
+  const sem = semPrefixo(norm(r.p));
+  if (sem !== norm(r.p) && shard(sem) !== shard(norm(r.p))) add("p-", sem, r);
 }
-for (const [nome, lista] of grupos) fs.writeFileSync(path.join(out, `${nome}.json`), JSON.stringify(lista));
-// Lista das partes que existem: a busca não pede arquivo que não há (sem 404 no console).
-fs.writeFileSync(path.join(out, "_partes.json"), JSON.stringify([...grupos.keys()].sort()));
-const marcas = new Set(regs.map((r) => r.m)).size;
-console.log(`índice de marcações: ${regs.length} pares, ${marcas} marcações, ${grupos.size} arquivos em out/m/`);
+const finais = new Map();
+for (const [nome, lista] of grupos) {
+  const so = lista.map(([, r]) => r);
+  if (JSON.stringify(so).length <= 150_000) { finais.set(nome, so); continue; }
+  for (const [chave, r] of lista) {
+    const sub = nome + (chave[2] ?? "_");
+    (finais.get(sub) ?? finais.set(sub, []).get(sub)).push(r);
+  }
+}
+for (const [nome, lista] of finais) fs.writeFileSync(path.join(out, `${nome}.json`), JSON.stringify(lista));
+// Lista das partes que existem: a busca não pede arquivo que não há (sem 404) e sabe quais foram divididas.
+fs.writeFileSync(path.join(out, "_partes.json"), JSON.stringify([...finais.keys()].sort()));
+const maior = Math.max(...[...finais.values()].map((l) => JSON.stringify(l).length));
+const marcas = new Set(regs.filter((r) => r.m).map((r) => r.m)).size;
+console.log(`índice: ${regs.length - nDs} pares marcação→peça, ${nDs} datasheets pelo nome, ${marcas} marcações, ${finais.size} arquivos em out/m/ (maior: ${Math.round(maior / 1024)} KB)`);

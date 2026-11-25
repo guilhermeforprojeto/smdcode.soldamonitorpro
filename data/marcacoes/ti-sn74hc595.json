@@ -1,0 +1,134 @@
+[
+ {
+  "marcacao": "HC595",
+  "peca": "SN74HC595DBR",
+  "encapsulamento": "SSOP-16 (DB)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74hc595.pdf",
+  "pagina": 17,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "SN74HC595DBR Active Production SSOP (DB) | 16 2000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 HC595"
+ },
+ {
+  "marcacao": "HC595",
+  "peca": "SN74HC595DBRE4",
+  "encapsulamento": "SSOP-16 (DB)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74hc595.pdf",
+  "pagina": 17,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "SN74HC595DBRE4 Active Production SSOP (DB) | 16 2000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 HC595"
+ },
+ {
+  "marcacao": "HC595",
+  "peca": "SN74HC595DBRG4",
+  "encapsulamento": "SSOP-16 (DB)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74hc595.pdf",
+  "pagina": 17,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "SN74HC595DBRG4 Active Production SSOP (DB) | 16 2000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 HC595"
+ },
+ {
+  "marcacao": "HC595",
+  "peca": "SN74HC595DR",
+  "encapsulamento": "SOIC-16 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74hc595.pdf",
+  "pagina": 17,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "SN74HC595DR Active Production SOIC (D) | 16 2500 | LARGE T&R Yes NIPDAU | SN Level-1-260C-UNLIM -40 to 85 HC595"
+ },
+ {
+  "marcacao": "HC595",
+  "peca": "SN74HC595DRG3",
+  "encapsulamento": "SOIC-16 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74hc595.pdf",
+  "pagina": 17,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "SN74HC595DRG3 Active Production SOIC (D) | 16 2500 | LARGE T&R Yes SN Level-1-260C-UNLIM -40 to 85 HC595"
+ },
+ {
+  "marcacao": "HC595",
+  "peca": "SN74HC595DRG4",
+  "encapsulamento": "SOIC-16 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74hc595.pdf",
+  "pagina": 17,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "SN74HC595DRG4 Active Production SOIC (D) | 16 2500 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 HC595"
+ },
+ {
+  "marcacao": "HC595",
+  "peca": "SN74HC595DT",
+  "encapsulamento": "SOIC-16 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74hc595.pdf",
+  "pagina": 17,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "SN74HC595DT Obsolete Production SOIC (D) | 16 - - Call TI Call TI -40 to 85 HC595"
+ },
+ {
+  "marcacao": "HC595",
+  "peca": "SN74HC595DWR",
+  "encapsulamento": "SOIC-16 (DW)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74hc595.pdf",
+  "pagina": 18,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "SN74HC595DWR Active Production SOIC (DW) | 16 2000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 HC595"
+ },
+ {
+  "marcacao": "HC595",
+  "peca": "SN74HC595NSR",
+  "encapsulamento": "SOP-16 (NS)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74hc595.pdf",
+  "pagina": 18,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "SN74HC595NSR Active Production SOP (NS) | 16 2000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 HC595"
+ },
+ {
+  "marcacao": "HC595",
+  "peca": "SN74HC595PW",
+  "encapsulamento": "TSSOP-16 (PW)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74hc595.pdf",
+  "pagina": 18,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "SN74HC595PW Obsolete Production TSSOP (PW) | 16 - - Call TI Call TI -40 to 85 HC595"
+ },
+ {
+  "marcacao": "HC595",
+  "peca": "SN74HC595PWR",
+  "encapsulamento": "TSSOP-16 (PW)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74hc595.pdf",
+  "pagina": 18,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "SN74HC595PWR Active Production TSSOP (PW) | 16 2000 | LARGE T&R Yes NIPDAU | SN Level-1-260C-UNLIM -40 to 85 HC595"
+ },
+ {
+  "marcacao": "HC595",
+  "peca": "SN74HC595PWRG4",
+  "encapsulamento": "TSSOP-16 (PW)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74hc595.pdf",
+  "pagina": 18,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "SN74HC595PWRG4 Active Production TSSOP (PW) | 16 2000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 HC595"
+ }
+]

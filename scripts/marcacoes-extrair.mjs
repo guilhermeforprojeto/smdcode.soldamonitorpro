@@ -25,7 +25,26 @@ const PN = /^\s*((?:S|SZ|NSV)?[A-Z]{1,5}\d{1,5}[A-Z0-9]{0,8}(?:-\d{1,2})?(?:-[A-
 const V52 = [2.4, 2.5, 2.7, 2.8, 3, 3.3, 3.6, 3.9, 4.3, 4.7, 5.1, 5.6, 6, 6.2, 6.8, 7.5, 8.2, 8.7, 9.1, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 24, 25, 27, 28, 30, 33, 36, 39, 43, 47, 51, 56, 60, 62, 68, 75];
 const baseDe =(pn) => pn.replace(/-NC$/, "").replace(/(LT1G|LT3G|T1G|T3G|WT1G|ET1G|G)$/, "").replace(/^(SZ|NSV|S)(?=[A-Z]{2})/, "");
 
-const tagDe = (url) => (new URL(url).hostname.match(/(ti|onsemi|diodes|keccorp|kec).co/)?.[1] ?? new URL(url).hostname.split(".").slice(-2, -1)[0]);
+const tagDe = (url) => (new URL(url).hostname.match(/(ti|onsemi|diodes|keccorp|kec).co/)?.[1] ?? new URL(url).hostname.split(".").slice(-2, -1)[0].replace(/[^a-z]/g, ""));
+// robots.txt de cada site é respeitado: caminho com "Disallow" para todos os robôs não é baixado
+// (a Diodes bloqueia /assets/Datasheets/ desde que conferimos em 25/11/2026).
+const robots = new Map();
+async function permitido(url) {
+  const u = new URL(url);
+  if (!robots.has(u.host)) {
+    const txt = await fetch(`${u.protocol}//${u.host}/robots.txt`, { signal: AbortSignal.timeout(20_000) }).then((r) => (r.ok ? r.text() : "")).catch(() => "");
+    const regras = [];
+    let geral = false;
+    for (const l of txt.replace(/\r/g, "").split("\n")) {
+      const [k, ...v] = l.split(":");
+      const val = v.join(":").trim();
+      if (/^user-agent$/i.test(k.trim())) geral = val === "*";
+      else if (geral && /^disallow$/i.test(k.trim()) && val) regras.push(val.replace(/\*/g, ""));
+    }
+    robots.set(u.host, regras);
+  }
+  return !robots.get(u.host).some((r) => u.pathname.toLowerCase().startsWith(r.toLowerCase()));
+}
 async function baixar(url) {
   // Prefixo do fabricante: a TI e a Diodes têm "tl431.pdf"/"TL431.pdf", que no Windows são o mesmo arquivo.
   const nome = url.split("/").pop().replace(/[^A-Za-z0-9._-]/g, "_");
@@ -33,6 +52,7 @@ async function baixar(url) {
   // Cache só vale se for PDF de verdade (alguns sites devolvem página HTML com status 200).
   if (fs.existsSync(f) && fs.readFileSync(f).subarray(0, 4).toString() !== "%PDF") fs.rmSync(f);
   if (!fs.existsSync(f)) {
+    if (!(await permitido(url))) throw new Error("robots.txt do site não permite download automático");
     await new Promise((ok) => setTimeout(ok, 500)); // um download por vez, com folga para o servidor do fabricante
     const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 (ConsultCIBR curadoria)" }, signal: AbortSignal.timeout(90_000) });
     const buf = Buffer.from(await r.arrayBuffer());
@@ -43,9 +63,21 @@ async function baixar(url) {
 }
 
 const resumo = [];
+// data/datasheets.json: URL do PDF → peças que ele cobre (para a busca pelo nome). Mescla com o que já existe.
+const dsFile = path.join(root, "data", "datasheets.json");
+const datasheets = fs.existsSync(dsFile) ? JSON.parse(fs.readFileSync(dsFile, "utf8")) : {};
+// Lote grande (catálogo inteiro): RETOMAR=1 pula PDF já processado; SEM_CACHE=1 apaga o PDF depois de ler
+// (34 mil PDFs ocupariam ~50 GB). LIMITE=N processa só N fontes novas por rodada.
+const RETOMAR = process.env.RETOMAR === "1", SEM_CACHE = process.env.SEM_CACHE === "1", LIMITE = Number(process.env.LIMITE) || Infinity;
+const nomeSaida = (url) => { let n = url.split("/").pop().replace(/[^A-Za-z0-9._-]/g, "_"); if (!n.endsWith(".pdf")) n += ".pdf"; return tagDe(url) + "-" + n.replace(/\.pdf$/, ""); };
+let novos = 0;
 for (const fonte of lista) {
+  if (RETOMAR && (datasheets[fonte.url] || fs.existsSync(path.join(outDir, nomeSaida(fonte.url) + ".json")))) continue;
+  if (novos >= LIMITE) break;
+  novos++;
+  if (novos % 50 === 0) console.error(`… ${novos} PDFs novos`);
   let pdf;
-  try { pdf = await baixar(fonte.url); } catch (e) { resumo.push({ url: fonte.url, erro: String(e.message) }); continue; }
+  try { pdf = await baixar(fonte.url); } catch (e) { resumo.push({ url: fonte.url, erro: String(e.message) }); datasheets[fonte.url] ??= { fabricante: fonte.fabricante, pecas: [], erro: String(e.message).slice(0, 60) }; continue; }
   // Dois modos do pdftotext (xpdf): -table alinha as linhas de tabelas elétricas; -layout pega melhor as
   // tabelas de pedido. Os pares dos dois se juntam (o primeiro que achar fica, com o modo anotado).
   const ler = (modo) => execFileSync("pdftotext", [modo, "-enc", "UTF-8", pdf, "-"], { maxBuffer: 64 << 20, stdio: ["ignore", "pipe", "ignore"] }).toString("utf8").replace(/\r/g, "");
@@ -209,6 +241,25 @@ for (const fonte of lista) {
   const provadas = new Set([...pares.values()].filter((r) => r.confianca === "alta").map((r) => r.peca));
   const rows = [...pares.values()].filter((r) => r.confianca === "alta" || !provadas.has(r.peca));
   fs.writeFileSync(path.join(outDir, `${nome}.json`), JSON.stringify(rows, null, 1) + "\n");
+  // Peças que o datasheet cobre (busca pelo nome: BC547, IRF540, LM2596 → PDF oficial). Vêm das 2 primeiras
+  // páginas (título e lista de peças), sem nomes de encapsulamento nem normas.
+  const pecasDoc = new Set();
+  for (const l of paginas.slice(0, 2).join("\n").split("\n"))
+    for (const m of l.matchAll(/\b(\d?[A-Z]{1,5}\d{2,5}[A-Z0-9]{0,6})\b/g)) {
+      const b = baseDe(m[1]);
+      if (contagem.has(b) && b.length >= 4 && !/^(JESD|ISO|IEC|AEC|UL|MSL|EIA|IPC|ANSI|DFN|UDFN|QFN|SOT|SOD|TSOT|SC\d|DSN|WLCSP|MSOP|TSSOP|SOIC|PDIP|DO\d|TO\d|DS\d|SL[A-Z]{2}\d)/.test(b)) pecasDoc.add(b);
+    }
+  if (principal) pecasDoc.add(principal);
+  // Só peças da mesma família do arquivo (lm2596.pdf traz anúncios de LMR51430 e TLVM13630 no rodapé: saem).
+  const numRaiz = raiz.replace(/^[A-Z]+/, "").match(/^\d{3,}/)?.[0];
+  const familia = (b) => b.slice(0, 3) === raiz.slice(0, 3) || (principal && b.slice(0, 3) === principal.slice(0, 3)) || (numRaiz && b.includes(numRaiz));
+  const pecasOk = [...pecasDoc].filter(familia);
+  // O próprio nome do arquivo também é peça (p2n2222a → P2N2222A, irf540npbf → IRF540N).
+  const doArquivo = path.basename(pdf, ".pdf").replace(/^[a-z]+-/, "").toUpperCase().replace(/-D$/, "").replace(/PBF$/, "").replace(/[^A-Z0-9]/g, "");
+  if (/^[A-Z0-9]{4,}$/.test(doArquivo) && /\d/.test(doArquivo) && /^[A-Z0-9]*[A-Z][A-Z0-9]*$/.test(doArquivo) && !/^DS\d/.test(doArquivo) && !pecasOk.some((p) => doArquivo.startsWith(p))) pecasOk.unshift(doArquivo);
+  datasheets[fonte.url] = { fabricante: fonte.fabricante, pecas: pecasOk.slice(0, 60) };
+  if (SEM_CACHE) fs.rmSync(pdf, { force: true });
+  if (novos % 25 === 0) fs.writeFileSync(dsFile, JSON.stringify(datasheets, null, 1) + "\n");
   resumo.push({ arquivo: nome, fabricante: fonte.fabricante, paginas: paginas.length, pares: rows.length, alta: rows.filter((r) => r.confianca === "alta").length, kb_pdf: Math.round(fs.statSync(pdf).size / 1024) });
 }
 // Consolidação: par "conferir" confirmado por outro PDF (outra URL) vira alta.
@@ -230,4 +281,6 @@ const total = resumo.reduce((s, r) => s + (r.pares ?? 0), 0);
 const altas = resumo.reduce((s, r) => s + (r.alta ?? 0), 0);
 const bytes = fs.readdirSync(outDir).reduce((s, f) => s + fs.statSync(path.join(outDir, f)).size, 0);
 console.table(resumo);
+fs.writeFileSync(dsFile, JSON.stringify(datasheets, null, 1) + "\n");
+console.log(`Datasheets com peças: ${Object.keys(datasheets).length} · peças pelo nome: ${new Set(Object.values(datasheets).flatMap((d) => d.pecas)).size}`);
 console.log(`Total: ${total} pares (${altas} de confiança alta, ${confirmados} confirmados por 2 fontes) de ${resumo.filter((r) => r.pares !== undefined).length} PDFs · ${(bytes / 1024).toFixed(1)} KB em data/marcacoes/ (${total ? Math.round(bytes / total) : 0} bytes por par)`);

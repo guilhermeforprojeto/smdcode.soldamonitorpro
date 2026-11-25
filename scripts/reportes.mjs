@@ -40,6 +40,12 @@ if (cmd in STATUS) {
   const pct = (a) => (s.total ? `${Math.round((100 * a) / s.total)}%` : "—");
   console.log(`Leituras: ${s.total} · sem correção ${pct(s.sem_correcao)} · nada lido ${pct(s.nada_lido)} · achou na base ${pct(s.achou)} · ${(s.ms_medio / 1000).toFixed(1)} s em média`);
   for (const c of corrigidas) console.log(`  lido "${c.lida}" → corrigido "${c.confirmada}"${c.achou ? " (achou)" : ""}`);
+} else if (cmd === "buscas") {
+  // npm run reportes -- buscas [dias]: o que as pessoas buscaram, sem resultado primeiro.
+  const r = await api(`buscas&dias=${Number(id) || 30}`);
+  const lista = await r.json();
+  if (!Array.isArray(lista)) throw new Error(`HTTP ${r.status}`);
+  for (const b of lista) console.log(`${b.zero > 0 ? "SEM " : "ok  "} ${String(b.q).padEnd(14)} ${b.n}x  ${String(b.ultima).slice(0, 10)}`);
 } else {
   const r = await api(`reportes${cmd === "--todos" ? "&todos=1" : ""}`);
   if (!r.ok) throw new Error(`Falhou: HTTP ${r.status}`);

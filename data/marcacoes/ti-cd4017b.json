@@ -1,0 +1,178 @@
+[
+ {
+  "marcacao": "CD4017BE",
+  "peca": "CD4017BE",
+  "encapsulamento": "PDIP-16 (N)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/cd4017b.pdf",
+  "pagina": 7,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "CD4017BE Active Production PDIP (N) | 16 25 | TUBE Yes NIPDAU N/A for Pkg Type -55 to 125 CD4017BE"
+ },
+ {
+  "marcacao": "CD4017BE",
+  "peca": "CD4017BEE4",
+  "encapsulamento": "PDIP-16 (N)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/cd4017b.pdf",
+  "pagina": 7,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "CD4017BEE4 Active Production PDIP (N) | 16 25 | TUBE Yes NIPDAU N/A for Pkg Type -55 to 125 CD4017BE"
+ },
+ {
+  "marcacao": "CD4017BF",
+  "peca": "CD4017BF",
+  "encapsulamento": "CDIP-16 (J)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/cd4017b.pdf",
+  "pagina": 7,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "CD4017BF Active Production CDIP (J) | 16 25 | TUBE No SNPB N/A for Pkg Type -55 to 125 CD4017BF"
+ },
+ {
+  "marcacao": "CD4017BM",
+  "peca": "CD4017BM",
+  "encapsulamento": "SOIC-16 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/cd4017b.pdf",
+  "pagina": 7,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "CD4017BM Obsolete Production SOIC (D) | 16 - - Call TI Call TI -55 to 125 CD4017BM"
+ },
+ {
+  "marcacao": "CD4017BM",
+  "peca": "CD4017BM96",
+  "encapsulamento": "SOIC-16 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/cd4017b.pdf",
+  "pagina": 7,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "CD4017BM96 Active Production SOIC (D) | 16 2500 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -55 to 125 CD4017BM"
+ },
+ {
+  "marcacao": "CD4017BM",
+  "peca": "CD4017BM96G4",
+  "encapsulamento": "SOIC-16 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/cd4017b.pdf",
+  "pagina": 7,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "CD4017BM96G4 Active Production SOIC (D) | 16 2500 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -55 to 125 CD4017BM"
+ },
+ {
+  "marcacao": "CD4017B",
+  "peca": "CD4017BNSR",
+  "encapsulamento": "SOP-16 (NS)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/cd4017b.pdf",
+  "pagina": 7,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "CD4017BNSR Active Production SOP (NS) | 16 2000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -55 to 125 CD4017B"
+ },
+ {
+  "marcacao": "CM017B",
+  "peca": "CD4017BPW",
+  "encapsulamento": "TSSOP-16 (PW)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/cd4017b.pdf",
+  "pagina": 7,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "CD4017BPW Obsolete Production TSSOP (PW) | 16 - - Call TI Call TI -55 to 125 CM017B"
+ },
+ {
+  "marcacao": "CM017B",
+  "peca": "CD4017BPWR",
+  "encapsulamento": "TSSOP-16 (PW)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/cd4017b.pdf",
+  "pagina": 7,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "CD4017BPWR Active Production TSSOP (PW) | 16 2000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -55 to 125 CM017B"
+ },
+ {
+  "marcacao": "CM017B",
+  "peca": "CD4017BPWRE4",
+  "encapsulamento": "TSSOP-16 (PW)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/cd4017b.pdf",
+  "pagina": 7,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "CD4017BPWRE4 Active Production TSSOP (PW) | 16 2000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -55 to 125 CM017B"
+ },
+ {
+  "marcacao": "CD4022BE",
+  "peca": "CD4022BE",
+  "encapsulamento": "PDIP-16 (N)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/cd4017b.pdf",
+  "pagina": 7,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "CD4022BE Active Production PDIP (N) | 16 25 | TUBE Yes NIPDAU N/A for Pkg Type -55 to 125 CD4022BE"
+ },
+ {
+  "marcacao": "CD4022BE",
+  "peca": "CD4022BEE4",
+  "encapsulamento": "PDIP-16 (N)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/cd4017b.pdf",
+  "pagina": 7,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "CD4022BEE4 Active Production PDIP (N) | 16 25 | TUBE Yes NIPDAU N/A for Pkg Type -55 to 125 CD4022BE"
+ },
+ {
+  "marcacao": "CD4022BF",
+  "peca": "CD4022BF",
+  "encapsulamento": "CDIP-16 (J)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/cd4017b.pdf",
+  "pagina": 7,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "CD4022BF Active Production CDIP (J) | 16 25 | TUBE No SNPB N/A for Pkg Type -55 to 125 CD4022BF"
+ },
+ {
+  "marcacao": "CD4022B",
+  "peca": "CD4022BNSR",
+  "encapsulamento": "SOP-16 (NS)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/cd4017b.pdf",
+  "pagina": 7,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "CD4022BNSR Active Production SOP (NS) | 16 2000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -55 to 125 CD4022B"
+ },
+ {
+  "marcacao": "CM022B",
+  "peca": "CD4022BPW",
+  "encapsulamento": "TSSOP-16 (PW)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/cd4017b.pdf",
+  "pagina": 7,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "CD4022BPW Obsolete Production TSSOP (PW) | 16 - - Call TI Call TI -55 to 125 CM022B"
+ },
+ {
+  "marcacao": "CM022B",
+  "peca": "CD4022BPWR",
+  "encapsulamento": "TSSOP-16 (PW)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/cd4017b.pdf",
+  "pagina": 7,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "CD4022BPWR Active Production TSSOP (PW) | 16 2000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -55 to 125 CM022B"
+ }
+]

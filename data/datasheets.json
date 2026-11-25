@@ -1,0 +1,4872 @@
+{
+ "https://www.onsemi.com/download/data-sheet/pdf/mmbt2222lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MMBT2222L",
+   "MMBT2222AL",
+   "MMBT2222LT1",
+   "MMBT2222",
+   "MMBT2222A"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmbt4401lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MMBT4401L",
+   "MMBT4401LT1"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmbt4403lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MMBT4403L",
+   "MMBT4403LT1",
+   "MMBT4403"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/bas16lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "BAS16L",
+   "BAS16LT1"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/bc846alt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "BC846A",
+   "BC846",
+   "BC847",
+   "BC850",
+   "BC848",
+   "BC849",
+   "BC846ALT1",
+   "BC847A",
+   "BC850B",
+   "BC848A",
+   "BC849B",
+   "BC846B",
+   "BC847B",
+   "BC848B",
+   "BC846C",
+   "BC847C",
+   "BC848C",
+   "BC849C",
+   "BC850C"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/bc856alt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "BC856A",
+   "BC856",
+   "BC857",
+   "BC858",
+   "BC859",
+   "BC856ALT1",
+   "BC856B",
+   "BC857A",
+   "BC857B",
+   "BC857C",
+   "BC858A",
+   "BC858B",
+   "BC858C"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmbt3904lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MMBT3904L",
+   "MMBT3904LT1"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmbt3906lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MMBT3906L",
+   "MMBT3906LT1"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/bav99lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "BAV99L",
+   "BAV99LT1"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/bat54lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "BAT54L",
+   "BAT54",
+   "BAT54LT1"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/bav70lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "BAV70L",
+   "BAV70LT1"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmbd914lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MMBD914L",
+   "MMBD914LT1",
+   "MMBD914"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/bzx84c2v4lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "BZX84C2V4L"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmsz5221bt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MMSZ5221BT1",
+   "MMSZ5267B"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/bc817-16lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "BC817"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/bc807-16lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "BC807"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmbta42lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MMBTA42L",
+   "MMBTA43L",
+   "MMBTA42",
+   "MMBTA43",
+   "MMBTA42LT",
+   "MMBTA43LT",
+   "MMBTA42LT1"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmbt5550lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MMBT5550L",
+   "MMBT5551L",
+   "MMBT5550",
+   "MMBT5550LT",
+   "MMBT5551",
+   "MMBT5551LT",
+   "MMBT5550LT1"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmbt5401lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MMBT5401L",
+   "MMBT5401LT1",
+   "MMBT5401"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/2n7002l-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "2N7002L",
+   "2N7002",
+   "2N7002LT7",
+   "2N7002LT1H",
+   "2N7002LT7H"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/bas40-04lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "BAS40",
+   "BAS40-04"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmbz5221blt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MMBZ5221BLT1",
+   "MMBZ5221B",
+   "MMBZ5222B",
+   "MMBZ5223B",
+   "MMBZ5224B",
+   "MMBZ5225B",
+   "MMBZ5226B",
+   "MMBZ5227B",
+   "MMBZ5228B",
+   "MMBZ5229B",
+   "MMBZ5230B",
+   "MMBZ5231B",
+   "MMBZ5232B",
+   "MMBZ5233B",
+   "MMBZ5234B",
+   "MMBZ5235B"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/bss138lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "BSS138L",
+   "BVSS138L",
+   "BSS138LT1"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/ds18001.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": []
+ },
+ "https://www.diodes.com/assets/Datasheets/DMG2302U.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "DMG2302U",
+   "DMG2302UQ"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/uln2003a.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "ULN2003A"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm358.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LM358",
+   "LM358A",
+   "LM358B",
+   "LM358BA"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tl431.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TL431",
+   "TL432",
+   "TL431C",
+   "TL432C",
+   "TL431I",
+   "TL432I",
+   "TL431Q",
+   "TL432Q",
+   "TL431AC",
+   "TL432AC",
+   "TL431AI",
+   "TL432AI",
+   "TL431AQ",
+   "TL432AQ",
+   "TL431BC",
+   "TL432BC",
+   "TL431BI",
+   "TL432BI",
+   "TL431BQ",
+   "TL432BQ"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tlv431.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TLV431",
+   "TLV431A",
+   "TLV431B",
+   "TL431",
+   "TL1431",
+   "TLVH431",
+   "TLVH432"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tl432.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TL431",
+   "TL432",
+   "TL431C",
+   "TL432C",
+   "TL431I",
+   "TL432I",
+   "TL431Q",
+   "TL432Q",
+   "TL431AC",
+   "TL432AC",
+   "TL431AI",
+   "TL432AI",
+   "TL431AQ",
+   "TL432AQ",
+   "TL431BC",
+   "TL432BC",
+   "TL431BI",
+   "TL432BI",
+   "TL431BQ",
+   "TL432BQ"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/atl431.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "ATL431",
+   "ATL432"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm4040.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LM4040A",
+   "LM4040B",
+   "LM4040C",
+   "LM4040D",
+   "LM4040",
+   "LM4040C50I",
+   "LM4040D50I",
+   "LM4040C50Q",
+   "LM4040D50Q",
+   "LM4040A82I",
+   "LM4040B82I",
+   "LM4040C82I",
+   "LM4040D82I",
+   "LM4040A10I",
+   "LM4040B10I",
+   "LM4040A20I",
+   "LM4040B20I",
+   "LM4040C10I",
+   "LM4040D10I",
+   "LM4040C20I",
+   "LM4040D20I",
+   "LM4040C20Q",
+   "LM4040D20Q",
+   "LM4040A25I",
+   "LM4040B25I",
+   "LM4040C25I",
+   "LM4040D25I",
+   "LM4040C25Q",
+   "LM4040D25Q",
+   "LM4040A30I",
+   "LM4040B30I",
+   "LM4040C30I",
+   "LM4040D30I",
+   "LM4040C30Q",
+   "LM4040D30Q",
+   "LM4040A41I",
+   "LM4040B41I",
+   "LM4040C41I",
+   "LM4040D41I",
+   "LM4040A50I",
+   "LM4040B50I"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm4041.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [],
+  "erro": "HTTP 404, não é PDF"
+ },
+ "https://www.ti.com/lit/ds/symlink/lm385.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [],
+  "erro": "HTTP 404, não é PDF"
+ },
+ "https://www.ti.com/lit/ds/symlink/lm336.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [],
+  "erro": "HTTP 404, não é PDF"
+ },
+ "https://www.ti.com/lit/ds/symlink/ref3025.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [],
+  "erro": "HTTP 404, não é PDF"
+ },
+ "https://www.ti.com/lit/ds/symlink/ref3030.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [],
+  "erro": "HTTP 404, não é PDF"
+ },
+ "https://www.ti.com/lit/ds/symlink/ref3033.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [],
+  "erro": "HTTP 404, não é PDF"
+ },
+ "https://www.ti.com/lit/ds/symlink/ref3040.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [],
+  "erro": "HTTP 404, não é PDF"
+ },
+ "https://www.ti.com/lit/ds/symlink/ref2025.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [],
+  "erro": "HTTP 404, não é PDF"
+ },
+ "https://www.ti.com/lit/ds/symlink/lm4050.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [],
+  "erro": "HTTP 404, não é PDF"
+ },
+ "https://www.ti.com/lit/ds/symlink/lmv321.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LMV358",
+   "LMV321",
+   "LMV324",
+   "LMV324S",
+   "LMV321A",
+   "LMV358A",
+   "LMV324A"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lmv358.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LMV358",
+   "LMV321",
+   "LMV324",
+   "LMV324S",
+   "LMV321A",
+   "LMV358A",
+   "LMV324A",
+   "LM358"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lmv324.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LMV358",
+   "LMV321",
+   "LMV324",
+   "LMV324S",
+   "LMV321A",
+   "LMV358A",
+   "LMV324A",
+   "LM324"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lmv710.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [],
+  "erro": "HTTP 200, não é PDF"
+ },
+ "https://www.ti.com/lit/ds/symlink/lmv711.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [],
+  "erro": "HTTP 404, não é PDF"
+ },
+ "https://www.ti.com/lit/ds/symlink/lmv341.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LMV341",
+   "LMV342",
+   "LMV344",
+   "LMV341IDCK",
+   "LMV341IDBV",
+   "LMV342ID",
+   "LMV342IDGK",
+   "LMV344ID",
+   "LMV344IPW"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lmv601.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LMV601",
+   "LMV602",
+   "LMV604"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tlv2371.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TLV2370",
+   "TLV2371",
+   "TLV2372",
+   "TLV2373",
+   "TLV2374",
+   "TLV2375"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tlv9001.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TLV9001",
+   "TLV9002",
+   "TLV9004",
+   "TLV9001S",
+   "TLV9002S",
+   "TLV9004S",
+   "TLV9001SIDCK"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tlv9061.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TLV9061",
+   "TLV9062",
+   "TLV9064",
+   "TLV9061S",
+   "TLV9062S",
+   "TLV9064S"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tlv9051.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TLV9051",
+   "TLV9052",
+   "TLV9054",
+   "TLV9051S",
+   "TLV9052S",
+   "TLV9054S"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/opa333.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "OPA333",
+   "OPA2333"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/opa171.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "OPA171",
+   "OPA2171",
+   "OPA4171"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/opa180.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "OPA180",
+   "OPA2180",
+   "OPA4180"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/opa192.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "OPA192",
+   "OPA2192",
+   "OPA4192",
+   "OPA350"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/opa2333.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "OPA333",
+   "OPA2333"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm321.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LM321",
+   "LM324"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm2904.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LM258",
+   "LM258A",
+   "LM2904",
+   "LM2904B",
+   "LM2904BA",
+   "LM2904V",
+   "LM2490V",
+   "LM2904AV"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm324.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LM324",
+   "LM324A",
+   "LM324B",
+   "LM324BA",
+   "LM324K",
+   "LM324KA",
+   "LM358B"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm393.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LM393B",
+   "LM393",
+   "LM393A"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm339.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LM339",
+   "LM339B",
+   "LM339A",
+   "LM393B"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm2903.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LM2903B",
+   "LM293",
+   "LM293A",
+   "LM2903",
+   "LM2903V",
+   "LM2903AV",
+   "LM239"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lmv331.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LMV331",
+   "LMV393",
+   "LMV339"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lmv393.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LMV331",
+   "LMV393",
+   "LMV339",
+   "LM393"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tlv3011.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TLV3011",
+   "TLV3012",
+   "TLV3011B",
+   "TLV3012B"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tlv7031.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TLV7031",
+   "TLV7032",
+   "TLV7041",
+   "TLV7042",
+   "TLV7034",
+   "TLV7044",
+   "TLV7031L",
+   "TLV7041L",
+   "TLV7031S",
+   "TLV7041S"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tlv1701.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TLV1701",
+   "TLV1702",
+   "TLV1704"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm397.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LM397"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tl071.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TL071",
+   "TL071A",
+   "TL071B",
+   "TL071H",
+   "TL072",
+   "TL072A",
+   "TL072B",
+   "TL072H",
+   "TL072M",
+   "TL074",
+   "TL074A",
+   "TL074B",
+   "TL074H",
+   "TL074M"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tl072.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TL071",
+   "TL071A",
+   "TL071B",
+   "TL071H",
+   "TL072",
+   "TL072A",
+   "TL072B",
+   "TL072H",
+   "TL072M",
+   "TL074",
+   "TL074A",
+   "TL074B",
+   "TL074H",
+   "TL074M"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tl074.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TL071",
+   "TL071A",
+   "TL071B",
+   "TL071H",
+   "TL072",
+   "TL072A",
+   "TL072B",
+   "TL072H",
+   "TL072M",
+   "TL074",
+   "TL074A",
+   "TL074B",
+   "TL074H",
+   "TL074M"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tl081.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TL081",
+   "TL081A",
+   "TL081B",
+   "TL081H",
+   "TL082",
+   "TL082A",
+   "TL082B",
+   "TL082H",
+   "TL084",
+   "TL084A",
+   "TL084B",
+   "TL084H",
+   "LOS081O",
+   "TL082M",
+   "TL084M"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/ne5532.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "NE5532",
+   "NE5532A",
+   "SA5532",
+   "SA5532A"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/rc4558.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "RC4558"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm741.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LM741",
+   "LM709",
+   "LM741C",
+   "LM741A"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/ua741.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "UA741",
+   "A741C",
+   "A741CD",
+   "A741CP",
+   "A741CPS",
+   "A741Y"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tlv702.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TLV702",
+   "TLV702P"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tlv733p.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TLV733P",
+   "TLV733"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tlv713p.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TLV713",
+   "TLV713P"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tlv704.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TLV704",
+   "TLV70433"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tlv758p.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TLV758P"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tlv755p.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TLV755P",
+   "TLV755"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tps7a05.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPS7A05"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tps7a20.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPS7A20"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tps70933.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [],
+  "erro": "HTTP 404, não é PDF"
+ },
+ "https://www.ti.com/lit/ds/symlink/tps709.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPS709",
+   "TPS70912",
+   "TPS709A",
+   "TPS709B"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tps736.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPS736"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tps73601.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [],
+  "erro": "HTTP 200, não é PDF"
+ },
+ "https://www.ti.com/lit/ds/symlink/lp2985.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LP2985",
+   "LP2985A"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lp2985a.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LP2985",
+   "LP2985A"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lp2992.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LP2992"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lp5907.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LP5907",
+   "LP5907SNX"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lp5912.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LP5912"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm1117.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LM1117",
+   "TLV1117",
+   "LM1117I"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tlv1117.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TLV1117"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm317.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LM317"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm317l.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LM317L",
+   "LM317M",
+   "LM317",
+   "LM317LC",
+   "LM317LI"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm337.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LM337"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/ua78l05.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [],
+  "erro": "HTTP 200, não é PDF"
+ },
+ "https://www.ti.com/lit/ds/symlink/lm78l05.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [],
+  "erro": "HTTP 200, não é PDF"
+ },
+ "https://www.ti.com/lit/ds/symlink/ua7805.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [],
+  "erro": "HTTP 200, não é PDF"
+ },
+ "https://www.ti.com/lit/ds/symlink/lm340.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LM340",
+   "LM340A"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm2936.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LM2936",
+   "LM2936HV",
+   "LM2936BM"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm2931.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [],
+  "erro": "HTTP 404, não é PDF"
+ },
+ "https://www.ti.com/lit/ds/symlink/tps76301.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [],
+  "erro": "HTTP 200, não é PDF"
+ },
+ "https://www.ti.com/lit/ds/symlink/tps71501.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [],
+  "erro": "HTTP 200, não é PDF"
+ },
+ "https://www.ti.com/lit/ds/symlink/lp38693.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LP38691",
+   "LP38693"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lp38691.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LP38691",
+   "LP38693"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tlv76701.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [],
+  "erro": "HTTP 404, não é PDF"
+ },
+ "https://www.ti.com/lit/ds/symlink/tps61040.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPS61040",
+   "TPS61041"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tps61041.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPS61040",
+   "TPS61041"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tps61070.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPS61070",
+   "TPS61071",
+   "TPS61072",
+   "TPS61073"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tps61021a.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPS61021A"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tps62203.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPS62200",
+   "TPS62201",
+   "TPS62202",
+   "TPS62203",
+   "TPS62204",
+   "TPS62205",
+   "TPS62207",
+   "TPS62208"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tps62201.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPS62200",
+   "TPS62201",
+   "TPS62202",
+   "TPS62203",
+   "TPS62204",
+   "TPS62205",
+   "TPS62207",
+   "TPS62208"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tps62260.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPS62260",
+   "TPS62261",
+   "TPS62262",
+   "TPS62263",
+   "TPS62260DRV"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tps62240.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPS62240",
+   "TPS62242",
+   "TPS62243",
+   "TPS62243DRV"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tps562201.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPS562201",
+   "TPS562208"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tps563200.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPS562200",
+   "TPS563200",
+   "TPS563252"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tps563201.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPS563201",
+   "TPS563208"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tps560200.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPS560200"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tps54202.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPS54202"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tps54302.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPS54302"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lmr14203.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LMR14203"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lmr16006.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LMR16006"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm2731.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LM2731"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm2733.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LM2733"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm2734.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LM2734",
+   "LM2734Y",
+   "LM2734X"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm2736.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LM2736",
+   "LM2736Y",
+   "LM2736X"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm2596.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LM2596"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm2576.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LM2576",
+   "LM2576HV"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm2675.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LM2675"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tps5430.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPS5430",
+   "TPS5431"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tps54331.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPS54331",
+   "TPS62933",
+   "TPS54331D"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm3671.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LM3671"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tps62172.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPS62170",
+   "TPS62171",
+   "TPS62172",
+   "TPS62173",
+   "TPS62160",
+   "TPS62125"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tps61220.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPS61220",
+   "TPS61221",
+   "TPS61222"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/sn74lvc1g00.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "SN74LVC1G00"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/sn74lvc1g02.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "SN74LVC1"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/sn74lvc1g04.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "SN74LVC1G04"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/sn74lvc1gu04.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "SN74LVC1GU04"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/sn74lvc1g06.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "SN74LVC1G06"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/sn74lvc1g07.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "SN74LVC1G07"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/sn74lvc1g08.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "SN74LVC1"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/sn74lvc1g14.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "SN74LVC1G14"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/sn74lvc1g17.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "SN74LVC1G17"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/sn74lvc1g32.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "SN74LVC1"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/sn74lvc1g86.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "SN74LVC1G86"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/sn74lvc1g125.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "SN74LVC1"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/sn74lvc1g126.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "SN74LVC1"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/sn74lvc1g3157.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "SN74LVC1G3157"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/sn74lvc2g04.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "SN74LVC2G04"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/sn74lvc2g14.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "SN74LVC2G14"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/sn74lvc2g34.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "SN74LVC2G34"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/sn74ahc1g04.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "SN74AHC1G04"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/sn74ahc1g08.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "SN74AHC1G08"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "SN74AHCT1G125"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/sn74ahc1g14.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "SN74AHC1G14"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/sn74lvc1g34.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "SN74LVC1G34"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/sn74lvc1g98.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "SN74LVC1G98"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/sn74lvc1g97.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "SN74LVC1G97"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/sn74lvc1g79.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "SN74LVC1G79"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/sn74lvc1t45.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "SN74LVC1T45"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/sn74lvc2t45.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "SN74LVC2T45"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/txs0102.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TXS0102"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/txb0102.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TXB0102",
+   "TXB0102DCU",
+   "TXB0102YZP"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tca9406.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TCA9406"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tps3809.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPS3809J25",
+   "TPS3809L30",
+   "TPS3809K33",
+   "TPS3809I50",
+   "TPS3809",
+   "TPS76333",
+   "TPS3800",
+   "TPS3801",
+   "TPS3802"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tps3823.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPS3820",
+   "TPS3823",
+   "TPS3824",
+   "TPS3825",
+   "TPS3828",
+   "TPS3823A"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tps3828.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPS3820",
+   "TPS3823",
+   "TPS3824",
+   "TPS3825",
+   "TPS3828",
+   "TPS3823A"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tps3839.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPS3831",
+   "TPS3839",
+   "TPS3839G25"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tps3808.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPS3808",
+   "TPS3808G12",
+   "TPS3808G33"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tps3836.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPS3836",
+   "TPS3837",
+   "TPS3838",
+   "TPS3836K33"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tps3801.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPS3800",
+   "TPS3801",
+   "TPS3802",
+   "TPS3801E18",
+   "TPS3801E18DCK",
+   "TPS3801J25DCK",
+   "TPS3800G27DCK",
+   "TPS3801L30DCK",
+   "TPS3801K33DCK",
+   "TPS3802L30DCK",
+   "TPS3802K33DCK",
+   "TPS3801T50DCK",
+   "TPS3801I50DCK",
+   "TPS3801J25",
+   "TPS3801L30",
+   "TPS3801K33",
+   "TPS3801I50",
+   "TPS3801T50"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tlv803.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TLV803",
+   "TLV853",
+   "TLV863",
+   "TLV803E",
+   "MAX803",
+   "TLV803S"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tlv809.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TLV809",
+   "TLV809E",
+   "MAX809",
+   "TLV809K33"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tps3700.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPS3700"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tps3710.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPS3710"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tps3890.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPS3890",
+   "TPS389012"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tps3779.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPS3779",
+   "TPS3780"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPD1E10B06"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tpd2e001.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPD2E001"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tpd2e2u06.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPD2E2U06"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tpd4e001.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPD4E001"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tpd1e05u06.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPD1E05U06"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/esd401.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "ESD401"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/esd321.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "ESD321"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tpd2e009.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPD2E009"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tpd3e001.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPD3E001"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tmp235.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TMP235",
+   "TMP236"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tmp236.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TMP235",
+   "TMP236"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lmt87.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LMT87",
+   "LMT87LP"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lmt86.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LMT86",
+   "LMT86LP",
+   "LMT86DCK",
+   "LMT86LPM",
+   "LMT84",
+   "LMT85",
+   "LMT87"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm20.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LM20",
+   "LM20B",
+   "LM20C",
+   "LM20S",
+   "LM20BIM7X"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm50.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LM50",
+   "LM50HV",
+   "LM50B",
+   "LM50C"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm60.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LM60",
+   "LM60B",
+   "LM60C"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm61.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LM61",
+   "LM61C"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tmp20.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TMP20"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tmp61.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TMP61",
+   "TMP63",
+   "TMP64"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm35.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LM35",
+   "LM35C",
+   "LM35CA",
+   "LM35D",
+   "LM35A"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm19.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LM19",
+   "LM19CIZ"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/ina180.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "INA180",
+   "INA2180",
+   "INA4180"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/ina181.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "INA181",
+   "INA2181",
+   "INA4181"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/ina186.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "INA186",
+   "INA186A1",
+   "INA186A2",
+   "INA186A3",
+   "INA186A4",
+   "INA186A5"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/ina199.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "INA199"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/ina219.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "INA219",
+   "INA219B"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/ina138.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "INA138",
+   "INA168"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/ina169.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "INA139",
+   "INA169"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lmp8640.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LMP8640",
+   "LMP8640HV"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/ina190.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "INA190",
+   "INA190A1",
+   "INA190A2",
+   "INA190A3",
+   "INA190A4",
+   "INA190A5"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tps2041b.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPS2041B",
+   "TPS2042B",
+   "TPS2043B",
+   "TPS2044B",
+   "TPS2051B",
+   "TPS2052B",
+   "TPS2053B",
+   "TPS2054B",
+   "TPS2051BDBV",
+   "TPS2052BD"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tps2051b.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPS2041B",
+   "TPS2042B",
+   "TPS2043B",
+   "TPS2044B",
+   "TPS2051B",
+   "TPS2052B",
+   "TPS2053B",
+   "TPS2054B",
+   "TPS2051BDBV",
+   "TPS2052BD"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tps22918.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPS22918"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tps22917.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPS22917",
+   "TPS22917L"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tps22810.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPS22810"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tps2113a.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPS2112A",
+   "TPS2113A",
+   "TPS2110A",
+   "TPS2111A",
+   "TPS2114A",
+   "TPS2115A",
+   "TPS2112APW",
+   "TPS2113APW",
+   "TPS2113ADRB"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm5050-1.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LM5050",
+   "LM5050Q0MK",
+   "LM5050Q1MK"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tps2421.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [],
+  "erro": "HTTP 404, não é PDF"
+ },
+ "https://www.ti.com/lit/ds/symlink/ucc27517.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "UCC27516",
+   "UCC27517"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/ucc27511.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "UCC27511",
+   "UCC27512"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/ucc27524.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "UCC27524"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/ucc27211.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "UCC27211",
+   "UCC27201"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm5113.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LM5113"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/uc3842.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "UC3842",
+   "UC3843",
+   "UC3844",
+   "UC3845"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/uc3843.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "UC3842",
+   "UC3843",
+   "UC3844",
+   "UC3845"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/uc3844.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "UC3842",
+   "UC3843",
+   "UC3844",
+   "UC3845"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/uc3845.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "UC3842",
+   "UC3843",
+   "UC3844",
+   "UC3845"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/ucc28c43.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "UCC28C40",
+   "UCC28C41",
+   "UCC28C42",
+   "UCC28C43",
+   "UCC28C44",
+   "UCC28C45",
+   "UCC38C40",
+   "UCC38C41",
+   "UCC38C42",
+   "UCC38C43",
+   "UCC38C44",
+   "UCC38C45"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/ucc28c44.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "UCC28C40",
+   "UCC28C41",
+   "UCC28C42",
+   "UCC28C43",
+   "UCC28C44",
+   "UCC28C45",
+   "UCC38C40",
+   "UCC38C41",
+   "UCC38C42",
+   "UCC38C43",
+   "UCC38C44",
+   "UCC38C45"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tl494.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TL494",
+   "TL494I"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tl594.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TL594",
+   "TL594D",
+   "TL594NS",
+   "TL594PW"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/sg3525a.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [],
+  "erro": "HTTP 404, não é PDF"
+ },
+ "https://www.ti.com/lit/ds/symlink/ucc3895.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "UCC1895",
+   "UCC2895",
+   "UCC3895"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm555.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LM555",
+   "SE555",
+   "NE555"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/ne555.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "NA555",
+   "NE555",
+   "SA555",
+   "SE555"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tlc555.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TLC555",
+   "NE555",
+   "TLC555C",
+   "TLC555I",
+   "TLC555M",
+   "TLC555Q",
+   "LM555"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lmc555.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LMC555",
+   "LM555"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/ne556.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "NA556",
+   "NE556",
+   "SA556",
+   "SE556",
+   "NE555"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tlc556.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TLC556",
+   "TLC556M",
+   "NE556",
+   "TLC556C",
+   "TLC556I"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm556.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [],
+  "erro": "HTTP 404, não é PDF"
+ },
+ "https://www.ti.com/lit/ds/symlink/uln2803a.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [],
+  "erro": "HTTP 404, não é PDF"
+ },
+ "https://www.ti.com/lit/ds/symlink/uln2004a.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "ULN2004A"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/ulq2003a.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "ULQ2003A"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tpl7407l.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPL7407L",
+   "TPL7407LD",
+   "TPL7407LPW"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/drv8833.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "DRV8833"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/drv8837.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "DRV8837",
+   "DRV8838"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/drv8838.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "DRV8837",
+   "DRV8838"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/drv8871.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "DRV8871"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/drv8870.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "DRV8870",
+   "DRV88703"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/l293.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "L293",
+   "L293D",
+   "L293NE",
+   "L293DNE"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/sn754410.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "SN754410"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm386.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LM386",
+   "LM386M",
+   "LM386MX",
+   "LM386N",
+   "LM386MMX"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tpa2005d1.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPA2005D1",
+   "TPA2006D1"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm4871.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LM4871",
+   "LM4861",
+   "LM4871LD",
+   "LM4871MM",
+   "LM4871M",
+   "LM4871N"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm4880.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LM4880"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/pcm5102a.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "PCM5100A",
+   "PCM5101A",
+   "PCM5102A",
+   "PCM1863"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm2662.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LM2662",
+   "LM2663"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm2664.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LM2664"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm2665.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LM2665"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm2687.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [],
+  "erro": "HTTP 404, não é PDF"
+ },
+ "https://www.ti.com/lit/ds/symlink/tps60400.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPS60400",
+   "TPS60401",
+   "TPS60402",
+   "TPS60403",
+   "TPS60400EVM"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tps60403.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TPS60400",
+   "TPS60401",
+   "TPS60402",
+   "TPS60403",
+   "TPS60400EVM"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm828.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LM828"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/icl7660.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [],
+  "erro": "HTTP 404, não é PDF"
+ },
+ "https://www.ti.com/lit/ds/symlink/lmc7660.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LMC7660",
+   "LMC7660IN",
+   "LMC7660IM"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tl7660.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TL7660",
+   "TL7660C",
+   "TL7660I",
+   "TL7660CDGKT",
+   "TL7660CDGKR",
+   "TL7660CP",
+   "TL7660CD",
+   "TL7660CDR",
+   "TL7660IDGKT",
+   "TL7660IDGKR",
+   "TL7660IP",
+   "TL7660ID",
+   "TL7660IDR"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tlv3201.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TLV3201",
+   "TLV3202"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tlv3501.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TLV3501",
+   "TLV3502"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm311.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LM311",
+   "LM311PS",
+   "LM311D",
+   "LM311P",
+   "LM311PW"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm211.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LM211",
+   "LM211D",
+   "LM211P",
+   "LM211PW"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm111.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LM111",
+   "LM111FK",
+   "LM111J"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmbt2907alt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MMBT2907AL",
+   "MMBT2907ALT1"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmbt2369lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MMBT2369L",
+   "MMBT2369AL",
+   "MMBT2369LT1",
+   "MMBT2369A",
+   "MMBT2369"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmbta06lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [],
+  "erro": "HTTP 200, não é PDF"
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmbta56lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [],
+  "erro": "HTTP 200, não é PDF"
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmbta92lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MMBTA92L",
+   "MMBTA93L",
+   "MMBTA93LT1",
+   "MMBTA92LT1",
+   "MMBTA92",
+   "MMBTA93"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmbta13lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MMBTA13L",
+   "MMBTA14L",
+   "MMBTA13",
+   "MMBTA14",
+   "MMBTA13LT1"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmbta14lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [],
+  "erro": "HTTP 200, não é PDF"
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/bc848alt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [],
+  "erro": "HTTP 200, não é PDF"
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/bc858alt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [],
+  "erro": "HTTP 200, não é PDF"
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/bc857alt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [],
+  "erro": "HTTP 200, não é PDF"
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/bcw33lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "BCW33",
+   "BCW33LT1"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/bcx70klt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [],
+  "erro": "HTTP 200, não é PDF"
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmbt6427lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MMBT6427",
+   "MMBT6427LT1"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmbt6517lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MMBT6517L",
+   "MMBT6517",
+   "MMBT6517LT1"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmbt6520lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MMBT6520L",
+   "MMBT6520LT1",
+   "MMBT6520"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmbt8099lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MMBT8099",
+   "MMBT8099LT1"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmbt918lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MMBT918",
+   "MMBT918LT1"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmbtsc945lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [],
+  "erro": "HTTP 200, não é PDF"
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmun2211lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [],
+  "erro": "HTTP 200, não é PDF"
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmun2111lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [],
+  "erro": "HTTP 200, não é PDF"
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/dtc114e-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "DTC114EE",
+   "DTC114EM3",
+   "NSBC114EF3",
+   "DTC114E",
+   "DTC114EM3T5",
+   "NSBC114EF3T5"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/dta114e-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "DTA114EE",
+   "DTA114EM3",
+   "NSBA114EF3",
+   "DTA114E",
+   "DTA114EM3T5"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmbd4148-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [],
+  "erro": "HTTP 200, não é PDF"
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/bas21lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [],
+  "erro": "HTTP 200, não é PDF"
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/bas19lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "BAS19L",
+   "BAS20L",
+   "BAS21L",
+   "BAS21DW5",
+   "BAS19",
+   "BAS20",
+   "BAS21",
+   "BAS19LT1"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/bas116lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "BAS116L",
+   "BAS116",
+   "BAS116LT1"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/bav21lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [],
+  "erro": "HTTP 200, não é PDF"
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/bav74lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "BAV74",
+   "BAV74LT1"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/bav170lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [],
+  "erro": "HTTP 200, não é PDF"
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/bav199lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "BAV199L",
+   "BAV199LT1"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmbd7000lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MMBD7000L",
+   "MMBD7000LT1"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmbd2837lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MMBD2837",
+   "MMBD2838",
+   "MMBD2837LT1"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmbd6050lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MMBD6050",
+   "MMBD6050LT1"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmbd1201-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [],
+  "erro": "HTTP 200, não é PDF"
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/bat54clt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "BAT54CL",
+   "BAT54C",
+   "BAT54CLT1"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/bat54slt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "BAT54SL",
+   "BAT54S",
+   "BAT54SLT1"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/bat54alt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "BAT54AL",
+   "BAT54A",
+   "BAT54ALT1"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/bat54hlt1g-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [],
+  "erro": "HTTP 200, não é PDF"
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmbz5v6alt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MMBZ5V6ALT1",
+   "MMBZ12VA",
+   "MMBZ47VA"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmbz15vdlt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MMBZ15VDLT1",
+   "MMBZ15VD"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmsz4678t1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MMSZ4678T1"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmsz2v4t1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MMSZ2V4T1",
+   "MMSZ10",
+   "MMSZ11",
+   "MMSZ12",
+   "MMSZ13",
+   "MMSZ15",
+   "MMSZ16",
+   "MMSZ18",
+   "MMSZ20",
+   "MMSZ22",
+   "MMSZ24"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmsz5v6t1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [],
+  "erro": "HTTP 200, não é PDF"
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/bzx84c2v4et1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "BZX84C2V4E"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmbz27vclt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [],
+  "erro": "HTTP 200, não é PDF"
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mbr0520lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MBR0520",
+   "BR80520",
+   "MBR0520LT1"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mbr0530t1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MBR0530",
+   "NRVB0530",
+   "MBR0530T1"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mbr130lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [],
+  "erro": "HTTP 200, não é PDF"
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mbr140sft1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MBR140SF",
+   "NRVB140SF",
+   "MBR140SFT1"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mbrs140t3-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MBRS140",
+   "MBRS140T3"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mbrs340t3-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MBRS320",
+   "MBRS330",
+   "MBRS340",
+   "MBRS340T3"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mbra140t3-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MBRA140",
+   "MBRA140T3"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mbra340t3-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MBRA340",
+   "MBRA340T3"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmsd4148t1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MMSD4148",
+   "MMSD4148T1"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmsd914t1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MMSD914",
+   "MMSD914T1"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmsd701t1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [],
+  "erro": "HTTP 200, não é PDF"
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/nsr0320mw2t1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "NSR0320MW2",
+   "NSVR0320MW2",
+   "NSR0320MW2T1"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmbf170lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MMBF170L",
+   "MMBF170LT1",
+   "MMBF170"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmbf0201nlt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MMBF0201NL",
+   "MMBF0201N",
+   "MMBF0201NLT1"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmbfj310lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [],
+  "erro": "HTTP 200, não é PDF"
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmbfj309lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MMBFJ309L",
+   "MMBFJ310L",
+   "MMBFJ309",
+   "MMBFJ310",
+   "MMBFJ309LT1"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmbf4391lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MMBF4391L",
+   "MMBF4392L",
+   "MMBF4393L",
+   "MMBF4391LT1",
+   "MMBF4392LT1",
+   "MMBF4393LT1",
+   "MMBF4391",
+   "MMBF4392",
+   "MMBF4393"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmbf5457lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MMBF5457LT1",
+   "MMBF5457"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/ntr4003n-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "NTR4003N",
+   "NVR4003N"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/ntr4501n-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "NTR4501N",
+   "NVR4501N"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/ntr1p02lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "NTR1P02LT1"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/ntr4101p-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "NTR4101P",
+   "NTRV4101P"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/nds331n-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "NDS331N"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/nds332p-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "NDS332P"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/nds351an-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "NDS351AN"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/nds352ap-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "NDS352AP"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/nds335n-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [],
+  "erro": "HTTP 200, não é PDF"
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/nds336p-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [],
+  "erro": "HTTP 200, não é PDF"
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/fdn335n-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "FDN335N"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/fdn337n-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "FDN337N"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/fdn338p-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "FDN338P"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/fdn340p-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "FDN340P"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/fdn358p-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "FDN358P"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/fdn360p-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "FDN360P"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/bss84lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "BSS84L",
+   "BSS84",
+   "BSS84LT7",
+   "BSS84LT1"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/bss123lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "BSS123",
+   "BVSS123",
+   "BSS123LT1",
+   "BSS123LT7"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/2n7002k-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "2N7002K",
+   "2N7002KT7"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/2n7002e-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "2N7002E",
+   "2N7002",
+   "2N7002ET7"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/bvss84lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [],
+  "erro": "HTTP 200, não é PDF"
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmbt5087lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MMBT5087L",
+   "MMBT5087LT1",
+   "MMBT5087"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmbt5089lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [],
+  "erro": "HTTP 200, não é PDF"
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmbt2484lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MMBT2484",
+   "MMBT2484LT1"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmbtha81lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [],
+  "erro": "HTTP 200, não é PDF"
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmbr901lt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [],
+  "erro": "HTTP 200, não é PDF"
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mjd31-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MJD31",
+   "MJD32",
+   "MJD31C",
+   "MJD32C"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mjd32-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [],
+  "erro": "HTTP 200, não é PDF"
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mjd44h11-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MJD44H11",
+   "MJD45H11"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mjd45h11-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MJD45H11",
+   "MJD45H11TF",
+   "MJD45H11TM"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/njd35n04-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "NJD35N04",
+   "NJD35N04T4"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mc78l05a-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MC78L05A",
+   "MC78LXXA",
+   "MC78L05ACP",
+   "MC78L06ACP",
+   "MC78L08ACP",
+   "MC78L15ACP",
+   "MC78L05ACD"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mc79l05a-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MC79L05A",
+   "MC79L05ACP"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mc33269-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MC33269",
+   "NCV33269",
+   "MC34268",
+   "MC33269D",
+   "MC33269T",
+   "NCV33269D",
+   "MC33269DT",
+   "NCV33269DTRK",
+   "NCV33269DT",
+   "MC33269ST"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/ncp1117-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "NCP1117",
+   "NCP1117I",
+   "NCV1117"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/lm317m-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "LM317M",
+   "NCV317MA",
+   "NCV317M"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/ncp161-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "NCP161"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/ncp114-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "NCP114"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/ncp3063-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "NCP3063",
+   "NCP3063B",
+   "NCV3063",
+   "MC33063A",
+   "V3063"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mc34063a-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MC34063A",
+   "MC33063A",
+   "MC33063AV"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/nup2105l-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "NUP2105L"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/esd9b5.0st5g-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [],
+  "erro": "HTTP 200, não é PDF"
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/sm05t1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "SM05T1"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/smbj5.0at3-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [],
+  "erro": "HTTP 200, não é PDF"
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/sma6j5.0at3-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [],
+  "erro": "HTTP 200, não é PDF"
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/1sma5913bt3-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "1SMA5913BT3",
+   "1SMA5913B",
+   "1SMA5914B",
+   "1SMA5915B",
+   "1SMA5916B",
+   "1SMA5917B",
+   "1SMA5918B",
+   "1SMA5919B",
+   "1SMA5920B",
+   "1SMA5921B",
+   "1SMA5922B",
+   "1SMA5923B",
+   "1SMA5924B",
+   "1SMA5925B",
+   "1SMA5926B",
+   "1SMA5927B",
+   "1SMA5928B",
+   "1SMA5929B",
+   "1SMA5930B",
+   "1SMA5931B",
+   "1SMA5932B",
+   "1SMA5933B",
+   "1SMA5934B",
+   "1SMA5935B",
+   "1SMA5936B",
+   "1SMA5937B",
+   "1SMA5938B",
+   "1SMA5939B",
+   "1SMA5940B",
+   "1SMA5941B",
+   "1SMA5942B",
+   "1SMA5943B",
+   "1SMA5945B"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/1smb5913bt3-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "1SMB5913BT3"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mmsz52xxbt1-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [],
+  "erro": "HTTP 200, não é PDF"
+ },
+ "https://www.diodes.com/assets/Datasheets/BAV99.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "BAV99",
+   "BAV99Q"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/BAV70.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "BAV70",
+   "BAV70Q"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/BAW56.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "BAW56",
+   "BAW56Q"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/BAS16.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "BAS16"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/BAS21.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/BAS40.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/BAT54.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/BAT54A.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/BAT54C.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/BAT54S.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/BAT54W.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/BAT42W.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/BAT43W.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/BAV21W.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/BAV16W.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/BAS16W.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/1N4148W.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/1N4148WS.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/1N4148WT.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "1N4148WT",
+   "1N4148WTQ"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/1N914BWS.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/LL4148.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/MMBD4148.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/MMBD914.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/BAS116.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "BAS116",
+   "BAS116Q"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/BAV199.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "BAV199",
+   "BAV199Q"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/MMBT3904.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "MMBT3904",
+   "MMBT3906",
+   "MMBT3904Q"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/MMBT3906.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "MMBT3906",
+   "MMBT3904",
+   "MMBT3906Q"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/MMBT2222A.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "MMBT2222A",
+   "MMBT2907A",
+   "MMBT2222AQ"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/MMBT2907A.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "MMBT2907A",
+   "MMBT2222A",
+   "MMBT2907AQ"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/MMBT4401.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "MMBT4401",
+   "MMBT4403",
+   "MMBT4401Q"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/MMBT4403.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "MMBT4403",
+   "MMBT4401"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/MMBT5401.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "MMBT5401",
+   "MMBT5551",
+   "MMBT5401Q"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/MMBT5551.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "MMBT5551",
+   "MMBT5401",
+   "MMBT5551Q"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/MMBTA06.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/MMBTA56.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/MMBTA42.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "MMBTA42",
+   "MMBTA92",
+   "MMBTA42Q"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/MMBTA92.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/MMBT2369A.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/MMBT8050.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/MMBT8550.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/MMBTA13.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/BC807.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/BC817.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/BC846.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/BC847.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/BC848.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/BC856.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/BC857.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/BC858.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/BCX56.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/BCX53.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/BCP56.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/BCP53.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/BCP54.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/BCP55.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/BCP51.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/BCP52.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "BCP52",
+   "BCP55"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/FMMT491.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "FMMT491",
+   "FMMT591",
+   "FMMT491TA",
+   "FMMT491TC"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/FMMT591.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "FMMT591",
+   "FMMT491",
+   "FMMT591Q",
+   "FMMT591TA",
+   "FMMT591TC"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/FMMT617.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "FMMT617",
+   "FMMT717",
+   "FMMT617TA",
+   "FMMT617TC"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/FMMT717.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "FMMT717",
+   "FMMT617",
+   "FMMT717Q",
+   "FMMT717TA"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/FMMT493.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "FMMT493",
+   "FMMT593",
+   "FMMT493Q",
+   "FMMT493TA",
+   "FMMT493QTA",
+   "FMMT493TC"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/FMMT593.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "FMMT593",
+   "FMMT493",
+   "FMMT593TA",
+   "FMMT593TC"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/FMMT449.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "FMMT449",
+   "FMMT549"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/FMMT549.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "FMMT549",
+   "FMMT549A",
+   "FMMT449",
+   "FMMT549TA",
+   "FMMT549ATA"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/FMMT619.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "FMMT619",
+   "FMMT720",
+   "FMMT619Q",
+   "FMMT619TA",
+   "FMMT619TC"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/FMMT720.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "FMMT720",
+   "FMMT619",
+   "FMMT720TA",
+   "FMMT720QTA"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/ZXTN25020DFH.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "ZXTN25020DFH",
+   "ZXTP25020DFH",
+   "ZXTN25020DFHTA"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/ZXTP25020DFH.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "ZXTP25020DFH",
+   "ZXTN25020DFH",
+   "ZXTP25020DFHTA"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/DXT2222A.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "DXT2222A",
+   "DXT2907A"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/DXT5551.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "DXT5551",
+   "DXT5401"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/DDTC114EUA.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/DDTA114EUA.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/DDTC143ECA.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/DDTC124EUA.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/2N7002.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "2N7002",
+   "2N7002Q"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/2N7002K.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "2N7002K",
+   "2N7002KQ"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/2N7002W.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "2N7002W"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/2N7002DW.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "2N7002DW",
+   "2N7002DWQ"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/BSS138.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "BSS138",
+   "BSS138Q"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/BSS138W.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "BSS138W",
+   "BSS138WQ"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/BSS84.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "BSS84",
+   "BSS84Q"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/BSS123.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "BSS123",
+   "BSS123Q"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/DMG2305UX.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "DMG2305UX",
+   "DMG2305UXQ"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/DMG3415U.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/DMG3420U.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/DMG1012T.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "DMG1012T"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/DMG1012UW.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "DMG1012UW"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/DMN2041L.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "DMN2040U",
+   "DMN2041L"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/DMN3404L.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "DMN3404L",
+   "DMN3404LQ"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/DMN2075U.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "DMN2056U",
+   "DMN2075U"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/DMN3150L.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/DMN63D8L.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "DMN63D8L"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/DMN65D8L.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "DMN65D8L",
+   "DMN65D8LQ"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/DMP2305U.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "DMP2305U"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/DMP3098L.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/DMP2165U.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/DMP3056L.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "DMP3056L"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/DMN2056U.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "DMN2056U"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/DMN3730U.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "DMN3731U",
+   "DMN3730U"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/DMN601K.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "DMN601K"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/DMN67D8L.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "DMN67D8L"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/DMN26D0UT.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/DMP21D0UT.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "DMP21D0UT"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/DMN3020UFDF.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "DMN3020UFDF"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/ZXMN3A01F.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "ZXMN3A01F"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/ZXMP3A16G.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "ZXMP3A16G"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/ZXMN10A07F.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "ZXMN10A07F",
+   "ZXMN10A07FTA"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/ZXMN6A07F.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "ZXMN6A07F"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/AP2112.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "AP2112"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/AP7361C.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "AP7361C"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/AP7365.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "AP7366",
+   "AP7365"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/AP7333.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "AP7333"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/AP2125.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "AP2125"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/AP2127.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "AP2127"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/AP2138.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/AP2139.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/AP2204.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "AP2205",
+   "AP2204"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/AP2210.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "AP2210"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/AP7380.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "AP7380"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/AP7381.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "AP7381"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/AP7343.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "AP7343",
+   "AP7343Q",
+   "AP7343D"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/AP7313.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "AP7313"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/AP1117.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "AP1117",
+   "AP1117I",
+   "AZ1117C"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/AZ1117C.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "AZ1117C"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/AZ1117I.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "AZ1117I"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/AP2114.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "AP2114"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/AP7370.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "AP7375",
+   "AP7370"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/AP3012.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "AP3012"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/AP3015.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/AP3602.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/AP3417C.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "AP3428",
+   "AP3417C"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/AP3429.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "AP3429",
+   "AP3429A"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/AP3432.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "AP3432"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/AP3211.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "AP3211"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/AP62200.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/AP62300.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/AP63200.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/AP63203.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/AP63300.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/AP64200.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "AP64200",
+   "AP64200Q"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/AP2141.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/AP2142.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/AP2151.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/AP2171.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/AP2191.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/AP22802.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "AP22811",
+   "AP22802",
+   "AP22802A",
+   "AP22802B"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/AP22804.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/APX809.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/APX810.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/APX811.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/APX823.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/APX824.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/APX809S.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/APX803L.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "APX803L"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/AP431.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/AP432.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/ZXRE060.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "ZXRE160",
+   "ZXRE060",
+   "ZXRE060A"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/TL431.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/AZ432.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "AZ431L",
+   "AZ432"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/LM4040.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "LM4040",
+   "LM4040B",
+   "LM4040C",
+   "LM4040D",
+   "LM4040Q"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/ZR431.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "ZR431"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/ZXCT1009.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "ZXCT1009",
+   "ZXCT1009FTA"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/ZXCT1010.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "ZXCT1010",
+   "ZXCT1009"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/ZXCT1107.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/PAM8302A.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "PAM8302A"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/PAM8403.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "PAM8406",
+   "PAM8403"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/PAM2401.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "PAM2401"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/PAM2305.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "PAM2305"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/PAM2803.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "PAM2803"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/PAM2804.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "PAM2804"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/74LVC1G04.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "74LVC1G04"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/74LVC1G08.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "74LVC1G08"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/74LVC1G14.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "74LVC1G14"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/74LVC1G32.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "74LVC1G32"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/74LVC1G00.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "74LVC1G00"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/74LVC1G125.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "74LVC1G125"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/74AHC1G04.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "74AHC1G04"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/74AHC1G08.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "74AHC1G08"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/74AHC1G14.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "74AHC1G14"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/SBR1U40LP.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "SBR1U40LP"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/SBR2U30P1.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "SBR2U30P1"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/SBR3U40P1.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "SBR3U40P1"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/SBR05U20LPS.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "SBR05U20LPS"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/SDM40E20LA.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/SDM10U45.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "SDM10U45"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/SDM20U40.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "SDM20U40"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/SDM2U40CSP.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "SDM2U40CSP"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/B140.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/B240.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/B340.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/B160.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/B260.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/B360.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/B320A.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/B340A.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/B140HW.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "B140HW",
+   "B140HWQ"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/B1100.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/SS14.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/SS16.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/SS24.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/SS34.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/SS36.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/SS54.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/SK14.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/SK34.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/S1A.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/S1M.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/S2M.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/S3M.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/RS1M.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/RS2M.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/ES1D.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/ES2D.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/US1M.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/MURS120.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "MURS120"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/1N4007.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/GBJ1010.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/SMAJ5.0A.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/SMBJ5.0A.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/SMCJ5.0A.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/SMAJ15A.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/SMBJ12A.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.diodes.com/assets/Datasheets/DESD5V0S1BA.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "DESD5V0S1BA"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/D5V0L1B2LP.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "D5V0L1B2LP"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/D5V0S1B2LP.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "D5V0S1B2LP"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/DRTR5V0U2SR.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "DRTR5V0U2SR"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/DT1240A.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [],
+  "erro": "robots.txt do site não permite download automático"
+ },
+ "https://www.keccorp.com/kr/product/image_product.asp?gu=1&idx=2774": {
+  "fabricante": "KEC",
+  "pecas": [
+   "IMAGEPRODUCTASPGU1IDX2774"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/bc546-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "BC546B",
+   "BC547A",
+   "BC548B",
+   "BC546",
+   "BC547",
+   "BC548",
+   "BC548C",
+   "BC547C"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/bc556b-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "BC556B",
+   "BC557A",
+   "BC558B",
+   "BC556",
+   "BC557",
+   "BC558"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/2n3903-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "2N3903",
+   "2N3904"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/2n3906-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "2N3906"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/p2n2222a-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "P2N2222A"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/2n7000-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "2N7000"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/bs170-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "BS170",
+   "BS170RLRA"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/1n4001-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "1N4001",
+   "1N4002",
+   "1N4003",
+   "1N4004",
+   "1N4005",
+   "1N4006",
+   "1N4007"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/1n5817-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "1N5817",
+   "1N5818",
+   "1N5819"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mc78l00a-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MC78L00A",
+   "MC7800",
+   "MC78M00",
+   "MC78L00",
+   "MC79L00A",
+   "MC78LXXA"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mc7800-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MC7800",
+   "MC7800A",
+   "MC7800AE",
+   "NCV7800",
+   "MC78XX"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/mc79l00-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MC79L00A",
+   "MC7900",
+   "MC78L00",
+   "MC79L",
+   "MC79L00",
+   "MC79LXXAB",
+   "MC79LXXAC",
+   "MC79L05AC"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/moc3023m-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "MOC3010M",
+   "MOC3011M",
+   "MOC3012M",
+   "MOC3020M",
+   "MOC3021M",
+   "MOC3022M",
+   "MOC3023M",
+   "MOC301XM",
+   "MOC302XM"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/1n914-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "1N914",
+   "1N914TR",
+   "1N914ATR",
+   "1N914B",
+   "1N914BTR",
+   "1N916",
+   "1N916A",
+   "1N916B"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/ll4148-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "LL4148"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/ss8050-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "SS8050",
+   "SS8550",
+   "SS8050BBU",
+   "S8050B",
+   "SS8050CBU",
+   "S8050C",
+   "SS8050CTA",
+   "SS8050DBU",
+   "S8050D",
+   "SS8050DTA"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/fqp30n06l-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "FQP30N06L"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/pn2222a-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "PN2222A",
+   "PN2222ABU",
+   "PN2222ATA",
+   "PN2222ATF",
+   "PN2222ATFR"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/2n2222a-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "2N2222A"
+  ]
+ },
+ "https://www.onsemi.com/download/data-sheet/pdf/sg3525a-d.pdf": {
+  "fabricante": "onsemi",
+  "pecas": [
+   "SG3525A",
+   "SG3525AN",
+   "SG3525ADWR2"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/ua78l.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "UA78L",
+   "UA78L00C",
+   "UA78L00AC",
+   "UA78L05AI",
+   "UA78L00",
+   "UA78L15",
+   "UA78L02",
+   "UA78L033",
+   "UA78L05",
+   "UA78L12",
+   "UA78L06",
+   "UA78L08",
+   "UA78L09",
+   "UA78L10"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/ua78.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "UA78",
+   "UA7805C"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/ua79.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "UA79",
+   "UA7912CKCS",
+   "UA7912C",
+   "UA7908CKTER",
+   "UA7908C",
+   "UA7908CKCS",
+   "UA7905CKTER",
+   "UA7905C",
+   "UA7905CKCS",
+   "UA7905CKTTR"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm7800.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LM7800",
+   "LM7805",
+   "LM7812",
+   "LM7815",
+   "LM7808C"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/lm2577.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "LM2577"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/sn74hc595.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "SN74HC595",
+   "SN74HC595N",
+   "SN74HC595D"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/cd4017b.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "CD4017B",
+   "CD4022B"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/max232.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "MAX232",
+   "MAX202",
+   "RS232"
+  ]
+ },
+ "https://www.ti.com/lit/ds/symlink/tl084.pdf": {
+  "fabricante": "Texas Instruments",
+  "pecas": [
+   "TL081",
+   "TL081A",
+   "TL081B",
+   "TL081H",
+   "TL082",
+   "TL082A",
+   "TL082B",
+   "TL082H",
+   "TL084",
+   "TL084A",
+   "TL084B",
+   "TL084H",
+   "TL082M",
+   "TL084M"
+  ]
+ },
+ "https://www.vishay.com/docs/91021/irf540.pdf": {
+  "fabricante": "Vishay",
+  "pecas": [
+   "IRF540"
+  ]
+ },
+ "https://www.vishay.com/docs/88503/1n4001.pdf": {
+  "fabricante": "Vishay",
+  "pecas": [
+   "1N4001",
+   "1N4002",
+   "1N4003",
+   "1N4004",
+   "1N4005",
+   "1N4006",
+   "1N4007"
+  ]
+ },
+ "https://www.vishay.com/docs/88525/1n5817.pdf": {
+  "fabricante": "Vishay",
+  "pecas": [
+   "1N5817",
+   "1N5818",
+   "1N5819"
+  ]
+ },
+ "https://www.vishay.com/docs/88746/ss12.pdf": {
+  "fabricante": "Vishay",
+  "pecas": [
+   "SS12"
+  ]
+ },
+ "https://www.vishay.com/docs/88751/ss32.pdf": {
+  "fabricante": "Vishay",
+  "pecas": [
+   "SS32"
+  ]
+ },
+ "https://www.vishay.com/docs/81857/1n4148.pdf": {
+  "fabricante": "Vishay",
+  "pecas": [
+   "1N4148",
+   "1N4148TR"
+  ]
+ },
+ "https://www.vishay.com/docs/85557/ll4148.pdf": {
+  "fabricante": "Vishay",
+  "pecas": [
+   "LL4148",
+   "LL4448",
+   "1N4148"
+  ]
+ },
+ "https://www.vishay.com/docs/83725/4n25.pdf": {
+  "fabricante": "Vishay",
+  "pecas": [
+   "4N25"
+  ]
+ },
+ "http://www.advanced-monolithic.com/pdf/ds1117.pdf": {
+  "fabricante": "Advanced Monolithic Systems",
+  "pecas": [
+   "AMS1117",
+   "AMS1117CD",
+   "AMS1117CS"
+  ]
+ },
+ "https://www.aosmd.com/res/datasheets/AO3400A.pdf": {
+  "fabricante": "Alpha and Omega Semiconductor",
+  "pecas": [
+   "AO3400A"
+  ]
+ },
+ "https://www.aosmd.com/res/datasheets/AO3401A.pdf": {
+  "fabricante": "Alpha and Omega Semiconductor",
+  "pecas": [
+   "AO3401A"
+  ]
+ },
+ "https://www.aosmd.com/res/datasheets/AO3402.pdf": {
+  "fabricante": "Alpha and Omega Semiconductor",
+  "pecas": [
+   "AO3402"
+  ]
+ },
+ "https://www.aosmd.com/res/datasheets/AO3407A.pdf": {
+  "fabricante": "Alpha and Omega Semiconductor",
+  "pecas": [
+   "AO3407A"
+  ]
+ },
+ "https://www.aosmd.com/res/datasheets/AO4407A.pdf": {
+  "fabricante": "Alpha and Omega Semiconductor",
+  "pecas": [
+   "AO4407A"
+  ]
+ },
+ "https://www.infineon.com/dgdl/irf540npbf.pdf": {
+  "fabricante": "Infineon",
+  "pecas": [
+   "IRF540N"
+  ]
+ },
+ "https://www.infineon.com/dgdl/irfz44npbf.pdf": {
+  "fabricante": "Infineon",
+  "pecas": [
+   "IRFZ44N"
+  ]
+ },
+ "https://www.infineon.com/dgdl/irf3205pbf.pdf": {
+  "fabricante": "Infineon",
+  "pecas": [
+   "IRF3205"
+  ]
+ },
+ "https://www.infineon.com/dgdl/irlml6402pbf.pdf": {
+  "fabricante": "Infineon",
+  "pecas": [
+   "IRLML6402",
+   "IRLML6244"
+  ]
+ },
+ "https://www.infineon.com/dgdl/irlml2502pbf.pdf": {
+  "fabricante": "Infineon",
+  "pecas": [
+   "IRLML2502",
+   "IRLML2402"
+  ]
+ },
+ "https://ww1.microchip.com/downloads/en/DeviceDoc/20005010F.pdf": {
+  "fabricante": "Microchip",
+  "pecas": [
+   "20005010F"
+  ]
+ },
+ "https://www.diodes.com/assets/Datasheets/ds28002.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": []
+ },
+ "https://www.diodes.com/assets/Datasheets/ds16003.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": []
+ },
+ "https://www.diodes.com/assets/Datasheets/B320-B360.pdf": {
+  "fabricante": "Diodes Incorporated",
+  "pecas": [
+   "B320B360",
+   "B320Q"
+  ]
+ }
+}
