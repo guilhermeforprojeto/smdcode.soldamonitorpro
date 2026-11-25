@@ -123,7 +123,7 @@ if (!$U) {
             if ($u && (int)$u['ativo'] === 1) {
                 // No máximo 3 links por usuário a cada 15 min.
                 $st = $pdo->prepare('SELECT COUNT(*) FROM admin_token WHERE usuario_id = ? AND criado_em >= ?');
-                $st->execute([$u['id'], gmdate('Y-m-dTH:i:sZ', time() - 900)]);
+                $st->execute([$u['id'], gmdate('Y-m-d\TH:i:s\Z', time() - 900)]);
                 if ((int)$st->fetchColumn() < 3) auth_enviar_link($u, $u['senha_hash'] ? 'senha' : 'convite');
             }
             usleep(300000);

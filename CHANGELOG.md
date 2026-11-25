@@ -1,6 +1,7 @@
 # Changelog
 
 ## Em andamento
+- Corrigido: o limite de 3 links de "esqueci a senha" a cada 15 min não valia (formato de data errado na comparação).
 - **6 códigos novos** (lote 2, conferidos nos datasheets oficiais da onsemi): 1P (MMBT2222A), 2X (MMBT4401), 2T (MMBT4403), A6 (BAS16), 1F (BC847B), 3F (BC857B). Total: 21 páginas. Ver data/CURADORIA.md.
 - **Leitura grátis da foto** (`/identificar/`): o Tesseract.js roda no celular de quem usa (a foto não sai do aparelho), servido pela nossa hospedagem em `/ocr/<versão>/` (≈ 7 MB na primeira vez, depois em cache). Acha sozinho o corpo da peça na foto (manchas retangulares em vários níveis de cinza), passa para preto e branco (Otsu) com texto escuro em fundo branco, lê também girado 180° e prefere leituras que existem na base. A pessoa confere/corrige o texto e vê os códigos da base, com "Buscar mesmo assim" e "Pedir este código". Teste com fotos simuladas: 11 de 12 certas, ~0,3 s. A IA só aparece quando estiver ativa no servidor (`identificar.php?status=1`). Acerto medido sem foto nem IP (tabela `ocr_log`: lido × confirmado). Novas confusões de leitura na busca: T/7, G/6, D/0, Q/0.
 - **`npm run reportes`**: triagem dos reportes pela linha de comando em texto curto (listar, baixar print, marcar análise/resolvido/descartado) e `npm run reportes -- ocr` com o acerto da leitura grátis. API do painel por `X-Admin-Token` (`/admin/?api=reportes|reporte|print|ocr|convidar`).
