@@ -1,6 +1,7 @@
 # Changelog
 
 ## Em andamento
+- **Painel local da coleta** (`npm run coleta`, http://127.0.0.1:8790): iniciar, parar e ver o andamento da coleta do catálogo TI + onsemi pelo navegador. Extrator com gravação atômica (parar no meio não corrompe nada) e PDF ilegível não derruba o lote.
 - **Busca pelo nome da peça** (dono: "ainda não está funcionando"). Teste com 70 buscas comuns de técnico: antes 22 achavam algo, agora 57 (todas com o PDF oficial). BC547, IRF540, AMS1117, 7805, 78L05, LM2596, AO3400 e outras abrem o datasheet do fabricante; datasheet de série (MC7800, UA78L00) responde por 7805, 7812, 78L05. 52 PDFs novos (Vishay, Infineon, AOS, AMS, onsemi, TI).
 - Corrigido: BC547 mostrava "BC5 → BZX84C18" (a regra de código de data cortava o nome da peça); "6 peças usam esta marcação" quando a pessoa digitou o nome; SI2302 casava com DMG2302U e HT7333 com AP7333 (prefixo do fabricante ignorado).
 - **robots.txt respeitado** em todo download do extrator. A Diodes proíbe robôs em `/assets/Datasheets/`: nenhum PDF novo dela é baixado.

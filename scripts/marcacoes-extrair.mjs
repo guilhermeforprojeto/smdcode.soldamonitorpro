@@ -29,6 +29,8 @@ const tagDe = (url) => (new URL(url).hostname.match(/(ti|onsemi|diodes|keccorp|k
 // robots.txt de cada site é respeitado: caminho com "Disallow" para todos os robôs não é baixado
 // (a Diodes bloqueia /assets/Datasheets/ desde que conferimos em 25/11/2026).
 const robots = new Map();
+// Grava em arquivo temporário e troca de nome: parar a coleta no meio nunca deixa JSON pela metade.
+const gravar = (f, txt) => { fs.writeFileSync(f + ".tmp", txt); fs.renameSync(f + ".tmp", f); };
 async function permitido(url) {
   const u = new URL(url);
   if (!robots.has(u.host)) {
@@ -57,7 +59,7 @@ async function baixar(url) {
     const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 (ConsultCIBR curadoria)" }, signal: AbortSignal.timeout(90_000) });
     const buf = Buffer.from(await r.arrayBuffer());
     if (!r.ok || buf.subarray(0, 4).toString() !== "%PDF") throw new Error(`HTTP ${r.status}, não é PDF`);
-    fs.writeFileSync(f, buf);
+    gravar(f, buf);
   }
   return f;
 }
@@ -81,7 +83,10 @@ for (const fonte of lista) {
   // Dois modos do pdftotext (xpdf): -table alinha as linhas de tabelas elétricas; -layout pega melhor as
   // tabelas de pedido. Os pares dos dois se juntam (o primeiro que achar fica, com o modo anotado).
   const ler = (modo) => execFileSync("pdftotext", [modo, "-enc", "UTF-8", pdf, "-"], { maxBuffer: 64 << 20, stdio: ["ignore", "pipe", "ignore"] }).toString("utf8").replace(/\r/g, "");
-  const textos = [["table", ler("-table")], ["layout", ler("-layout")]];
+  let textos;
+  // PDF corrompido (download interrompido) não derruba o lote.
+  try { textos = [["table", ler("-table")], ["layout", ler("-layout")]]; }
+  catch { fs.rmSync(pdf, { force: true }); resumo.push({ url: fonte.url, erro: "PDF ilegível" }); datasheets[fonte.url] ??= { fabricante: fonte.fabricante, pecas: [], erro: "PDF ilegível" }; continue; }
   const txt = textos[0][1];
   const paginas = txt.split("\f");
   const pacoteDoc = (txt.match(PACOTES) ?? [])[1]?.toUpperCase().replace(/^SOT(\d)/, "SOT-$1") ?? "";
@@ -240,7 +245,7 @@ for (const fonte of lista) {
   // Se o mesmo PDF já prova a marcação de uma peça (alta), a leitura divergente "conferir" é desalinhamento: sai.
   const provadas = new Set([...pares.values()].filter((r) => r.confianca === "alta").map((r) => r.peca));
   const rows = [...pares.values()].filter((r) => r.confianca === "alta" || !provadas.has(r.peca));
-  fs.writeFileSync(path.join(outDir, `${nome}.json`), JSON.stringify(rows, null, 1) + "\n");
+  gravar(path.join(outDir, `${nome}.json`), JSON.stringify(rows, null, 1) + "\n");
   // Peças que o datasheet cobre (busca pelo nome: BC547, IRF540, LM2596 → PDF oficial). Vêm das 2 primeiras
   // páginas (título e lista de peças), sem nomes de encapsulamento nem normas.
   const pecasDoc = new Set();
@@ -260,12 +265,12 @@ for (const fonte of lista) {
   datasheets[fonte.url] = { fabricante: fonte.fabricante, pecas: pecasOk.slice(0, 60) };
   const kbPdf = Math.round(fs.statSync(pdf).size / 1024);
   if (SEM_CACHE) fs.rmSync(pdf, { force: true });
-  if (novos % 25 === 0) fs.writeFileSync(dsFile, JSON.stringify(datasheets, null, 1) + "\n");
+  if (novos % 25 === 0) gravar(dsFile, JSON.stringify(datasheets, null, 1) + "\n");
   resumo.push({ arquivo: nome, fabricante: fonte.fabricante, paginas: paginas.length, pares: rows.length, alta: rows.filter((r) => r.confianca === "alta").length, kb_pdf: kbPdf });
 }
 // Consolidação: par "conferir" confirmado por outro PDF (outra URL) vira alta.
 const arquivos = fs.readdirSync(outDir).filter((f) => f.endsWith(".json") && !f.startsWith("_"));
-const todos = arquivos.map((f) => [f, JSON.parse(fs.readFileSync(path.join(outDir, f), "utf8"))]);
+const todos = arquivos.flatMap((f) => { try { return [[f, JSON.parse(fs.readFileSync(path.join(outDir, f), "utf8"))]]; } catch { return []; } });
 const fontesDoPar = new Map();
 for (const [, rows] of todos) for (const r of rows) {
   const k = r.marcacao + "|" + r.peca;
@@ -275,13 +280,13 @@ let confirmados = 0;
 for (const [f, rows] of todos) {
   let mudou = false;
   for (const r of rows) if (r.confianca === "conferir" && fontesDoPar.get(r.marcacao + "|" + r.peca).size > 1) { r.confianca = "alta"; r.confirmado_por = [...fontesDoPar.get(r.marcacao + "|" + r.peca)].filter((u) => u !== r.url); mudou = true; confirmados++; }
-  if (mudou) fs.writeFileSync(path.join(outDir, f), JSON.stringify(rows, null, 1) + "\n");
+  if (mudou) gravar(path.join(outDir, f), JSON.stringify(rows, null, 1) + "\n");
   const x = resumo.find((z) => z.arquivo + ".json" === f); if (x) x.alta = rows.filter((r) => r.confianca === "alta").length;
 }
 const total = resumo.reduce((s, r) => s + (r.pares ?? 0), 0);
 const altas = resumo.reduce((s, r) => s + (r.alta ?? 0), 0);
 const bytes = fs.readdirSync(outDir).reduce((s, f) => s + fs.statSync(path.join(outDir, f)).size, 0);
 console.table(resumo);
-fs.writeFileSync(dsFile, JSON.stringify(datasheets, null, 1) + "\n");
+gravar(dsFile, JSON.stringify(datasheets, null, 1) + "\n");
 console.log(`Datasheets com peças: ${Object.keys(datasheets).length} · peças pelo nome: ${new Set(Object.values(datasheets).flatMap((d) => d.pecas)).size}`);
 console.log(`Total: ${total} pares (${altas} de confiança alta, ${confirmados} confirmados por 2 fontes) de ${resumo.filter((r) => r.pares !== undefined).length} PDFs · ${(bytes / 1024).toFixed(1)} KB em data/marcacoes/ (${total ? Math.round(bytes / total) : 0} bytes por par)`);

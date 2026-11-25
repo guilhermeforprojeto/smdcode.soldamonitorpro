@@ -105,3 +105,5 @@ Fontes em `data/fontes-pdf.json`: TI (`ti.com/lit/ds/symlink/<peça>.pdf`), onse
 - **Catálogo pelos sitemaps oficiais:** `node scripts/catalogo-descobrir.mjs` lê o sitemap de datasheets da TI (21.968 produtos) e os de documentos da onsemi (12.729 datasheets) e grava `data/fontes-catalogo.json`. Processar em lotes, retomando e sem guardar PDF:
   `RETOMAR=1 SEM_CACHE=1 LIMITE=500 node scripts/marcacoes-extrair.mjs data/fontes-catalogo.json`
   (um PDF por vez, meio segundo entre downloads; ~2 a 3 s por PDF).
+
+**Painel local da coleta:** `npm run coleta` abre http://127.0.0.1:8790 (só no próprio computador) com Iniciar, Parar, progresso por fabricante, velocidade, tempo restante, pares e motivos de PDF não aproveitado. Roda o extrator em lotes de 300 sobre `data/fontes-catalogo.json` (`npm run coleta:descobrir` atualiza a lista) e continua de onde parou. Parar no meio é seguro: o extrator grava em `.tmp` e troca o nome. Fechar o terminal do painel também para a coleta. Os dados novos só vão para o site com `npm run build` e o deploy.

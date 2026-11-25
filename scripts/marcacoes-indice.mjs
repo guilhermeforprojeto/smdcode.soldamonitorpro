@@ -17,7 +17,9 @@ const shard = (s) => (s.slice(0, 2) || "_").padEnd(2, "_");
 const vistos = new Map();
 const regs = [];
 for (const f of fs.existsSync(dir) ? fs.readdirSync(dir).filter((x) => x.endsWith(".json")) : []) {
-  for (const r of JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"))) {
+  let linhas;
+  try { linhas = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")); } catch { console.warn("ignorado (JSON inválido):", f); continue; }
+  for (const r of linhas) {
     if (r.confianca !== "alta") continue;
     // Variantes de pedido (rolo, tubo, sufixos G4/E4) da mesma marcação e encapsulamento viram uma linha só,
     // com o nome de pedido mais curto (TL431ACDBZR, não TL431ACDBZRG4).

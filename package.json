@@ -16,7 +16,9 @@
     "cron:instalar": "node scripts/cron-instalar.mjs",
     "ativar": "node scripts/ia-chave.mjs && node scripts/cron-instalar.mjs",
     "reportes": "node scripts/reportes.mjs",
-    "segredos:trocar": "node scripts/segredos-trocar.mjs"
+    "segredos:trocar": "node scripts/segredos-trocar.mjs",
+    "coleta": "node scripts/coleta-painel.mjs",
+    "coleta:descobrir": "node scripts/catalogo-descobrir.mjs"
   },
   "dependencies": {
     "@tesseract.js-data/eng": "1.0.0",

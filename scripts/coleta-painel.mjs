@@ -1,0 +1,273 @@
+// Painel local da coleta de datasheets: iniciar, parar e ver o andamento pelo navegador.
+// Uso: npm run coleta  →  http://127.0.0.1:8790
+// Roda scripts/marcacoes-extrair.mjs em lotes (RETOMAR=1 SEM_CACHE=1 LIMITE=300) sobre data/fontes-catalogo.json
+// até não sobrar PDF. Só escuta no próprio computador. O site publicado só recebe os dados novos depois de
+// npm run build e do deploy (ver data/CURADORIA.md).
+import http from "node:http";
+import fs from "node:fs";
+import path from "node:path";
+import { spawn } from "node:child_process";
+
+const root = process.cwd();
+const PORTA = Number(process.env.PORTA) || 8790;
+const LOTE = 300;
+const catalogoFile = path.join(root, "data", "fontes-catalogo.json");
+const dsFile = path.join(root, "data", "datasheets.json");
+const outDir = path.join(root, "data", "marcacoes");
+
+// Mesmo nome de saída do extrator (tagDe + nome do arquivo), para saber o que já foi processado.
+const tagDe = (url) => (new URL(url).hostname.match(/(ti|onsemi|diodes|keccorp|kec)\.co/)?.[1] ?? new URL(url).hostname.split(".").slice(-2, -1)[0].replace(/[^a-z]/g, ""));
+const nomeSaida = (url) => { let n = url.split("/").pop().replace(/[^A-Za-z0-9._-]/g, "_"); if (!n.endsWith(".pdf")) n += ".pdf"; return tagDe(url) + "-" + n.replace(/\.pdf$/, ""); };
+const lerJson = (f, padrao) => { try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch { return padrao; } };
+
+// ---- estado ----
+let filho = null;
+let parando = false;
+let lote = 0;
+let falhasSeguidas = 0;
+let inicio = null;
+let pares = null; // pares de confiança alta na base inteira (recontado no fim de cada lote)
+const log = [];
+const amostras = []; // [hora, feitos] para a velocidade
+const registrar = (txt) => {
+  const h = new Date().toLocaleTimeString("pt-BR", { hour12: false });
+  log.push(`${h}  ${txt}`);
+  if (log.length > 200) log.shift();
+};
+
+function contarPares() {
+  let n = 0;
+  for (const f of fs.readdirSync(outDir)) {
+    if (!f.endsWith(".json")) continue;
+    const l = lerJson(path.join(outDir, f), []);
+    for (const r of l) if (r.confianca === "alta") n++;
+  }
+  pares = n;
+}
+
+let cacheEstado = null, cacheHora = 0;
+function estado() {
+  if (cacheEstado && Date.now() - cacheHora < 2500) return cacheEstado;
+  const catalogo = lerJson(catalogoFile, []);
+  const ds = lerJson(dsFile, {});
+  const arquivos = new Set(fs.existsSync(outDir) ? fs.readdirSync(outDir) : []);
+  const porFab = {};
+  const erros = {};
+  let feitos = 0, comPecas = 0;
+  for (const f of catalogo) {
+    const fab = (porFab[f.fabricante] ??= { total: 0, feitos: 0 });
+    fab.total++;
+    const d = ds[f.url];
+    const feito = d || arquivos.has(nomeSaida(f.url) + ".json");
+    if (!feito) continue;
+    feitos++;
+    fab.feitos++;
+    if (d?.erro) erros[d.erro] = (erros[d.erro] ?? 0) + 1;
+    else if (d?.pecas?.length) comPecas++;
+  }
+  const agora = Date.now();
+  amostras.push([agora, feitos]);
+  while (amostras.length && agora - amostras[0][0] > 10 * 60_000) amostras.shift();
+  const [t0, f0] = amostras[0];
+  const porMin = filho && agora - t0 > 60_000 ? ((feitos - f0) / (agora - t0)) * 60_000 : null;
+  const faltam = catalogo.length - feitos;
+  cacheEstado = {
+    rodando: !!filho, parando, lote, inicio, total: catalogo.length, feitos, faltam, comPecas, erros, porFab, pares,
+    porMin: porMin && porMin > 0 ? Math.round(porMin * 10) / 10 : null,
+    restanteMin: porMin && porMin > 0 ? Math.round(faltam / porMin) : null,
+    log: log.slice(-60),
+  };
+  cacheHora = agora;
+  return cacheEstado;
+}
+
+function proximoLote() {
+  if (parando) { parando = false; registrar("Coleta parada."); return; }
+  const e = (cacheHora = 0, estado());
+  if (e.faltam <= 0) { registrar("Catálogo inteiro processado. Rode npm run build e o deploy para publicar."); inicio = null; return; }
+  lote++;
+  registrar(`Lote ${lote} começou (até ${LOTE} PDFs; faltam ${e.faltam.toLocaleString("pt-BR")}).`);
+  filho = spawn(process.execPath, [path.join(root, "scripts", "marcacoes-extrair.mjs"), catalogoFile], {
+    cwd: root, env: { ...process.env, RETOMAR: "1", SEM_CACHE: "1", LIMITE: String(LOTE) }, windowsHide: true,
+  });
+  cacheHora = 0; // o estado calculado antes do spawn dizia "parado"
+  const linhas = (buf, deErro) => {
+    for (const l of buf.toString("utf8").split(/\r?\n/)) {
+      const t = l.trim();
+      if (!t) continue;
+      if (/^…|^Datasheets|^Total/.test(t)) registrar(t);
+      else if (deErro && /error|erro/i.test(t)) registrar("Erro: " + t.slice(0, 200));
+    }
+  };
+  filho.stdout.on("data", (b) => linhas(b, false));
+  filho.stderr.on("data", (b) => linhas(b, true));
+  filho.on("exit", (codigo) => {
+    filho = null;
+    cacheHora = 0;
+    if (parando) { parando = false; registrar("Coleta parada. O que já foi lido está salvo; Iniciar continua de onde parou."); inicio = null; return; }
+    if (codigo === 0) { falhasSeguidas = 0; registrar(`Lote ${lote} terminou.`); }
+    else {
+      falhasSeguidas++;
+      registrar(`Lote ${lote} terminou com erro (código ${codigo}).`);
+      if (falhasSeguidas >= 3) { registrar("3 lotes seguidos com erro: coleta parada. Veja as mensagens acima."); inicio = null; return; }
+    }
+    try { contarPares(); } catch {}
+    setTimeout(proximoLote, 2000);
+  });
+}
+
+function iniciar() {
+  if (filho) return "já está rodando";
+  if (!fs.existsSync(catalogoFile)) return "falta data/fontes-catalogo.json (rode node scripts/catalogo-descobrir.mjs)";
+  parando = false;
+  falhasSeguidas = 0;
+  inicio = new Date().toISOString();
+  amostras.length = 0;
+  registrar("Coleta iniciada.");
+  proximoLote();
+  return "ok";
+}
+function parar() {
+  if (!filho) return "não está rodando";
+  parando = true;
+  registrar("Parando… (o PDF em andamento é descartado; o resto fica salvo)");
+  filho.kill();
+  cacheHora = 0;
+  return "ok";
+}
+
+// ---- página ----
+const PAGINA = String.raw`<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coleta de datasheets · ConsultCIBR</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect x=%222%22 y=%222%22 width=%2220%22 height=%2220%22 rx=%225%22 fill=%22%232563EB%22/%3E%3C/svg%3E">
+<style>
+:root { --azul:#2563EB; --marinho:#0B1220; --bg:#F5F7FB; --surface:#fff; --text:#0B1220; --muted:#4B5565; --border:#D9DEE7;
+  --ok:#15803D; --ok-bg:#E8F5EC; --erro:#B42318; --erro-bg:#FDECEA; --radius:16px; --pad:16px; --radius-in:max(calc(var(--radius) - var(--pad)), 4px); --radius-ctl:8px; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0B1220; --surface:#111A2E; --text:#E7ECF5; --muted:#A3AEC2; --border:#24314D;
+  --azul:#6E9BFF; --ok:#5BD38A; --ok-bg:#12301F; --erro:#FF8A80; --erro-bg:#3A1714; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font: 16px/1.5 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+.topo { background:var(--marinho); color:#fff; padding:20px 16px; }
+.topo .w, main { max-width: 960px; margin: 0 auto; }
+.rotulo { font: 600 12px/1 ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing:.12em; text-transform:uppercase; color:#9DB6FF; }
+h1 { margin:8px 0 0; font-size: clamp(1.4rem, 4vw, 1.9rem); text-wrap: balance; }
+main { padding: 20px 16px 48px; display:grid; gap:16px; }
+.card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:var(--pad); }
+@supports (corner-shape: squircle) { .card { corner-shape: squircle; } }
+.linha { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; }
+.pilula { display:inline-flex; align-items:center; gap:8px; padding:4px 12px; border-radius:999px; font-weight:600; font-size:.9rem; border:1px solid var(--border); }
+.pilula.on { color:var(--ok); background:var(--ok-bg); border-color:currentColor; }
+.bola { width:8px; height:8px; border-radius:50%; background:currentColor; }
+.botoes { display:flex; gap:8px; }
+button { font:inherit; font-weight:600; min-height:44px; padding:0 20px; border-radius:var(--radius-ctl); border:1px solid var(--border); background:var(--surface); color:var(--text); cursor:pointer; }
+button.prim { background:var(--azul); border-color:var(--azul); color:#fff; }
+button:disabled { opacity:.45; cursor:not-allowed; }
+button:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+.barra { height:12px; border-radius:var(--radius-in); background:var(--bg); border:1px solid var(--border); overflow:hidden; margin:12px 0 6px; }
+.barra > div { height:100%; background:var(--azul); width:0; }
+@media (prefers-reduced-motion: no-preference) { .barra > div { transition: width .6s ease; } }
+.num { font-variant-numeric: tabular-nums; }
+.grade { display:grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap:12px; }
+.grade div { border:1px solid var(--border); border-radius:var(--radius-in); padding:12px; }
+.grade b { display:block; font-size:1.35rem; }
+.grade small, .muted { color:var(--muted); }
+h2 { margin:0 0 8px; font-size:1.05rem; }
+table { width:100%; border-collapse:collapse; font-variant-numeric: tabular-nums; }
+td, th { text-align:left; padding:8px 4px; border-top:1px solid var(--border); }
+th { color:var(--muted); font-weight:600; font-size:.85rem; border-top:0; }
+td:last-child, th:last-child { text-align:right; }
+pre { margin:0; max-height:320px; overflow:auto; font: 13px/1.6 ui-monospace, "Cascadia Mono", Consolas, monospace; white-space:pre-wrap; color:var(--muted); }
+.aviso { color:var(--erro); background:var(--erro-bg); border:1px solid currentColor; border-radius:var(--radius-in); padding:8px 12px; margin-top:12px; display:none; }
+p { max-width: 70ch; margin: 0; }
+</style></head><body>
+<header class="topo"><div class="w"><span class="rotulo">ConsultCIBR · local</span><h1>Coleta de datasheets</h1></div></header>
+<main>
+  <section class="card">
+    <div class="linha">
+      <span id="pilula" class="pilula"><span class="bola"></span><span id="sit">Carregando…</span></span>
+      <div class="botoes">
+        <button id="ini" class="prim" type="button">Iniciar</button>
+        <button id="par" type="button">Parar</button>
+      </div>
+    </div>
+    <div class="barra" role="progressbar" aria-label="Progresso da coleta" aria-valuemin="0" aria-valuemax="100" id="barra"><div id="enche"></div></div>
+    <p class="num muted" id="resumo">—</p>
+    <div class="aviso" id="aviso" role="alert"></div>
+  </section>
+  <section class="grade num" aria-label="Números">
+    <div><small>Lidos</small><b id="feitos">—</b></div>
+    <div><small>Faltam</small><b id="faltam">—</b></div>
+    <div><small>Velocidade</small><b id="vel">—</b></div>
+    <div><small>Tempo restante</small><b id="eta">—</b></div>
+    <div><small>Pares marcação → peça</small><b id="pares">—</b></div>
+    <div><small>Datasheets com peças</small><b id="pecas">—</b></div>
+  </section>
+  <section class="card"><h2>Por fabricante</h2><table><thead><tr><th>Fabricante</th><th>Lidos</th><th>%</th></tr></thead><tbody id="fabs"></tbody></table></section>
+  <section class="card"><h2>Não aproveitados</h2><table><thead><tr><th>Motivo</th><th>PDFs</th></tr></thead><tbody id="erros"></tbody></table>
+    <p class="muted" style="margin-top:8px">"robots.txt" = o site do fabricante não permite download automático; respeitamos.</p></section>
+  <section class="card"><h2>Mensagens</h2><pre id="log" aria-live="polite"></pre></section>
+  <p class="muted">Os dados novos entram no site depois de <code>npm run build</code> e do deploy.</p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => n == null ? "—" : Number(n).toLocaleString("pt-BR");
+const tempo = (min) => min == null ? "—" : min < 60 ? min + " min" : Math.floor(min / 60) + " h " + (min % 60) + " min";
+let ocupado = false;
+async function acao(qual) {
+  if (ocupado) return; ocupado = true;
+  try {
+    const r = await fetch("/api/" + qual, { method: "POST", headers: { "X-Coleta": "1" } });
+    const j = await r.json();
+    $("aviso").style.display = j.resultado === "ok" ? "none" : "block";
+    $("aviso").textContent = j.resultado === "ok" ? "" : j.resultado;
+  } catch { $("aviso").style.display = "block"; $("aviso").textContent = "O painel não respondeu. Ele ainda está rodando no terminal?"; }
+  ocupado = false; atualizar();
+}
+$("ini").onclick = () => acao("iniciar");
+$("par").onclick = () => acao("parar");
+async function atualizar() {
+  let e;
+  try { e = await (await fetch("/api/estado")).json(); } catch { $("sit").textContent = "Painel desligado"; $("pilula").className = "pilula"; return; }
+  const pct = e.total ? (100 * e.feitos / e.total) : 0;
+  $("sit").textContent = e.parando ? "Parando…" : e.rodando ? "Rodando · lote " + e.lote : "Parado";
+  $("pilula").className = "pilula" + (e.rodando ? " on" : "");
+  $("ini").disabled = e.rodando; $("par").disabled = !e.rodando || e.parando;
+  $("enche").style.width = pct.toFixed(2) + "%"; $("barra").setAttribute("aria-valuenow", pct.toFixed(1));
+  $("resumo").textContent = fmt(e.feitos) + " de " + fmt(e.total) + " datasheets do catálogo (" + pct.toFixed(1).replace(".", ",") + "%)";
+  $("feitos").textContent = fmt(e.feitos); $("faltam").textContent = fmt(e.faltam);
+  $("vel").textContent = e.porMin == null ? "—" : String(e.porMin).replace(".", ",") + "/min";
+  $("eta").textContent = tempo(e.restanteMin);
+  $("pares").textContent = fmt(e.pares); $("pecas").textContent = fmt(e.comPecas);
+  $("fabs").innerHTML = Object.entries(e.porFab).map(([f, x]) => "<tr><td>" + f + "</td><td>" + fmt(x.feitos) + " / " + fmt(x.total) + "</td><td>" + (100 * x.feitos / x.total).toFixed(1).replace(".", ",") + "%</td></tr>").join("");
+  const er = Object.entries(e.erros).sort((a, b) => b[1] - a[1]);
+  $("erros").innerHTML = er.length ? er.map(([m, n]) => "<tr><td>" + m.replace(/</g, "&lt;") + "</td><td>" + fmt(n) + "</td></tr>").join("") : "<tr><td class=muted>Nenhum</td><td></td></tr>";
+  const pre = $("log"), noFim = pre.scrollTop + pre.clientHeight >= pre.scrollHeight - 8;
+  pre.textContent = e.log.join("\n") || "Nada ainda.";
+  if (noFim) pre.scrollTop = pre.scrollHeight;
+}
+atualizar(); setInterval(atualizar, 3000);
+</script></body></html>`;
+
+const servidor = http.createServer((req, res) => {
+  // Só aceita quem chama pelo próprio computador (evita que um site aberto no navegador acione a coleta).
+  const host = (req.headers.host ?? "").replace(/:\d+$/, "");
+  if (!["127.0.0.1", "localhost"].includes(host)) { res.writeHead(403).end(); return; }
+  const json = (obj, cod = 200) => { res.writeHead(cod, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }); res.end(JSON.stringify(obj)); };
+  if (req.method === "GET" && req.url === "/") { res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" }); res.end(PAGINA); return; }
+  if (req.method === "GET" && req.url === "/api/estado") return json(estado());
+  if (req.method === "POST" && (req.url === "/api/iniciar" || req.url === "/api/parar")) {
+    if (req.headers["x-coleta"] !== "1") return json({ resultado: "pedido recusado" }, 403);
+    cacheHora = 0;
+    return json({ resultado: req.url.endsWith("iniciar") ? iniciar() : parar() });
+  }
+  res.writeHead(404).end();
+});
+servidor.listen(PORTA, "127.0.0.1", () => {
+  console.log(`Painel da coleta: http://127.0.0.1:${PORTA}  (Ctrl+C fecha o painel e para a coleta)`);
+  registrar("Painel aberto.");
+  try { contarPares(); } catch {}
+});
+const sair = () => { if (filho) { parando = true; filho.kill(); } process.exit(0); };
+process.on("SIGINT", sair);
+process.on("SIGTERM", sair);

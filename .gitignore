@@ -24,3 +24,6 @@ public/ocr/
 reportes-prints.local/
 public/admin/qrcode.js
 .cache/
+
+# arquivos temporários da gravação atômica da coleta
+*.tmp
