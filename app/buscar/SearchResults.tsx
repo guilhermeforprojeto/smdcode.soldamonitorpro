@@ -31,6 +31,13 @@ export default function SearchResults({ index }: { index: SearchItem[] }) {
       .then((itens: SearchItem[]) => { if (vivo) setExtra({ q: norm, itens: Array.isArray(itens) ? itens : [] }); });
     return () => { vivo = false; };
   }, [norm, estaticos.length]);
+  // IA ligada no servidor? Desligada, o botão "Identificar com IA" levava de volta para cá (laço; reporte #2).
+  const [iaAtiva, setIaAtiva] = useState(false);
+  useEffect(() => {
+    fetch("/api/identificar.php?status=1").then((r) => (r.ok ? r.json() : null)).then((j) => setIaAtiva(j?.ativa === true)).catch(() => {});
+  }, []);
+  // Parece part number (letras e números, 4+ caracteres: ULN2003, LM358, 3845), não marcação curta.
+  const pareceCI = norm.length >= 4;
   const pronto = !norm || estaticos.length > 0 || extra?.q === norm;
   const results = estaticos.length ? estaticos : (extra?.q === norm ? extra.itens.map((item) => ({ item, kind: "exato" as MatchKind })) : []);
 
@@ -67,10 +74,18 @@ export default function SearchResults({ index }: { index: SearchItem[] }) {
           <p><b>Ainda não temos o código {norm} revisado.</b></p>
           <p className="muted">
             Registramos esta busca (sem nenhum dado pessoal) para priorizar os próximos códigos. Confira se não há confusão de leitura (O e 0, I e 1, S e 5) e se as letras do fim não são código de data.
-            Se for um CI ou part number (ex.: 3845, IRF540), a identificação com IA acha o datasheet e explica a peça.
+            {pareceCI && !iaAtiva && <> Se {norm} for o nome da peça (e não a marcação), o datasheet do fabricante traz a pinagem e a função. Peça o código e a gente coloca na base.</>}
+            {iaAtiva && <> Se for um CI ou part number (ex.: 3845, IRF540), a identificação com IA acha o datasheet e explica a peça.</>}
           </p>
           <p className="row">
-            <Link className="btn" href={`/identificar/?q=${encodeURIComponent(q.trim())}`}>Identificar {norm} com IA</Link>
+            {iaAtiva ? (
+              <Link className="btn" href={`/identificar/?q=${encodeURIComponent(q.trim())}`}>Identificar {norm} com IA</Link>
+            ) : (
+              <Link className="btn" href={`/reportar/?tipo=sugestao&de=${encodeURIComponent("/buscar/?q=" + norm)}`}>Pedir o código {norm}</Link>
+            )}
+            {pareceCI && !iaAtiva && (
+              <a href={`https://www.google.com/search?q=${encodeURIComponent(norm + " datasheet pdf")}`} target="_blank" rel="noopener noreferrer">Procurar o datasheet de {norm}</a>
+            )}
             <Link href="/codigo-smd/">Ver os códigos já revisados</Link>
           </p>
         </div>

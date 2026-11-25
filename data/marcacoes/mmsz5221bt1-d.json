@@ -1,0 +1,422 @@
+[
+ {
+  "marcacao": "C1",
+  "peca": "MMSZ5221B",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmsz5221bt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMSZ5221BT1G C1 2.28 2.4 2.52 20 30 1200 0.25 100 1"
+ },
+ {
+  "marcacao": "C2",
+  "peca": "MMSZ5223B",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmsz5221bt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMSZ5223BT1G C2 2.38 2.5 2.63 20 30 1250 0.25 100 1"
+ },
+ {
+  "marcacao": "C3",
+  "peca": "MMSZ5225B",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmsz5221bt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMSZ5225BT1G C3 2.57 2.7 2.84 20 30 1300 0.25 75 1"
+ },
+ {
+  "marcacao": "D1",
+  "peca": "MMSZ5226B",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmsz5221bt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMSZ5226BT1G D1 3.14 3.3 3.47 20 28 1600 0.25 25 1"
+ },
+ {
+  "marcacao": "D2",
+  "peca": "MMSZ5228B",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmsz5221bt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMSZ5228BT1G D2 3.42 3.6 3.78 20 24 1700 0.25 15 1"
+ },
+ {
+  "marcacao": "D3",
+  "peca": "MMSZ5230B",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmsz5221bt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMSZ5230BT1G D3 3.71 3.9 4.10 20 23 1900 0.25 10 1"
+ },
+ {
+  "marcacao": "E1",
+  "peca": "MMSZ5231B",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmsz5221bt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMSZ5231BT1G E1 4.85 5.1 5.36 20 17 1600 0.25 5 2"
+ },
+ {
+  "marcacao": "E2",
+  "peca": "MMSZ5233B",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmsz5221bt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMSZ5233BT1G E2 5.32 5.6 5.88 20 11 1600 0.25 5 3"
+ },
+ {
+  "marcacao": "E3",
+  "peca": "MMSZ5235B",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmsz5221bt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMSZ5235BT1G E3 5.70 6.0 6.30 20 7 1600 0.25 5 3.5"
+ },
+ {
+  "marcacao": "F1",
+  "peca": "MMSZ5236B",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmsz5221bt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMSZ5236BT1G F1 7.13 7.5 7.88 20 6 500 0.25 3 6"
+ },
+ {
+  "marcacao": "F2",
+  "peca": "MMSZ5238B",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmsz5221bt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMSZ5238BT1G F2 7.79 8.2 8.61 20 8 500 0.25 3 6.5"
+ },
+ {
+  "marcacao": "F3",
+  "peca": "MMSZ5240B",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmsz5221bt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMSZ5240BT1G F3 8.27 8.7 9.14 20 8 600 0.25 3 6.5"
+ },
+ {
+  "marcacao": "H1",
+  "peca": "MMSZ5241B",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmsz5221bt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMSZ5241BT1G H1 10.45 11 11.55 20 22 600 0.25 2 8.4"
+ },
+ {
+  "marcacao": "H3",
+  "peca": "MMSZ5243B",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmsz5221bt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMSZ5243BT1G H3 12.35 13 13.65 9.5 13 600 0.25 0.5 9.9"
+ },
+ {
+  "marcacao": "H4",
+  "peca": "MMSZ5244B",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmsz5221bt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMSZ5244BT1G H4 13.30 14 14.70 9.0 15 600 0.25 0.1 10"
+ },
+ {
+  "marcacao": "H5",
+  "peca": "MMSZ5245B",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmsz5221bt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMSZ5245BT1G H5 14.25 15 15.75 8.5 16 600 0.25 0.1 11"
+ },
+ {
+  "marcacao": "J1",
+  "peca": "MMSZ5246B",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmsz5221bt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMSZ5246BT1G J1 15.20 16 16.80 7.8 17 600 0.25 0.1 12"
+ },
+ {
+  "marcacao": "J2",
+  "peca": "MMSZ5248B",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmsz5221bt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMSZ5248BT1G J2 16.15 17 17.85 7.4 19 600 0.25 0.1 13"
+ },
+ {
+  "marcacao": "J3",
+  "peca": "MMSZ5250B",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmsz5221bt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMSZ5250BT1G J3 17.10 18 18.90 7.0 21 600 0.25 0.1 14"
+ },
+ {
+  "marcacao": "K1",
+  "peca": "MMSZ5251B",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmsz5221bt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMSZ5251BT1G K1 20.90 22 23.10 5.6 29 600 0.25 0.1 17"
+ },
+ {
+  "marcacao": "K2",
+  "peca": "MMSZ5252B",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmsz5221bt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMSZ5252BT1G K2 22.80 24 25.20 5.2 33 600 0.25 0.1 18"
+ },
+ {
+  "marcacao": "K3",
+  "peca": "MMSZ5253B",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmsz5221bt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMSZ5253BT1G K3 23.75 25 26.25 5.0 35 600 0.25 0.1 19"
+ },
+ {
+  "marcacao": "K5",
+  "peca": "MMSZ5255B",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmsz5221bt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMSZ5255BT1G K5 26.60 28 29.40 4.5 44 600 0.25 0.1 21"
+ },
+ {
+  "marcacao": "M1",
+  "peca": "MMSZ5256B",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmsz5221bt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMSZ5256BT1G M1 28.50 30 31.50 4.2 49 600 0.25 0.1 23"
+ },
+ {
+  "marcacao": "M2",
+  "peca": "MMSZ5257B",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmsz5221bt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMSZ5257BT1G M2 31.35 33 34.65 3.8 58 700 0.25 0.1 25"
+ },
+ {
+  "marcacao": "M4",
+  "peca": "MMSZ5259B",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmsz5221bt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMSZ5259BT1G M4 37.05 39 40.95 3.2 80 800 0.25 0.1 30"
+ },
+ {
+  "marcacao": "M5",
+  "peca": "MMSZ5260B",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmsz5221bt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMSZ5260BT1G M5 40.85 43 45.15 3.0 93 900 0.25 0.1 33"
+ },
+ {
+  "marcacao": "N1",
+  "peca": "MMSZ5261B",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmsz5221bt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMSZ5261BT1G N1 44.65 47 49.35 2.7 105 1000 0.25 0.1 36"
+ },
+ {
+  "marcacao": "N2",
+  "peca": "MMSZ5263B",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmsz5221bt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMSZ5263BT1G N2 48.45 51 53.55 2.5 125 1100 0.25 0.1 39"
+ },
+ {
+  "marcacao": "N3",
+  "peca": "MMSZ5265B",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmsz5221bt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMSZ5265BT1G N3 53.20 56 58.80 2.2 150 1300 0.25 0.1 43"
+ },
+ {
+  "marcacao": "P1",
+  "peca": "MMSZ5266B",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmsz5221bt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMSZ5266BT1G P1 64.60 68 71.40 1.8 230 1600 0.25 0.1 52"
+ },
+ {
+  "marcacao": "P2",
+  "peca": "MMSZ5268B",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmsz5221bt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMSZ5268BT1G P2 71.25 75 78.75 1.7 270 1700 0.25 0.1 56"
+ },
+ {
+  "marcacao": "P3",
+  "peca": "MMSZ5270B",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmsz5221bt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMSZ5270BT1G P3 77.90 82 86.10 1.5 330 2000 0.25 0.1 62"
+ },
+ {
+  "marcacao": "TD",
+  "peca": "MMSZ5226C",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmsz5221bt1-d.pdf",
+  "pagina": 4,
+  "confianca": "conferir",
+  "linha": "MMSZ5226CT1G TD 3.234 3.3 3.366 20 28 1600 0.25 25 1"
+ },
+ {
+  "marcacao": "TG",
+  "peca": "MMSZ5231C",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmsz5221bt1-d.pdf",
+  "pagina": 4,
+  "confianca": "conferir",
+  "linha": "MMSZ5231CT1G TG 4.998 5.1 5.202 20 17 1600 0.25 5 2"
+ },
+ {
+  "marcacao": "TH",
+  "peca": "MMSZ5232C",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmsz5221bt1-d.pdf",
+  "pagina": 4,
+  "confianca": "conferir",
+  "linha": "MMSZ5232CT1G TH 5.488 5.6 5.712 20 11 1600 0.25 5 3"
+ },
+ {
+  "marcacao": "TK",
+  "peca": "MMSZ5245C",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmsz5221bt1-d.pdf",
+  "pagina": 4,
+  "confianca": "conferir",
+  "linha": "MMSZ5245CT1G TK 14.70 15 15.30 8.5 16 600 0.25 0.1 11"
+ },
+ {
+  "marcacao": "TL",
+  "peca": "MMSZ5248C",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmsz5221bt1-d.pdf",
+  "pagina": 4,
+  "confianca": "conferir",
+  "linha": "MMSZ5248CT1G TL 17.64 18 18.36 7.0 21 600 0.25 0.1 14"
+ },
+ {
+  "marcacao": "TN",
+  "peca": "MMSZ5250C",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmsz5221bt1-d.pdf",
+  "pagina": 4,
+  "confianca": "conferir",
+  "linha": "MMSZ5250CT1G TN 19.60 20 20.40 6.2 25 600 0.25 0.1 15"
+ },
+ {
+  "marcacao": "TQ",
+  "peca": "MMSZ5252C",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmsz5221bt1-d.pdf",
+  "pagina": 4,
+  "confianca": "conferir",
+  "linha": "MMSZ5252CT1G TQ 23.52 24 24.48 5.2 33 600 0.25 0.1 18"
+ },
+ {
+  "marcacao": "TW",
+  "peca": "MMSZ5256C",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmsz5221bt1-d.pdf",
+  "pagina": 4,
+  "confianca": "conferir",
+  "linha": "MMSZ5256CT1G TW 29.40 30 30.60 4.2 49 600 0.25 0.1 23"
+ },
+ {
+  "marcacao": "TX",
+  "peca": "MMSZ5258C",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmsz5221bt1-d.pdf",
+  "pagina": 4,
+  "confianca": "conferir",
+  "linha": "MMSZ5258CT1G TX 35.28 36 36.72 3.4 70 700 0.25 0.1 27"
+ }
+]

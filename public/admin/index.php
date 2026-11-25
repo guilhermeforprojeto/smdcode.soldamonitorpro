@@ -931,8 +931,36 @@ page_head(['espera' => 'Lista de espera', 'ia' => 'Identificações', 'conteudo'
     <section class="card">
       <h2>Guarde seus códigos de recuperação</h2>
       <p class="hint">Se perder o celular, cada código abaixo entra no painel uma vez, no lugar do código do app. Anote ou imprima e guarde fora do computador. Eles não aparecem de novo.</p>
-      <ol class="rec"><?php foreach ($cods as $c): ?><li><code><?= h($c) ?></code></li><?php endforeach; ?></ol>
-      <p><a class="btnlink" href="/admin/">Já guardei, ir para o painel</a></p>
+      <ol class="rec" id="rec"><?php foreach ($cods as $c): ?><li><code><?= h($c) ?></code></li><?php endforeach; ?></ol>
+      <div class="rec-acoes noprint">
+        <button type="button" id="recBaixar">Baixar (.txt)</button>
+        <button type="button" id="recCopiar">Copiar</button>
+        <button type="button" id="recImprimir">Imprimir</button>
+        <span id="recMsg" class="hint" role="status"></span>
+      </div>
+      <p class="noprint"><a class="btnlink" href="/admin/">Já guardei, ir para o painel</a></p>
+      <script>
+        (function () {
+          var cods = [].map.call(document.querySelectorAll('#rec code'), function (c) { return c.textContent; });
+          var hoje = new Date().toLocaleDateString('pt-BR');
+          var txt = 'ConsultCIBR · códigos de recuperação do painel\nConta: <?= h((string)$U['email']) ?>\nGerados em: ' + hoje +
+            '\n\nCada código entra uma vez no lugar do código do app autenticador.\nGuarde fora do computador. Gerar novos invalida estes.\n\n' + cods.join('\n') + '\n';
+          var msg = document.getElementById('recMsg');
+          document.getElementById('recBaixar').onclick = function () {
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([txt], { type: 'text/plain;charset=utf-8' }));
+            a.download = 'consultcibr-codigos-recuperacao.txt';
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+            msg.textContent = 'Arquivo baixado.';
+          };
+          document.getElementById('recCopiar').onclick = function () {
+            if (!navigator.clipboard) { msg.textContent = 'Selecione os códigos e copie com Ctrl+C.'; return; }
+            navigator.clipboard.writeText(txt).then(function () { msg.textContent = 'Copiado.'; }, function () { msg.textContent = 'Não consegui copiar; selecione e use Ctrl+C.'; });
+          };
+          document.getElementById('recImprimir').onclick = function () { window.print(); };
+        })();
+      </script>
     </section>
   <?php elseif (!$ativo): ?>
     <section class="card">
@@ -1178,6 +1206,8 @@ button.danger:hover { border-color:var(--bad); }
 .invite .grow { flex:1; min-width:220px; }
 .qr { margin:12px 0; width:max-content; padding:8px; background:#fff; border-radius:8px; } .qr svg { display:block; width:200px; height:200px; }
 .steps > li { margin-bottom:14px; } code.key { font-size:1.05rem; letter-spacing:0.06em; user-select:all; }
+.rec-acoes { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:4px 0 16px; }
+@media print { nav, header, footer, .noprint, .top { display:none !important; } body { background:#fff; color:#000; } .card { border:0; box-shadow:none; } }
 ol.rec { display:grid; grid-template-columns:repeat(2, max-content); gap:6px 28px; font-size:1.05rem; }
 .btnlink { display:inline-block; padding:9px 16px; border-radius:8px; background:var(--brand); color:var(--surface); font-weight:600; text-decoration:none; }
 button.link { background:none; border:0; padding:0; color:var(--brand); text-decoration:underline; cursor:pointer; font:inherit; }

@@ -66,3 +66,12 @@ Segunda rodada em 2026-11-23 (curadoria IA, **pendente revisão humana**): subst
    - **a7:** BAV99W (onsemi, A7) e 1N4148W (Diodes Inc.) com fonte.
    - Mantidos como `com_ressalva` os demais: diferem em ganho, fT, encapsulamento ou tensão, e a nota diz o quê.
 8. **Datas e revisões.** *Aberto (rotina).* PDFs consultados em 2026-11-23: onsemi revisões de 2023 a 2026; Vishay 88746/88748/88751 de 23-Apr-2020 e 88711 de 07-May-2024; Diodes DS30086 Rev. 32-2 e DS30097 Rev. 30-2; Nexperia BC817 Rev. 8 (2022). Revalidar periodicamente.
+
+## Extração automática dos PDFs (piloto de 25/11/2026)
+
+`node scripts/marcacoes-extrair.mjs data/fontes-pdf.json` baixa os datasheets oficiais listados, passa no `pdftotext -layout` e procura, nas páginas que falam de "Marking", linhas que começam pelo part number com a marcação logo depois. Cada par sai com URL, página e a linha original. **Nada disso é publicado sozinho**: é fila de curadoria.
+
+- **confianca "alta"**: linha da tabela de pedido (encapsulamento, rolo ou Pb-Free na mesma linha), ou o mesmo par achado em dois PDFs diferentes.
+- **confianca "conferir"**: tabela elétrica ou linha solta. O `pdftotext` desalinha linhas de várias alturas: na tabela do BZX84 da onsemi as marcações saíram duas linhas fora (BZX84C3V3 com Z12, quando o certo é BZX84C2V4 = Z11). Uma checagem pela tensão do nome também falhou (um "10" de outra coluna "confirmou" BZX84C10 = Z7, que é do 8V2). Por isso só humano ou segunda fonte promove.
+
+Resultado do piloto (28 PDFs): 176 pares, 23 altos, ~285 bytes por par em JSON. Um PDF de peça única rende 1 par confiável; tabelas de família (zener, BC8xx) rendem dezenas, mas caem em "conferir". Projeção: 1.000 PDFs ≈ 1.000 a 3.000 pares altos + vários milhares a conferir, < 2 MB. Próximo passo para as tabelas: ler as coordenadas (`pdftotext -bbox-layout`) e casar linha por posição, em vez do texto corrido.

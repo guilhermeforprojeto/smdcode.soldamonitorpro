@@ -1,0 +1,302 @@
+[
+ {
+  "marcacao": "ZB",
+  "peca": "BZX84C2V4",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
+  "pagina": 2,
+  "confianca": "conferir",
+  "linha": "BZX84C2V4 ZB"
+ },
+ {
+  "marcacao": "ZF",
+  "peca": "BZX84C3V6",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
+  "pagina": 2,
+  "confianca": "conferir",
+  "linha": "BZX84C3V6 ZF 2.4 5.0"
+ },
+ {
+  "marcacao": "ZG",
+  "peca": "BZX84C3V9",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
+  "pagina": 2,
+  "confianca": "conferir",
+  "linha": "BZX84C3V9 ZG 2.7 2.2 2.6 5.0 100 600 1.0 50 1.0 -3.5 0"
+ },
+ {
+  "marcacao": "ZH",
+  "peca": "BZX84C4V3",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
+  "pagina": 2,
+  "confianca": "conferir",
+  "linha": "BZX84C4V3 ZH 3.0 5.0"
+ },
+ {
+  "marcacao": "Z1",
+  "peca": "BZX84C4V7",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
+  "pagina": 2,
+  "confianca": "conferir",
+  "linha": "BZX84C4V7 Z1 3.3 2.5 2.9 5.0 100 600 1.0 20 1.0 -3.5 0"
+ },
+ {
+  "marcacao": "Z2",
+  "peca": "BZX84C5V1",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
+  "pagina": 2,
+  "confianca": "conferir",
+  "linha": "BZX84C5V1 Z2 3.6 5.0"
+ },
+ {
+  "marcacao": "Z3",
+  "peca": "BZX84C5V6",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
+  "pagina": 2,
+  "confianca": "conferir",
+  "linha": "BZX84C5V6 Z3 3.9 2.8 3.2 5.0 95 600 1.0 10 1.0 -3.5 0"
+ },
+ {
+  "marcacao": "Z4",
+  "peca": "BZX84C6V2",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
+  "pagina": 2,
+  "confianca": "conferir",
+  "linha": "BZX84C6V2 Z4 4.3 5.0"
+ },
+ {
+  "marcacao": "Z5",
+  "peca": "BZX84C6V8",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
+  "pagina": 2,
+  "confianca": "conferir",
+  "linha": "BZX84C6V8 Z5 4.7 3.1 3.5 5.0 95 600 1.0 5.0 1.0 -3.5 0"
+ },
+ {
+  "marcacao": "Z6",
+  "peca": "BZX84C7V5",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
+  "pagina": 2,
+  "confianca": "conferir",
+  "linha": "BZX84C7V5 Z6 5.1 5.0"
+ },
+ {
+  "marcacao": "Z7",
+  "peca": "BZX84C8V2",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
+  "pagina": 2,
+  "confianca": "conferir",
+  "linha": "BZX84C8V2 Z7 5.6 3.4 3.8 5.0 90 600 1.0 5.0 1.0 -3.5 0"
+ },
+ {
+  "marcacao": "Z8",
+  "peca": "BZX84C9V1",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
+  "pagina": 2,
+  "confianca": "conferir",
+  "linha": "BZX84C9V1 Z8 6.2 5.0"
+ },
+ {
+  "marcacao": "Z9",
+  "peca": "BZX84C10",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
+  "pagina": 2,
+  "confianca": "conferir",
+  "linha": "BZX84C10 Z9 6.8 3.7 4.1 5.0 90 600 1.0 3.0 1.0 -3.5 0"
+ },
+ {
+  "marcacao": "Y1",
+  "peca": "BZX84C11",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
+  "pagina": 2,
+  "confianca": "conferir",
+  "linha": "BZX84C11 Y1 7.5 5.0"
+ },
+ {
+  "marcacao": "Y2",
+  "peca": "BZX84C12",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
+  "pagina": 2,
+  "confianca": "conferir",
+  "linha": "BZX84C12 Y2 8.2 4.0 4.6 5.0 90 600 1.0 3.0 1.0 -3.5 0"
+ },
+ {
+  "marcacao": "Y3",
+  "peca": "BZX84C13",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
+  "pagina": 2,
+  "confianca": "conferir",
+  "linha": "BZX84C13 Y3 9.1 5.0"
+ },
+ {
+  "marcacao": "Y4",
+  "peca": "BZX84C15",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
+  "pagina": 2,
+  "confianca": "conferir",
+  "linha": "BZX84C15 Y4 10 4.4 5.0 5.0 80 500 1.0 3.0 2.0 -3.5 0.2"
+ },
+ {
+  "marcacao": "Y5",
+  "peca": "BZX84C16",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
+  "pagina": 2,
+  "confianca": "conferir",
+  "linha": "BZX84C16 Y5 11 5.0"
+ },
+ {
+  "marcacao": "Y6",
+  "peca": "BZX84C18",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
+  "pagina": 2,
+  "confianca": "conferir",
+  "linha": "BZX84C18 Y6 12 4.8 5.4 5.0 60 480 1.0 2.0 2.0 -2.7 1.2"
+ },
+ {
+  "marcacao": "Y7",
+  "peca": "BZX84C20",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
+  "pagina": 2,
+  "confianca": "conferir",
+  "linha": "BZX84C20 Y7 13 5.0"
+ },
+ {
+  "marcacao": "Y8",
+  "peca": "BZX84C22",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
+  "pagina": 2,
+  "confianca": "conferir",
+  "linha": "BZX84C22 Y8 15 5.2 6.0 5.0 40 400 1.0 1.0 2.0 -2.0 2.5"
+ },
+ {
+  "marcacao": "Y9",
+  "peca": "BZX84C24",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
+  "pagina": 2,
+  "confianca": "conferir",
+  "linha": "BZX84C24 Y9 16 5.0"
+ },
+ {
+  "marcacao": "YA",
+  "peca": "BZX84C27",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
+  "pagina": 2,
+  "confianca": "conferir",
+  "linha": "BZX84C27 YA 18 5.8 6.6 5.0 10 150 1.0 3.0 4.0 0.4 3.7"
+ },
+ {
+  "marcacao": "YB",
+  "peca": "BZX84C30",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
+  "pagina": 2,
+  "confianca": "conferir",
+  "linha": "BZX84C30 YB 20 5.0"
+ },
+ {
+  "marcacao": "YC",
+  "peca": "BZX84C33",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
+  "pagina": 2,
+  "confianca": "conferir",
+  "linha": "BZX84C33 YC 22 6.4 7.2 5.0 15 80 1.0 2.0 4.0 1.2 4.5"
+ },
+ {
+  "marcacao": "YD",
+  "peca": "BZX84C36",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
+  "pagina": 2,
+  "confianca": "conferir",
+  "linha": "BZX84C36 YD 24 2.0"
+ },
+ {
+  "marcacao": "YE",
+  "peca": "BZX84C39",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
+  "pagina": 2,
+  "confianca": "conferir",
+  "linha": "BZX84C39 YE 27 7.0 7.9 2.0 15 80 1.0 1.0 5.0 2.5 5.3"
+ },
+ {
+  "marcacao": "YF",
+  "peca": "BZX84C43",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
+  "pagina": 2,
+  "confianca": "conferir",
+  "linha": "BZX84C43 YF 30 2.0"
+ },
+ {
+  "marcacao": "YG",
+  "peca": "BZX84C47",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
+  "pagina": 2,
+  "confianca": "conferir",
+  "linha": "BZX84C47 YG 33 7.7 8.7 2.0 15 80 1.0 0.7 5.0 3.2 6.2"
+ },
+ {
+  "marcacao": "YH",
+  "peca": "BZX84C51",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
+  "pagina": 2,
+  "confianca": "conferir",
+  "linha": "BZX84C51 YH 36 2.0"
+ }
+]

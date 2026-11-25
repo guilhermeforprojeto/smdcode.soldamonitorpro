@@ -1,0 +1,82 @@
+[
+ {
+  "marcacao": "3A",
+  "peca": "BC856A",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/bc856alt1-d.pdf",
+  "pagina": 2,
+  "confianca": "alta",
+  "linha": "BC856ALT1G 3A SOT-23 3,000 / Tape & Reel"
+ },
+ {
+  "marcacao": "3B",
+  "peca": "BC856B",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/bc856alt1-d.pdf",
+  "pagina": 2,
+  "confianca": "alta",
+  "linha": "BC856BLT1G 3B SOT-23 3,000 / Tape & Reel"
+ },
+ {
+  "marcacao": "3E",
+  "peca": "BC857A",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/bc856alt1-d.pdf",
+  "pagina": 2,
+  "confianca": "alta",
+  "linha": "BC857ALT1G 3E SOT-23 3,000 / Tape & Reel"
+ },
+ {
+  "marcacao": "3F",
+  "peca": "BC857B",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/bc856alt1-d.pdf",
+  "pagina": 2,
+  "confianca": "alta",
+  "linha": "BC857BLT1G 3F SOT-23 3,000 / Tape & Reel"
+ },
+ {
+  "marcacao": "3G",
+  "peca": "BC857C",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/bc856alt1-d.pdf",
+  "pagina": 2,
+  "confianca": "alta",
+  "linha": "BC857CLT1G 3G SOT-23 3,000 / Tape & Reel"
+ },
+ {
+  "marcacao": "3J",
+  "peca": "BC858A",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/bc856alt1-d.pdf",
+  "pagina": 2,
+  "confianca": "alta",
+  "linha": "BC858ALT1G 3J SOT-23 3,000 / Tape & Reel"
+ },
+ {
+  "marcacao": "3K",
+  "peca": "BC858B",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/bc856alt1-d.pdf",
+  "pagina": 2,
+  "confianca": "alta",
+  "linha": "BC858BLT1G 3K SOT-23 3,000 / Tape & Reel"
+ },
+ {
+  "marcacao": "3L",
+  "peca": "BC858C",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/bc856alt1-d.pdf",
+  "pagina": 2,
+  "confianca": "alta",
+  "linha": "BC858CLT1G 3L SOT-23 3,000 / Tape & Reel"
+ }
+]

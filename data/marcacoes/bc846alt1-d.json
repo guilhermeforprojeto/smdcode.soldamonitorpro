@@ -1,0 +1,42 @@
+[
+ {
+  "marcacao": "3C",
+  "peca": "BC846C",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/bc846alt1-d.pdf",
+  "pagina": 12,
+  "confianca": "alta",
+  "linha": "BC846CLT1G-NC 3C 3,000 / Tape & Reel"
+ },
+ {
+  "marcacao": "1G",
+  "peca": "BC847C",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/bc846alt1-d.pdf",
+  "pagina": 12,
+  "confianca": "alta",
+  "linha": "BC847CLT1G 1G SOT-23 3,000 / Tape & Reel"
+ },
+ {
+  "marcacao": "1E",
+  "peca": "BC847A",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/bc846alt1-d.pdf",
+  "pagina": 13,
+  "confianca": "alta",
+  "linha": "BC847ALT3G 1E 10,000 / Tape & Reel"
+ },
+ {
+  "marcacao": "2C",
+  "peca": "BC849C",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/bc846alt1-d.pdf",
+  "pagina": 13,
+  "confianca": "alta",
+  "linha": "BC849CLT3G 2C 10,000 / Tape & Reel"
+ }
+]

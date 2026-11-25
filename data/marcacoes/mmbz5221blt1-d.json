@@ -1,0 +1,412 @@
+[
+ {
+  "marcacao": "18A",
+  "peca": "MMBZ5221B",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5221blt1-d.pdf",
+  "pagina": 2,
+  "confianca": "conferir",
+  "linha": "MMBZ5221BLT1G 18A 2.28 2.4 2.52 20 30 1200 0.25 100 1"
+ },
+ {
+  "marcacao": "18B",
+  "peca": "MMBZ5222B",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5221blt1-d.pdf",
+  "pagina": 2,
+  "confianca": "conferir",
+  "linha": "MMBZ5222BLT1G 18B 2.37 2.5 2.63 20 30 1250 0.25 100 1"
+ },
+ {
+  "marcacao": "18C",
+  "peca": "MMBZ5223B",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5221blt1-d.pdf",
+  "pagina": 2,
+  "confianca": "conferir",
+  "linha": "MMBZ5223BLT1G 18C 2.56 2.7 2.84 20 30 1300 0.25 75 1"
+ },
+ {
+  "marcacao": "18D",
+  "peca": "MMBZ5224B",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5221blt1-d.pdf",
+  "pagina": 2,
+  "confianca": "conferir",
+  "linha": "MMBZ5224BLT1G 18D 2.66 2.8 2.94 20 30 1400 0.25 75 1"
+ },
+ {
+  "marcacao": "18E",
+  "peca": "MMBZ5225B",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5221blt1-d.pdf",
+  "pagina": 2,
+  "confianca": "conferir",
+  "linha": "MMBZ5225BLT1G 18E 2.85 3 3.15 20 29 1600 0.25 50 1"
+ },
+ {
+  "marcacao": "8A",
+  "peca": "MMBZ5226B",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5221blt1-d.pdf",
+  "pagina": 2,
+  "confianca": "conferir",
+  "linha": "MMBZ5226BLT1G 8A 3.13 3.3 3.47 20 28 1600 0.25 25 1"
+ },
+ {
+  "marcacao": "8B",
+  "peca": "MMBZ5227B",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5221blt1-d.pdf",
+  "pagina": 2,
+  "confianca": "conferir",
+  "linha": "MMBZ5227BLT1G 8B 3.42 3.6 3.78 20 24 1700 0.25 15 1"
+ },
+ {
+  "marcacao": "8C",
+  "peca": "MMBZ5228B",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5221blt1-d.pdf",
+  "pagina": 2,
+  "confianca": "conferir",
+  "linha": "MMBZ5228BLT1G 8C 3.70 3.9 4.10 20 23 1900 0.25 10 1"
+ },
+ {
+  "marcacao": "8D",
+  "peca": "MMBZ5229B",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5221blt1-d.pdf",
+  "pagina": 2,
+  "confianca": "conferir",
+  "linha": "MMBZ5229BLT1G 8D 4.08 4.3 4.52 20 22 2000 0.25 5 1"
+ },
+ {
+  "marcacao": "8E",
+  "peca": "MMBZ5230B",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5221blt1-d.pdf",
+  "pagina": 2,
+  "confianca": "conferir",
+  "linha": "MMBZ5230BLT1G 8E 4.46 4.7 4.94 20 19 1900 0.25 5 2"
+ },
+ {
+  "marcacao": "8H",
+  "peca": "MMBZ5233B",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5221blt1-d.pdf",
+  "pagina": 2,
+  "confianca": "conferir",
+  "linha": "MMBZ5233BLT1G 8H 5.70 6 6.30 20 7 1600 0.25 5 3.5"
+ },
+ {
+  "marcacao": "8K",
+  "peca": "MMBZ5235B",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5221blt1-d.pdf",
+  "pagina": 2,
+  "confianca": "conferir",
+  "linha": "MMBZ5235BLT1G 8K 6.46 6.8 7.14 20 5 750 0.25 3 5"
+ },
+ {
+  "marcacao": "8L",
+  "peca": "MMBZ5236B",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5221blt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMBZ5236BLT1G 8L 7.12 7.5 7.88 20 6 500 0.25 3 6"
+ },
+ {
+  "marcacao": "8M",
+  "peca": "MMBZ5237B",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5221blt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMBZ5237BLT1G 8M 7.79 8.2 8.61 20 8 500 0.25 3 6.5"
+ },
+ {
+  "marcacao": "8N",
+  "peca": "MMBZ5238B",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5221blt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMBZ5238BLT1G 8N 8.26 8.7 9.14 20 8 600 0.25 3 6.5"
+ },
+ {
+  "marcacao": "8P",
+  "peca": "MMBZ5239B",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5221blt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMBZ5239BLT1G 8P 8.64 9.1 9.56 20 10 600 0.25 3 7"
+ },
+ {
+  "marcacao": "8Q",
+  "peca": "MMBZ5240B",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5221blt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMBZ5240BLT1G 8Q 9.50 10 10.50 20 17 600 0.25 3 8"
+ },
+ {
+  "marcacao": "8T",
+  "peca": "MMBZ5243B",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5221blt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMBZ5243BLT1G 8T 12.35 13 13.65 9.5 13 600 0.25 0.5 9.9"
+ },
+ {
+  "marcacao": "8U",
+  "peca": "MMBZ5244B",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5221blt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMBZ5244BLT1G 8U 13.30 14 14.70 9 15 600 0.25 0.1 10"
+ },
+ {
+  "marcacao": "8V",
+  "peca": "MMBZ5245B",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5221blt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMBZ5245BLT1G 8V 14.25 15 15.75 8.5 16 600 0.25 0.1 11"
+ },
+ {
+  "marcacao": "8W",
+  "peca": "MMBZ5246B",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5221blt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMBZ5246BLT1G 8W 15.20 16 16.80 7.8 17 600 0.25 0.1 12"
+ },
+ {
+  "marcacao": "8Z",
+  "peca": "MMBZ5249B",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5221blt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMBZ5249BLT1G 8Z 18.05 19 19.95 6.6 23 600 0.25 0.1 14"
+ },
+ {
+  "marcacao": "81B",
+  "peca": "MMBZ5251B",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5221blt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMBZ5251BLT1G 81B 20.90 22 23.10 5.6 29 600 0.25 0.1 17"
+ },
+ {
+  "marcacao": "81C",
+  "peca": "MMBZ5252B",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5221blt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMBZ5252BLT1G 81C 22.80 24 25.20 5.2 33 600 0.25 0.1 18"
+ },
+ {
+  "marcacao": "BH5",
+  "peca": "MMBZ5251B",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5221blt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "SZMMBZ5251BLT1G BH5 20.90 22 23.10 5.6 29 600 0.25 0.1 17"
+ },
+ {
+  "marcacao": "BH6",
+  "peca": "MMBZ5252B",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5221blt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "SZMMBZ5252BLT1G BH6 22.80 24 25.20 5.2 33 600 0.25 0.1 18"
+ },
+ {
+  "marcacao": "81D",
+  "peca": "MMBZ5253B",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5221blt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMBZ5253BLT1G 81D 23.75 25 26.25 5 35 600 0.25 0.1 19"
+ },
+ {
+  "marcacao": "81E",
+  "peca": "MMBZ5254B",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5221blt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMBZ5254BLT1G 81E 25.65 27 28.35 4.6 41 600 0.25 0.1 21"
+ },
+ {
+  "marcacao": "81F",
+  "peca": "MMBZ5255B",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5221blt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMBZ5255BLT1G 81F 26.60 28 29.40 4.5 44 600 0.25 0.1 21"
+ },
+ {
+  "marcacao": "81G",
+  "peca": "MMBZ5256B",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5221blt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMBZ5256BLT1G 81G 28.50 30 31.50 4.2 49 600 0.25 0.1 23"
+ },
+ {
+  "marcacao": "81J",
+  "peca": "MMBZ5258B",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5221blt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMBZ5258BLT1G 81J 34.20 36 37.80 3.4 70 700 0.25 0.1 27"
+ },
+ {
+  "marcacao": "81K",
+  "peca": "MMBZ5259B",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5221blt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMBZ5259BLT1G 81K 37.05 39 40.95 3.2 80 800 0.25 0.1 30"
+ },
+ {
+  "marcacao": "81L",
+  "peca": "MMBZ5260B",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5221blt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMBZ5260BLT1G 81L 40.85 43 45.15 3 93 900 0.25 0.1 33"
+ },
+ {
+  "marcacao": "81N",
+  "peca": "MMBZ5262B",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5221blt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMBZ5262BLT1G 81N 48.45 51 53.55 2.5 125 1100 0.25 0.1 39"
+ },
+ {
+  "marcacao": "81P",
+  "peca": "MMBZ5263B",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5221blt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMBZ5263BLT1G 81P 53.20 56 58.80 2.2 150 1300 0.25 0.1 43"
+ },
+ {
+  "marcacao": "81Q",
+  "peca": "MMBZ5264B",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5221blt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMBZ5264BLT1G 81Q 57.00 60 63.00 2.1 170 1400 0.25 0.1 46"
+ },
+ {
+  "marcacao": "81R",
+  "peca": "MMBZ5265B",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5221blt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMBZ5265BLT1G 81R 58.90 62 65.10 2 185 1400 0.25 0.1 47"
+ },
+ {
+  "marcacao": "81S",
+  "peca": "MMBZ5266B",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5221blt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMBZ5266BLT1G 81S 64.60 68 71.40 1.8 230 1600 0.25 0.1 52"
+ },
+ {
+  "marcacao": "81T",
+  "peca": "MMBZ5267B",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5221blt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMBZ5267BLT1G 81T 71.25 75 78.75 1.7 270 1700 0.25 0.1 56"
+ },
+ {
+  "marcacao": "81U",
+  "peca": "MMBZ5268B",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5221blt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMBZ5268BLT1G 81U 77.90 82 86.10 1.5 330 2000 0.25 0.1 62"
+ },
+ {
+  "marcacao": "81W",
+  "peca": "MMBZ5270B",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5221blt1-d.pdf",
+  "pagina": 3,
+  "confianca": "conferir",
+  "linha": "MMBZ5270BLT1G 81W 86.45 91 95.55 1.4 400 2300 0.25 0.1 69"
+ }
+]

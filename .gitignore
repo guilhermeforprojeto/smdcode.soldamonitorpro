@@ -23,3 +23,4 @@ ia-chave.local.txt
 public/ocr/
 reportes-prints.local/
 public/admin/qrcode.js
+.cache/
