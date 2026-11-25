@@ -15,7 +15,8 @@
     "ia:chave": "node scripts/ia-chave.mjs",
     "cron:instalar": "node scripts/cron-instalar.mjs",
     "ativar": "node scripts/ia-chave.mjs && node scripts/cron-instalar.mjs",
-    "reportes": "node scripts/reportes.mjs"
+    "reportes": "node scripts/reportes.mjs",
+    "segredos:trocar": "node scripts/segredos-trocar.mjs"
   },
   "dependencies": {
     "@tesseract.js-data/eng": "1.0.0",

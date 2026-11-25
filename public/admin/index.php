@@ -46,6 +46,15 @@ if (isset($_GET['api'])) {
     if ($api === 'convidar' && $post) {
         json_out(200, ['email' => (string)($in['email'] ?? ''), 'resultado' => auth_convidar((string)($in['email'] ?? ''), (string)($in['nome'] ?? ''))]);
     }
+    if ($api === 'reiniciar_acessos' && $post) {
+        // Depois de trocar segredos (scripts/segredos-trocar.mjs): todos configuram o app autenticador de novo
+        // e entram outra vez em todos os aparelhos. Senhas e usuários continuam.
+        $pdo = auth_db();
+        $ids = $pdo->query('SELECT id FROM admin_usuario')->fetchAll(PDO::FETCH_COLUMN);
+        foreach ($ids as $uid) auth_totp_remover((int)$uid);
+        foreach (['admin_sessao', 'admin_dispositivo', 'admin_desafio'] as $t) $pdo->exec("DELETE FROM $t");
+        json_out(200, ['ok' => true, 'usuarios' => count($ids)]);
+    }
     if ($api === 'reportes') {
         // Só o necessário para triagem; ?todos=1 inclui resolvidos e descartados.
         $where = !empty($_GET['todos']) ? '' : "WHERE status IN ('novo','analise')";

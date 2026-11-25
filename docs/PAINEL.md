@@ -32,6 +32,7 @@ Endereço: `{SITE.url}/admin/` (hoje https://smdcode.soldamonitorpro.com.br/admi
 
 ## Arquivos
 - `public/admin/index.php`: o painel inteiro (telas de entrada, abas, CSV).
+- **Trocar segredos** (`npm run segredos:trocar -- /home/USUARIO/pasta1 ...`, com `MSYS_NO_PATHCONV=1` no Git Bash): gera `admin_token` e senha do SMTP novos, grava em `api/config.php` de cada pasta e o token em `admin-token.local.txt`. Depois, `POST /admin/?api=reiniciar_acessos` (com o token novo) tira o app autenticador de todos e derruba sessões e "confiar neste computador": cada um entra de novo e configura o app. Senhas continuam.
 - `scripts/reportes.mjs` (`npm run reportes`): triagem dos reportes em texto curto: listar (`--todos` inclui fechados), `print ID` (baixa para `reportes-prints.local/`), `analise|resolver|descartar ID "nota"`, e `ocr [dias]` (acerto da leitura grátis da foto). Usa a API do painel com `X-Admin-Token`: `/admin/?api=reportes|reporte|print|ocr|convidar`; sem token válido responde 404.
 - `public/api/_auth.php`: usuários, sessões, código por e-mail, convites, computadores confiáveis.
 - `public/api/_mail.php`: envio de e-mail e modelo HTML.
