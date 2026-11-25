@@ -1,0 +1,24 @@
+[
+ {
+  "marcacao": "JV",
+  "peca": "BAS116",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/bas116lt1-d.pdf",
+  "pagina": 4,
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BAS116LT1G JV SOT-23 3000 / Tape & Reel"
+ },
+ {
+  "marcacao": "JV",
+  "peca": "BAS116L",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/bas116lt1-d.pdf",
+  "pagina": 1,
+  "modo": "frase",
+  "confianca": "alta",
+  "linha": "JV = Specific Device Code"
+ }
+]

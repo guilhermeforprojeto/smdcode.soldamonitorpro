@@ -1,0 +1,24 @@
+[
+ {
+  "marcacao": "TPL7407L",
+  "peca": "TPL7407LDR",
+  "encapsulamento": "SOIC-16 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tpl7407l.pdf",
+  "pagina": 16,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPL7407LDR Active Production SOIC (D) | 16 2500 | LARGE T&R Yes SN Level-1-260C-UNLIM -40 to 125 TPL7407L"
+ },
+ {
+  "marcacao": "TPL7407L",
+  "peca": "TPL7407LPWR",
+  "encapsulamento": "TSSOP-16 (PW)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tpl7407l.pdf",
+  "pagina": 16,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPL7407LPWR Active Production TSSOP (PW) | 16 2000 | LARGE T&R Yes SN Level-1-260C-UNLIM -40 to 125 TPL7407L"
+ }
+]

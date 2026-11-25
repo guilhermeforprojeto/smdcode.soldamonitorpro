@@ -1,0 +1,233 @@
+[
+ {
+  "marcacao": "ULN2003A",
+  "peca": "ULN2003ADR",
+  "encapsulamento": "SOIC-16 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/uln2004a.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "ULN2003ADR Active Production SOIC (D) | 16 2500 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 70 ULN2003A"
+ },
+ {
+  "marcacao": "ULN2003A",
+  "peca": "ULN2003ADRG3",
+  "encapsulamento": "SOIC-16 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/uln2004a.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "ULN2003ADRG3 Obsolete Production SOIC (D) | 16 - - Call TI Call TI -40 to 70 ULN2003A"
+ },
+ {
+  "marcacao": "UN2003AI",
+  "peca": "ULN2003AIPW",
+  "encapsulamento": "TSSOP-16 (PW)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/uln2004a.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "ULN2003AIPW Obsolete Production TSSOP (PW) | 16 - - Call TI Call TI -40 to 105 UN2003AI"
+ },
+ {
+  "marcacao": "U2003AI",
+  "peca": "ULN2003AIPWR",
+  "encapsulamento": "TSSOP-16 (PW)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/uln2004a.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "ULN2003AIPWR Active Production TSSOP (PW) | 16 2000 | LARGE T&R Yes NIPDAU | SN Level-1-260C-UNLIM -40 to 105 (U2003AI, UN2003AI"
+ },
+ {
+  "marcacao": "UN2003AI",
+  "peca": "ULN2003AIPWR",
+  "encapsulamento": "TSSOP-16 (PW)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/uln2004a.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "ULN2003AIPWR Active Production TSSOP (PW) | 16 2000 | LARGE T&R Yes NIPDAU | SN Level-1-260C-UNLIM -40 to 105 (U2003AI, UN2003AI"
+ },
+ {
+  "marcacao": "UN2003AI",
+  "peca": "ULN2003AIPWRG4",
+  "encapsulamento": "TSSOP-16 (PW)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/uln2004a.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "ULN2003AIPWRG4 Obsolete Production TSSOP (PW) | 16 - - Call TI Call TI -40 to 105 UN2003AI"
+ },
+ {
+  "marcacao": "ULN2003A",
+  "peca": "ULN2003ANS",
+  "encapsulamento": "SOP-16 (NS)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/uln2004a.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "ULN2003ANS Obsolete Production SOP (NS) | 16 - - Call TI Call TI -40 to 70 ULN2003A"
+ },
+ {
+  "marcacao": "ULN2003A",
+  "peca": "ULN2003ANSR",
+  "encapsulamento": "SOP-16 (NS)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/uln2004a.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "ULN2003ANSR Active Production SOP (NS) | 16 2000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 70 ULN2003A"
+ },
+ {
+  "marcacao": "ULN2003A",
+  "peca": "ULN2003ANSRE4",
+  "encapsulamento": "SOP-16 (NS)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/uln2004a.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "ULN2003ANSRE4 Active Production SOP (NS) | 16 2000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 70 ULN2003A"
+ },
+ {
+  "marcacao": "ULN2003A",
+  "peca": "ULN2003ANSRG4",
+  "encapsulamento": "SOP-16 (NS)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/uln2004a.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "ULN2003ANSRG4 Active Production SOP (NS) | 16 2000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 70 ULN2003A"
+ },
+ {
+  "marcacao": "UN2003A",
+  "peca": "ULN2003APW",
+  "encapsulamento": "TSSOP-16 (PW)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/uln2004a.pdf",
+  "pagina": 24,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "ULN2003APW Obsolete Production TSSOP (PW) | 16 - - Call TI Call TI -40 to 70 UN2003A"
+ },
+ {
+  "marcacao": "UN2003A",
+  "peca": "ULN2003APWR",
+  "encapsulamento": "TSSOP-16 (PW)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/uln2004a.pdf",
+  "pagina": 24,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "ULN2003APWR Active Production TSSOP (PW) | 16 2000 | LARGE T&R Yes NIPDAU | SN Level-1-260C-UNLIM -40 to 70 UN2003A"
+ },
+ {
+  "marcacao": "UN2003A",
+  "peca": "ULN2003APWRG4",
+  "encapsulamento": "TSSOP-16 (PW)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/uln2004a.pdf",
+  "pagina": 24,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "ULN2003APWRG4 Obsolete Production TSSOP (PW) | 16 - - Call TI Call TI -40 to 70 UN2003A"
+ },
+ {
+  "marcacao": "ULN2004A",
+  "peca": "ULN2004AD",
+  "encapsulamento": "SOIC-16 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/uln2004a.pdf",
+  "pagina": 24,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "ULN2004AD Obsolete Production SOIC (D) | 16 - - Call TI Call TI -20 to 70 ULN2004A"
+ },
+ {
+  "marcacao": "ULN2004A",
+  "peca": "ULN2004ADR",
+  "encapsulamento": "SOIC-16 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/uln2004a.pdf",
+  "pagina": 24,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "ULN2004ADR Active Production SOIC (D) | 16 2500 | LARGE T&R Yes NIPDAU | SN Level-1-260C-UNLIM -20 to 70 ULN2004A"
+ },
+ {
+  "marcacao": "ULN2004A",
+  "peca": "ULN2004ADRG4",
+  "encapsulamento": "SOIC-16 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/uln2004a.pdf",
+  "pagina": 24,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "ULN2004ADRG4 Obsolete Production SOIC (D) | 16 - - Call TI Call TI -20 to 70 ULN2004A"
+ },
+ {
+  "marcacao": "ULN2004A",
+  "peca": "ULN2004ANSR",
+  "encapsulamento": "SOP-16 (NS)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/uln2004a.pdf",
+  "pagina": 24,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "ULN2004ANSR Active Production SOP (NS) | 16 2000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -20 to 70 ULN2004A"
+ },
+ {
+  "marcacao": "ULQ2003A",
+  "peca": "ULQ2003AD",
+  "encapsulamento": "SOIC-16 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/uln2004a.pdf",
+  "pagina": 24,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "ULQ2003AD Obsolete Production SOIC (D) | 16 - - Call TI Call TI -40 to 85 ULQ2003A"
+ },
+ {
+  "marcacao": "ULQ2003A",
+  "peca": "ULQ2003AN",
+  "encapsulamento": "PDIP-16 (N)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/uln2004a.pdf",
+  "pagina": 24,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "ULQ2003AN Active Production PDIP (N) | 16 25 | TUBE Yes NIPDAU N/A for Pkg Type -40 to 85 ULQ2003A"
+ },
+ {
+  "marcacao": "ULQ2004A",
+  "peca": "ULQ2004AD",
+  "encapsulamento": "SOIC-16 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/uln2004a.pdf",
+  "pagina": 24,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "ULQ2004AD Active Production SOIC (D) | 16 40 | TUBE Yes NIPDAU Level-1-260C-UNLIM -40 to 85 ULQ2004A"
+ },
+ {
+  "marcacao": "ULQ2004A",
+  "peca": "ULQ2004ADR",
+  "encapsulamento": "SOIC-16 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/uln2004a.pdf",
+  "pagina": 24,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "ULQ2004ADR Active Production SOIC (D) | 16 2500 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 ULQ2004A"
+ }
+]

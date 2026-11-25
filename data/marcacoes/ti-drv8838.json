@@ -1,0 +1,46 @@
+[
+ {
+  "marcacao": "837",
+  "peca": "DRV8837DSGR",
+  "encapsulamento": "WSON-8 (DSG)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/drv8838.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "DRV8837DSGR Active Production WSON (DSG) | 8 3000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 837"
+ },
+ {
+  "marcacao": "837",
+  "peca": "DRV8837DSGRG4",
+  "encapsulamento": "WSON-8 (DSG)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/drv8838.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "DRV8837DSGRG4 Active Production WSON (DSG) | 8 3000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 837"
+ },
+ {
+  "marcacao": "838",
+  "peca": "DRV8838DSGR",
+  "encapsulamento": "WSON-8 (DSG)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/drv8838.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "DRV8838DSGR Active Production WSON (DSG) | 8 3000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 838"
+ },
+ {
+  "marcacao": "838",
+  "peca": "DRV8838DSGRG4",
+  "encapsulamento": "WSON-8 (DSG)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/drv8838.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "DRV8838DSGRG4 Active Production WSON (DSG) | 8 3000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 838"
+ }
+]

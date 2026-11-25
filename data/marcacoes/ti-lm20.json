@@ -1,0 +1,35 @@
+[
+ {
+  "marcacao": "T2B",
+  "peca": "LM20BIM7",
+  "encapsulamento": "SC70-5 (DCK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/lm20.pdf",
+  "pagina": 18,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "LM20BIM7 NRND Production SC70 (DCK) | 5 1000 | SMALL T&R No SNPB Level-1-260C-UNLIM -55 to 130 T2B"
+ },
+ {
+  "marcacao": "T2B",
+  "peca": "LM20BIM7X",
+  "encapsulamento": "SC70-5 (DCK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/lm20.pdf",
+  "pagina": 18,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "LM20BIM7X NRND Production SC70 (DCK) | 5 3000 | LARGE T&R No SNPB Level-1-260C-UNLIM -55 to 130 T2B"
+ },
+ {
+  "marcacao": "T2C",
+  "peca": "LM20CIM7X",
+  "encapsulamento": "SC70-5 (DCK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/lm20.pdf",
+  "pagina": 18,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "LM20CIM7X NRND Production SC70 (DCK) | 5 3000 | LARGE T&R No SNPB Level-1-260C-UNLIM -55 to 130 T2C"
+ }
+]

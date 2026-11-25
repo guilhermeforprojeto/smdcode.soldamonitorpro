@@ -1,0 +1,13 @@
+[
+ {
+  "marcacao": "KJE",
+  "peca": "BAV99",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/BAV99.pdf",
+  "pagina": 1,
+  "modo": "frase",
+  "confianca": "alta",
+  "linha": "KJE = Product Type Marking Code"
+ }
+]

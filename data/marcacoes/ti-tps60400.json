@@ -1,0 +1,234 @@
+[
+ {
+  "marcacao": "PFKI",
+  "peca": "TPS60400DBV",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps60400.pdf",
+  "pagina": 3,
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "TPS60400DBV PFKI 1 Variable switching frequency 50 kHz-250 kHz",
+  "confirmado_por": [
+   "https://www.ti.com/lit/ds/symlink/tps60403.pdf"
+  ]
+ },
+ {
+  "marcacao": "PFLI",
+  "peca": "TPS60401DBV",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps60400.pdf",
+  "pagina": 3,
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "TPS60401DBV PFLI 10 Fixed frequency 20 kHz",
+  "confirmado_por": [
+   "https://www.ti.com/lit/ds/symlink/tps60403.pdf"
+  ]
+ },
+ {
+  "marcacao": "PFMI",
+  "peca": "TPS60402DBV",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps60400.pdf",
+  "pagina": 3,
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "TPS60402DBV PFMI 3.3 Fixed frequency 50 kHz",
+  "confirmado_por": [
+   "https://www.ti.com/lit/ds/symlink/tps60403.pdf"
+  ]
+ },
+ {
+  "marcacao": "PFNI",
+  "peca": "TPS60403DBV",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps60400.pdf",
+  "pagina": 3,
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "TPS60403DBV PFNI 1 Fixed frequency 250 kHz",
+  "confirmado_por": [
+   "https://www.ti.com/lit/ds/symlink/tps60403.pdf"
+  ]
+ },
+ {
+  "marcacao": "PFKI",
+  "peca": "TPS60400DBVR",
+  "encapsulamento": "SOT-23-5 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps60400.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS60400DBVR Active Production SOT-23 (DBV) | 5 3000 | LARGE T&R Yes Call TI | Sn Level-1-260C-UNLIM -40 to 85 PFKI"
+ },
+ {
+  "marcacao": "PFKI",
+  "peca": "TPS60400DBVRG4",
+  "encapsulamento": "SOT-23-5 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps60400.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS60400DBVRG4 Active Production SOT-23 (DBV) | 5 3000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 PFKI"
+ },
+ {
+  "marcacao": "PFKI",
+  "peca": "TPS60400DBVT",
+  "encapsulamento": "SOT-23-5 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps60400.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS60400DBVT Active Production SOT-23 (DBV) | 5 250 | SMALL T&R Yes NIPDAU | SN Level-1-260C-UNLIM -40 to 85 PFKI"
+ },
+ {
+  "marcacao": "PFKI",
+  "peca": "TPS60400DBVTG4",
+  "encapsulamento": "SOT-23-5 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps60400.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS60400DBVTG4 Active Production SOT-23 (DBV) | 5 250 | SMALL T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 PFKI"
+ },
+ {
+  "marcacao": "PFLI",
+  "peca": "TPS60401DBVR",
+  "encapsulamento": "SOT-23-5 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps60400.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS60401DBVR Active Production SOT-23 (DBV) | 5 3000 | LARGE T&R Yes Call TI | Sn Level-1-260C-UNLIM -40 to 85 PFLI"
+ },
+ {
+  "marcacao": "PFLI",
+  "peca": "TPS60401DBVRG4",
+  "encapsulamento": "SOT-23-5 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps60400.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS60401DBVRG4 Active Production SOT-23 (DBV) | 5 3000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 PFLI"
+ },
+ {
+  "marcacao": "PFLI",
+  "peca": "TPS60401DBVT",
+  "encapsulamento": "SOT-23-5 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps60400.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS60401DBVT Active Production SOT-23 (DBV) | 5 250 | SMALL T&R Yes NIPDAU | SN Level-1-260C-UNLIM -40 to 85 PFLI"
+ },
+ {
+  "marcacao": "PFLI",
+  "peca": "TPS60401DBVTG4",
+  "encapsulamento": "SOT-23-5 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps60400.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS60401DBVTG4 Active Production SOT-23 (DBV) | 5 250 | SMALL T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 PFLI"
+ },
+ {
+  "marcacao": "PFMI",
+  "peca": "TPS60402DBVR",
+  "encapsulamento": "SOT-23-5 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps60400.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS60402DBVR Active Production SOT-23 (DBV) | 5 3000 | LARGE T&R Yes Call TI | Sn Level-1-260C-UNLIM -40 to 85 PFMI"
+ },
+ {
+  "marcacao": "PFMI",
+  "peca": "TPS60402DBVRG4",
+  "encapsulamento": "SOT-23-5 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps60400.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS60402DBVRG4 Active Production SOT-23 (DBV) | 5 3000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 PFMI"
+ },
+ {
+  "marcacao": "PFMI",
+  "peca": "TPS60402DBVT",
+  "encapsulamento": "SOT-23-5 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps60400.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS60402DBVT Active Production SOT-23 (DBV) | 5 250 | SMALL T&R Yes NIPDAU | SN Level-1-260C-UNLIM -40 to 85 PFMI"
+ },
+ {
+  "marcacao": "PFMI",
+  "peca": "TPS60402DBVTG4",
+  "encapsulamento": "SOT-23-5 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps60400.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS60402DBVTG4 Active Production SOT-23 (DBV) | 5 250 | SMALL T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 PFMI"
+ },
+ {
+  "marcacao": "PFNI",
+  "peca": "TPS60403DBVR",
+  "encapsulamento": "SOT-23-5 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps60400.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS60403DBVR Active Production SOT-23 (DBV) | 5 3000 | LARGE T&R Yes Call TI | Sn Level-1-260C-UNLIM -40 to 85 PFNI"
+ },
+ {
+  "marcacao": "PFNI",
+  "peca": "TPS60403DBVRG4",
+  "encapsulamento": "SOT-23-5 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps60400.pdf",
+  "pagina": 24,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS60403DBVRG4 Active Production SOT-23 (DBV) | 5 3000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 PFNI"
+ },
+ {
+  "marcacao": "PFNI",
+  "peca": "TPS60403DBVT",
+  "encapsulamento": "SOT-23-5 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps60400.pdf",
+  "pagina": 24,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS60403DBVT Active Production SOT-23 (DBV) | 5 250 | SMALL T&R Yes NIPDAU | SN Level-1-260C-UNLIM -40 to 85 PFNI"
+ },
+ {
+  "marcacao": "PFNI",
+  "peca": "TPS60403DBVTG4",
+  "encapsulamento": "SOT-23-5 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps60400.pdf",
+  "pagina": 24,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS60403DBVTG4 Active Production SOT-23 (DBV) | 5 250 | SMALL T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 PFNI"
+ }
+]

@@ -1,0 +1,24 @@
+[
+ {
+  "marcacao": "T1B",
+  "peca": "LM61BIM3",
+  "encapsulamento": "SOT-23-3 (DBZ)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/lm61.pdf",
+  "pagina": 15,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "LM61BIM3 NRND Production SOT-23 (DBZ) | 3 1000 | LARGE T&R No SNPB Level-1-260C-UNLIM -25 to 85 T1B"
+ },
+ {
+  "marcacao": "T1C",
+  "peca": "LM61CIM3",
+  "encapsulamento": "SOT-23-3 (DBZ)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/lm61.pdf",
+  "pagina": 15,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "LM61CIM3 NRND Production SOT-23 (DBZ) | 3 1000 | LARGE T&R No SNPB Level-1-260C-UNLIM -30 to 100 T1C"
+ }
+]

@@ -1,0 +1,189 @@
+[
+ {
+  "marcacao": "TL594C",
+  "peca": "TL594CD",
+  "encapsulamento": "SOIC-16 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tl594.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TL594CD Obsolete Production SOIC (D) | 16 - - Call TI Call TI 0 to 70 TL594C"
+ },
+ {
+  "marcacao": "TL594C",
+  "peca": "TL594CDR",
+  "encapsulamento": "SOIC-16 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tl594.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TL594CDR Active Production SOIC (D) | 16 2500 | LARGE T&R Yes NIPDAU | SN Level-1-260C-UNLIM 0 to 70 TL594C"
+ },
+ {
+  "marcacao": "TL594C",
+  "peca": "TL594CDRG4",
+  "encapsulamento": "SOIC-16 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tl594.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TL594CDRG4 Obsolete Production SOIC (D) | 16 - - Call TI Call TI 0 to 70 TL594C"
+ },
+ {
+  "marcacao": "TL594CN",
+  "peca": "TL594CN",
+  "encapsulamento": "PDIP-16 (N)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tl594.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TL594CN Active Production PDIP (N) | 16 25 | TUBE Yes NIPDAU N/A for Pkg Type 0 to 70 TL594CN"
+ },
+ {
+  "marcacao": "TL594CN",
+  "peca": "TL594CNE4",
+  "encapsulamento": "PDIP-16 (N)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tl594.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TL594CNE4 Active Production PDIP (N) | 16 25 | TUBE Yes NIPDAU N/A for Pkg Type 0 to 70 TL594CN"
+ },
+ {
+  "marcacao": "TL594",
+  "peca": "TL594CNSR",
+  "encapsulamento": "SOP-16 (NS)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tl594.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TL594CNSR Active Production SOP (NS) | 16 2000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM 0 to 70 TL594"
+ },
+ {
+  "marcacao": "T594",
+  "peca": "TL594CPW",
+  "encapsulamento": "TSSOP-16 (PW)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tl594.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TL594CPW Obsolete Production TSSOP (PW) | 16 - - Call TI Call TI 0 to 70 T594"
+ },
+ {
+  "marcacao": "T594",
+  "peca": "TL594CPWR",
+  "encapsulamento": "TSSOP-16 (PW)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tl594.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TL594CPWR Active Production TSSOP (PW) | 16 2000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM 0 to 70 T594"
+ },
+ {
+  "marcacao": "T594",
+  "peca": "TL594CPWRG4",
+  "encapsulamento": "TSSOP-16 (PW)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tl594.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TL594CPWRG4 Active Production TSSOP (PW) | 16 2000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM 0 to 70 T594"
+ },
+ {
+  "marcacao": "TL594I",
+  "peca": "TL594ID",
+  "encapsulamento": "SOIC-16 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tl594.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TL594ID Obsolete Production SOIC (D) | 16 - - Call TI Call TI -40 to 85 TL594I"
+ },
+ {
+  "marcacao": "TL594I",
+  "peca": "TL594IDR",
+  "encapsulamento": "SOIC-16 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tl594.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TL594IDR Active Production SOIC (D) | 16 2500 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 TL594I"
+ },
+ {
+  "marcacao": "TL594I",
+  "peca": "TL594IDRG4",
+  "encapsulamento": "SOIC-16 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tl594.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TL594IDRG4 Active Production SOIC (D) | 16 2500 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 TL594I"
+ },
+ {
+  "marcacao": "TL594IN",
+  "peca": "TL594IN",
+  "encapsulamento": "PDIP-16 (N)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tl594.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TL594IN Active Production PDIP (N) | 16 25 | TUBE Yes NIPDAU N/A for Pkg Type -40 to 85 TL594IN"
+ },
+ {
+  "marcacao": "TL594I",
+  "peca": "TL594INSR",
+  "encapsulamento": "SOP-16 (NS)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tl594.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TL594INSR Active Production SOP (NS) | 16 2000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 TL594I"
+ },
+ {
+  "marcacao": "TL594I",
+  "peca": "TL594INSRG4",
+  "encapsulamento": "SOP-16 (NS)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tl594.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TL594INSRG4 Active Production SOP (NS) | 16 2000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 TL594I"
+ },
+ {
+  "marcacao": "Z594",
+  "peca": "TL594IPWR",
+  "encapsulamento": "TSSOP-16 (PW)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tl594.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TL594IPWR Active Production TSSOP (PW) | 16 2000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 Z594"
+ },
+ {
+  "marcacao": "Z594",
+  "peca": "TL594IPWRG4",
+  "encapsulamento": "TSSOP-16 (PW)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tl594.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TL594IPWRG4 Active Production TSSOP (PW) | 16 2000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 Z594"
+ }
+]

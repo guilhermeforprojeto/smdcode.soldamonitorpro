@@ -82,3 +82,19 @@ Resultado da 1ª rodada (28 PDFs): 176 pares, 23 altos, ~285 bytes por par em JS
 - se o mesmo PDF já prova a marcação de uma peça, a leitura divergente é descartada.
 
 Resultado: 207 pares, **186 de confiança alta**, 176 marcações distintas, nenhum conflito entre fabricantes (onsemi e Diodes concordam nos Z-codes do BZX84). ~306 bytes por par.
+
+**3ª rodada (25/11/2026): formatos de cada fabricante e busca no site.** O extrator lê cada PDF nos modos `-table` e `-layout` e reconhece:
+
+| Formato | Exemplo | Regra |
+|---|---|---|
+| Adendo "Orderable" (TI) | `TL431ACDBZR … SOT-23 (DBZ) | 3 … 0 to 70 (TAC3, TACG)` | marcação depois da faixa de temperatura; peça de pedido exata |
+| Tabela de pedido com marcação no meio (Diodes) | `AP2112K-3.3TRG1  G3P  3000/Tape & Reel` | peça + código curto + embalagem na mesma linha |
+| Vários pares por linha (KEC) | `4.8V KIC77A48T A48 KIC77B48T B48 …` | 2+ pares "peça código" na linha |
+| Frase no desenho | onsemi `2A = Specific Device Code`, Diodes `G23 = Product Type Marking Code` | vale só se o PDF inteiro apontar UM código |
+| Desenho com código impresso (onsemi) | `702 MG` + legenda `M = Date Code` | até 6 linhas abaixo do título do desenho; um código só no PDF |
+| Tabela de pedido com célula mesclada | BSS138LT1G … `J1` | um único código curto na região |
+| Tabela elétrica (zener) | `BZX84C3V3LT1G Z14 3.1 3.3 3.5` | tensão do nome entre Min/Nom/Max; série 52xx pela numeração JEDEC |
+
+Fontes em `data/fontes-pdf.json`: TI (`ti.com/lit/ds/symlink/<peça>.pdf`), onsemi (`onsemi.com/download/data-sheet/pdf/<peça>-d.pdf`), Diodes (`diodes.com/assets/Datasheets/<peça>.pdf`) e KEC (página do produto). PDF que volta como HTML é descartado, inclusive do cache. A Nexperia bloqueia robô (403) e fica de fora.
+
+**Na busca do site:** `scripts/marcacoes-indice.mjs` (no fim do `npm run build`) gera `out/m/<2 letras>.json` (por marcação) e `out/m/p-<2 letras>.json` (por peça) só com pares de confiança alta; variantes de pedido da TI viram uma linha. `lib/marcacoes.ts` busca por marcação exata, marcação com uma letra a mais (A48 → A48A), nome da peça, sem código de data e trocas de leitura (O/0, I/1). Cada resultado tem o link para a página do PDF oficial (`#page=N`).

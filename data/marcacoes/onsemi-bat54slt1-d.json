@@ -1,0 +1,13 @@
+[
+ {
+  "marcacao": "LD3",
+  "peca": "BAT54SL",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/bat54slt1-d.pdf",
+  "pagina": 1,
+  "modo": "frase",
+  "confianca": "alta",
+  "linha": "LD3 = Device Code"
+ }
+]

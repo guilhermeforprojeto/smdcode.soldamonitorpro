@@ -1,0 +1,156 @@
+[
+ {
+  "marcacao": "TL494C",
+  "peca": "TL494CD",
+  "encapsulamento": "SOIC-16 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tl494.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TL494CD Obsolete Production SOIC (D) | 16 - - Call TI Call TI 0 to 70 TL494C"
+ },
+ {
+  "marcacao": "TL494C",
+  "peca": "TL494CDR",
+  "encapsulamento": "SOIC-16 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tl494.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TL494CDR Active Production SOIC (D) | 16 2500 | LARGE T&R Yes NIPDAU | SN Level-1-260C-UNLIM 0 to 70 TL494C"
+ },
+ {
+  "marcacao": "TL494C",
+  "peca": "TL494CDRG4",
+  "encapsulamento": "SOIC-16 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tl494.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TL494CDRG4 Obsolete Production SOIC (D) | 16 - - Call TI Call TI 0 to 70 TL494C"
+ },
+ {
+  "marcacao": "TL494CN",
+  "peca": "TL494CN",
+  "encapsulamento": "PDIP-16 (N)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tl494.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TL494CN Active Production PDIP (N) | 16 25 | TUBE Yes NIPDAU N/A for Pkg Type 0 to 70 TL494CN"
+ },
+ {
+  "marcacao": "TL494CN",
+  "peca": "TL494CNE4",
+  "encapsulamento": "PDIP-16 (N)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tl494.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TL494CNE4 Active Production PDIP (N) | 16 25 | TUBE Yes NIPDAU N/A for Pkg Type 0 to 70 TL494CN"
+ },
+ {
+  "marcacao": "TL494",
+  "peca": "TL494CNSR",
+  "encapsulamento": "SOP-16 (NS)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tl494.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TL494CNSR Active Production SOP (NS) | 16 2000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM 0 to 70 TL494"
+ },
+ {
+  "marcacao": "TL494",
+  "peca": "TL494CNSRG4",
+  "encapsulamento": "SOP-16 (NS)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tl494.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TL494CNSRG4 Active Production SOP (NS) | 16 2000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM 0 to 70 TL494"
+ },
+ {
+  "marcacao": "T494",
+  "peca": "TL494CPW",
+  "encapsulamento": "TSSOP-16 (PW)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tl494.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TL494CPW Obsolete Production TSSOP (PW) | 16 - - Call TI Call TI 0 to 70 T494"
+ },
+ {
+  "marcacao": "T494",
+  "peca": "TL494CPWR",
+  "encapsulamento": "TSSOP-16 (PW)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tl494.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TL494CPWR Active Production TSSOP (PW) | 16 2000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM 0 to 70 T494"
+ },
+ {
+  "marcacao": "TL494I",
+  "peca": "TL494ID",
+  "encapsulamento": "SOIC-16 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tl494.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TL494ID Obsolete Production SOIC (D) | 16 - - Call TI Call TI -40 to 85 TL494I"
+ },
+ {
+  "marcacao": "TL494I",
+  "peca": "TL494IDR",
+  "encapsulamento": "SOIC-16 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tl494.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TL494IDR Active Production SOIC (D) | 16 2500 | LARGE T&R Yes NIPDAU | SN Level-1-260C-UNLIM -40 to 85 TL494I"
+ },
+ {
+  "marcacao": "TL494I",
+  "peca": "TL494IDRG4",
+  "encapsulamento": "SOIC-16 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tl494.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TL494IDRG4 Obsolete Production SOIC (D) | 16 - - Call TI Call TI -40 to 85 TL494I"
+ },
+ {
+  "marcacao": "TL494IN",
+  "peca": "TL494IN",
+  "encapsulamento": "PDIP-16 (N)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tl494.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TL494IN NRND Production PDIP (N) | 16 25 | TUBE Yes NIPDAU N/A for Pkg Type -40 to 85 TL494IN"
+ },
+ {
+  "marcacao": "TL494IN",
+  "peca": "TL494INE4",
+  "encapsulamento": "PDIP-16 (N)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tl494.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TL494INE4 NRND Production PDIP (N) | 16 25 | TUBE Yes NIPDAU N/A for Pkg Type -40 to 85 TL494IN"
+ }
+]

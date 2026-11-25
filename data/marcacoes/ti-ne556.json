@@ -1,0 +1,123 @@
+[
+ {
+  "marcacao": "NA556",
+  "peca": "NA556D",
+  "encapsulamento": "SOIC-14 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/ne556.pdf",
+  "pagina": 15,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "NA556D Obsolete Production SOIC (D) | 14 - - Call TI Call TI -40 to 105 NA556"
+ },
+ {
+  "marcacao": "NA556",
+  "peca": "NA556DR",
+  "encapsulamento": "SOIC-14 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/ne556.pdf",
+  "pagina": 15,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "NA556DR Active Production SOIC (D) | 14 2500 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 105 NA556"
+ },
+ {
+  "marcacao": "NA556N",
+  "peca": "NA556N",
+  "encapsulamento": "PDIP-14 (N)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/ne556.pdf",
+  "pagina": 15,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "NA556N Active Production PDIP (N) | 14 25 | TUBE Yes NIPDAU N/A for Pkg Type -40 to 105 NA556N"
+ },
+ {
+  "marcacao": "NE556",
+  "peca": "NE556D",
+  "encapsulamento": "SOIC-14 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/ne556.pdf",
+  "pagina": 15,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "NE556D Obsolete Production SOIC (D) | 14 - - Call TI Call TI 0 to 70 NE556"
+ },
+ {
+  "marcacao": "N556",
+  "peca": "NE556DBR",
+  "encapsulamento": "SSOP-14 (DB)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/ne556.pdf",
+  "pagina": 15,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "NE556DBR Active Production SSOP (DB) | 14 2000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM 0 to 70 N556"
+ },
+ {
+  "marcacao": "NE556",
+  "peca": "NE556DR",
+  "encapsulamento": "SOIC-14 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/ne556.pdf",
+  "pagina": 15,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "NE556DR Active Production SOIC (D) | 14 2500 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM 0 to 70 NE556"
+ },
+ {
+  "marcacao": "NE556N",
+  "peca": "NE556N",
+  "encapsulamento": "PDIP-14 (N)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/ne556.pdf",
+  "pagina": 15,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "NE556N Active Production PDIP (N) | 14 25 | TUBE Yes NIPDAU N/A for Pkg Type 0 to 70 NE556N"
+ },
+ {
+  "marcacao": "NE556",
+  "peca": "NE556NSR",
+  "encapsulamento": "SOP-14 (NS)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/ne556.pdf",
+  "pagina": 15,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "NE556NSR Active Production SOP (NS) | 14 2000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM 0 to 70 NE556"
+ },
+ {
+  "marcacao": "SA556N",
+  "peca": "SA556N",
+  "encapsulamento": "PDIP-14 (N)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/ne556.pdf",
+  "pagina": 15,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "SA556N Active Production PDIP (N) | 14 25 | TUBE Yes NIPDAU N/A for Pkg Type -40 to 85 SA556N"
+ },
+ {
+  "marcacao": "SE556J",
+  "peca": "SE556J",
+  "encapsulamento": "CDIP-14 (J)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/ne556.pdf",
+  "pagina": 15,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "SE556J Active Production CDIP (J) | 14 25 | TUBE No SNPB N/A for Pkg Type -55 to 125 SE556J"
+ },
+ {
+  "marcacao": "SE556JB",
+  "peca": "SE556JB",
+  "encapsulamento": "CDIP-14 (J)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/ne556.pdf",
+  "pagina": 15,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "SE556JB Active Production CDIP (J) | 14 25 | TUBE No SNPB N/A for Pkg Type -55 to 125 SE556JB"
+ }
+]

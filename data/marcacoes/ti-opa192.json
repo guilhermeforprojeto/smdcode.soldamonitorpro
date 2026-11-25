@@ -1,0 +1,222 @@
+[
+ {
+  "marcacao": "OPA192",
+  "peca": "OPA192ID",
+  "encapsulamento": "SOIC-8 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/opa192.pdf",
+  "pagina": 39,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "OPA192ID Active Production SOIC (D) | 8 75 | TUBE Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 OPA192"
+ },
+ {
+  "marcacao": "OUYS",
+  "peca": "OPA192IDBVR",
+  "encapsulamento": "SOT-23-5 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/opa192.pdf",
+  "pagina": 39,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "OPA192IDBVR Active Production SOT-23 (DBV) | 5 3000 | LARGE T&R Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 OUYS"
+ },
+ {
+  "marcacao": "OUYS",
+  "peca": "OPA192IDBVRG4",
+  "encapsulamento": "SOT-23-5 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/opa192.pdf",
+  "pagina": 39,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "OPA192IDBVRG4 Active Production SOT-23 (DBV) | 5 3000 | LARGE T&R Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 OUYS"
+ },
+ {
+  "marcacao": "OUYS",
+  "peca": "OPA192IDBVT",
+  "encapsulamento": "SOT-23-5 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/opa192.pdf",
+  "pagina": 39,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "OPA192IDBVT Active Production SOT-23 (DBV) | 5 250 | SMALL T&R Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 OUYS"
+ },
+ {
+  "marcacao": "OUXS",
+  "peca": "OPA192IDGKR",
+  "encapsulamento": "VSSOP-8 (DGK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/opa192.pdf",
+  "pagina": 39,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "OPA192IDGKR Active Production VSSOP (DGK) | 8 2500 | LARGE T&R Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 OUXS"
+ },
+ {
+  "marcacao": "OUXS",
+  "peca": "OPA192IDGKRG4",
+  "encapsulamento": "VSSOP-8 (DGK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/opa192.pdf",
+  "pagina": 39,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "OPA192IDGKRG4 Active Production VSSOP (DGK) | 8 2500 | LARGE T&R Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 OUXS"
+ },
+ {
+  "marcacao": "OUXS",
+  "peca": "OPA192IDGKT",
+  "encapsulamento": "VSSOP-8 (DGK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/opa192.pdf",
+  "pagina": 39,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "OPA192IDGKT Active Production VSSOP (DGK) | 8 250 | SMALL T&R Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 OUXS"
+ },
+ {
+  "marcacao": "OPA192",
+  "peca": "OPA192IDR",
+  "encapsulamento": "SOIC-8 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/opa192.pdf",
+  "pagina": 39,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "OPA192IDR Active Production SOIC (D) | 8 2500 | LARGE T&R Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 OPA192"
+ },
+ {
+  "marcacao": "OPA192",
+  "peca": "OPA192IDRG4",
+  "encapsulamento": "SOIC-8 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/opa192.pdf",
+  "pagina": 39,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "OPA192IDRG4 Active Production SOIC (D) | 8 2500 | LARGE T&R Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 OPA192"
+ },
+ {
+  "marcacao": "2192",
+  "peca": "OPA2192ID",
+  "encapsulamento": "SOIC-8 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/opa192.pdf",
+  "pagina": 39,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "OPA2192ID Active Production SOIC (D) | 8 75 | TUBE Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 2192"
+ },
+ {
+  "marcacao": "OVLM",
+  "peca": "OPA2192IDGKR",
+  "encapsulamento": "VSSOP-8 (DGK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/opa192.pdf",
+  "pagina": 39,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "OPA2192IDGKR Active Production VSSOP (DGK) | 8 2500 | LARGE T&R Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 OVLM"
+ },
+ {
+  "marcacao": "OVLM",
+  "peca": "OPA2192IDGKRG4",
+  "encapsulamento": "VSSOP-8 (DGK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/opa192.pdf",
+  "pagina": 39,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "OPA2192IDGKRG4 Active Production VSSOP (DGK) | 8 2500 | LARGE T&R Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 OVLM"
+ },
+ {
+  "marcacao": "OVLM",
+  "peca": "OPA2192IDGKT",
+  "encapsulamento": "VSSOP-8 (DGK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/opa192.pdf",
+  "pagina": 39,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "OPA2192IDGKT Active Production VSSOP (DGK) | 8 250 | SMALL T&R Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 OVLM"
+ },
+ {
+  "marcacao": "2192",
+  "peca": "OPA2192IDR",
+  "encapsulamento": "SOIC-8 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/opa192.pdf",
+  "pagina": 39,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "OPA2192IDR Active Production SOIC (D) | 8 2500 | LARGE T&R Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 2192"
+ },
+ {
+  "marcacao": "2192",
+  "peca": "OPA2192IDRG4",
+  "encapsulamento": "SOIC-8 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/opa192.pdf",
+  "pagina": 39,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "OPA2192IDRG4 Active Production SOIC (D) | 8 2500 | LARGE T&R Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 2192"
+ },
+ {
+  "marcacao": "OPA4192",
+  "peca": "OPA4192ID",
+  "encapsulamento": "SOIC-14 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/opa192.pdf",
+  "pagina": 40,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "OPA4192ID Active Production SOIC (D) | 14 50 | TUBE Yes NIPDAU Level-3-260C-168 HR -40 to 125 OPA4192"
+ },
+ {
+  "marcacao": "OPA4192",
+  "peca": "OPA4192IDR",
+  "encapsulamento": "SOIC-14 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/opa192.pdf",
+  "pagina": 40,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "OPA4192IDR Active Production SOIC (D) | 14 2500 | LARGE T&R Yes NIPDAU Level-3-260C-168 HR -40 to 125 OPA4192"
+ },
+ {
+  "marcacao": "OPA4192",
+  "peca": "OPA4192IDRG4",
+  "encapsulamento": "SOIC-14 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/opa192.pdf",
+  "pagina": 40,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "OPA4192IDRG4 Active Production SOIC (D) | 14 2500 | LARGE T&R Yes NIPDAU Level-3-260C-168 HR -40 to 125 OPA4192"
+ },
+ {
+  "marcacao": "OPA4192",
+  "peca": "OPA4192IPW",
+  "encapsulamento": "TSSOP-14 (PW)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/opa192.pdf",
+  "pagina": 40,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "OPA4192IPW Active Production TSSOP (PW) | 14 90 | TUBE Yes SN Level-3-260C-168 HR -40 to 125 OPA4192"
+ },
+ {
+  "marcacao": "OPA4192",
+  "peca": "OPA4192IPWR",
+  "encapsulamento": "TSSOP-14 (PW)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/opa192.pdf",
+  "pagina": 40,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "OPA4192IPWR Active Production TSSOP (PW) | 14 2000 | LARGE T&R Yes SN Level-3-260C-168 HR -40 to 125 OPA4192"
+ }
+]

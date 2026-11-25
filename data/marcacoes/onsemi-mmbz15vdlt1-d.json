@@ -1,0 +1,24 @@
+[
+ {
+  "marcacao": "15D",
+  "peca": "MMBZ15VD",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz15vdlt1-d.pdf",
+  "pagina": 5,
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "MMBZ15VDLT3G 15D (Pb-Free)"
+ },
+ {
+  "marcacao": "27C",
+  "peca": "MMBZ27VC",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz15vdlt1-d.pdf",
+  "pagina": 5,
+  "modo": "layout",
+  "confianca": "alta",
+  "linha": "MMBZ27VCLT1G-NC 27C SOT-23 (Pb-Free)"
+ }
+]

@@ -1,0 +1,68 @@
+[
+ {
+  "marcacao": "L3",
+  "peca": "LM317DCY",
+  "encapsulamento": "SOT-223-4 (DCY)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/lm317.pdf",
+  "pagina": 30,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "LM317DCY Active Production SOT-223 (DCY) | 4 80 | TUBE Yes SN Level-2-260C-1 YEAR 0 to 125 L3"
+ },
+ {
+  "marcacao": "L3",
+  "peca": "LM317DCYG3",
+  "encapsulamento": "SOT-223-4 (DCY)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/lm317.pdf",
+  "pagina": 30,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "LM317DCYG3 Active Production SOT-223 (DCY) | 4 80 | TUBE Yes SN Level-2-260C-1 YEAR 0 to 125 L3"
+ },
+ {
+  "marcacao": "L3",
+  "peca": "LM317DCYR",
+  "encapsulamento": "SOT-223-4 (DCY)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/lm317.pdf",
+  "pagina": 30,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "LM317DCYR Active Production SOT-223 (DCY) | 4 2500 | LARGE T&R Yes SN Level-2-260C-1 YEAR 0 to 125 L3"
+ },
+ {
+  "marcacao": "L3",
+  "peca": "LM317DCYRG3",
+  "encapsulamento": "SOT-223-4 (DCY)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/lm317.pdf",
+  "pagina": 30,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "LM317DCYRG3 Active Production SOT-223 (DCY) | 4 2500 | LARGE T&R Yes SN Level-2-260C-1 YEAR 0 to 125 L3"
+ },
+ {
+  "marcacao": "LM317",
+  "peca": "LM317KCS",
+  "encapsulamento": "TO-220-3 (KCS)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/lm317.pdf",
+  "pagina": 30,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "LM317KCS NRND Production TO-220 (KCS) | 3 50 | TUBE Yes SN N/A for Pkg Type 0 to 125 LM317"
+ },
+ {
+  "marcacao": "LM317",
+  "peca": "LM317KCSE3",
+  "encapsulamento": "TO-220-3 (KCS)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/lm317.pdf",
+  "pagina": 30,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "LM317KCSE3 NRND Production TO-220 (KCS) | 3 50 | TUBE Yes SN N/A for Pkg Type 0 to 125 LM317"
+ }
+]

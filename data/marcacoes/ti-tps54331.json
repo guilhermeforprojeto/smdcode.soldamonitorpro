@@ -1,0 +1,57 @@
+[
+ {
+  "marcacao": "54331",
+  "peca": "TPS54331D",
+  "encapsulamento": "SOIC-8 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps54331.pdf",
+  "pagina": 29,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS54331D Active Production SOIC (D) | 8 75 | TUBE Yes NIPDAU Level-1-260C-UNLIM -40 to 150 54331"
+ },
+ {
+  "marcacao": "54331",
+  "peca": "TPS54331DG4",
+  "encapsulamento": "SOIC-8 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps54331.pdf",
+  "pagina": 29,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS54331DG4 Active Production SOIC (D) | 8 75 | TUBE Yes NIPDAU Level-1-260C-UNLIM -40 to 150 54331"
+ },
+ {
+  "marcacao": "54331",
+  "peca": "TPS54331DR",
+  "encapsulamento": "SOIC-8 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps54331.pdf",
+  "pagina": 29,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS54331DR Active Production SOIC (D) | 8 2500 | LARGE T&R Yes Call TI | Nipdau Level-1-260C-UNLIM -40 to 150 54331"
+ },
+ {
+  "marcacao": "54331",
+  "peca": "TPS54331DRG4",
+  "encapsulamento": "SOIC-8 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps54331.pdf",
+  "pagina": 29,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS54331DRG4 Active Production SOIC (D) | 8 2500 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 150 54331"
+ },
+ {
+  "marcacao": "54331",
+  "peca": "TPS54331GDR",
+  "encapsulamento": "SOIC-8 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps54331.pdf",
+  "pagina": 29,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS54331GDR Active Production SOIC (D) | 8 2500 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 150 54331"
+ }
+]

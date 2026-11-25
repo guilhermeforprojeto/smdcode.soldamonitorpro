@@ -1,0 +1,24 @@
+[
+ {
+  "marcacao": "2Z",
+  "peca": "MMBT6520",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbt6520lt1-d.pdf",
+  "pagina": 2,
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "MMBT6520LT1G 2Z SOT-23 3,000 / Tape & Reel"
+ },
+ {
+  "marcacao": "2Z",
+  "peca": "MMBT6520L",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbt6520lt1-d.pdf",
+  "pagina": 1,
+  "modo": "frase",
+  "confianca": "alta",
+  "linha": "2Z = Device Code"
+ }
+]

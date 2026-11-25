@@ -1,0 +1,13 @@
+[
+ {
+  "marcacao": "MN9",
+  "peca": "DMN2041L",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/DMN2041L.pdf",
+  "pagina": 1,
+  "modo": "frase",
+  "confianca": "alta",
+  "linha": "MN9 = Product Type Marking Code"
+ }
+]

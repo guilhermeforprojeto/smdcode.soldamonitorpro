@@ -51,6 +51,15 @@ data/codigos/*.json  ──►  next build (output: "export")  ──►  out/  
 
 Variações como `/codigo-smd/J3Y`, `/codigo-smd/j3-y` e `/codigo-smd/j3y` (sem barra) recebem **301** para `/codigo-smd/j3y/` via `.htaccess`.
 
+## Busca nos datasheets (`/m/`)
+
+A busca (`/buscar/?q=`) junta duas fontes: as páginas revisadas (`data/codigos/`, índice embutido no build) e os pares "marcação → peça" extraídos dos PDFs oficiais (`data/marcacoes/`, ver data/CURADORIA.md).
+
+- `scripts/marcacoes-indice.mjs` roda no fim do `npm run build` e grava `out/m/<2 primeiras letras>.json` (por marcação), `out/m/p-<2 letras>.json` (por nome da peça) e `out/m/_partes.json` (lista das partes, para o navegador não pedir arquivo que não existe). Só entram pares de confiança alta; variantes de pedido da TI (rolo, tubo, G4/E4) viram uma linha.
+- Registro: `{ m, p, f, k, u, g }` = marcação, peça, fabricante, encapsulamento, URL do PDF, página.
+- `lib/marcacoes.ts` baixa só as partes que a busca precisa (cada uma ≤ ~110 KB) e ordena: marcação exata, marcação com uma letra a mais (A48 → A48A), nome da peça, sem código de data e trocas de leitura. O link abre o PDF do fabricante na página (`#page=N`).
+- Não indexa: são dados de busca, não páginas. Página de código (`/codigo-smd/`) continua exigindo revisão.
+
 ## SEO / GEO / AEO na página de código
 - `<title>` e `description` únicos; `canonical` absoluto; OpenGraph.
 - Resposta direta de 40–60 palavras no topo (`summary_pt`, marcada `data-speakable`).

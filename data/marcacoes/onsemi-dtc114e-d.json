@@ -1,0 +1,57 @@
+[
+ {
+  "marcacao": "8A",
+  "peca": "MUN2211",
+  "encapsulamento": "SC-59",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/dtc114e-d.pdf",
+  "pagina": 2,
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "MUN2211T1G 8A SC-59 3,000 / Tape & Reel"
+ },
+ {
+  "marcacao": "A8A",
+  "peca": "MMUN2211",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/dtc114e-d.pdf",
+  "pagina": 2,
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "MMUN2211LT1G A8A SOT-23 3,000 / Tape & Reel"
+ },
+ {
+  "marcacao": "8A",
+  "peca": "MUN5211",
+  "encapsulamento": "SC-70",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/dtc114e-d.pdf",
+  "pagina": 2,
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "MUN5211T1G 8A SC-70/SOT-323 3,000 / Tape & Reel"
+ },
+ {
+  "marcacao": "8A",
+  "peca": "DTC114E",
+  "encapsulamento": "SC-59",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/dtc114e-d.pdf",
+  "pagina": 2,
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "DTC114EET1G 8A SC-75 3,000 / Tape & Reel"
+ },
+ {
+  "marcacao": "8A",
+  "peca": "DTC114EM3T5",
+  "encapsulamento": "SC-59",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/dtc114e-d.pdf",
+  "pagina": 2,
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "DTC114EM3T5G 8A SOT-723 8,000 / Tape & Reel"
+ }
+]

@@ -1,0 +1,200 @@
+[
+ {
+  "marcacao": "RC4558",
+  "peca": "RC4558D",
+  "encapsulamento": "SOIC-8 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/rc4558.pdf",
+  "pagina": 20,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "RC4558D Obsolete Production SOIC (D) | 8 - - Call TI Call TI 0 to 70 RC4558"
+ },
+ {
+  "marcacao": "YRP",
+  "peca": "RC4558DGKR",
+  "encapsulamento": "VSSOP-8 (DGK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/rc4558.pdf",
+  "pagina": 20,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "RC4558DGKR Active Production VSSOP (DGK) | 8 2500 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM 0 to 70 (YRP, YRS, YRU)"
+ },
+ {
+  "marcacao": "YRS",
+  "peca": "RC4558DGKR",
+  "encapsulamento": "VSSOP-8 (DGK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/rc4558.pdf",
+  "pagina": 20,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "RC4558DGKR Active Production VSSOP (DGK) | 8 2500 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM 0 to 70 (YRP, YRS, YRU)"
+ },
+ {
+  "marcacao": "YRU",
+  "peca": "RC4558DGKR",
+  "encapsulamento": "VSSOP-8 (DGK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/rc4558.pdf",
+  "pagina": 20,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "RC4558DGKR Active Production VSSOP (DGK) | 8 2500 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM 0 to 70 (YRP, YRS, YRU)"
+ },
+ {
+  "marcacao": "RC4558",
+  "peca": "RC4558DR",
+  "encapsulamento": "SOIC-8 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/rc4558.pdf",
+  "pagina": 20,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "RC4558DR Active Production SOIC (D) | 8 2500 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM 0 to 70 RC4558"
+ },
+ {
+  "marcacao": "R4558I",
+  "peca": "RC4558ID",
+  "encapsulamento": "SOIC-8 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/rc4558.pdf",
+  "pagina": 20,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "RC4558ID Obsolete Production SOIC (D) | 8 - - Call TI Call TI -40 to 85 R4558I"
+ },
+ {
+  "marcacao": "YSP",
+  "peca": "RC4558IDGKR",
+  "encapsulamento": "VSSOP-8 (DGK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/rc4558.pdf",
+  "pagina": 20,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "RC4558IDGKR Active Production VSSOP (DGK) | 8 2500 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 (YSP, YSS, YSU)"
+ },
+ {
+  "marcacao": "YSS",
+  "peca": "RC4558IDGKR",
+  "encapsulamento": "VSSOP-8 (DGK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/rc4558.pdf",
+  "pagina": 20,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "RC4558IDGKR Active Production VSSOP (DGK) | 8 2500 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 (YSP, YSS, YSU)"
+ },
+ {
+  "marcacao": "YSU",
+  "peca": "RC4558IDGKR",
+  "encapsulamento": "VSSOP-8 (DGK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/rc4558.pdf",
+  "pagina": 20,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "RC4558IDGKR Active Production VSSOP (DGK) | 8 2500 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 (YSP, YSS, YSU)"
+ },
+ {
+  "marcacao": "R4558I",
+  "peca": "RC4558IDR",
+  "encapsulamento": "SOIC-8 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/rc4558.pdf",
+  "pagina": 20,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "RC4558IDR Active Production SOIC (D) | 8 2500 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 R4558I"
+ },
+ {
+  "marcacao": "RC4558IP",
+  "peca": "RC4558IP",
+  "encapsulamento": "PDIP-8 (P)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/rc4558.pdf",
+  "pagina": 20,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "RC4558IP Active Production PDIP (P) | 8 50 | TUBE Yes NIPDAU N/A for Pkg Type -40 to 85 RC4558IP"
+ },
+ {
+  "marcacao": "R4558I",
+  "peca": "RC4558IPW",
+  "encapsulamento": "TSSOP-8 (PW)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/rc4558.pdf",
+  "pagina": 20,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "RC4558IPW Obsolete Production TSSOP (PW) | 8 - - Call TI Call TI -40 to 85 R4558I"
+ },
+ {
+  "marcacao": "R4558I",
+  "peca": "RC4558IPWR",
+  "encapsulamento": "TSSOP-8 (PW)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/rc4558.pdf",
+  "pagina": 20,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "RC4558IPWR Active Production TSSOP (PW) | 8 2000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 R4558I"
+ },
+ {
+  "marcacao": "RC4558P",
+  "peca": "RC4558P",
+  "encapsulamento": "PDIP-8 (P)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/rc4558.pdf",
+  "pagina": 20,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "RC4558P Active Production PDIP (P) | 8 50 | TUBE Yes NIPDAU N/A for Pkg Type 0 to 70 RC4558P"
+ },
+ {
+  "marcacao": "R4558",
+  "peca": "RC4558PSR",
+  "encapsulamento": "SO-8 (PS)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/rc4558.pdf",
+  "pagina": 20,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "RC4558PSR Active Production SO (PS) | 8 2000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM 0 to 70 R4558"
+ },
+ {
+  "marcacao": "R4558",
+  "peca": "RC4558PSRG4",
+  "encapsulamento": "SO-8 (PS)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/rc4558.pdf",
+  "pagina": 20,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "RC4558PSRG4 Active Production SO (PS) | 8 2000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM 0 to 70 R4558"
+ },
+ {
+  "marcacao": "R4558",
+  "peca": "RC4558PW",
+  "encapsulamento": "TSSOP-8 (PW)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/rc4558.pdf",
+  "pagina": 20,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "RC4558PW Obsolete Production TSSOP (PW) | 8 - - Call TI Call TI 0 to 70 R4558"
+ },
+ {
+  "marcacao": "R4558",
+  "peca": "RC4558PWR",
+  "encapsulamento": "TSSOP-8 (PW)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/rc4558.pdf",
+  "pagina": 20,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "RC4558PWR Active Production TSSOP (PW) | 8 2000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM 0 to 70 R4558"
+ }
+]

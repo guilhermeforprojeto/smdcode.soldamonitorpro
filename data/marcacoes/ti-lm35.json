@@ -1,0 +1,79 @@
+[
+ {
+  "marcacao": "LM35AH",
+  "peca": "LM35AH",
+  "encapsulamento": "TO-3 (NDV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/lm35.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "LM35AH Active Production TO (NDV) | 3 500 | SMALL T&R No Call TI Level-1-NA-UNLIM -55 to 150 ( LM35AH, LM35AH)"
+ },
+ {
+  "marcacao": "LM35CAH",
+  "peca": "LM35CAH",
+  "encapsulamento": "TO-3 (NDV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/lm35.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "LM35CAH Active Production TO (NDV) | 3 500 | OTHER No Call TI Level-1-NA-UNLIM -40 to 110 ( LM35CAH, LM35CAH"
+ },
+ {
+  "marcacao": "LM35CH",
+  "peca": "LM35CH",
+  "encapsulamento": "TO-3 (NDV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/lm35.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "LM35CH Active Production TO (NDV) | 3 500 | OTHER No Call TI Level-1-NA-UNLIM -40 to 110 ( LM35CH, LM35CH)"
+ },
+ {
+  "marcacao": "LM35DH",
+  "peca": "LM35DH",
+  "encapsulamento": "TO-3 (NDV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/lm35.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "LM35DH Active Production TO (NDV) | 3 1000 | SMALL T&R No Call TI Level-1-NA-UNLIM 0 to 70 ( LM35DH, LM35DH)"
+ },
+ {
+  "marcacao": "LM35D",
+  "peca": "LM35DMX",
+  "encapsulamento": "SOIC-8 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/lm35.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "LM35DMX NRND Production SOIC (D) | 8 2500 | LARGE T&R No SNPB Level-1-235C-UNLIM 0 to 100 LM35D"
+ },
+ {
+  "marcacao": "LM35DT",
+  "peca": "LM35DT",
+  "encapsulamento": "TO-220-3 (NEB)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/lm35.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "LM35DT NRND Production TO-220 (NEB) | 3 45 | TUBE No SNPB Level-1-NA-UNLIM 0 to 100 LM35DT"
+ },
+ {
+  "marcacao": "LM35H",
+  "peca": "LM35H",
+  "encapsulamento": "TO-3 (NDV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/lm35.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "LM35H Active Production TO (NDV) | 3 500 | SMALL T&R No Call TI Level-1-NA-UNLIM -55 to 150 ( LM35H, LM35H)"
+ }
+]

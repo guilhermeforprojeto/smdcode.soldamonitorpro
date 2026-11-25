@@ -1,0 +1,13 @@
+[
+ {
+  "marcacao": "K38",
+  "peca": "BSS138W",
+  "encapsulamento": "SOT-323",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/BSS138W.pdf",
+  "pagina": 2,
+  "modo": "frase",
+  "confianca": "alta",
+  "linha": "K38 = Product Type Marking Code"
+ }
+]

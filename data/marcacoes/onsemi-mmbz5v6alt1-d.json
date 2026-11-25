@@ -1,0 +1,156 @@
+[
+ {
+  "marcacao": "6A2",
+  "peca": "MMBZ6V2A",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5v6alt1-d.pdf",
+  "pagina": 3,
+  "modo": "table",
+  "confianca": "conferir",
+  "linha": "MMBZ6V2ALT1G 6A2 3.0 0.5 5.89 6.2 6.51 1.0 − − − 8.7 2.76 2.80"
+ },
+ {
+  "marcacao": "6A8",
+  "peca": "MMBZ6V8A",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5v6alt1-d.pdf",
+  "pagina": 3,
+  "modo": "table",
+  "confianca": "conferir",
+  "linha": "MMBZ6V8ALT1G 6A8 4.5 0.5 6.46 6.8 7.14 1.0 − − − 9.6 2.5 3.4"
+ },
+ {
+  "marcacao": "9A1",
+  "peca": "MMBZ9V1A",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5v6alt1-d.pdf",
+  "pagina": 3,
+  "modo": "table",
+  "confianca": "conferir",
+  "linha": "MMBZ9V1ALT1G 9A1 6.0 0.3 8.65 9.1 9.56 1.0 − − − 14 1.7 7.5"
+ },
+ {
+  "marcacao": "12A",
+  "peca": "MMBZ12VA",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5v6alt1-d.pdf",
+  "pagina": 3,
+  "modo": "table",
+  "confianca": "conferir",
+  "linha": "MMBZ12VALT1G 12A 8.5 200 11.40 12 12.60 1.0 17 2.35 7.5"
+ },
+ {
+  "marcacao": "15A",
+  "peca": "MMBZ15VA",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5v6alt1-d.pdf",
+  "pagina": 3,
+  "modo": "table",
+  "confianca": "conferir",
+  "linha": "MMBZ15VALT1G 15A 12 50 14.25 15 15.75 1.0 21 1.9 12.3"
+ },
+ {
+  "marcacao": "16A",
+  "peca": "MMBZ16VA",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5v6alt1-d.pdf",
+  "pagina": 3,
+  "modo": "table",
+  "confianca": "conferir",
+  "linha": "MMBZ16VALT1G 16A 13 50 15.20 16 16.80 1.0 23 1.7 13.8"
+ },
+ {
+  "marcacao": "18A",
+  "peca": "MMBZ18VA",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5v6alt1-d.pdf",
+  "pagina": 3,
+  "modo": "table",
+  "confianca": "conferir",
+  "linha": "MMBZ18VALT1G 18A 14.5 50 17.10 18 18.90 1.0 25 1.6 15.3"
+ },
+ {
+  "marcacao": "20A",
+  "peca": "MMBZ20VA",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5v6alt1-d.pdf",
+  "pagina": 3,
+  "modo": "table",
+  "confianca": "conferir",
+  "linha": "MMBZ20VALT1G 20A 17 50 19.00 20 21.00 1.0 28 1.4 17.2"
+ },
+ {
+  "marcacao": "33A",
+  "peca": "MMBZ33VA",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5v6alt1-d.pdf",
+  "pagina": 3,
+  "modo": "table",
+  "confianca": "conferir",
+  "linha": "MMBZ33VALT1G 33A 26 50 31.35 33 34.65 1.0 46 0.87 30.4"
+ },
+ {
+  "marcacao": "47A",
+  "peca": "MMBZ47VA",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5v6alt1-d.pdf",
+  "pagina": 3,
+  "modo": "table",
+  "confianca": "conferir",
+  "linha": "MMBZ47VALT1G 47A 38 50 44.65 47 49.35 1.0 54 0.74 43.1"
+ },
+ {
+  "marcacao": "16T",
+  "peca": "MMBZ16VTA",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5v6alt1-d.pdf",
+  "pagina": 3,
+  "modo": "table",
+  "confianca": "conferir",
+  "linha": "MMBZ16VTALT1G 16T 13 50 15.68 16 16.32 1.0 23 1.7 13.8"
+ },
+ {
+  "marcacao": "47T",
+  "peca": "MMBZ47VTA",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5v6alt1-d.pdf",
+  "pagina": 3,
+  "modo": "table",
+  "confianca": "conferir",
+  "linha": "MMBZ47VTALT1G 47T 38 50 46.06 47 47.94 1.0 54 0.74 43.1"
+ },
+ {
+  "marcacao": "5A6",
+  "peca": "MMBZ6V8A",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5v6alt1-d.pdf",
+  "pagina": 3,
+  "modo": "layout",
+  "confianca": "conferir",
+  "linha": "MMBZ6V8ALT1G 5A6 3.0 mA 5.89 6.2 6.51 1.0 W 8.7 2.76 2.80"
+ },
+ {
+  "marcacao": "6A2",
+  "peca": "MMBZ9V1A",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbz5v6alt1-d.pdf",
+  "pagina": 3,
+  "modo": "layout",
+  "confianca": "conferir",
+  "linha": "MMBZ9V1ALT1G 6A2 4.5 6.46 6.8 7.14 1.0 9.6 2.5 3.4"
+ }
+]

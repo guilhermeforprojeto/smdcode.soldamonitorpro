@@ -1,0 +1,24 @@
+[
+ {
+  "marcacao": "E",
+  "peca": "OT23",
+  "encapsulamento": "SOT23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/MMBT2222A.pdf",
+  "pagina": 1,
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "SOT23 E"
+ },
+ {
+  "marcacao": "K1P",
+  "peca": "MMBT2222A",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/MMBT2222A.pdf",
+  "pagina": 1,
+  "modo": "frase",
+  "confianca": "alta",
+  "linha": "K1P = Product Type Marking Code"
+ }
+]

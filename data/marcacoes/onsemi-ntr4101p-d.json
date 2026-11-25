@@ -1,0 +1,13 @@
+[
+ {
+  "marcacao": "TR4",
+  "peca": "NTR4101P",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/ntr4101p-d.pdf",
+  "pagina": 1,
+  "modo": "frase",
+  "confianca": "alta",
+  "linha": "TR4 = Device Code"
+ }
+]

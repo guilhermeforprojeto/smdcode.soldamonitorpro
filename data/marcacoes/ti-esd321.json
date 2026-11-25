@@ -1,0 +1,35 @@
+[
+ {
+  "marcacao": "DD",
+  "peca": "ESD321DPYR",
+  "encapsulamento": "X1SON-2 (DPY)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/esd321.pdf",
+  "pagina": 14,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "ESD321DPYR Active Production X1SON (DPY) | 2 10000 | LARGE T&R Yes NIPDAU | SN Level-1-260C-UNLIM -40 to 125 DD"
+ },
+ {
+  "marcacao": "DD",
+  "peca": "ESD321DPYRG4",
+  "encapsulamento": "X1SON-2 (DPY)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/esd321.pdf",
+  "pagina": 14,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "ESD321DPYRG4 Active Production X1SON (DPY) | 2 10000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 125 DD"
+ },
+ {
+  "marcacao": "1L8",
+  "peca": "ESD321DYAR",
+  "encapsulamento": "SOT-5X3-2 (DYA)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/esd321.pdf",
+  "pagina": 14,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "ESD321DYAR Active Production SOT-5X3 (DYA) | 2 3000 | LARGE T&R Yes SN Level-3-260C-168 HR -55 to 150 1L8"
+ }
+]

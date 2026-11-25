@@ -1,0 +1,178 @@
+[
+ {
+  "marcacao": "TLV",
+  "peca": "TLV3501AID",
+  "encapsulamento": "SOIC-8 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv3501.pdf",
+  "pagina": 19,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV3501AID Active Production SOIC (D) | 8 75 | TUBE Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 TLV"
+ },
+ {
+  "marcacao": "NXA",
+  "peca": "TLV3501AIDBVR",
+  "encapsulamento": "SOT-23-6 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv3501.pdf",
+  "pagina": 19,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV3501AIDBVR Active Production SOT-23 (DBV) | 6 3000 | LARGE T&R Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 NXA"
+ },
+ {
+  "marcacao": "NXA",
+  "peca": "TLV3501AIDBVRG4",
+  "encapsulamento": "SOT-23-6 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv3501.pdf",
+  "pagina": 19,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV3501AIDBVRG4 Active Production SOT-23 (DBV) | 6 3000 | LARGE T&R Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 NXA"
+ },
+ {
+  "marcacao": "NXA",
+  "peca": "TLV3501AIDBVT",
+  "encapsulamento": "SOT-23-6 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv3501.pdf",
+  "pagina": 19,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV3501AIDBVT Active Production SOT-23 (DBV) | 6 250 | SMALL T&R Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 NXA"
+ },
+ {
+  "marcacao": "NXA",
+  "peca": "TLV3501AIDBVTG4",
+  "encapsulamento": "SOT-23-6 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv3501.pdf",
+  "pagina": 19,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV3501AIDBVTG4 Active Production SOT-23 (DBV) | 6 250 | SMALL T&R Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 NXA"
+ },
+ {
+  "marcacao": "TLV",
+  "peca": "TLV3501AIDG4",
+  "encapsulamento": "SOIC-8 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv3501.pdf",
+  "pagina": 19,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV3501AIDG4 Active Production SOIC (D) | 8 75 | TUBE Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 TLV"
+ },
+ {
+  "marcacao": "TLV",
+  "peca": "TLV3501AIDR",
+  "encapsulamento": "SOIC-8 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv3501.pdf",
+  "pagina": 19,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV3501AIDR Active Production SOIC (D) | 8 2500 | LARGE T&R Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 TLV"
+ },
+ {
+  "marcacao": "TLV",
+  "peca": "TLV3501AIDRG4",
+  "encapsulamento": "SOIC-8 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv3501.pdf",
+  "pagina": 19,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV3501AIDRG4 Active Production SOIC (D) | 8 2500 | LARGE T&R Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 TLV"
+ },
+ {
+  "marcacao": "TLV",
+  "peca": "TLV3502AID",
+  "encapsulamento": "SOIC-8 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv3501.pdf",
+  "pagina": 19,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV3502AID Active Production SOIC (D) | 8 75 | TUBE Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 TLV"
+ },
+ {
+  "marcacao": "NXC",
+  "peca": "TLV3502AIDCNR",
+  "encapsulamento": "SOT-23-8 (DCN)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv3501.pdf",
+  "pagina": 19,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV3502AIDCNR Active Production SOT-23 (DCN) | 8 3000 | LARGE T&R Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 NXC"
+ },
+ {
+  "marcacao": "NXC",
+  "peca": "TLV3502AIDCNRG4",
+  "encapsulamento": "SOT-23-8 (DCN)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv3501.pdf",
+  "pagina": 19,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV3502AIDCNRG4 Active Production SOT-23 (DCN) | 8 3000 | LARGE T&R Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 NXC"
+ },
+ {
+  "marcacao": "NXC",
+  "peca": "TLV3502AIDCNT",
+  "encapsulamento": "SOT-23-8 (DCN)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv3501.pdf",
+  "pagina": 19,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV3502AIDCNT Active Production SOT-23 (DCN) | 8 250 | SMALL T&R Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 NXC"
+ },
+ {
+  "marcacao": "NXC",
+  "peca": "TLV3502AIDCNTG4",
+  "encapsulamento": "SOT-23-8 (DCN)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv3501.pdf",
+  "pagina": 19,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV3502AIDCNTG4 Active Production SOT-23 (DCN) | 8 250 | SMALL T&R Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 NXC"
+ },
+ {
+  "marcacao": "TLV",
+  "peca": "TLV3502AIDG4",
+  "encapsulamento": "SOIC-8 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv3501.pdf",
+  "pagina": 19,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV3502AIDG4 Active Production SOIC (D) | 8 75 | TUBE Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 TLV"
+ },
+ {
+  "marcacao": "TLV",
+  "peca": "TLV3502AIDR",
+  "encapsulamento": "SOIC-8 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv3501.pdf",
+  "pagina": 20,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV3502AIDR Active Production SOIC (D) | 8 2500 | LARGE T&R Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 TLV"
+ },
+ {
+  "marcacao": "TLV",
+  "peca": "TLV3502AIDRG4",
+  "encapsulamento": "SOIC-8 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv3501.pdf",
+  "pagina": 20,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV3502AIDRG4 Active Production SOIC (D) | 8 2500 | LARGE T&R Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 TLV"
+ }
+]

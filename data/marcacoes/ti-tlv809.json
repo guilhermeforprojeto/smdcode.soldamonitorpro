@@ -1,0 +1,178 @@
+[
+ {
+  "marcacao": "VTBI",
+  "peca": "TLV809I50DBVR",
+  "encapsulamento": "SOT-23-3 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv809.pdf",
+  "pagina": 14,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV809I50DBVR Active Production SOT-23 (DBV) | 3 3000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 VTBI"
+ },
+ {
+  "marcacao": "VTBI",
+  "peca": "TLV809I50DBVT",
+  "encapsulamento": "SOT-23-3 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv809.pdf",
+  "pagina": 14,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV809I50DBVT Active Production SOT-23 (DBV) | 3 250 | SMALL T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 VTBI"
+ },
+ {
+  "marcacao": "BCMV",
+  "peca": "TLV809I50DBZR",
+  "encapsulamento": "SOT-23-3 (DBZ)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv809.pdf",
+  "pagina": 14,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV809I50DBZR Active Production SOT-23 (DBZ) | 3 3000 | LARGE T&R Yes NIPDAU | SN Level-1-260C-UNLIM -40 to 85 BCMV"
+ },
+ {
+  "marcacao": "BCMV",
+  "peca": "TLV809I50DBZT",
+  "encapsulamento": "SOT-23-3 (DBZ)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv809.pdf",
+  "pagina": 14,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV809I50DBZT Active Production SOT-23 (DBZ) | 3 250 | SMALL T&R Yes NIPDAU | SN Level-1-260C-UNLIM -40 to 85 BCMV"
+ },
+ {
+  "marcacao": "VTCI",
+  "peca": "TLV809J25DBVR",
+  "encapsulamento": "SOT-23-3 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv809.pdf",
+  "pagina": 14,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV809J25DBVR Active Production SOT-23 (DBV) | 3 3000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 VTCI"
+ },
+ {
+  "marcacao": "VTCI",
+  "peca": "TLV809J25DBVT",
+  "encapsulamento": "SOT-23-3 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv809.pdf",
+  "pagina": 14,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV809J25DBVT Active Production SOT-23 (DBV) | 3 250 | SMALL T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 VTCI"
+ },
+ {
+  "marcacao": "BCMT",
+  "peca": "TLV809J25DBZR",
+  "encapsulamento": "SOT-23-3 (DBZ)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv809.pdf",
+  "pagina": 14,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV809J25DBZR Active Production SOT-23 (DBZ) | 3 3000 | LARGE T&R Yes NIPDAU | SN Level-1-260C-UNLIM -40 to 85 BCMT"
+ },
+ {
+  "marcacao": "BCMT",
+  "peca": "TLV809J25DBZT",
+  "encapsulamento": "SOT-23-3 (DBZ)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv809.pdf",
+  "pagina": 14,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV809J25DBZT Active Production SOT-23 (DBZ) | 3 250 | SMALL T&R Yes NIPDAU | SN Level-1-260C-UNLIM -40 to 85 BCMT"
+ },
+ {
+  "marcacao": "VTRI",
+  "peca": "TLV809K33DBVR",
+  "encapsulamento": "SOT-23-3 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv809.pdf",
+  "pagina": 14,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV809K33DBVR Active Production SOT-23 (DBV) | 3 3000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 VTRI"
+ },
+ {
+  "marcacao": "VTRI",
+  "peca": "TLV809K33DBVT",
+  "encapsulamento": "SOT-23-3 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv809.pdf",
+  "pagina": 14,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV809K33DBVT Active Production SOT-23 (DBV) | 3 250 | SMALL T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 VTRI"
+ },
+ {
+  "marcacao": "BCMX",
+  "peca": "TLV809K33DBZR",
+  "encapsulamento": "SOT-23-3 (DBZ)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv809.pdf",
+  "pagina": 14,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV809K33DBZR Active Production SOT-23 (DBZ) | 3 3000 | LARGE T&R Yes NIPDAU | SN Level-1-260C-UNLIM -40 to 85 BCMX"
+ },
+ {
+  "marcacao": "BCMX",
+  "peca": "TLV809K33DBZT",
+  "encapsulamento": "SOT-23-3 (DBZ)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv809.pdf",
+  "pagina": 14,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV809K33DBZT Active Production SOT-23 (DBZ) | 3 250 | SMALL T&R Yes NIPDAU | SN Level-1-260C-UNLIM -40 to 85 BCMX"
+ },
+ {
+  "marcacao": "VTXI",
+  "peca": "TLV809L30DBVR",
+  "encapsulamento": "SOT-23-3 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv809.pdf",
+  "pagina": 14,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV809L30DBVR Active Production SOT-23 (DBV) | 3 3000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 VTXI"
+ },
+ {
+  "marcacao": "VTXI",
+  "peca": "TLV809L30DBVT",
+  "encapsulamento": "SOT-23-3 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv809.pdf",
+  "pagina": 14,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV809L30DBVT Active Production SOT-23 (DBV) | 3 250 | SMALL T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 VTXI"
+ },
+ {
+  "marcacao": "BCMZ",
+  "peca": "TLV809L30DBZR",
+  "encapsulamento": "SOT-23-3 (DBZ)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv809.pdf",
+  "pagina": 15,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV809L30DBZR Active Production SOT-23 (DBZ) | 3 3000 | LARGE T&R Yes NIPDAU | SN Level-1-260C-UNLIM -40 to 85 BCMZ"
+ },
+ {
+  "marcacao": "BCMZ",
+  "peca": "TLV809L30DBZT",
+  "encapsulamento": "SOT-23-3 (DBZ)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv809.pdf",
+  "pagina": 15,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV809L30DBZT Active Production SOT-23 (DBZ) | 3 250 | SMALL T&R Yes NIPDAU | SN Level-1-260C-UNLIM -40 to 85 BCMZ"
+ }
+]

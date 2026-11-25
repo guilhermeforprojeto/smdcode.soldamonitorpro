@@ -1,0 +1,24 @@
+[
+ {
+  "marcacao": "D9A",
+  "peca": "OT89",
+  "encapsulamento": "SOT89",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/AP7381.pdf",
+  "pagina": 6,
+  "modo": "layout",
+  "confianca": "alta",
+  "linha": "SOT89 D9A"
+ },
+ {
+  "marcacao": "D9B",
+  "peca": "OT23",
+  "encapsulamento": "SOT23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/AP7381.pdf",
+  "pagina": 7,
+  "modo": "layout",
+  "confianca": "alta",
+  "linha": "SOT23 D9B"
+ }
+]

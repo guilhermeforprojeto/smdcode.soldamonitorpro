@@ -1,0 +1,13 @@
+[
+ {
+  "marcacao": "N1",
+  "peca": "MMBF0201NL",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbf0201nlt1-d.pdf",
+  "pagina": 1,
+  "modo": "frase",
+  "confianca": "alta",
+  "linha": "N1 = Specific Device Code"
+ }
+]

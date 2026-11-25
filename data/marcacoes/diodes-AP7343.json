@@ -1,0 +1,79 @@
+[
+ {
+  "marcacao": "6M",
+  "peca": "OT25",
+  "encapsulamento": "DFN1010-4",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/AP7343.pdf",
+  "pagina": 16,
+  "modo": "layout",
+  "confianca": "conferir",
+  "linha": "SOT25 6M"
+ },
+ {
+  "marcacao": "6P",
+  "peca": "OT25",
+  "encapsulamento": "DFN1010-4",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/AP7343.pdf",
+  "pagina": 16,
+  "modo": "layout",
+  "confianca": "conferir",
+  "linha": "SOT25 6P"
+ },
+ {
+  "marcacao": "6S",
+  "peca": "OT25",
+  "encapsulamento": "DFN1010-4",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/AP7343.pdf",
+  "pagina": 16,
+  "modo": "layout",
+  "confianca": "conferir",
+  "linha": "SOT25 6S"
+ },
+ {
+  "marcacao": "6T",
+  "peca": "OT25",
+  "encapsulamento": "DFN1010-4",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/AP7343.pdf",
+  "pagina": 16,
+  "modo": "layout",
+  "confianca": "conferir",
+  "linha": "SOT25 6T"
+ },
+ {
+  "marcacao": "6U",
+  "peca": "OT25",
+  "encapsulamento": "DFN1010-4",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/AP7343.pdf",
+  "pagina": 16,
+  "modo": "layout",
+  "confianca": "conferir",
+  "linha": "SOT25 6U"
+ },
+ {
+  "marcacao": "6V",
+  "peca": "OT25",
+  "encapsulamento": "DFN1010-4",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/AP7343.pdf",
+  "pagina": 16,
+  "modo": "layout",
+  "confianca": "conferir",
+  "linha": "SOT25 6V"
+ },
+ {
+  "marcacao": "6W",
+  "peca": "OT25",
+  "encapsulamento": "DFN1010-4",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/AP7343.pdf",
+  "pagina": 16,
+  "modo": "layout",
+  "confianca": "conferir",
+  "linha": "SOT25 6W"
+ }
+]

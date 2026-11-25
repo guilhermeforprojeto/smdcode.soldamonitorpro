@@ -1,0 +1,13 @@
+[
+ {
+  "marcacao": "B3",
+  "peca": "MBR0530",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mbr0530t1-d.pdf",
+  "pagina": 1,
+  "modo": "frase",
+  "confianca": "alta",
+  "linha": "B3 = Device Code"
+ }
+]

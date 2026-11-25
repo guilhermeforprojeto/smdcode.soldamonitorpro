@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import SearchBox from "@/components/SearchBox";
 import { normalizeCode } from "@/lib/normalize";
 import { search, type MatchKind } from "@/lib/search";
+import { buscarMarcacoes, linkPdf, type Achado, type ComoAchou } from "@/lib/marcacoes";
 import { track } from "@/lib/track";
 import type { SearchItem } from "@/lib/types";
 
@@ -12,6 +13,13 @@ const KIND: Record<MatchKind, string> = {
   exato: "Marcação exata",
   part_number: "Pelo nome da peça",
   codigo_de_data: "Sem as letras finais (provável código de data)",
+  leitura: "Leitura parecida (O/0, I/1, S/5…)",
+};
+const COMO: Record<ComoAchou, string> = {
+  exato: "Marcação exata",
+  comeca: "Marcação com uma letra a mais",
+  peca: "Pelo nome da peça",
+  data: "Sem as letras finais (provável código de data)",
   leitura: "Leitura parecida (O/0, I/1, S/5…)",
 };
 const TYPE: Record<string, string> = { transistor: "Transistor", diodo: "Diodo", regulador: "Regulador", ci: "CI", outro: "Componente" };
@@ -38,12 +46,21 @@ export default function SearchResults({ index }: { index: SearchItem[] }) {
   }, []);
   // Parece part number (letras e números, 4+ caracteres: ULN2003, LM358, 3845), não marcação curta.
   const pareceCI = norm.length >= 4;
-  const pronto = !norm || estaticos.length > 0 || extra?.q === norm;
+  // Pares extraídos dos datasheets oficiais (cada um com o PDF e a página que provam a marcação).
+  const [ds, setDs] = useState<{ q: string; itens: Achado[] } | null>(null);
+  useEffect(() => {
+    if (!norm) return;
+    let vivo = true;
+    buscarMarcacoes(norm).then((itens) => { if (vivo) setDs({ q: norm, itens }); });
+    return () => { vivo = false; };
+  }, [norm]);
+  const achados = ds?.q === norm ? ds.itens : [];
+  const pronto = !norm || ((estaticos.length > 0 || extra?.q === norm) && ds?.q === norm);
   const results = estaticos.length ? estaticos : (extra?.q === norm ? extra.itens.map((item) => ({ item, kind: "exato" as MatchKind })) : []);
 
   useEffect(() => {
-    if (norm && pronto) track({ tipo: "busca", q: norm.slice(0, 24), resultados: results.length });
-  }, [norm, pronto, results.length]);
+    if (norm && pronto) track({ tipo: "busca", q: norm.slice(0, 24), resultados: results.length + achados.length });
+  }, [norm, pronto, results.length, achados.length]);
 
   return (
     <>
@@ -69,7 +86,27 @@ export default function SearchResults({ index }: { index: SearchItem[] }) {
           ))}
         </ul>
       )}
-      {norm && pronto && results.length === 0 && (
+      {norm && achados.length > 0 && (
+        <section className="ds" aria-labelledby="ds-tit">
+          <h2 id="ds-tit">{results.length ? "Também nos datasheets dos fabricantes" : "Nos datasheets dos fabricantes"}</h2>
+          <p className="muted">
+            {achados.length === 1 ? "Uma peça usa" : `${new Set(achados.map((a) => a.p)).size} peças usam`} esta marcação segundo o PDF oficial.
+            {achados.length > 1 && " Confira o encapsulamento e o número de pinos para saber qual é a sua."}
+          </p>
+          <ul className="ds-lista">
+            {achados.map((a) => (
+              <li key={`${a.m}-${a.p}-${a.f}`}>
+                <div>
+                  <b className="mono">{a.m}</b> <span className="ds-peca">{a.p}</span>
+                  <small>{a.f}{a.k ? ` · ${a.k}` : ""} · {COMO[a.como]}</small>
+                </div>
+                <a href={linkPdf(a)} target="_blank" rel="noopener noreferrer">Datasheet, p. {a.g}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {norm && pronto && results.length === 0 && achados.length === 0 && (
         <div className="card" style={{ marginTop: 16 }}>
           <p><b>Ainda não temos o código {norm} revisado.</b></p>
           <p className="muted">

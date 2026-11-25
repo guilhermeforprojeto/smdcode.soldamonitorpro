@@ -1,0 +1,134 @@
+[
+ {
+  "marcacao": "BK",
+  "peca": "TPD1E05U06DPYR",
+  "encapsulamento": "X1SON-2 (DPY)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tpd1e05u06.pdf",
+  "pagina": 37,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPD1E05U06DPYR Active Production X1SON (DPY) | 2 10000 | LARGE T&R Yes NIPDAU | SN Level-1-260C-UNLIM -40 to 125 (BK, C1, C6)"
+ },
+ {
+  "marcacao": "C1",
+  "peca": "TPD1E05U06DPYR",
+  "encapsulamento": "X1SON-2 (DPY)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tpd1e05u06.pdf",
+  "pagina": 37,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPD1E05U06DPYR Active Production X1SON (DPY) | 2 10000 | LARGE T&R Yes NIPDAU | SN Level-1-260C-UNLIM -40 to 125 (BK, C1, C6)"
+ },
+ {
+  "marcacao": "C6",
+  "peca": "TPD1E05U06DPYR",
+  "encapsulamento": "X1SON-2 (DPY)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tpd1e05u06.pdf",
+  "pagina": 37,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPD1E05U06DPYR Active Production X1SON (DPY) | 2 10000 | LARGE T&R Yes NIPDAU | SN Level-1-260C-UNLIM -40 to 125 (BK, C1, C6)"
+ },
+ {
+  "marcacao": "C1",
+  "peca": "TPD1E05U06DPYTG4",
+  "encapsulamento": "X1SON-2 (DPY)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tpd1e05u06.pdf",
+  "pagina": 37,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPD1E05U06DPYTG4 Active Production X1SON (DPY) | 2 250 | SMALL T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 125 C1"
+ },
+ {
+  "marcacao": "1KS",
+  "peca": "TPD1E05U06DYAR",
+  "encapsulamento": "SOT-5X3-2 (DYA)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tpd1e05u06.pdf",
+  "pagina": 37,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPD1E05U06DYAR Active Production SOT-5X3 (DYA) | 2 3000 | LARGE T&R Yes SN Level-3-260C-168 HR -40 to 125 1KS"
+ },
+ {
+  "marcacao": "BLG",
+  "peca": "TPD4E05U06DQAR",
+  "encapsulamento": "USON-10 (DQA)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tpd1e05u06.pdf",
+  "pagina": 37,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPD4E05U06DQAR Active Production USON (DQA) | 10 3000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 125 (BLG, BRG, DQA)"
+ },
+ {
+  "marcacao": "BRG",
+  "peca": "TPD4E05U06DQAR",
+  "encapsulamento": "USON-10 (DQA)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tpd1e05u06.pdf",
+  "pagina": 37,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPD4E05U06DQAR Active Production USON (DQA) | 10 3000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 125 (BLG, BRG, DQA)"
+ },
+ {
+  "marcacao": "DQA",
+  "peca": "TPD4E05U06DQAR",
+  "encapsulamento": "USON-10 (DQA)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tpd1e05u06.pdf",
+  "pagina": 37,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPD4E05U06DQAR Active Production USON (DQA) | 10 3000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 125 (BLG, BRG, DQA)"
+ },
+ {
+  "marcacao": "DQA",
+  "peca": "TPD4E05U06DQARG4",
+  "encapsulamento": "USON-10 (DQA)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tpd1e05u06.pdf",
+  "pagina": 37,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPD4E05U06DQARG4 Active Production USON (DQA) | 10 3000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 125 DQA"
+ },
+ {
+  "marcacao": "BV",
+  "peca": "TPD6E05U06RVZR",
+  "encapsulamento": "USON-14 (RVZ)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tpd1e05u06.pdf",
+  "pagina": 37,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPD6E05U06RVZR Active Production USON (RVZ) | 14 3000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 125 (BV, BVY)"
+ },
+ {
+  "marcacao": "BVY",
+  "peca": "TPD6E05U06RVZR",
+  "encapsulamento": "USON-14 (RVZ)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tpd1e05u06.pdf",
+  "pagina": 37,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPD6E05U06RVZR Active Production USON (RVZ) | 14 3000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 125 (BV, BVY)"
+ },
+ {
+  "marcacao": "BV",
+  "peca": "TPD6E05U06RVZRG4",
+  "encapsulamento": "USON-14 (RVZ)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tpd1e05u06.pdf",
+  "pagina": 37,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPD6E05U06RVZRG4 Active Production USON (RVZ) | 14 3000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 125 BV"
+ }
+]

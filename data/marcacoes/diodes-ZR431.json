@@ -1,0 +1,57 @@
+[
+ {
+  "marcacao": "43R",
+  "peca": "ZR431F005-7",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/ZR431.pdf",
+  "pagina": 8,
+  "modo": "table",
+  "confianca": "conferir",
+  "linha": "ZR431F005-7 43R"
+ },
+ {
+  "marcacao": "43R",
+  "peca": "ZR431F005TA",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/ZR431.pdf",
+  "pagina": 8,
+  "modo": "table",
+  "confianca": "conferir",
+  "linha": "ZR431F005TA 43R"
+ },
+ {
+  "marcacao": "43B",
+  "peca": "ZR431F01-7",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/ZR431.pdf",
+  "pagina": 8,
+  "modo": "table",
+  "confianca": "conferir",
+  "linha": "ZR431F01-7 43B"
+ },
+ {
+  "marcacao": "43B",
+  "peca": "ZR431F01TA",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/ZR431.pdf",
+  "pagina": 8,
+  "modo": "table",
+  "confianca": "conferir",
+  "linha": "ZR431F01TA 43B"
+ },
+ {
+  "marcacao": "43A",
+  "peca": "ZR431FTA",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/ZR431.pdf",
+  "pagina": 8,
+  "modo": "table",
+  "confianca": "conferir",
+  "linha": "ZR431FTA 43A"
+ }
+]

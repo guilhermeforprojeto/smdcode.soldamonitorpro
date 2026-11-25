@@ -1,0 +1,13 @@
+[
+ {
+  "marcacao": "K23",
+  "peca": "BSS123",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/BSS123.pdf",
+  "pagina": 2,
+  "modo": "frase",
+  "confianca": "alta",
+  "linha": "K23 = Product Type Marking Code"
+ }
+]

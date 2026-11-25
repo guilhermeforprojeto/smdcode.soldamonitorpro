@@ -1,0 +1,24 @@
+[
+ {
+  "marcacao": "S51A",
+  "peca": "LM2731XMF",
+  "encapsulamento": "SOT-23-5 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/lm2731.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "LM2731XMF NRND Production SOT-23 (DBV) | 5 1000 | LARGE T&R No SNPB Level-1-260C-UNLIM -40 to 125 S51A"
+ },
+ {
+  "marcacao": "S51B",
+  "peca": "LM2731YMF",
+  "encapsulamento": "SOT-23-5 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/lm2731.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "LM2731YMF Obsolete Production SOT-23 (DBV) | 5 - - Call TI Call TI -40 to 125 S51B"
+ }
+]

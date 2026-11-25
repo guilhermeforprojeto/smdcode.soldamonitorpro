@@ -1,0 +1,13 @@
+[
+ {
+  "marcacao": "B2",
+  "peca": "MBR0520",
+  "encapsulamento": "",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mbr0520lt1-d.pdf",
+  "pagina": 1,
+  "modo": "frase",
+  "confianca": "alta",
+  "linha": "B2 = Device Code"
+ }
+]

@@ -1,0 +1,46 @@
+[
+ {
+  "marcacao": "T6B",
+  "peca": "LM60BIM3",
+  "encapsulamento": "SOT-23-3 (DBZ)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/lm60.pdf",
+  "pagina": 19,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "LM60BIM3 NRND Production SOT-23 (DBZ) | 3 1000 | SMALL T&R No SNPB Level-1-260C-UNLIM -25 to 125 T6B"
+ },
+ {
+  "marcacao": "T6B",
+  "peca": "LM60BIM3X",
+  "encapsulamento": "SOT-23-3 (DBZ)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/lm60.pdf",
+  "pagina": 19,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "LM60BIM3X NRND Production SOT-23 (DBZ) | 3 3000 | LARGE T&R No SNPB Level-1-260C-UNLIM -25 to 125 T6B"
+ },
+ {
+  "marcacao": "T6C",
+  "peca": "LM60CIM3",
+  "encapsulamento": "SOT-23-3 (DBZ)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/lm60.pdf",
+  "pagina": 19,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "LM60CIM3 NRND Production SOT-23 (DBZ) | 3 1000 | SMALL T&R No SNPB Level-1-260C-UNLIM -40 to 125 T6C"
+ },
+ {
+  "marcacao": "T6C",
+  "peca": "LM60CIM3X",
+  "encapsulamento": "SOT-23-3 (DBZ)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/lm60.pdf",
+  "pagina": 19,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "LM60CIM3X NRND Production SOT-23 (DBZ) | 3 3000 | LARGE T&R No SNPB Level-1-260C-UNLIM -40 to 125 T6C"
+ }
+]

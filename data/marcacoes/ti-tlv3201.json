@@ -1,0 +1,112 @@
+[
+ {
+  "marcacao": "RAI",
+  "peca": "TLV3201AIDBVR",
+  "encapsulamento": "SOT-23-5 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv3201.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV3201AIDBVR Active Production SOT-23 (DBV) | 5 3000 | LARGE T&R Yes SN Level-1-260C-UNLIM -40 to 125 RAI"
+ },
+ {
+  "marcacao": "RAI",
+  "peca": "TLV3201AIDBVT",
+  "encapsulamento": "SOT-23-5 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv3201.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV3201AIDBVT Active Production SOT-23 (DBV) | 5 250 | SMALL T&R Yes SN Level-1-260C-UNLIM -40 to 125 RAI"
+ },
+ {
+  "marcacao": "SDP",
+  "peca": "TLV3201AIDCKR",
+  "encapsulamento": "SC70-5 (DCK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv3201.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV3201AIDCKR Active Production SC70 (DCK) | 5 3000 | LARGE T&R Yes NIPDAU | SN | POST- Level-2-260C-1 YEAR -40 to 125 SDP"
+ },
+ {
+  "marcacao": "SDP",
+  "peca": "TLV3201AIDCKRG4",
+  "encapsulamento": "SC70-5 (DCK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv3201.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV3201AIDCKRG4 Active Production SC70 (DCK) | 5 3000 | LARGE T&R Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 SDP"
+ },
+ {
+  "marcacao": "SDP",
+  "peca": "TLV3201AIDCKT",
+  "encapsulamento": "SC70-5 (DCK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv3201.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV3201AIDCKT Active Production SC70 (DCK) | 5 250 | SMALL T&R Yes NIPDAU | POST- Level-2-260C-1 YEAR -40 to 125 SDP"
+ },
+ {
+  "marcacao": "TL3202",
+  "peca": "TLV3202AID",
+  "encapsulamento": "SOIC-8 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv3201.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV3202AID Active Production SOIC (D) | 8 50 | TUBE Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 TL3202"
+ },
+ {
+  "marcacao": "VUDC",
+  "peca": "TLV3202AIDGK",
+  "encapsulamento": "VSSOP-8 (DGK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv3201.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV3202AIDGK Active Production VSSOP (DGK) | 8 80 | TUBE Yes NIPDAUAG Level-1-260C-UNLIM -40 to 125 VUDC"
+ },
+ {
+  "marcacao": "VUDC",
+  "peca": "TLV3202AIDGKR",
+  "encapsulamento": "VSSOP-8 (DGK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv3201.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV3202AIDGKR Active Production VSSOP (DGK) | 8 2500 | LARGE T&R Yes NIPDAUAG Level-1-260C-UNLIM -40 to 125 VUDC"
+ },
+ {
+  "marcacao": "TL3202",
+  "peca": "TLV3202AIDR",
+  "encapsulamento": "SOIC-8 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv3201.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV3202AIDR Active Production SOIC (D) | 8 2500 | LARGE T&R Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 TL3202"
+ },
+ {
+  "marcacao": "TL3202",
+  "peca": "TLV3202AIDRG4",
+  "encapsulamento": "SOIC-8 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv3201.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV3202AIDRG4 Active Production SOIC (D) | 8 2500 | LARGE T&R Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 TL3202"
+ }
+]

@@ -1,0 +1,13 @@
+[
+ {
+  "marcacao": "B14",
+  "peca": "MBRS140",
+  "encapsulamento": "SMB",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mbrs140t3-d.pdf",
+  "pagina": 1,
+  "modo": "frase",
+  "confianca": "alta",
+  "linha": "B14 = Specific Device Code"
+ }
+]

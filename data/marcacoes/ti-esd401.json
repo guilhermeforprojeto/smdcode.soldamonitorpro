@@ -1,0 +1,24 @@
+[
+ {
+  "marcacao": "8I",
+  "peca": "ESD401DPYR",
+  "encapsulamento": "X1SON-2 (DPY)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/esd401.pdf",
+  "pagina": 19,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "ESD401DPYR Active Production X1SON (DPY) | 2 10000 | LARGE T&R Yes NIPDAU | SN Level-1-260C-UNLIM -40 to 125 8I"
+ },
+ {
+  "marcacao": "8I",
+  "peca": "ESD401DPYRG4",
+  "encapsulamento": "X1SON-2 (DPY)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/esd401.pdf",
+  "pagina": 19,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "ESD401DPYRG4 Active Production X1SON (DPY) | 2 10000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 125 8I"
+ }
+]

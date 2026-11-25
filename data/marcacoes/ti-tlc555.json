@@ -1,0 +1,123 @@
+[
+ {
+  "marcacao": "TL555C",
+  "peca": "TLC555CD",
+  "encapsulamento": "SOIC-8 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlc555.pdf",
+  "pagina": 29,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLC555CD Obsolete Production SOIC (D) | 8 - - Call TI Call TI 0 to 70 TL555C"
+ },
+ {
+  "marcacao": "TL555C",
+  "peca": "TLC555CDR",
+  "encapsulamento": "SOIC-8 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlc555.pdf",
+  "pagina": 29,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLC555CDR Active Production SOIC (D) | 8 2500 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM 0 to 70 TL555C"
+ },
+ {
+  "marcacao": "TLC555CP",
+  "peca": "TLC555CP",
+  "encapsulamento": "PDIP-8 (P)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlc555.pdf",
+  "pagina": 29,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLC555CP Active Production PDIP (P) | 8 50 | TUBE Yes NIPDAU N/A for Pkg Type 0 to 70 TLC555CP"
+ },
+ {
+  "marcacao": "P555",
+  "peca": "TLC555CPS",
+  "encapsulamento": "SO-8 (PS)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlc555.pdf",
+  "pagina": 29,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLC555CPS Active Production SO (PS) | 8 80 | TUBE Yes NIPDAU Level-1-260C-UNLIM 0 to 70 P555"
+ },
+ {
+  "marcacao": "P555",
+  "peca": "TLC555CPSR",
+  "encapsulamento": "SO-8 (PS)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlc555.pdf",
+  "pagina": 29,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLC555CPSR Active Production SO (PS) | 8 2000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM 0 to 70 P555"
+ },
+ {
+  "marcacao": "P555",
+  "peca": "TLC555CPW",
+  "encapsulamento": "TSSOP-14 (PW)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlc555.pdf",
+  "pagina": 29,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLC555CPW Active Production TSSOP (PW) | 14 90 | TUBE Yes NIPDAU Level-1-260C-UNLIM 0 to 70 P555"
+ },
+ {
+  "marcacao": "P555",
+  "peca": "TLC555CPWR",
+  "encapsulamento": "TSSOP-14 (PW)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlc555.pdf",
+  "pagina": 29,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLC555CPWR Active Production TSSOP (PW) | 14 2000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM 0 to 70 P555"
+ },
+ {
+  "marcacao": "TL555I",
+  "peca": "TLC555ID",
+  "encapsulamento": "SOIC-8 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlc555.pdf",
+  "pagina": 29,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLC555ID Obsolete Production SOIC (D) | 8 - - Call TI Call TI -40 to 85 TL555I"
+ },
+ {
+  "marcacao": "TL555I",
+  "peca": "TLC555IDR",
+  "encapsulamento": "SOIC-8 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlc555.pdf",
+  "pagina": 29,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLC555IDR Active Production SOIC (D) | 8 2500 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 TL555I"
+ },
+ {
+  "marcacao": "TLC555IP",
+  "peca": "TLC555IP",
+  "encapsulamento": "PDIP-8 (P)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlc555.pdf",
+  "pagina": 29,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLC555IP Active Production PDIP (P) | 8 50 | TUBE Yes NIPDAU N/A for Pkg Type -40 to 85 TLC555IP"
+ },
+ {
+  "marcacao": "TL555Q",
+  "peca": "TLC555QDR",
+  "encapsulamento": "SOIC-8 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlc555.pdf",
+  "pagina": 30,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLC555QDR Active Production SOIC (D) | 8 2500 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 125 TL555Q"
+ }
+]

@@ -1,0 +1,24 @@
+[
+ {
+  "marcacao": "1M",
+  "peca": "MMBTA13",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbta13lt1-d.pdf",
+  "pagina": 6,
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "MMBTA13LT1G 1M SOT-23 3,000 / Tape & Reel"
+ },
+ {
+  "marcacao": "1N",
+  "peca": "MMBTA14",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbta13lt1-d.pdf",
+  "pagina": 6,
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "MMBTA14LT1G 1N 3,000 / Tape & Reel"
+ }
+]

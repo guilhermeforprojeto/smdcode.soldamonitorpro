@@ -1,0 +1,24 @@
+[
+ {
+  "marcacao": "2L",
+  "peca": "MMBT5401",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbt5401lt1-d.pdf",
+  "pagina": 2,
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "MMBT5401LT1G 2L SOT-23 3,000 / Tape & Reel"
+ },
+ {
+  "marcacao": "2L",
+  "peca": "MMBT5401L",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbt5401lt1-d.pdf",
+  "pagina": 1,
+  "modo": "frase",
+  "confianca": "alta",
+  "linha": "2L = Specific Device Code"
+ }
+]

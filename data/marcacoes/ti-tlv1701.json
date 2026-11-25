@@ -1,0 +1,167 @@
+[
+ {
+  "marcacao": "ZAYF",
+  "peca": "TLV1701AIDBVR",
+  "encapsulamento": "SOT-23-5 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv1701.pdf",
+  "pagina": 17,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV1701AIDBVR Active Production SOT-23 (DBV) | 5 3000 | LARGE T&R Yes NIPDAU | SN Level-1-260C-UNLIM -40 to 125 ZAYF"
+ },
+ {
+  "marcacao": "ZAYF",
+  "peca": "TLV1701AIDBVT",
+  "encapsulamento": "SOT-23-5 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv1701.pdf",
+  "pagina": 17,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV1701AIDBVT Active Production SOT-23 (DBV) | 5 250 | SMALL T&R Yes NIPDAU | SN Level-1-260C-UNLIM -40 to 125 ZAYF"
+ },
+ {
+  "marcacao": "CD5",
+  "peca": "TLV1701AIDCKR",
+  "encapsulamento": "SC70-5 (DCK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv1701.pdf",
+  "pagina": 17,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV1701AIDCKR Active Production SC70 (DCK) | 5 3000 | LARGE T&R Yes NIPDAU | SN | POST- Level-2-260C-1 YEAR -40 to 125 (CD5, SIR)"
+ },
+ {
+  "marcacao": "SIR",
+  "peca": "TLV1701AIDCKR",
+  "encapsulamento": "SC70-5 (DCK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv1701.pdf",
+  "pagina": 17,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV1701AIDCKR Active Production SC70 (DCK) | 5 3000 | LARGE T&R Yes NIPDAU | SN | POST- Level-2-260C-1 YEAR -40 to 125 (CD5, SIR)"
+ },
+ {
+  "marcacao": "SIR",
+  "peca": "TLV1701AIDCKRG4",
+  "encapsulamento": "SC70-5 (DCK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv1701.pdf",
+  "pagina": 17,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV1701AIDCKRG4 Active Production SC70 (DCK) | 5 3000 | LARGE T&R Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 SIR"
+ },
+ {
+  "marcacao": "SIR",
+  "peca": "TLV1701AIDCKT",
+  "encapsulamento": "SC70-5 (DCK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv1701.pdf",
+  "pagina": 17,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV1701AIDCKT Active Production SC70 (DCK) | 5 250 | SMALL T&R Yes NIPDAU | SN | POST- Level-2-260C-1 YEAR -40 to 125 SIR"
+ },
+ {
+  "marcacao": "SIS",
+  "peca": "TLV1701AIDRLR",
+  "encapsulamento": "SOT-5X3-5 (DRL)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv1701.pdf",
+  "pagina": 17,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV1701AIDRLR Active Production SOT-5X3 (DRL) | 5 4000 | LARGE T&R Yes NIPDAUAG Level-1-260C-UNLIM -40 to 125 SIS"
+ },
+ {
+  "marcacao": "SIS",
+  "peca": "TLV1701AIDRLT",
+  "encapsulamento": "SOT-5X3-5 (DRL)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv1701.pdf",
+  "pagina": 17,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV1701AIDRLT Active Production SOT-5X3 (DRL) | 5 250 | SMALL T&R Yes NIPDAUAG Level-1-260C-UNLIM -40 to 125 SIS"
+ },
+ {
+  "marcacao": "1702",
+  "peca": "TLV1702AIDGK",
+  "encapsulamento": "VSSOP-8 (DGK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv1701.pdf",
+  "pagina": 17,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV1702AIDGK Active Production VSSOP (DGK) | 8 80 | TUBE Yes NIPDAUAG Level-1-260C-UNLIM -40 to 125 1702"
+ },
+ {
+  "marcacao": "1702",
+  "peca": "TLV1702AIDGKR",
+  "encapsulamento": "VSSOP-8 (DGK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv1701.pdf",
+  "pagina": 17,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV1702AIDGKR Active Production VSSOP (DGK) | 8 2500 | LARGE T&R Yes NIPDAU | SN Level-1-260C-UNLIM -40 to 125 1702"
+ },
+ {
+  "marcacao": "1702",
+  "peca": "TLV1702AIDGKRG4",
+  "encapsulamento": "VSSOP-8 (DGK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv1701.pdf",
+  "pagina": 17,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV1702AIDGKRG4 Active Production VSSOP (DGK) | 8 2500 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 125 1702"
+ },
+ {
+  "marcacao": "FC",
+  "peca": "TLV1702AIRUGR",
+  "encapsulamento": "X2QFN-8 (RUG)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv1701.pdf",
+  "pagina": 17,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV1702AIRUGR Active Production X2QFN (RUG) | 8 3000 | LARGE T&R Yes Call TI | Nipdauag Level-1-260C-UNLIM -40 to 125 FC"
+ },
+ {
+  "marcacao": "TL1704",
+  "peca": "TLV1704AIPW",
+  "encapsulamento": "TSSOP-14 (PW)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv1701.pdf",
+  "pagina": 17,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV1704AIPW Active Production TSSOP (PW) | 14 90 | TUBE Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 TL1704"
+ },
+ {
+  "marcacao": "TL1704",
+  "peca": "TLV1704AIPWR",
+  "encapsulamento": "TSSOP-14 (PW)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv1701.pdf",
+  "pagina": 17,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV1704AIPWR Active Production TSSOP (PW) | 14 2000 | LARGE T&R Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 TL1704"
+ },
+ {
+  "marcacao": "TL1704",
+  "peca": "TLV1704AIPWRG4",
+  "encapsulamento": "TSSOP-14 (PW)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv1701.pdf",
+  "pagina": 18,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV1704AIPWRG4 Active Production TSSOP (PW) | 14 2000 | LARGE T&R Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 TL1704"
+ }
+]

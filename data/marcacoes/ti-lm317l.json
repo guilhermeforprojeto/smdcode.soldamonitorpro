@@ -1,0 +1,233 @@
+[
+ {
+  "marcacao": "L317LC",
+  "peca": "LM317LCD",
+  "encapsulamento": "SOIC-8 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/lm317l.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "LM317LCD Active Production SOIC (D) | 8 75 | TUBE Yes NIPDAU Level-1-260C-UNLIM 0 to 125 L317LC"
+ },
+ {
+  "marcacao": "L317LC",
+  "peca": "LM317LCDR",
+  "encapsulamento": "SOIC-8 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/lm317l.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "LM317LCDR Active Production SOIC (D) | 8 2500 | LARGE T&R Yes NIPDAU | SN Level-1-260C-UNLIM 0 to 125 L317LC"
+ },
+ {
+  "marcacao": "L317LC",
+  "peca": "LM317LCDRG4",
+  "encapsulamento": "SOIC-8 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/lm317l.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "LM317LCDRG4 Active Production SOIC (D) | 8 2500 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM 0 to 125 L317LC"
+ },
+ {
+  "marcacao": "L317LC",
+  "peca": "LM317LCLP",
+  "encapsulamento": "TO-92-3 (LP)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/lm317l.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "LM317LCLP Active Production TO-92 (LP) | 3 1000 | BULK Yes SN N/A for Pkg Type 0 to 125 L317LC"
+ },
+ {
+  "marcacao": "L317LC",
+  "peca": "LM317LCLPR",
+  "encapsulamento": "TO-92-3 (LP)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/lm317l.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "LM317LCLPR Active Production TO-92 (LP) | 3 2000 | LARGE T&R Yes SN N/A for Pkg Type 0 to 125 L317LC"
+ },
+ {
+  "marcacao": "L317LC",
+  "peca": "LM317LCLPRE3",
+  "encapsulamento": "TO-92-3 (LP)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/lm317l.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "LM317LCLPRE3 Active Production TO-92 (LP) | 3 2000 | LARGE T&R Yes SN N/A for Pkg Type 0 to 125 L317LC"
+ },
+ {
+  "marcacao": "LA",
+  "peca": "LM317LCPK",
+  "encapsulamento": "SOT-89-3 (PK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/lm317l.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "LM317LCPK Active Production SOT-89 (PK) | 3 1000 | LARGE T&R Yes SN Level-2-260C-1 YEAR 0 to 125 LA"
+ },
+ {
+  "marcacao": "LA",
+  "peca": "LM317LCPKG3",
+  "encapsulamento": "SOT-89-3 (PK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/lm317l.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "LM317LCPKG3 Active Production SOT-89 (PK) | 3 1000 | LARGE T&R Yes SN Level-2-260C-1 YEAR 0 to 125 LA"
+ },
+ {
+  "marcacao": "L317LC",
+  "peca": "LM317LCPW",
+  "encapsulamento": "TSSOP-8 (PW)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/lm317l.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "LM317LCPW Active Production TSSOP (PW) | 8 150 | TUBE Yes NIPDAU Level-1-260C-UNLIM 0 to 125 L317LC"
+ },
+ {
+  "marcacao": "L317LC",
+  "peca": "LM317LCPWE4",
+  "encapsulamento": "TSSOP-8 (PW)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/lm317l.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "LM317LCPWE4 Active Production TSSOP (PW) | 8 150 | TUBE Yes NIPDAU Level-1-260C-UNLIM 0 to 125 L317LC"
+ },
+ {
+  "marcacao": "L317LC",
+  "peca": "LM317LCPWR",
+  "encapsulamento": "TSSOP-8 (PW)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/lm317l.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "LM317LCPWR Active Production TSSOP (PW) | 8 2000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM 0 to 125 L317LC"
+ },
+ {
+  "marcacao": "L317LC",
+  "peca": "LM317LCPWRG4",
+  "encapsulamento": "TSSOP-8 (PW)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/lm317l.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "LM317LCPWRG4 Active Production TSSOP (PW) | 8 2000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM 0 to 125 L317LC"
+ },
+ {
+  "marcacao": "L317LI",
+  "peca": "LM317LID",
+  "encapsulamento": "SOIC-8 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/lm317l.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "LM317LID Active Production SOIC (D) | 8 75 | TUBE Yes NIPDAU Level-1-260C-UNLIM -40 to 125 L317LI"
+ },
+ {
+  "marcacao": "L317LI",
+  "peca": "LM317LIDR",
+  "encapsulamento": "SOIC-8 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/lm317l.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "LM317LIDR Active Production SOIC (D) | 8 2500 | LARGE T&R Yes NIPDAU | SN Level-1-260C-UNLIM -40 to 125 L317LI"
+ },
+ {
+  "marcacao": "L317LI",
+  "peca": "LM317LIDRG4",
+  "encapsulamento": "SOIC-8 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/lm317l.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "LM317LIDRG4 Active Production SOIC (D) | 8 2500 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 125 L317LI"
+ },
+ {
+  "marcacao": "L317LI",
+  "peca": "LM317LILP",
+  "encapsulamento": "TO-92-3 (LP)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/lm317l.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "LM317LILP Active Production TO-92 (LP) | 3 1000 | BULK Yes SN N/A for Pkg Type -40 to 125 L317LI"
+ },
+ {
+  "marcacao": "L317LI",
+  "peca": "LM317LILPR",
+  "encapsulamento": "TO-92-3 (LP)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/lm317l.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "LM317LILPR Active Production TO-92 (LP) | 3 2000 | LARGE T&R Yes SN N/A for Pkg Type -40 to 125 L317LI"
+ },
+ {
+  "marcacao": "LB",
+  "peca": "LM317LIPK",
+  "encapsulamento": "SOT-89-3 (PK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/lm317l.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "LM317LIPK Active Production SOT-89 (PK) | 3 1000 | LARGE T&R Yes SN Level-2-260C-1 YEAR -40 to 125 LB"
+ },
+ {
+  "marcacao": "LB",
+  "peca": "LM317LIPKG3",
+  "encapsulamento": "SOT-89-3 (PK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/lm317l.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "LM317LIPKG3 Active Production SOT-89 (PK) | 3 1000 | LARGE T&R Yes SN Level-2-260C-1 YEAR -40 to 125 LB"
+ },
+ {
+  "marcacao": "L317LI",
+  "peca": "LM317LIPW",
+  "encapsulamento": "TSSOP-8 (PW)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/lm317l.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "LM317LIPW Active Production TSSOP (PW) | 8 150 | TUBE Yes NIPDAU Level-1-260C-UNLIM -40 to 125 L317LI"
+ },
+ {
+  "marcacao": "L317LI",
+  "peca": "LM317LIPWR",
+  "encapsulamento": "TSSOP-8 (PW)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/lm317l.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "LM317LIPWR NRND Production TSSOP (PW) | 8 2000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 125 L317LI"
+ }
+]

@@ -1,0 +1,101 @@
+[
+ {
+  "marcacao": "B8A",
+  "peca": "OT25",
+  "encapsulamento": "DFN2020-6",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/AP7370.pdf",
+  "pagina": 10,
+  "modo": "table",
+  "confianca": "conferir",
+  "linha": "SOT25 B8A"
+ },
+ {
+  "marcacao": "B8F",
+  "peca": "OT25",
+  "encapsulamento": "DFN2020-6",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/AP7370.pdf",
+  "pagina": 10,
+  "modo": "table",
+  "confianca": "conferir",
+  "linha": "SOT25 B8F"
+ },
+ {
+  "marcacao": "B8B",
+  "peca": "OT25",
+  "encapsulamento": "DFN2020-6",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/AP7370.pdf",
+  "pagina": 10,
+  "modo": "table",
+  "confianca": "conferir",
+  "linha": "SOT25 B8B"
+ },
+ {
+  "marcacao": "B8G",
+  "peca": "OT25",
+  "encapsulamento": "DFN2020-6",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/AP7370.pdf",
+  "pagina": 10,
+  "modo": "table",
+  "confianca": "conferir",
+  "linha": "SOT25 B8G"
+ },
+ {
+  "marcacao": "B8K",
+  "peca": "OT25",
+  "encapsulamento": "DFN2020-6",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/AP7370.pdf",
+  "pagina": 10,
+  "modo": "table",
+  "confianca": "conferir",
+  "linha": "SOT25 B8K"
+ },
+ {
+  "marcacao": "B8S",
+  "peca": "OT25",
+  "encapsulamento": "DFN2020-6",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/AP7370.pdf",
+  "pagina": 10,
+  "modo": "table",
+  "confianca": "conferir",
+  "linha": "SOT25 B8S"
+ },
+ {
+  "marcacao": "IGN",
+  "peca": "OT89",
+  "encapsulamento": "SOT89",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/AP7370.pdf",
+  "pagina": 11,
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "SOT89 IGN B8F"
+ },
+ {
+  "marcacao": "B8B",
+  "peca": "OT89",
+  "encapsulamento": "SOT89",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/AP7370.pdf",
+  "pagina": 11,
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "SOT89 B8B"
+ },
+ {
+  "marcacao": "B8A",
+  "peca": "OT89",
+  "encapsulamento": "SOT89",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/AP7370.pdf",
+  "pagina": 11,
+  "modo": "layout",
+  "confianca": "alta",
+  "linha": "SOT89 B8A"
+ }
+]

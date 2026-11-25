@@ -1,0 +1,24 @@
+[
+ {
+  "marcacao": "G4I",
+  "peca": "AP3417CKTR-G1",
+  "encapsulamento": "SOT-23-5",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/AP3417C.pdf",
+  "pagina": 8,
+  "modo": "pedido",
+  "confianca": "alta",
+  "linha": "SOT-23-5 -40 to +85ºC AP3417CKTR-G1 G4I 3000 / Tape & Reel"
+ },
+ {
+  "marcacao": "BH",
+  "peca": "AP3417CDNTR-G1",
+  "encapsulamento": "DFN2020-6",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/AP3417C.pdf",
+  "pagina": 8,
+  "modo": "pedido",
+  "confianca": "alta",
+  "linha": "W-DFN2020-6 (Type US) -40 to +85ºC AP3417CDNTR-G1 BH 3000 / Tape & Reel"
+ }
+]

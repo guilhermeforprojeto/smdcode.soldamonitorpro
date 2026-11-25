@@ -1,0 +1,57 @@
+[
+ {
+  "marcacao": "EL",
+  "peca": "TMP6131DECR",
+  "encapsulamento": "X1SON-2 (DEC)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tmp61.pdf",
+  "pagina": 19,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TMP6131DECR Active Production X1SON (DEC) | 2 10000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 125 EL"
+ },
+ {
+  "marcacao": "EL",
+  "peca": "TMP6131DECT",
+  "encapsulamento": "X1SON-2 (DEC)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tmp61.pdf",
+  "pagina": 19,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TMP6131DECT Obsolete Production X1SON (DEC) | 2 - - Call TI Call TI -40 to 125 EL"
+ },
+ {
+  "marcacao": "1GK",
+  "peca": "TMP6131DYAR",
+  "encapsulamento": "SOT-5X3-2 (DYA)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tmp61.pdf",
+  "pagina": 19,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TMP6131DYAR Active Production SOT-5X3 (DYA) | 2 3000 | LARGE T&R Yes SN Level-3-260C-168 HR -40 to 125 1GK"
+ },
+ {
+  "marcacao": "1GK",
+  "peca": "TMP6131DYAT",
+  "encapsulamento": "SOT-5X3-2 (DYA)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tmp61.pdf",
+  "pagina": 19,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TMP6131DYAT Obsolete Production SOT-5X3 (DYA) | 2 - - Call TI Call TI -40 to 125 1GK"
+ },
+ {
+  "marcacao": "TMP61",
+  "peca": "TMP6131LPGM",
+  "encapsulamento": "TO-92-2 (LPG)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tmp61.pdf",
+  "pagina": 19,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TMP6131LPGM Active Production TO-92 (LPG) | 2 3000 | AMMO Yes SN N/A for Pkg Type -40 to 150 TMP61"
+ }
+]

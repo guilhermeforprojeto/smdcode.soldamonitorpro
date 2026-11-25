@@ -169,6 +169,15 @@ details { background: var(--surface); border: 1px solid var(--border); border-ra
 summary { cursor: pointer; font-weight: 600; }
 .results { list-style: none; padding: 0; margin: 16px 0; display: grid; gap: 8px; }
 .results a { display: block; }
+.ds { margin: 24px 0; }
+.ds h2 { font-size: 1.15rem; margin: 0 0 4px; text-wrap: balance; }
+.ds-lista { list-style: none; padding: 0; margin: 12px 0 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); max-width: 820px; }
+.ds-lista li { display: flex; gap: 12px; justify-content: space-between; align-items: center; padding: 12px var(--pad); min-height: 44px; max-width: none; }
+.ds-lista li + li { border-top: 1px solid var(--border); }
+.ds-lista b { font-size: 1.05rem; }
+.ds-peca { font-weight: 600; overflow-wrap: anywhere; }
+.ds-lista small { display: block; color: var(--muted); font-size: 0.82rem; }
+.ds-lista a { white-space: nowrap; font-size: 0.9rem; padding: 10px 0; }
 label { display: block; font-weight: 600; margin: 12px 0 4px; }
 select, input[type="email"], input[type="text"] {
   font: inherit; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-ctl);

@@ -1,0 +1,13 @@
+[
+ {
+  "marcacao": "LO",
+  "peca": "B140HW",
+  "encapsulamento": "SOD123",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/B140HW.pdf",
+  "pagina": 1,
+  "modo": "frase",
+  "confianca": "alta",
+  "linha": "LO = Product Type Marking Code"
+ }
+]

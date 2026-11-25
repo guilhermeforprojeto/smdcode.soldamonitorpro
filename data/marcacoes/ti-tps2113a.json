@@ -1,0 +1,79 @@
+[
+ {
+  "marcacao": "2112A",
+  "peca": "TPS2112APW",
+  "encapsulamento": "TSSOP-8 (PW)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps2113a.pdf",
+  "pagina": 19,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS2112APW Active Production TSSOP (PW) | 8 150 | TUBE Yes NIPDAU Level-1-260C-UNLIM -40 to 85 2112A"
+ },
+ {
+  "marcacao": "2112A",
+  "peca": "TPS2112APWR",
+  "encapsulamento": "TSSOP-8 (PW)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps2113a.pdf",
+  "pagina": 19,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS2112APWR Active Production TSSOP (PW) | 8 2000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 2112A"
+ },
+ {
+  "marcacao": "PTOI",
+  "peca": "TPS2113ADRBR",
+  "encapsulamento": "SON-8 (DRB)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps2113a.pdf",
+  "pagina": 19,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS2113ADRBR Active Production SON (DRB) | 8 3000 | LARGE T&R Yes NIPDAU Level-2-260C-1 YEAR -40 to 85 PTOI"
+ },
+ {
+  "marcacao": "PTOI",
+  "peca": "TPS2113ADRBRG4",
+  "encapsulamento": "SON-8 (DRB)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps2113a.pdf",
+  "pagina": 19,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS2113ADRBRG4 Active Production SON (DRB) | 8 3000 | LARGE T&R Yes NIPDAU Level-2-260C-1 YEAR -40 to 85 PTOI"
+ },
+ {
+  "marcacao": "PTOI",
+  "peca": "TPS2113ADRBT",
+  "encapsulamento": "SON-8 (DRB)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps2113a.pdf",
+  "pagina": 19,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS2113ADRBT Active Production SON (DRB) | 8 250 | SMALL T&R Yes NIPDAU Level-2-260C-1 YEAR -40 to 85 PTOI"
+ },
+ {
+  "marcacao": "2113A",
+  "peca": "TPS2113APW",
+  "encapsulamento": "TSSOP-8 (PW)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps2113a.pdf",
+  "pagina": 19,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS2113APW Active Production TSSOP (PW) | 8 150 | TUBE Yes NIPDAU Level-1-260C-UNLIM -40 to 85 2113A"
+ },
+ {
+  "marcacao": "2113A",
+  "peca": "TPS2113APWR",
+  "encapsulamento": "TSSOP-8 (PW)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps2113a.pdf",
+  "pagina": 19,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS2113APWR Active Production TSSOP (PW) | 8 2000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 2113A"
+ }
+]

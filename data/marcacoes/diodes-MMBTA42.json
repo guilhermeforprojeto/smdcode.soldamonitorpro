@@ -1,0 +1,13 @@
+[
+ {
+  "marcacao": "K3M",
+  "peca": "MMBTA42",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/MMBTA42.pdf",
+  "pagina": 1,
+  "modo": "frase",
+  "confianca": "alta",
+  "linha": "K3M = Product Type Marking Code"
+ }
+]

@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "node scripts/ocr-assets.mjs && next dev",
     "check": "node scripts/check-data.mjs",
-    "build": "node scripts/check-data.mjs && node scripts/ocr-assets.mjs && next build && node scripts/postbuild.mjs",
+    "build": "node scripts/check-data.mjs && node scripts/ocr-assets.mjs && next build && node scripts/postbuild.mjs && node scripts/marcacoes-indice.mjs",
     "start": "npx serve out",
     "test": "node --experimental-strip-types --no-warnings scripts/test-calc.mts",
     "deploy": "node scripts/deploy.mjs && node scripts/indexnow.mjs",

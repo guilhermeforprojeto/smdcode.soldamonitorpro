@@ -1,0 +1,112 @@
+[
+ {
+  "marcacao": "ARI",
+  "peca": "TPS3800G27DCKR",
+  "encapsulamento": "SC70-5 (DCK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps3801.pdf",
+  "pagina": 9,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS3800G27DCKR Active Production SC70 (DCK) | 5 3000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 ARI"
+ },
+ {
+  "marcacao": "ARF",
+  "peca": "TPS3801-01DCKR",
+  "encapsulamento": "SC70-5 (DCK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps3801.pdf",
+  "pagina": 9,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS3801-01DCKR Active Production SC70 (DCK) | 5 3000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 ARF"
+ },
+ {
+  "marcacao": "ARE",
+  "peca": "TPS3801E18DCKR",
+  "encapsulamento": "SC70-5 (DCK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps3801.pdf",
+  "pagina": 9,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS3801E18DCKR Active Production SC70 (DCK) | 5 3000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 ARE"
+ },
+ {
+  "marcacao": "NSA",
+  "peca": "TPS3801I50DCKR",
+  "encapsulamento": "SC70-5 (DCK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps3801.pdf",
+  "pagina": 9,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS3801I50DCKR Active Production SC70 (DCK) | 5 3000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 NSA"
+ },
+ {
+  "marcacao": "NJA",
+  "peca": "TPS3801J25DCKR",
+  "encapsulamento": "SC70-5 (DCK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps3801.pdf",
+  "pagina": 9,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS3801J25DCKR Active Production SC70 (DCK) | 5 3000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 NJA"
+ },
+ {
+  "marcacao": "NWA",
+  "peca": "TPS3801K33DCKR",
+  "encapsulamento": "SC70-5 (DCK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps3801.pdf",
+  "pagina": 9,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS3801K33DCKR Active Production SC70 (DCK) | 5 3000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 NWA"
+ },
+ {
+  "marcacao": "NPA",
+  "peca": "TPS3801L30DCKR",
+  "encapsulamento": "SC70-5 (DCK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps3801.pdf",
+  "pagina": 9,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS3801L30DCKR Active Production SC70 (DCK) | 5 3000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 NPA"
+ },
+ {
+  "marcacao": "AVI",
+  "peca": "TPS3801T50DCKR",
+  "encapsulamento": "SC70-5 (DCK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps3801.pdf",
+  "pagina": 9,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS3801T50DCKR Active Production SC70 (DCK) | 5 3000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 AVI"
+ },
+ {
+  "marcacao": "ARK",
+  "peca": "TPS3802K33DCKR",
+  "encapsulamento": "SC70-5 (DCK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps3801.pdf",
+  "pagina": 9,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS3802K33DCKR Active Production SC70 (DCK) | 5 3000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 ARK"
+ },
+ {
+  "marcacao": "ASA",
+  "peca": "TPS3802L30DCKR",
+  "encapsulamento": "SC70-5 (DCK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps3801.pdf",
+  "pagina": 9,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS3802L30DCKR Active Production SC70 (DCK) | 5 3000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 ASA"
+ }
+]

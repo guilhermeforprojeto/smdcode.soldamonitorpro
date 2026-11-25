@@ -1,0 +1,35 @@
+[
+ {
+  "marcacao": "13MW",
+  "peca": "TPS22918DBVR",
+  "encapsulamento": "SOT-23-6 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps22918.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS22918DBVR Active Production SOT-23 (DBV) | 6 3000 | LARGE T&R Yes NIPDAU | SN Level-2-260C-1 YEAR -40 to 105 13MW"
+ },
+ {
+  "marcacao": "13MW",
+  "peca": "TPS22918DBVT",
+  "encapsulamento": "SOT-23-6 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps22918.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS22918DBVT Active Production SOT-23 (DBV) | 6 250 | SMALL T&R Yes NIPDAU | SN Level-2-260C-1 YEAR -40 to 105 13MW"
+ },
+ {
+  "marcacao": "13MW",
+  "peca": "TPS22918DBVTG4",
+  "encapsulamento": "SOT-23-6 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps22918.pdf",
+  "pagina": 23,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS22918DBVTG4 Active Production SOT-23 (DBV) | 6 250 | SMALL T&R Yes NIPDAU Level-2-260C-1 YEAR -40 to 105 13MW"
+ }
+]

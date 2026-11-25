@@ -1,0 +1,211 @@
+[
+ {
+  "marcacao": "GAF",
+  "peca": "AP2204K-ADJTRG1",
+  "encapsulamento": "SOT-23-5",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/AP2204.pdf",
+  "pagina": 10,
+  "modo": "pedido",
+  "confianca": "alta",
+  "linha": "ADJ AP2204K-ADJTRG1 GAF 3000/7” Tape & Reel"
+ },
+ {
+  "marcacao": "GBH",
+  "peca": "AP2204K-1.5TRG1",
+  "encapsulamento": "SOT-23-5",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/AP2204.pdf",
+  "pagina": 10,
+  "modo": "pedido",
+  "confianca": "alta",
+  "linha": "1.5V AP2204K-1.5TRG1 GBH 3000/7” Tape & Reel"
+ },
+ {
+  "marcacao": "GAG",
+  "peca": "AP2204K-1.8TRG1",
+  "encapsulamento": "SOT-23-5",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/AP2204.pdf",
+  "pagina": 10,
+  "modo": "pedido",
+  "confianca": "alta",
+  "linha": "1.8V AP2204K-1.8TRG1 GAG 3000/7” Tape & Reel"
+ },
+ {
+  "marcacao": "GAD",
+  "peca": "AP2204K-2.5TRG1",
+  "encapsulamento": "SOT-23-5",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/AP2204.pdf",
+  "pagina": 10,
+  "modo": "pedido",
+  "confianca": "alta",
+  "linha": "2.5V AP2204K-2.5TRG1 GAD 3000/7” Tape & Reel"
+ },
+ {
+  "marcacao": "GAE",
+  "peca": "AP2204K-2.8TRG1",
+  "encapsulamento": "SOT-23-5",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/AP2204.pdf",
+  "pagina": 10,
+  "modo": "pedido",
+  "confianca": "alta",
+  "linha": "2.8V AP2204K-2.8TRG1 GAE 3000/7” Tape & Reel"
+ },
+ {
+  "marcacao": "GEF",
+  "peca": "AP2204K-3.0TRG1",
+  "encapsulamento": "SOT-23-5",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/AP2204.pdf",
+  "pagina": 10,
+  "modo": "pedido",
+  "confianca": "alta",
+  "linha": "3.0V AP2204K-3.0TRG1 GEF 3000/7” Tape & Reel"
+ },
+ {
+  "marcacao": "GAH",
+  "peca": "AP2204K-3.3TRG1",
+  "encapsulamento": "SOT-23-5",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/AP2204.pdf",
+  "pagina": 10,
+  "modo": "pedido",
+  "confianca": "alta",
+  "linha": "3.3V AP2204K-3.3TRG1 GAH 3000/7” Tape & Reel"
+ },
+ {
+  "marcacao": "GAI",
+  "peca": "AP2204K-5.0TRG1",
+  "encapsulamento": "SOT-23-5",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/AP2204.pdf",
+  "pagina": 10,
+  "modo": "pedido",
+  "confianca": "alta",
+  "linha": "5.0V AP2204K-5.0TRG1 GAI 3000/7” Tape & Reel"
+ },
+ {
+  "marcacao": "G22C",
+  "peca": "AP2204R-1.5TRG1",
+  "encapsulamento": "SOT-23-5",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/AP2204.pdf",
+  "pagina": 10,
+  "modo": "pedido",
+  "confianca": "alta",
+  "linha": "1.5V (R) AP2204R-1.5TRG1 G22C 1000/7” Tape & Reel"
+ },
+ {
+  "marcacao": "G31C",
+  "peca": "AP2204R-1.8TRG1",
+  "encapsulamento": "SOT-23-5",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/AP2204.pdf",
+  "pagina": 10,
+  "modo": "pedido",
+  "confianca": "alta",
+  "linha": "1.8V (R) AP2204R-1.8TRG1 G31C 1000/7” Tape & Reel"
+ },
+ {
+  "marcacao": "G22D",
+  "peca": "AP2204R-2.5TRG1",
+  "encapsulamento": "SOT-23-5",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/AP2204.pdf",
+  "pagina": 10,
+  "modo": "pedido",
+  "confianca": "alta",
+  "linha": "2.5V (R) AP2204R-2.5TRG1 G22D 1000/7” Tape & Reel"
+ },
+ {
+  "marcacao": "G22E",
+  "peca": "AP2204R-2.8TRG1",
+  "encapsulamento": "SOT-89",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/AP2204.pdf",
+  "pagina": 10,
+  "modo": "pedido",
+  "confianca": "alta",
+  "linha": "SOT-89 -40 to +85°C 2.8V (R) AP2204R-2.8TRG1 G22E 1000/7” Tape & Reel"
+ },
+ {
+  "marcacao": "G22F",
+  "peca": "AP2204R-3.0TRG1",
+  "encapsulamento": "SOT-23-5",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/AP2204.pdf",
+  "pagina": 10,
+  "modo": "pedido",
+  "confianca": "alta",
+  "linha": "3.0V (R) AP2204R-3.0TRG1 G22F 1000/7” Tape & Reel"
+ },
+ {
+  "marcacao": "G31D",
+  "peca": "AP2204R-3.3TRG1",
+  "encapsulamento": "SOT-23-5",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/AP2204.pdf",
+  "pagina": 10,
+  "modo": "pedido",
+  "confianca": "alta",
+  "linha": "3.3V (R) AP2204R-3.3TRG1 G31D 1000/7” Tape & Reel"
+ },
+ {
+  "marcacao": "G31E",
+  "peca": "AP2204R-5.0TRG1",
+  "encapsulamento": "SOT-23-5",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/AP2204.pdf",
+  "pagina": 10,
+  "modo": "pedido",
+  "confianca": "alta",
+  "linha": "5.0V (R) AP2204R-5.0TRG1 G31E 1000/7” Tape & Reel"
+ },
+ {
+  "marcacao": "G37O",
+  "peca": "AP2204RA-3.3TRG1",
+  "encapsulamento": "SOT-23-5",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/AP2204.pdf",
+  "pagina": 10,
+  "modo": "pedido",
+  "confianca": "alta",
+  "linha": "3.3V (RA) AP2204RA-3.3TRG1 G37O 1000/7” Tape & Reel"
+ },
+ {
+  "marcacao": "G41O",
+  "peca": "AP2204RA-5.0TRG1",
+  "encapsulamento": "SOT-23-5",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/AP2204.pdf",
+  "pagina": 10,
+  "modo": "pedido",
+  "confianca": "alta",
+  "linha": "5.0V (RA) AP2204RA-5.0TRG1 G41O 1000/7” Tape & Reel"
+ },
+ {
+  "marcacao": "G37R",
+  "peca": "AP2204RB-3.3TRG1",
+  "encapsulamento": "SOT-23-5",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/AP2204.pdf",
+  "pagina": 10,
+  "modo": "pedido",
+  "confianca": "alta",
+  "linha": "3.3V (RB) AP2204RB-3.3TRG1 G37R 1000/7” Tape & Reel"
+ },
+ {
+  "marcacao": "G41R",
+  "peca": "AP2204RB-5.0TRG1",
+  "encapsulamento": "SOT-23-5",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/AP2204.pdf",
+  "pagina": 10,
+  "modo": "pedido",
+  "confianca": "alta",
+  "linha": "5.0V (RB) AP2204RB-5.0TRG1 G41R 1000/7” Tape & Reel"
+ }
+]

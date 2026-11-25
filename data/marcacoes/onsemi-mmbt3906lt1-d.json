@@ -1,0 +1,13 @@
+[
+ {
+  "marcacao": "2A",
+  "peca": "MMBT3906L",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbt3906lt1-d.pdf",
+  "pagina": 1,
+  "modo": "frase",
+  "confianca": "alta",
+  "linha": "2A = Specific Device Code"
+ }
+]

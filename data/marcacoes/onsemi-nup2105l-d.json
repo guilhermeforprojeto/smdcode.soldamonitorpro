@@ -1,0 +1,13 @@
+[
+ {
+  "marcacao": "27E",
+  "peca": "NUP2105L",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/nup2105l-d.pdf",
+  "pagina": 1,
+  "modo": "frase",
+  "confianca": "alta",
+  "linha": "27E = Device Code"
+ }
+]

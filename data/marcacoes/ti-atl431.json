@@ -1,0 +1,178 @@
+[
+ {
+  "marcacao": "ZCKS",
+  "peca": "ATL431AIDBZR",
+  "encapsulamento": "SOT-23-3 (DBZ)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/atl431.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "ATL431AIDBZR Active Production SOT-23 (DBZ) | 3 3000 | LARGE T&R Yes NIPDAU | NIPDAUAG Level-1-260C-UNLIM -40 to 85 (ZCKS, ZCR3)"
+ },
+ {
+  "marcacao": "ZCR3",
+  "peca": "ATL431AIDBZR",
+  "encapsulamento": "SOT-23-3 (DBZ)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/atl431.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "ATL431AIDBZR Active Production SOT-23 (DBZ) | 3 3000 | LARGE T&R Yes NIPDAU | NIPDAUAG Level-1-260C-UNLIM -40 to 85 (ZCKS, ZCR3)"
+ },
+ {
+  "marcacao": "ZCLS",
+  "peca": "ATL431AQDBZR",
+  "encapsulamento": "SOT-23-3 (DBZ)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/atl431.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "ATL431AQDBZR Active Production SOT-23 (DBZ) | 3 3000 | LARGE T&R Yes NIPDAU | NIPDAUAG Level-1-260C-UNLIM -40 to 125 (ZCLS, ZCS3)"
+ },
+ {
+  "marcacao": "ZCS3",
+  "peca": "ATL431AQDBZR",
+  "encapsulamento": "SOT-23-3 (DBZ)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/atl431.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "ATL431AQDBZR Active Production SOT-23 (DBZ) | 3 3000 | LARGE T&R Yes NIPDAU | NIPDAUAG Level-1-260C-UNLIM -40 to 125 (ZCLS, ZCS3)"
+ },
+ {
+  "marcacao": "ZCMS",
+  "peca": "ATL431BIDBZR",
+  "encapsulamento": "SOT-23-3 (DBZ)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/atl431.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "ATL431BIDBZR Active Production SOT-23 (DBZ) | 3 3000 | LARGE T&R Yes NIPDAU | NIPDAUAG Level-1-260C-UNLIM -40 to 85 (ZCMS, ZCT3)"
+ },
+ {
+  "marcacao": "ZCT3",
+  "peca": "ATL431BIDBZR",
+  "encapsulamento": "SOT-23-3 (DBZ)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/atl431.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "ATL431BIDBZR Active Production SOT-23 (DBZ) | 3 3000 | LARGE T&R Yes NIPDAU | NIPDAUAG Level-1-260C-UNLIM -40 to 85 (ZCMS, ZCT3)"
+ },
+ {
+  "marcacao": "ZCJS",
+  "peca": "ATL431BQDBZR",
+  "encapsulamento": "SOT-23-3 (DBZ)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/atl431.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "ATL431BQDBZR Active Production SOT-23 (DBZ) | 3 3000 | LARGE T&R Yes NIPDAU | NIPDAUAG Level-1-260C-UNLIM -40 to 125 (ZCJS, ZCU3)"
+ },
+ {
+  "marcacao": "ZCU3",
+  "peca": "ATL431BQDBZR",
+  "encapsulamento": "SOT-23-3 (DBZ)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/atl431.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "ATL431BQDBZR Active Production SOT-23 (DBZ) | 3 3000 | LARGE T&R Yes NIPDAU | NIPDAUAG Level-1-260C-UNLIM -40 to 125 (ZCJS, ZCU3)"
+ },
+ {
+  "marcacao": "ZCNS",
+  "peca": "ATL432AIDBZR",
+  "encapsulamento": "SOT-23-3 (DBZ)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/atl431.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "ATL432AIDBZR Active Production SOT-23 (DBZ) | 3 3000 | LARGE T&R Yes NIPDAU | NIPDAUAG Level-1-260C-UNLIM -40 to 85 (ZCNS, ZCV3)"
+ },
+ {
+  "marcacao": "ZCV3",
+  "peca": "ATL432AIDBZR",
+  "encapsulamento": "SOT-23-3 (DBZ)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/atl431.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "ATL432AIDBZR Active Production SOT-23 (DBZ) | 3 3000 | LARGE T&R Yes NIPDAU | NIPDAUAG Level-1-260C-UNLIM -40 to 85 (ZCNS, ZCV3)"
+ },
+ {
+  "marcacao": "ZCOS",
+  "peca": "ATL432AQDBZR",
+  "encapsulamento": "SOT-23-3 (DBZ)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/atl431.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "ATL432AQDBZR Active Production SOT-23 (DBZ) | 3 3000 | LARGE T&R Yes NIPDAU | NIPDAUAG Level-1-260C-UNLIM -40 to 125 (ZCOS, ZCW3)"
+ },
+ {
+  "marcacao": "ZCW3",
+  "peca": "ATL432AQDBZR",
+  "encapsulamento": "SOT-23-3 (DBZ)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/atl431.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "ATL432AQDBZR Active Production SOT-23 (DBZ) | 3 3000 | LARGE T&R Yes NIPDAU | NIPDAUAG Level-1-260C-UNLIM -40 to 125 (ZCOS, ZCW3)"
+ },
+ {
+  "marcacao": "ZCPS",
+  "peca": "ATL432BIDBZR",
+  "encapsulamento": "SOT-23-3 (DBZ)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/atl431.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "ATL432BIDBZR Active Production SOT-23 (DBZ) | 3 3000 | LARGE T&R Yes NIPDAU | NIPDAUAG Level-1-260C-UNLIM -40 to 85 (ZCPS, ZCX3)"
+ },
+ {
+  "marcacao": "ZCX3",
+  "peca": "ATL432BIDBZR",
+  "encapsulamento": "SOT-23-3 (DBZ)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/atl431.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "ATL432BIDBZR Active Production SOT-23 (DBZ) | 3 3000 | LARGE T&R Yes NIPDAU | NIPDAUAG Level-1-260C-UNLIM -40 to 85 (ZCPS, ZCX3)"
+ },
+ {
+  "marcacao": "ZCQS",
+  "peca": "ATL432BQDBZR",
+  "encapsulamento": "SOT-23-3 (DBZ)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/atl431.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "ATL432BQDBZR Active Production SOT-23 (DBZ) | 3 3000 | LARGE T&R Yes NIPDAU | NIPDAUAG Level-1-260C-UNLIM -40 to 125 (ZCQS, ZCY3)"
+ },
+ {
+  "marcacao": "ZCY3",
+  "peca": "ATL432BQDBZR",
+  "encapsulamento": "SOT-23-3 (DBZ)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/atl431.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "ATL432BQDBZR Active Production SOT-23 (DBZ) | 3 3000 | LARGE T&R Yes NIPDAU | NIPDAUAG Level-1-260C-UNLIM -40 to 125 (ZCQS, ZCY3)"
+ }
+]

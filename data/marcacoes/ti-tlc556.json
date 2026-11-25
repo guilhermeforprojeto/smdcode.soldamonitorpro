@@ -1,0 +1,57 @@
+[
+ {
+  "marcacao": "TLC556C",
+  "peca": "TLC556CD",
+  "encapsulamento": "SOIC-14 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlc556.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLC556CD Active Production SOIC (D) | 14 50 | TUBE Yes NIPDAU Level-1-260C-UNLIM 0 to 70 TLC556C"
+ },
+ {
+  "marcacao": "TLC556I",
+  "peca": "TLC556IDR",
+  "encapsulamento": "SOIC-14 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlc556.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLC556IDR Active Production SOIC (D) | 14 2500 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 TLC556I"
+ },
+ {
+  "marcacao": "TLC556M",
+  "peca": "TLC556MD",
+  "encapsulamento": "SOIC-14 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlc556.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLC556MD Active Production SOIC (D) | 14 50 | TUBE Yes NIPDAU Level-1-260C-UNLIM -55 to 125 TLC556M"
+ },
+ {
+  "marcacao": "TLC556M",
+  "peca": "TLC556MDR",
+  "encapsulamento": "SOIC-14 (D)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlc556.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLC556MDR Active Production SOIC (D) | 14 2500 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -55 to 125 TLC556M"
+ },
+ {
+  "marcacao": "TLC556MJ",
+  "peca": "TLC556MJ",
+  "encapsulamento": "CDIP-14 (J)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlc556.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLC556MJ Active Production CDIP (J) | 14 25 | TUBE No SNPB N/A for Pkg Type -55 to 125 TLC556MJ"
+ }
+]

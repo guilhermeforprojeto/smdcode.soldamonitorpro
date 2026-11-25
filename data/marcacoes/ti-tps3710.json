@@ -1,0 +1,35 @@
+[
+ {
+  "marcacao": "1A",
+  "peca": "TPS3710DSER",
+  "encapsulamento": "WSON-6 (DSE)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps3710.pdf",
+  "pagina": 17,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS3710DSER Active Production WSON (DSE) | 6 3000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 125 1A"
+ },
+ {
+  "marcacao": "1A",
+  "peca": "TPS3710DSERG4",
+  "encapsulamento": "WSON-6 (DSE)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps3710.pdf",
+  "pagina": 17,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS3710DSERG4 Active Production WSON (DSE) | 6 3000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 125 1A"
+ },
+ {
+  "marcacao": "1A",
+  "peca": "TPS3710DSET",
+  "encapsulamento": "WSON-6 (DSE)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps3710.pdf",
+  "pagina": 17,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS3710DSET Active Production WSON (DSE) | 6 250 | SMALL T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 125 1A"
+ }
+]

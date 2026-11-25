@@ -1,0 +1,24 @@
+[
+ {
+  "marcacao": "C",
+  "peca": "OT23",
+  "encapsulamento": "SOT23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/MMBT2907A.pdf",
+  "pagina": 1,
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "SOT23 C"
+ },
+ {
+  "marcacao": "K2F",
+  "peca": "MMBT2907A",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/MMBT2907A.pdf",
+  "pagina": 1,
+  "modo": "frase",
+  "confianca": "alta",
+  "linha": "K2F = Product Type Marking Code"
+ }
+]

@@ -18,18 +18,23 @@ fs.mkdirSync(outDir, { recursive: true });
 
 const PACOTES = /\b(SOT-?23(?:-[356])?|SOT-?323|SOT-?363|SOT-?523|SOT-?223|SOT-?89|SC-?70|SC-?59|SC-?88|SOD-?123F?|SOD-?323F?|SOD-?523|SOD-?923|SMA|SMB|SMC|DO-?214A[ABC]|TO-?92|TO-?220|SOIC-?\d+|TSSOP-?\d+|DFN\S*|QFN\S*|PDIP-?\d+)\b/i;
 // Palavras que aparecem depois do part number e não são marcação.
-const NAO = new Set(["SOT", "SOD", "TAPE", "REEL", "PB", "FREE", "MIN", "MAX", "TYP", "NOM", "VDC", "MA", "MW", "NS", "PF", "V", "A", "W", "G", "NC", "AND", "OR", "THE", "SEE", "NOTE", "DEVICE", "MARKING", "PACKAGE", "SHIPPING", "UNIT", "ALL", "SMA", "SMB", "SMC", "QFN", "DFN", "SOIC", "TSSOP", "PDIP"]);
+const NAO = new Set(["YM", "YWW", "WW", "ADJ", "EOL", "SOT", "SOD", "TAPE", "REEL", "PB", "FREE", "MIN", "MAX", "TYP", "NOM", "VDC", "MA", "MW", "NS", "PF", "V", "A", "W", "G", "NC", "AND", "OR", "THE", "SEE", "NOTE", "DEVICE", "MARKING", "PACKAGE", "SHIPPING", "UNIT", "ALL", "SMA", "SMB", "SMC", "QFN", "DFN", "SOIC", "TSSOP", "PDIP"]);
 // Part number "de tabela": letras + dígitos, com sufixos de pedido (LT1G, T1G, -NC...). Começa a linha.
 const PN = /^\s*((?:S|SZ|NSV)?[A-Z]{1,5}\d{1,5}[A-Z0-9]{0,8}(?:-\d{1,2})?(?:-[A-Z0-9]{1,4})?)(?=\s)/;
 // Tensão nominal da série JEDEC 1N5221B…1N5267B (índice 0 = 5221). Usada só para conferir a linha da tabela.
 const V52 = [2.4, 2.5, 2.7, 2.8, 3, 3.3, 3.6, 3.9, 4.3, 4.7, 5.1, 5.6, 6, 6.2, 6.8, 7.5, 8.2, 8.7, 9.1, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 24, 25, 27, 28, 30, 33, 36, 39, 43, 47, 51, 56, 60, 62, 68, 75];
 const baseDe =(pn) => pn.replace(/-NC$/, "").replace(/(LT1G|LT3G|T1G|T3G|WT1G|ET1G|G)$/, "").replace(/^(SZ|NSV|S)(?=[A-Z]{2})/, "");
 
+const tagDe = (url) => (new URL(url).hostname.match(/(ti|onsemi|diodes|keccorp|kec).co/)?.[1] ?? new URL(url).hostname.split(".").slice(-2, -1)[0]);
 async function baixar(url) {
+  // Prefixo do fabricante: a TI e a Diodes têm "tl431.pdf"/"TL431.pdf", que no Windows são o mesmo arquivo.
   const nome = url.split("/").pop().replace(/[^A-Za-z0-9._-]/g, "_");
-  const f = path.join(cache, nome.endsWith(".pdf") ? nome : nome + ".pdf");
+  const f = path.join(cache, tagDe(url) + "-" + (nome.endsWith(".pdf") ? nome : nome + ".pdf"));
+  // Cache só vale se for PDF de verdade (alguns sites devolvem página HTML com status 200).
+  if (fs.existsSync(f) && fs.readFileSync(f).subarray(0, 4).toString() !== "%PDF") fs.rmSync(f);
   if (!fs.existsSync(f)) {
-    const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 (ConsultCIBR curadoria)" } });
+    await new Promise((ok) => setTimeout(ok, 500)); // um download por vez, com folga para o servidor do fabricante
+    const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 (ConsultCIBR curadoria)" }, signal: AbortSignal.timeout(90_000) });
     const buf = Buffer.from(await r.arrayBuffer());
     if (!r.ok || buf.subarray(0, 4).toString() !== "%PDF") throw new Error(`HTTP ${r.status}, não é PDF`);
     fs.writeFileSync(f, buf);
@@ -43,7 +48,7 @@ for (const fonte of lista) {
   try { pdf = await baixar(fonte.url); } catch (e) { resumo.push({ url: fonte.url, erro: String(e.message) }); continue; }
   // Dois modos do pdftotext (xpdf): -table alinha as linhas de tabelas elétricas; -layout pega melhor as
   // tabelas de pedido. Os pares dos dois se juntam (o primeiro que achar fica, com o modo anotado).
-  const ler = (modo) => execFileSync("pdftotext", [modo, "-enc", "UTF-8", pdf, "-"], { maxBuffer: 64 << 20, stdio: ["ignore", "pipe", "ignore"] }).toString("utf8");
+  const ler = (modo) => execFileSync("pdftotext", [modo, "-enc", "UTF-8", pdf, "-"], { maxBuffer: 64 << 20, stdio: ["ignore", "pipe", "ignore"] }).toString("utf8").replace(/\r/g, "");
   const textos = [["table", ler("-table")], ["layout", ler("-layout")]];
   const txt = textos[0][1];
   const paginas = txt.split("\f");
@@ -88,7 +93,118 @@ for (const fonte of lista) {
       if (!pares.has(chave)) pares.set(chave, { marcacao: marc, peca: parte, encapsulamento: pac, fabricante: fonte.fabricante, url: fonte.url, pagina: i + 1, modo, confianca, linha: linha.trim().replace(/\s+/g, " ").slice(0, 160) });
     }
   });
-  const nome = path.basename(pdf, ".pdf");
+  const nome = path.basename(pdf, ".pdf"); // "ti-tl431", "diodes-TL431"
+  // Tabela "Orderable" (TI e outros que usam o mesmo adendo): no modo -table cada linha é
+  // "PEÇA  Active  Production  SOT-23 (DBV) | 5  …  0 to 70  (TACG, TACJ)" — a marcação vem depois da faixa de
+  // temperatura. Estruturada e com a peça exata de pedido: confiança alta.
+  {
+    const ls = textos[0][1].split("\f");
+    ls.forEach((pg, i) => {
+      const linhas = pg.split("\n");
+      linhas.forEach((l, j) => {
+        const m = l.match(/^\s*([A-Z0-9][A-Z0-9\-]{3,})(?:\.[A-Z])?\s+(?:Active|NRND|Preview|Obsolete|Last Time Buy|Production)\b.*?\b([A-Z][A-Z0-9\-]*(?:\s[A-Z0-9\-]+)?)\s*\(([A-Z0-9]+)\)\s*\|\s*(\d+).*?(-?\d+\s+to\s+-?\d+)\s+(.+)$/);
+        if (!m) return;
+        if (/\.[A-Z]\s/.test(l.trimStart().split(/\s/)[0] + " ")) return; // linhas ".A" repetem a anterior
+        let marc = m[6].trim();
+        // lista entre parênteses que continua na linha de baixo: "(TAC3, TACG, TACS," + "TACU)"
+        if (marc.startsWith("(") && !marc.includes(")")) {
+          const cont = (linhas[j + 1] ?? "").trim();
+          if (/^[A-Z0-9,\s]+\)$/.test(cont)) marc += " " + cont;
+        }
+        const lista = marc.replace(/[()]/g, "").split(/[,\s]+/).filter((x) => /^[A-Z0-9]{2,8}$/.test(x) && !/^(N\/A|NA|TBD|CALL|TI)$/.test(x));
+        const peca = m[1];
+        const pac = `${m[2].trim()}-${m[4]} (${m[3]})`;
+        for (const mk of lista) {
+          const chave = `${mk}|${peca}`;
+          if (!pares.has(chave)) pares.set(chave, { marcacao: mk, peca, encapsulamento: pac, fabricante: fonte.fabricante, url: fonte.url, pagina: i + 1, modo: "orderable", confianca: "alta", linha: l.trim().replace(/\s+/g, " ").slice(0, 160) });
+        }
+      });
+    });
+  }
+  // Tabela de pedidos com a coluna de marcação no meio da linha (Diodes "Part Number | Marking ID | Packing"):
+  // "1.2V  AP2112K-1.2TRG1  G3L  3000/7/Tape & Reel". Peça de pedido + código curto + embalagem na mesma linha.
+  textos[0][1].split("\f").forEach((pg, i) => {
+    if (!/Marking\s*(ID|Code)|Marking/i.test(pg)) return;
+    for (const l of pg.split("\n")) {
+      const m = l.match(/(?:^|\s)([A-Z]{1,5}\d[A-Z0-9\-.]{2,24})\s+([A-Z0-9]{2,5})\s+[\d,]+\s*(?:\/|pcs|Units)?.*?(Tape|Reel|Tube|Bulk)/i);
+      if (!m || NAO.has(m[2].toUpperCase()) || /^\d+$/.test(m[2]) || m[2] === m[1]) continue;
+      if (/^(SOT|SOD|SC\d|SMA|SMB|SMC|DFN|QFN|TO\d|SO\d|MSOP|TSOT|UDFN|DO\d)/i.test(m[2])) continue; // encapsulamento, não marcação
+      if (/\||Level-|NIPDAU|Active|NRND/i.test(l)) continue; // adendo "orderable" tem leitor próprio
+      // BC846CLT1G-NC → BC846C (variante de pedido da onsemi); AP2112K-3.3TRG1 fica inteiro (nome de pedido).
+      const peca = m[1].replace(/[.\-]$/, "").replace(/-NC$/, "").replace(/(LT1G|LT3G|T1G|T3G)$/, ""), marc = m[2];
+      const chave = `${marc}|${peca}`;
+      const pac = (l.match(PACOTES) ?? [])[1]?.toUpperCase() ?? pacoteDoc;
+      if (!pares.has(chave)) pares.set(chave, { marcacao: marc, peca, encapsulamento: pac, fabricante: fonte.fabricante, url: fonte.url, pagina: i + 1, modo: "pedido", confianca: "alta", linha: l.trim().replace(/\s+/g, " ").slice(0, 160) });
+    }
+  });
+  // Tabela de marcação com vários pares por linha (KEC: "4.8V KIC77A48T A48 KIC77B48T B48 KIC77C48T C48 …").
+  // Exige 2+ pares na mesma linha, numa página que fala de marcação, e que a marcação não pareça peça.
+  textos[0][1].split("\f").forEach((pg, i) => {
+    if (!/mark/i.test(pg)) return;
+    for (const l of pg.split("\n")) {
+      // "peça [encapsulamento] marcação" — Diodes APX803L: "APX803L-29C3 SOT323 2V Active". Encapsulamento nunca é peça.
+      const EH_PAC = /^(SOT-?\d{2,3}(-\d)?|SC-?\d{2}(-\d)?|SOD-?\d{3}F?|TSOT\S*|DFN\S*|QFN\S*|X\d\S*|SMA|SMB|SMC|TO-?\d+\S*|SO-?\d+|MSOP\S*|SIP\S*|DIP\S*)$/i;
+      const ps = [...l.matchAll(/(?:^|\s)([A-Z]{2,6}\d[A-Z0-9\-]{2,14})\s+(?:(\S+)\s+)??([A-Z0-9]{2,4})(?=\s|$)/g)]
+        .map((m) => ({ peca: m[1], pac: m[2] && EH_PAC.test(m[2]) ? m[2] : "", marc: m[3], meio: m[2] }))
+        .filter((x) => (!x.meio || x.pac) && !EH_PAC.test(x.peca) && !EH_PAC.test(x.marc) && !/^\d+$/.test(x.marc) && !NAO.has(x.marc)
+          && !["EOL", "NRND", "LTB"].includes(x.marc) && !/^[A-Z]{2,6}\d{3,}/.test(x.marc));
+      if (ps.length < 2) continue;
+      for (const x of ps) {
+        const chave = `${x.marc}|${x.peca}`;
+        if (!pares.has(chave)) pares.set(chave, { marcacao: x.marc, peca: x.peca, encapsulamento: x.pac.toUpperCase() || ((l.match(PACOTES) ?? [])[1]?.toUpperCase() ?? ""), fabricante: fonte.fabricante, url: fonte.url, pagina: i + 1, modo: "pares", confianca: "alta", linha: l.trim().replace(/\s+/g, " ").slice(0, 160) });
+      }
+    }
+  });
+  // Peça principal do PDF: o part number base que mais aparece no documento (aceita nome começando por número,
+  // como 2N7002; sufixos de pedido -7, LT1G, T1G saem).
+  const contagem = new Map();
+  for (const l of textos[1][1].split("\n")) for (const m of l.matchAll(/\b(\d?[A-Z]{1,5}\d{2,5}[A-Z0-9]{0,6}(?:-0\d)?)(?:-\d{1,2}|LT1G|LT3G|T1G|T3G)?\b/g)) {
+    const b = baseDe(m[1]);
+    if (b.length >= 5 && /\d/.test(b) && !/^(JESD|ISO|IEC|AEC|UL|MSL|EIA|IPC|ANSI|DFN|UDFN|QFN|SOT|SOD|TSOT|SC\d|DSN|WLCSP|MSOP|TSSOP|SOIC|PDIP|DO\d|TO\d|DS\d|SL[A-Z]{2}\d)/.test(b)) contagem.set(b, (contagem.get(b) ?? 0) + 1);
+  }
+  // Tem de bater com o nome do arquivo oficial (mbr140sft1-d → MBR140SF, não a versão automotiva NRVB140SF nem
+  // uma nota de aplicação citada no texto). Sem nome que bata, as regras de peça única não se aplicam.
+  const raiz = path.basename(pdf, ".pdf").replace(/^[a-z]+-/, "").toUpperCase().replace(/-D$/, "").replace(/[^A-Z0-9]/g, "").slice(0, 6);
+  const principal = [...contagem.entries()]
+    .filter(([b]) => raiz.length >= 4 && b.replace(/[^A-Z0-9]/g, "").startsWith(raiz.slice(0, Math.min(6, Math.max(4, raiz.length)))))
+    .sort((a, b) => b[1] - a[1])[0]?.[0];
+  const addPrincipal = (marc, pagina, linha, como) => {
+    const chave = `${marc}|${principal}`;
+    if (!pares.has(chave)) pares.set(chave, { marcacao: marc, peca: principal, encapsulamento: pacoteDoc, fabricante: fonte.fabricante, url: fonte.url, pagina, modo: como, confianca: "alta", linha: linha.trim().replace(/\s+/g, " ").slice(0, 160) });
+  };
+  // Regras para PDF de uma peça só. Em vez de adivinhar se o PDF é de família, exige que o documento inteiro
+  // aponte UM código só; dois ou mais (BC846A/B/C…) ficam para as regras de tabela.
+  const achadosPorRegra = { frase: new Map(), desenho: new Map(), tabela: new Map() };
+  if (principal) textos[1][1].split("\f").forEach((pg, i) => {
+    // 1) Frase explícita (onsemi "2A = Specific Device Code"; Diodes "G23 = Product Type Marking Code"). XXX/xx = genérico.
+    for (const m of pg.matchAll(/(?:^|\s)([A-Z0-9]{1,4})\s*=\s*(?:(?:Specific\s+)?Device\s+Code|Product\s+Type\s+Marking\s+Code)\b/g)) {
+      if (/^X+$/.test(m[1]) || NAO.has(m[1])) continue;
+      if (!achadosPorRegra.frase.has(m[1])) achadosPorRegra.frase.set(m[1], [i + 1, m[0]]);
+    }
+    // 1b) Desenho da onsemi com o código impresso ("702 MG") e legenda "M = Date Code".
+    if (/MARKING/i.test(pg) && /M\s*=\s*Date Code/i.test(pg)) {
+      const ls = pg.split("\n");
+      ls.forEach((l, j) => {
+        if (!/MARKING|DIAGRAM/.test(l)) return;
+        for (const perto of ls.slice(j + 1, j + 7)) {
+          const m = perto.match(/(?:^|\s{2,})([A-Z0-9]{2,4})\s?M\s?G?\s*$/);
+          if (!m || /^X+$/.test(m[1]) || NAO.has(m[1])) continue;
+          if (!achadosPorRegra.desenho.has(m[1])) achadosPorRegra.desenho.set(m[1], [i + 1, "desenho de marcação: " + m[0].trim()]);
+        }
+      });
+    }
+    // 2) Tabela de pedidos com célula mesclada: cabeçalho "Marking Code" e um único código curto sozinho na região.
+    const linhas = pg.split("\n");
+    const h = linhas.findIndex((l) => /Marking\s+Code/i.test(l) && /Device/i.test(l));
+    if (h < 0) return;
+    for (const l of linhas.slice(h + 1, h + 16)) for (const t of l.trim().split(/\s{2,}/)) {
+      const x = t.trim();
+      if (/^[A-Z0-9]{1,4}$/.test(x) && !/^\d+$/.test(x) && !NAO.has(x) && !PN.test(x + " ") && !PACOTES.test(x))
+        if (!achadosPorRegra.tabela.has(x)) achadosPorRegra.tabela.set(x, [i + 1, `tabela de pedidos (${principal}): ${x}`]);
+    }
+  });
+  for (const [como, mapa] of Object.entries(achadosPorRegra))
+    if (mapa.size === 1) for (const [marc, [pagina, linha]] of mapa) addPrincipal(marc, pagina, linha, como);
   // Se o mesmo PDF já prova a marcação de uma peça (alta), a leitura divergente "conferir" é desalinhamento: sai.
   const provadas = new Set([...pares.values()].filter((r) => r.confianca === "alta").map((r) => r.peca));
   const rows = [...pares.values()].filter((r) => r.confianca === "alta" || !provadas.has(r.peca));

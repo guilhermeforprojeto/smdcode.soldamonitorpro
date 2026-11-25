@@ -1,0 +1,13 @@
+[
+ {
+  "marcacao": "704",
+  "peca": "2N7002K",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/2n7002k-d.pdf",
+  "pagina": 1,
+  "modo": "frase",
+  "confianca": "alta",
+  "linha": "704 = Device Code"
+ }
+]

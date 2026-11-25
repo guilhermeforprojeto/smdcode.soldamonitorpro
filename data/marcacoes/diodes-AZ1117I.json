@@ -1,0 +1,79 @@
+[
+ {
+  "marcacao": "GH86J",
+  "peca": "AZ1117IH-ADJTRG1",
+  "encapsulamento": "SOT-223",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/AZ1117I.pdf",
+  "pagina": 10,
+  "modo": "pedido",
+  "confianca": "alta",
+  "linha": "AZ1117IH-ADJTRG1 GH86J 4000 Tape & Reel"
+ },
+ {
+  "marcacao": "GH86K",
+  "peca": "AZ1117IH-1.2TRG1",
+  "encapsulamento": "SOT-223",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/AZ1117I.pdf",
+  "pagina": 10,
+  "modo": "pedido",
+  "confianca": "alta",
+  "linha": "AZ1117IH-1.2TRG1 GH86K 4000 Tape & Reel"
+ },
+ {
+  "marcacao": "GH86L",
+  "peca": "AZ1117IH-1.5TRG1",
+  "encapsulamento": "SOT-223",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/AZ1117I.pdf",
+  "pagina": 10,
+  "modo": "pedido",
+  "confianca": "alta",
+  "linha": "AZ1117IH-1.5TRG1 GH86L 4000 Tape & Reel"
+ },
+ {
+  "marcacao": "GH86M",
+  "peca": "AZ1117IH-1.8TRG1",
+  "encapsulamento": "SOT223",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/AZ1117I.pdf",
+  "pagina": 10,
+  "modo": "pedido",
+  "confianca": "alta",
+  "linha": "SOT223 AZ1117IH-1.8TRG1 GH86M 4000 Tape & Reel"
+ },
+ {
+  "marcacao": "GH86N",
+  "peca": "AZ1117IH-2.5TRG1",
+  "encapsulamento": "SOT-223",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/AZ1117I.pdf",
+  "pagina": 10,
+  "modo": "pedido",
+  "confianca": "alta",
+  "linha": "AZ1117IH-2.5TRG1 GH86N 4000 Tape & Reel"
+ },
+ {
+  "marcacao": "GH86P",
+  "peca": "AZ1117IH-3.3TRG1",
+  "encapsulamento": "SOT-223",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/AZ1117I.pdf",
+  "pagina": 10,
+  "modo": "pedido",
+  "confianca": "alta",
+  "linha": "AZ1117IH-3.3TRG1 GH86P 4000 Tape & Reel"
+ },
+ {
+  "marcacao": "GH86Q",
+  "peca": "AZ1117IH-5.0TRG1",
+  "encapsulamento": "SOT-223",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/AZ1117I.pdf",
+  "pagina": 10,
+  "modo": "pedido",
+  "confianca": "alta",
+  "linha": "AZ1117IH-5.0TRG1 GH86Q 4000 Tape & Reel"
+ }
+]

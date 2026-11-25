@@ -1,0 +1,46 @@
+[
+ {
+  "marcacao": "L293DNE",
+  "peca": "L293DNE",
+  "encapsulamento": "PDIP-16 (NE)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/l293.pdf",
+  "pagina": 16,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "L293DNE Active Production PDIP (NE) | 16 25 | TUBE Yes NIPDAU N/A for Pkg Type 0 to 70 L293DNE"
+ },
+ {
+  "marcacao": "L293DNE",
+  "peca": "L293DNEE4",
+  "encapsulamento": "PDIP-16 (NE)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/l293.pdf",
+  "pagina": 16,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "L293DNEE4 Active Production PDIP (NE) | 16 25 | TUBE Yes NIPDAU N/A for Pkg Type 0 to 70 L293DNE"
+ },
+ {
+  "marcacao": "L293NE",
+  "peca": "L293NE",
+  "encapsulamento": "PDIP-16 (NE)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/l293.pdf",
+  "pagina": 16,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "L293NE Active Production PDIP (NE) | 16 25 | TUBE Yes NIPDAU N/A for Pkg Type 0 to 70 L293NE"
+ },
+ {
+  "marcacao": "L293NE",
+  "peca": "L293NEE4",
+  "encapsulamento": "PDIP-16 (NE)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/l293.pdf",
+  "pagina": 16,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "L293NEE4 Active Production PDIP (NE) | 16 25 | TUBE Yes NIPDAU N/A for Pkg Type 0 to 70 L293NE"
+ }
+]

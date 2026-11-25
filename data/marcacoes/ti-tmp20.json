@@ -1,0 +1,24 @@
+[
+ {
+  "marcacao": "ODB",
+  "peca": "TMP20AIDCKR",
+  "encapsulamento": "SC70-5 (DCK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tmp20.pdf",
+  "pagina": 18,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TMP20AIDCKR Active Production SC70 (DCK) | 5 3000 | LARGE T&R Yes NIPDAU | NIPDAUAG Level-1-260C-UNLIM -55 to 125 ODB"
+ },
+ {
+  "marcacao": "ODA",
+  "peca": "TMP20AIDRLR",
+  "encapsulamento": "SOT-5X3-6 (DRL)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tmp20.pdf",
+  "pagina": 18,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TMP20AIDRLR Active Production SOT-5X3 (DRL) | 6 4000 | LARGE T&R Yes NIPDAU | NIPDAUAG Level-1-260C-UNLIM -55 to 125 ODA"
+ }
+]

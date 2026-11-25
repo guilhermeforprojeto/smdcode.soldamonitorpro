@@ -1,0 +1,68 @@
+[
+ {
+  "marcacao": "1UDF",
+  "peca": "TLV75801PDBVJ",
+  "encapsulamento": "SOT-23-5 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv758p.pdf",
+  "pagina": 26,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV75801PDBVJ Active Production SOT-23 (DBV) | 5 8000 | JUMBO T&R Yes SN Level-1-260C-UNLIM -40 to 125 1UDF"
+ },
+ {
+  "marcacao": "1UDF",
+  "peca": "TLV75801PDBVR",
+  "encapsulamento": "SOT-23-5 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv758p.pdf",
+  "pagina": 26,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV75801PDBVR Active Production SOT-23 (DBV) | 5 3000 | LARGE T&R Yes NIPDAU | SN Level-1-260C-UNLIM -40 to 125 1UDF"
+ },
+ {
+  "marcacao": "1UDF",
+  "peca": "TLV75801PDBVT",
+  "encapsulamento": "SOT-23-5 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv758p.pdf",
+  "pagina": 26,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV75801PDBVT Active Production SOT-23 (DBV) | 5 250 | SMALL T&R Yes NIPDAU | SN Level-1-260C-UNLIM -40 to 125 1UDF"
+ },
+ {
+  "marcacao": "1MHH",
+  "peca": "TLV75801PDRVR",
+  "encapsulamento": "WSON-6 (DRV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv758p.pdf",
+  "pagina": 26,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV75801PDRVR Active Production WSON (DRV) | 6 3000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 125 1MHH"
+ },
+ {
+  "marcacao": "1MHH",
+  "peca": "TLV75801PDRVRG4",
+  "encapsulamento": "WSON-6 (DRV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv758p.pdf",
+  "pagina": 26,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV75801PDRVRG4 Active Production WSON (DRV) | 6 3000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 125 1MHH"
+ },
+ {
+  "marcacao": "1MHH",
+  "peca": "TLV75801PDRVT",
+  "encapsulamento": "WSON-6 (DRV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv758p.pdf",
+  "pagina": 26,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TLV75801PDRVT Active Production WSON (DRV) | 6 250 | SMALL T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 125 1MHH"
+ }
+]

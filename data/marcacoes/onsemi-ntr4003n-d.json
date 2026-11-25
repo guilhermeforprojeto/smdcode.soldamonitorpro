@@ -1,0 +1,13 @@
+[
+ {
+  "marcacao": "TR8",
+  "peca": "NTR4003N",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/ntr4003n-d.pdf",
+  "pagina": 1,
+  "modo": "frase",
+  "confianca": "alta",
+  "linha": "TR8 = Specific Device Code"
+ }
+]

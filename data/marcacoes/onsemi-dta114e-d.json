@@ -1,0 +1,57 @@
+[
+ {
+  "marcacao": "6A",
+  "peca": "MUN2111",
+  "encapsulamento": "SC-59",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/dta114e-d.pdf",
+  "pagina": 2,
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "MUN2111T1G 6A SC-59 3000 / Tape & Reel"
+ },
+ {
+  "marcacao": "A6A",
+  "peca": "MMUN2111",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/dta114e-d.pdf",
+  "pagina": 2,
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "MMUN2111LT1G A6A SOT-23 3000 / Tape & Reel"
+ },
+ {
+  "marcacao": "6A",
+  "peca": "MUN5111",
+  "encapsulamento": "SC-70",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/dta114e-d.pdf",
+  "pagina": 2,
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "MUN5111T1G 6A SC-70/SOT-323 3000 / Tape & Reel"
+ },
+ {
+  "marcacao": "6A",
+  "peca": "DTA114E",
+  "encapsulamento": "SC-59",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/dta114e-d.pdf",
+  "pagina": 2,
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "DTA114EET1G 6A SC-75 3000 / Tape & Reel"
+ },
+ {
+  "marcacao": "6A",
+  "peca": "DTA114EM3T5",
+  "encapsulamento": "SC-59",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/dta114e-d.pdf",
+  "pagina": 2,
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "DTA114EM3T5G 6A SOT-723 8000 / Tape & Reel"
+ }
+]

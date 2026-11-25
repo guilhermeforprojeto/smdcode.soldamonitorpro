@@ -1,0 +1,35 @@
+[
+ {
+  "marcacao": "D",
+  "peca": "OT23",
+  "encapsulamento": "SOT23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/ZXMN10A07F.pdf",
+  "pagina": 1,
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "SOT23 D"
+ },
+ {
+  "marcacao": "7N1",
+  "peca": "ZXMN10A07FTA",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/ZXMN10A07F.pdf",
+  "pagina": 1,
+  "modo": "table",
+  "confianca": "conferir",
+  "linha": "ZXMN10A07FTA 7N1 7 8 3,000"
+ },
+ {
+  "marcacao": "7N1",
+  "peca": "ZXMN10A07F",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/ZXMN10A07F.pdf",
+  "pagina": 1,
+  "modo": "frase",
+  "confianca": "alta",
+  "linha": "7N1 = Product Type Marking Code"
+ }
+]

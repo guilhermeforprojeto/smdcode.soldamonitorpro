@@ -1,0 +1,57 @@
+[
+ {
+  "marcacao": "05M",
+  "peca": "SM05",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/sm05t1-d.pdf",
+  "pagina": 2,
+  "modo": "table",
+  "confianca": "conferir",
+  "linha": "SM05T1G 05M 5 10 6.2 7.3 1.0 9.8 17 225"
+ },
+ {
+  "marcacao": "12M",
+  "peca": "SM12",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/sm05t1-d.pdf",
+  "pagina": 2,
+  "modo": "table",
+  "confianca": "conferir",
+  "linha": "SM12T1G 12M 12 1.0 13.3 15.75 1.0 19 12 95"
+ },
+ {
+  "marcacao": "15M",
+  "peca": "SM15",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/sm05t1-d.pdf",
+  "pagina": 2,
+  "modo": "table",
+  "confianca": "conferir",
+  "linha": "SM15T1G 15M 15 1.0 16.7 19.6 1.0 24 10 100"
+ },
+ {
+  "marcacao": "24M",
+  "peca": "SM24",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/sm05t1-d.pdf",
+  "pagina": 2,
+  "modo": "table",
+  "confianca": "conferir",
+  "linha": "SM24T1G 24M 24 1.0 26.7 31.35 1.0 43 5.0 60"
+ },
+ {
+  "marcacao": "36M",
+  "peca": "SM36",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/sm05t1-d.pdf",
+  "pagina": 2,
+  "modo": "table",
+  "confianca": "conferir",
+  "linha": "SM36T1G 36M 36 1.0 40.0 46.95 1.0 60 4.0 45"
+ }
+]

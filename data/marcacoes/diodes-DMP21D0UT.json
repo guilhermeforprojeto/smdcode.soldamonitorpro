@@ -1,0 +1,24 @@
+[
+ {
+  "marcacao": "PBC",
+  "peca": "DMP21D0UT-7",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/DMP21D0UT.pdf",
+  "pagina": 1,
+  "modo": "table",
+  "confianca": "conferir",
+  "linha": "DMP21D0UT-7 PBC 7 8 3,000"
+ },
+ {
+  "marcacao": "PBC",
+  "peca": "DMP21D0UT",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/DMP21D0UT.pdf",
+  "pagina": 1,
+  "modo": "frase",
+  "confianca": "alta",
+  "linha": "PBC = Product Type Marking Code"
+ }
+]

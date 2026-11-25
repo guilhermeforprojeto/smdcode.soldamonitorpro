@@ -1,0 +1,24 @@
+[
+ {
+  "marcacao": "D3",
+  "peca": "BCW33",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/bcw33lt1-d.pdf",
+  "pagina": 6,
+  "modo": "layout",
+  "confianca": "alta",
+  "linha": "BCW33LT1G-NC D3 SOT-23 (Pb-Free)"
+ },
+ {
+  "marcacao": "D3",
+  "peca": "BCW33LT1",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/bcw33lt1-d.pdf",
+  "pagina": 1,
+  "modo": "frase",
+  "confianca": "alta",
+  "linha": "D3 = Specific Device Code"
+ }
+]

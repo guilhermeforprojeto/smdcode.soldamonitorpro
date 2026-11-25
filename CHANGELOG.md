@@ -1,6 +1,8 @@
 # Changelog
 
 ## Em andamento
+- **Busca nos datasheets dos fabricantes** (pedido do dono: "base muito completa", exemplo A48). 444 PDFs oficiais (TI, onsemi, Diodes, KEC) → 7.442 pares de confiança alta, 3.176 marcações na busca. Formatos novos: adendo "Orderable" da TI, tabela de pedido da Diodes, tabelas com vários pares por linha (KEC), frase/desenho de peça única só quando o PDF inteiro aponta um código. A busca mostra "Nos datasheets dos fabricantes" com peça, fabricante, encapsulamento e link para a página do PDF; marcação com uma letra a mais também aparece (A48 → A48A). **A48 = KIC77A48T/KIC77A48M (KEC)**. Teste com 10 buscas (J3Y, M7, A48, 1AM, 702, Z11, LM358, TACG, G3P, J1): 10 certas.
+- Corrigido no extrator: cache de PDF com nome igual em fabricantes diferentes (TI e Diodes "tl431.pdf" viravam o mesmo arquivo no Windows; agora com prefixo do fabricante), PDF que voltava como página HTML, encapsulamento lido como marcação (SOT23) ou como peça (DFN1006), peça principal que não bate com o nome do PDF.
 - **Extrator de marcações, 2ª rodada:** modo `-table` do pdftotext + autoconferência (zener pela tensão, série 52xx pela numeração JEDEC). Piloto de 28 PDFs: 186 pares de confiança alta (eram 23), sem conflito.
 - **CIs na busca** (reportes #3–#5): páginas de UC3845, NE555 e ULN2003A conferidas nos datasheets da TI; a busca passa a usar as `variants` (campo `v` do índice, fora da lista exibida), então "3845", "555" e "ULN2003" acham a página.
 - **E-mails do painel saem de `nao-responda@consultcibr.arbeltec.com.br`** (SPF e DKIM do subdomínio já publicados; SMTP conferido).

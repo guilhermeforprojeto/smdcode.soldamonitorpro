@@ -1,0 +1,222 @@
+[
+ {
+  "marcacao": "B25G",
+  "peca": "74AHCT1G125DBVTG4",
+  "encapsulamento": "SOT-23-5 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf",
+  "pagina": 13,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "74AHCT1G125DBVTG4 Active Production SOT-23 (DBV) | 5 250 | SMALL T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 125 B25G"
+ },
+ {
+  "marcacao": "BM3",
+  "peca": "74AHCT1G125DCKRG4",
+  "encapsulamento": "SC70-5 (DCK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf",
+  "pagina": 13,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "74AHCT1G125DCKRG4 Active Production SC70 (DCK) | 5 3000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 125 BM3"
+ },
+ {
+  "marcacao": "BM3",
+  "peca": "74AHCT1G125DCKTE4",
+  "encapsulamento": "SC70-5 (DCK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf",
+  "pagina": 13,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "74AHCT1G125DCKTE4 Active Production SC70 (DCK) | 5 250 | SMALL T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 125 BM3"
+ },
+ {
+  "marcacao": "BM3",
+  "peca": "74AHCT1G125DCKTG4",
+  "encapsulamento": "SC70-5 (DCK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf",
+  "pagina": 13,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "74AHCT1G125DCKTG4 Active Production SC70 (DCK) | 5 250 | SMALL T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 125 BM3"
+ },
+ {
+  "marcacao": "37QH",
+  "peca": "SN74AHCT1G125DBVR",
+  "encapsulamento": "SOT-23-5 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf",
+  "pagina": 13,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "SN74AHCT1G125DBVR Active Production SOT-23 (DBV) | 5 3000 | LARGE T&R Yes Call TI | Sn Level-1-260C-UNLIM -40 to 125 (37QH, 3BEF, B253,"
+ },
+ {
+  "marcacao": "3BEF",
+  "peca": "SN74AHCT1G125DBVR",
+  "encapsulamento": "SOT-23-5 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf",
+  "pagina": 13,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "SN74AHCT1G125DBVR Active Production SOT-23 (DBV) | 5 3000 | LARGE T&R Yes Call TI | Sn Level-1-260C-UNLIM -40 to 125 (37QH, 3BEF, B253,"
+ },
+ {
+  "marcacao": "B253",
+  "peca": "SN74AHCT1G125DBVR",
+  "encapsulamento": "SOT-23-5 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf",
+  "pagina": 13,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "SN74AHCT1G125DBVR Active Production SOT-23 (DBV) | 5 3000 | LARGE T&R Yes Call TI | Sn Level-1-260C-UNLIM -40 to 125 (37QH, 3BEF, B253,"
+ },
+ {
+  "marcacao": "B253",
+  "peca": "SN74AHCT1G125DBVT",
+  "encapsulamento": "SOT-23-5 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf",
+  "pagina": 13,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "SN74AHCT1G125DBVT Obsolete Production SOT-23 (DBV) | 5 - - Call TI Call TI -40 to 125 (B253, B25G, B25J,"
+ },
+ {
+  "marcacao": "B25G",
+  "peca": "SN74AHCT1G125DBVT",
+  "encapsulamento": "SOT-23-5 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf",
+  "pagina": 13,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "SN74AHCT1G125DBVT Obsolete Production SOT-23 (DBV) | 5 - - Call TI Call TI -40 to 125 (B253, B25G, B25J,"
+ },
+ {
+  "marcacao": "B25J",
+  "peca": "SN74AHCT1G125DBVT",
+  "encapsulamento": "SOT-23-5 (DBV)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf",
+  "pagina": 13,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "SN74AHCT1G125DBVT Obsolete Production SOT-23 (DBV) | 5 - - Call TI Call TI -40 to 125 (B253, B25G, B25J,"
+ },
+ {
+  "marcacao": "1QK",
+  "peca": "SN74AHCT1G125DCKR",
+  "encapsulamento": "SC70-5 (DCK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf",
+  "pagina": 13,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "SN74AHCT1G125DCKR Active Production SC70 (DCK) | 5 3000 | LARGE T&R Yes SN Level-1-260C-UNLIM -40 to 125 (1QK, BM3, BMG, BM"
+ },
+ {
+  "marcacao": "BM3",
+  "peca": "SN74AHCT1G125DCKR",
+  "encapsulamento": "SC70-5 (DCK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf",
+  "pagina": 13,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "SN74AHCT1G125DCKR Active Production SC70 (DCK) | 5 3000 | LARGE T&R Yes SN Level-1-260C-UNLIM -40 to 125 (1QK, BM3, BMG, BM"
+ },
+ {
+  "marcacao": "BMG",
+  "peca": "SN74AHCT1G125DCKR",
+  "encapsulamento": "SC70-5 (DCK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf",
+  "pagina": 13,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "SN74AHCT1G125DCKR Active Production SC70 (DCK) | 5 3000 | LARGE T&R Yes SN Level-1-260C-UNLIM -40 to 125 (1QK, BM3, BMG, BM"
+ },
+ {
+  "marcacao": "BM",
+  "peca": "SN74AHCT1G125DCKR",
+  "encapsulamento": "SC70-5 (DCK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf",
+  "pagina": 13,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "SN74AHCT1G125DCKR Active Production SC70 (DCK) | 5 3000 | LARGE T&R Yes SN Level-1-260C-UNLIM -40 to 125 (1QK, BM3, BMG, BM"
+ },
+ {
+  "marcacao": "BM3",
+  "peca": "SN74AHCT1G125DCKT",
+  "encapsulamento": "SC70-5 (DCK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf",
+  "pagina": 13,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "SN74AHCT1G125DCKT Obsolete Production SC70 (DCK) | 5 - - Call TI Call TI -40 to 125 (BM3, BMG, BMJ, BM"
+ },
+ {
+  "marcacao": "BMG",
+  "peca": "SN74AHCT1G125DCKT",
+  "encapsulamento": "SC70-5 (DCK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf",
+  "pagina": 13,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "SN74AHCT1G125DCKT Obsolete Production SC70 (DCK) | 5 - - Call TI Call TI -40 to 125 (BM3, BMG, BMJ, BM"
+ },
+ {
+  "marcacao": "BMJ",
+  "peca": "SN74AHCT1G125DCKT",
+  "encapsulamento": "SC70-5 (DCK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf",
+  "pagina": 13,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "SN74AHCT1G125DCKT Obsolete Production SC70 (DCK) | 5 - - Call TI Call TI -40 to 125 (BM3, BMG, BMJ, BM"
+ },
+ {
+  "marcacao": "BM",
+  "peca": "SN74AHCT1G125DCKT",
+  "encapsulamento": "SC70-5 (DCK)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf",
+  "pagina": 13,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "SN74AHCT1G125DCKT Obsolete Production SC70 (DCK) | 5 - - Call TI Call TI -40 to 125 (BM3, BMG, BMJ, BM"
+ },
+ {
+  "marcacao": "BMB",
+  "peca": "SN74AHCT1G125DRLR",
+  "encapsulamento": "SOT-5X3-5 (DRL)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf",
+  "pagina": 13,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "SN74AHCT1G125DRLR Active Production SOT-5X3 (DRL) | 5 4000 | LARGE T&R Yes NIPDAUAG Level-1-260C-UNLIM -40 to 125 (BMB, BMS)"
+ },
+ {
+  "marcacao": "BMS",
+  "peca": "SN74AHCT1G125DRLR",
+  "encapsulamento": "SOT-5X3-5 (DRL)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf",
+  "pagina": 13,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "SN74AHCT1G125DRLR Active Production SOT-5X3 (DRL) | 5 4000 | LARGE T&R Yes NIPDAUAG Level-1-260C-UNLIM -40 to 125 (BMB, BMS)"
+ }
+]

@@ -1,0 +1,13 @@
+[
+ {
+  "marcacao": "23P",
+  "peca": "DMP2305U",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/DMP2305U.pdf",
+  "pagina": 1,
+  "modo": "frase",
+  "confianca": "alta",
+  "linha": "23P = Product Type Marking Code"
+ }
+]

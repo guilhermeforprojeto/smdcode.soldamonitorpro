@@ -1,0 +1,167 @@
+[
+ {
+  "marcacao": "CT2",
+  "peca": "SN74LVC2T45DCTR",
+  "encapsulamento": "SSOP-8 (DCT)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74lvc2t45.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "SN74LVC2T45DCTR Active Production SSOP (DCT) | 8 3000 | LARGE T&R Yes SN Level-1-260C-UNLIM -40 to 85 CT2"
+ },
+ {
+  "marcacao": "CT2",
+  "peca": "SN74LVC2T45DCTRE4",
+  "encapsulamento": "SSOP-8 (DCT)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74lvc2t45.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "SN74LVC2T45DCTRE4 Active Production SSOP (DCT) | 8 3000 | LARGE T&R Yes SN Level-1-260C-UNLIM -40 to 85 CT2"
+ },
+ {
+  "marcacao": "CT2",
+  "peca": "SN74LVC2T45DCTT",
+  "encapsulamento": "SSOP-8 (DCT)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74lvc2t45.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "SN74LVC2T45DCTT Active Production SSOP (DCT) | 8 250 | SMALL T&R Yes SN Level-1-260C-UNLIM -40 to 85 CT2"
+ },
+ {
+  "marcacao": "CT2",
+  "peca": "SN74LVC2T45DCTTG4",
+  "encapsulamento": "SSOP-8 (DCT)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74lvc2t45.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "SN74LVC2T45DCTTG4 Active Production SSOP (DCT) | 8 250 | SMALL T&R Yes SN Level-1-260C-UNLIM -40 to 85 CT2"
+ },
+ {
+  "marcacao": "CT2J",
+  "peca": "SN74LVC2T45DCUR",
+  "encapsulamento": "VSSOP-8 (DCU)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74lvc2t45.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "SN74LVC2T45DCUR Active Production VSSOP (DCU) | 8 3000 | LARGE T&R Yes NIPDAU | SN Level-1-260C-UNLIM -40 to 85 (CT2J, CT2Q, CT2R,"
+ },
+ {
+  "marcacao": "CT2Q",
+  "peca": "SN74LVC2T45DCUR",
+  "encapsulamento": "VSSOP-8 (DCU)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74lvc2t45.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "SN74LVC2T45DCUR Active Production VSSOP (DCU) | 8 3000 | LARGE T&R Yes NIPDAU | SN Level-1-260C-UNLIM -40 to 85 (CT2J, CT2Q, CT2R,"
+ },
+ {
+  "marcacao": "CT2R",
+  "peca": "SN74LVC2T45DCUR",
+  "encapsulamento": "VSSOP-8 (DCU)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74lvc2t45.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "SN74LVC2T45DCUR Active Production VSSOP (DCU) | 8 3000 | LARGE T&R Yes NIPDAU | SN Level-1-260C-UNLIM -40 to 85 (CT2J, CT2Q, CT2R,"
+ },
+ {
+  "marcacao": "CT2R",
+  "peca": "SN74LVC2T45DCURE4",
+  "encapsulamento": "VSSOP-8 (DCU)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74lvc2t45.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "SN74LVC2T45DCURE4 Active Production VSSOP (DCU) | 8 3000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 CT2R"
+ },
+ {
+  "marcacao": "CT2R",
+  "peca": "SN74LVC2T45DCURG4",
+  "encapsulamento": "VSSOP-8 (DCU)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74lvc2t45.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "SN74LVC2T45DCURG4 Active Production VSSOP (DCU) | 8 3000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 CT2R"
+ },
+ {
+  "marcacao": "CT2J",
+  "peca": "SN74LVC2T45DCUT",
+  "encapsulamento": "VSSOP-8 (DCU)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74lvc2t45.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "SN74LVC2T45DCUT Active Production VSSOP (DCU) | 8 250 | SMALL T&R Yes NIPDAU | SN Level-1-260C-UNLIM -40 to 85 (CT2J, CT2Q, CT2R,"
+ },
+ {
+  "marcacao": "CT2Q",
+  "peca": "SN74LVC2T45DCUT",
+  "encapsulamento": "VSSOP-8 (DCU)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74lvc2t45.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "SN74LVC2T45DCUT Active Production VSSOP (DCU) | 8 250 | SMALL T&R Yes NIPDAU | SN Level-1-260C-UNLIM -40 to 85 (CT2J, CT2Q, CT2R,"
+ },
+ {
+  "marcacao": "CT2R",
+  "peca": "SN74LVC2T45DCUT",
+  "encapsulamento": "VSSOP-8 (DCU)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74lvc2t45.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "SN74LVC2T45DCUT Active Production VSSOP (DCU) | 8 250 | SMALL T&R Yes NIPDAU | SN Level-1-260C-UNLIM -40 to 85 (CT2J, CT2Q, CT2R,"
+ },
+ {
+  "marcacao": "CT2R",
+  "peca": "SN74LVC2T45DCUTG4",
+  "encapsulamento": "VSSOP-8 (DCU)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74lvc2t45.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "SN74LVC2T45DCUTG4 Active Production VSSOP (DCU) | 8 250 | SMALL T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 CT2R"
+ },
+ {
+  "marcacao": "TB",
+  "peca": "SN74LVC2T45YZPR",
+  "encapsulamento": "DSBGA-8 (YZP)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74lvc2t45.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "SN74LVC2T45YZPR Active Production DSBGA (YZP) | 8 3000 | LARGE T&R Yes SNAGCU Level-1-260C-UNLIM -40 to 85 (TB, TB7)"
+ },
+ {
+  "marcacao": "TB7",
+  "peca": "SN74LVC2T45YZPR",
+  "encapsulamento": "DSBGA-8 (YZP)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74lvc2t45.pdf",
+  "pagina": 22,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "SN74LVC2T45YZPR Active Production DSBGA (YZP) | 8 3000 | LARGE T&R Yes SNAGCU Level-1-260C-UNLIM -40 to 85 (TB, TB7)"
+ }
+]

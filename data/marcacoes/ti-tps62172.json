@@ -1,0 +1,123 @@
+[
+ {
+  "marcacao": "QUE",
+  "peca": "TPS62170DSGR",
+  "encapsulamento": "WSON-8 (DSG)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps62172.pdf",
+  "pagina": 29,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS62170DSGR Active Production WSON (DSG) | 8 3000 | LARGE T&R Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 QUE"
+ },
+ {
+  "marcacao": "QUE",
+  "peca": "TPS62170DSGRG4",
+  "encapsulamento": "WSON-8 (DSG)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps62172.pdf",
+  "pagina": 29,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS62170DSGRG4 Active Production WSON (DSG) | 8 3000 | LARGE T&R Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 QUE"
+ },
+ {
+  "marcacao": "QUE",
+  "peca": "TPS62170DSGT",
+  "encapsulamento": "WSON-8 (DSG)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps62172.pdf",
+  "pagina": 29,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS62170DSGT Active Production WSON (DSG) | 8 250 | SMALL T&R Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 QUE"
+ },
+ {
+  "marcacao": "QUF",
+  "peca": "TPS62171DSGR",
+  "encapsulamento": "WSON-8 (DSG)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps62172.pdf",
+  "pagina": 29,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS62171DSGR Active Production WSON (DSG) | 8 3000 | LARGE T&R Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 QUF"
+ },
+ {
+  "marcacao": "QUF",
+  "peca": "TPS62171DSGT",
+  "encapsulamento": "WSON-8 (DSG)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps62172.pdf",
+  "pagina": 29,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS62171DSGT Active Production WSON (DSG) | 8 250 | SMALL T&R Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 QUF"
+ },
+ {
+  "marcacao": "QUG",
+  "peca": "TPS62172DSGR",
+  "encapsulamento": "WSON-8 (DSG)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps62172.pdf",
+  "pagina": 29,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS62172DSGR Active Production WSON (DSG) | 8 3000 | LARGE T&R Yes NIPDAU | SN Level-2-260C-1 YEAR -40 to 125 QUG"
+ },
+ {
+  "marcacao": "QUG",
+  "peca": "TPS62172DSGRG4",
+  "encapsulamento": "WSON-8 (DSG)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps62172.pdf",
+  "pagina": 29,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS62172DSGRG4 Active Production WSON (DSG) | 8 3000 | LARGE T&R Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 QUG"
+ },
+ {
+  "marcacao": "QUG",
+  "peca": "TPS62172DSGT",
+  "encapsulamento": "WSON-8 (DSG)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps62172.pdf",
+  "pagina": 29,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS62172DSGT Active Production WSON (DSG) | 8 250 | SMALL T&R Yes NIPDAU | SN Level-2-260C-1 YEAR -40 to 125 QUG"
+ },
+ {
+  "marcacao": "QUH",
+  "peca": "TPS62173DSGR",
+  "encapsulamento": "WSON-8 (DSG)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps62172.pdf",
+  "pagina": 29,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS62173DSGR Active Production WSON (DSG) | 8 3000 | LARGE T&R Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 QUH"
+ },
+ {
+  "marcacao": "QUH",
+  "peca": "TPS62173DSGRG4",
+  "encapsulamento": "WSON-8 (DSG)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps62172.pdf",
+  "pagina": 29,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS62173DSGRG4 Active Production WSON (DSG) | 8 3000 | LARGE T&R Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 QUH"
+ },
+ {
+  "marcacao": "QUH",
+  "peca": "TPS62173DSGT",
+  "encapsulamento": "WSON-8 (DSG)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps62172.pdf",
+  "pagina": 29,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS62173DSGT Active Production WSON (DSG) | 8 250 | SMALL T&R Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 QUH"
+ }
+]

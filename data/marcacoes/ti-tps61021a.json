@@ -1,0 +1,35 @@
+[
+ {
+  "marcacao": "11G",
+  "peca": "TPS61021ADSGR",
+  "encapsulamento": "WSON-8 (DSG)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps61021a.pdf",
+  "pagina": 26,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS61021ADSGR Active Production WSON (DSG) | 8 3000 | LARGE T&R Yes NIPDAU | NIPDAUAG Level-2-260C-1 YEAR -40 to 125 11G"
+ },
+ {
+  "marcacao": "11G",
+  "peca": "TPS61021ADSGRG4",
+  "encapsulamento": "WSON-8 (DSG)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps61021a.pdf",
+  "pagina": 26,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS61021ADSGRG4 Active Production WSON (DSG) | 8 3000 | LARGE T&R Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 11G"
+ },
+ {
+  "marcacao": "11G",
+  "peca": "TPS61021ADSGT",
+  "encapsulamento": "WSON-8 (DSG)",
+  "fabricante": "Texas Instruments",
+  "url": "https://www.ti.com/lit/ds/symlink/tps61021a.pdf",
+  "pagina": 26,
+  "modo": "orderable",
+  "confianca": "alta",
+  "linha": "TPS61021ADSGT Active Production WSON (DSG) | 8 250 | SMALL T&R Yes NIPDAU | NIPDAUAG Level-2-260C-1 YEAR -40 to 125 11G"
+ }
+]
