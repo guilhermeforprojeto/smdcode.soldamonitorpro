@@ -93,13 +93,87 @@ function estado() {
   const porMin = filho && agora - t0 > 60_000 ? ((feitos - f0) / (agora - t0)) * 60_000 : null;
   const faltam = catalogo.length - feitos;
   cacheEstado = {
-    rodando: !!filho || !!inicio, parando, lote, inicio, filaSite, pedidosPendentes, total: catalogo.length, feitos, faltam, comPecas, erros, porFab, pares,
+    rodando: !!filho || !!inicio, parando, publicando, ultimaPublicacao, avisar: AVISAR, lote, inicio, filaSite, pedidosPendentes, total: catalogo.length, feitos, faltam, comPecas, erros, porFab, pares,
     porMin: porMin && porMin > 0 ? Math.round(porMin * 10) / 10 : null,
     restanteMin: porMin && porMin > 0 ? Math.round(faltam / porMin) : null,
     log: log.slice(-60),
   };
   cacheHora = agora;
   return cacheEstado;
+}
+
+// ---- publicação automática (sem IA): npm run build → deploy → e-mail ----
+// Destinatários do aviso (pedido do dono, 25/11/2026). Dá para trocar com AVISAR="a@x,b@y".
+const AVISAR = (process.env.AVISAR ?? "guilherme@systembee.com.br,arthur@arbeleletronica.com.br").split(",").map((x) => x.trim()).filter(Boolean);
+let publicando = null; // null ou texto da etapa
+let ultimaPublicacao = null;
+function rodar(cmd, args, rotulo) {
+  return new Promise((ok) => {
+    registrar(rotulo + "…");
+    // Shell só para o npm no Windows (npm.cmd); o node vai direto (o caminho "C:/Program Files/…" quebra no shell).
+    const viaShell = process.platform === "win32" && cmd === "npm";
+    const p = spawn(viaShell ? "npm run build" : cmd, viaShell ? [] : args, { cwd: root, shell: viaShell, windowsHide: true, env: { ...process.env, MSYS_NO_PATHCONV: "1" } });
+    let fim = "";
+    p.on("error", (e) => ok({ codigo: 1, fim: fim + " | " + String(e.message ?? e) }));
+    const guarda = (b) => { fim = (fim + b.toString("utf8")).slice(-4000); };
+    p.stdout.on("data", guarda);
+    p.stderr.on("data", guarda);
+    p.on("exit", (codigo) => ok({ codigo, fim }));
+  });
+}
+async function avisar(assunto, linhas) {
+  const tf = path.join(root, "admin-token.local.txt");
+  const token = (process.env.ADMIN_TOKEN ?? (fs.existsSync(tf) ? fs.readFileSync(tf, "utf8") : "")).trim();
+  if (token.length < 24) { registrar("E-mail não enviado: falta admin-token.local.txt."); return; }
+  try {
+    const r = await fetch(SITE + "/admin/?api=avisar", {
+      method: "POST", headers: { "X-Admin-Token": token, "Content-Type": "application/json" },
+      body: JSON.stringify({ para: AVISAR, assunto, linhas }), signal: AbortSignal.timeout(60_000),
+    });
+    const j = await r.json().catch(() => ({}));
+    const enviados = Object.entries(j.enviado ?? {}).filter(([, v]) => v).map(([k]) => k);
+    registrar(enviados.length ? "E-mail enviado para " + enviados.join(", ") + "." : "E-mail não enviado (" + (j.erro ?? "HTTP " + r.status) + ").");
+  } catch (e) { registrar("E-mail não enviado: " + String(e.message ?? e).slice(0, 120)); }
+}
+async function publicar(motivo) {
+  if (publicando || filho) return "ocupado";
+  try { return await publicarDeVerdade(motivo); }
+  catch (e) { registrar("Publicação falhou: " + String(e.message ?? e).slice(0, 160)); return "falhou"; }
+  finally { publicando = null; cacheHora = 0; }
+}
+async function publicarDeVerdade(motivo) {
+  const t0 = Date.now();
+  publicando = "build";
+  cacheHora = 0;
+  const build = await rodar("npm", ["run", "build"], "Publicação: gerando o site (npm run build)");
+  const indice = (build.fim.match(/índice: [^\n]+/) ?? [""])[0];
+  let deploy = { codigo: 1, fim: "" };
+  if (build.codigo === 0) {
+    publicando = "deploy";
+    for (let t = 1; t <= 3 && deploy.codigo !== 0; t++) {
+      deploy = await rodar(process.execPath, [path.join(root, "scripts", "deploy.mjs")], `Publicação: enviando para o servidor (tentativa ${t})`);
+      if (!/Deploy concluído/.test(deploy.fim)) deploy.codigo = deploy.codigo || 1;
+    }
+  }
+  publicando = null;
+  cacheHora = 0;
+  const e = estado();
+  const min = Math.round((Date.now() - t0) / 60_000);
+  const ok = build.codigo === 0 && deploy.codigo === 0;
+  ultimaPublicacao = { quando: new Date().toISOString(), ok };
+  registrar(ok ? `Publicado no site (${min} min). ${indice}` : "Publicação falhou: " + (build.codigo !== 0 ? "build" : "envio ao servidor") + ".");
+  const fmt = (n) => Number(n ?? 0).toLocaleString("pt-BR");
+  await avisar(ok ? "ConsultCIBR: base de datasheets atualizada no site" : "ConsultCIBR: a publicação da base falhou", [
+    motivo,
+    ok ? "O site já está com os dados novos: " + SITE + "/buscar/" : "O site continua com a versão anterior. Detalhe no fim desta mensagem.",
+    `Datasheets lidos: ${fmt(e.feitos)} de ${fmt(e.total)} do catálogo (TI e onsemi). Com peças identificadas: ${fmt(e.comPecas)}.`,
+    `Pares marcação → peça na base: ${fmt(e.pares)}.`,
+    indice ? "Na busca do site: " + indice.replace(/^índice: /, "") + "." : "",
+    Object.keys(e.erros).length ? "Não aproveitados: " + Object.entries(e.erros).map(([m, n]) => `${m} (${fmt(n)})`).join("; ") + "." : "",
+    ok ? "" : (build.codigo !== 0 ? build.fim : deploy.fim).split("\n").filter(Boolean).slice(-6).join(" | "),
+    "Aviso automático do painel da coleta (sem IA).",
+  ].filter(Boolean));
+  return ok ? "ok" : "falhou";
 }
 
 let ultimaSinc = 0;
@@ -118,7 +192,13 @@ async function proximoLote() {
     rodarLote(pedidosFile);
     return;
   }
-  if (e.faltam <= 0) { registrar("Catálogo inteiro processado. Rode npm run build e o deploy para publicar."); inicio = null; return; }
+  if (e.faltam <= 0) {
+    registrar("Catálogo inteiro processado. Publicando sozinho…");
+    inicio = null;
+    cacheHora = 0;
+    publicar("A coleta do catálogo terminou e o site foi atualizado automaticamente.");
+    return;
+  }
   lote++;
   registrar(`Lote ${lote} começou (até ${LOTE} PDFs; faltam ${e.faltam.toLocaleString("pt-BR")}).`);
   rodarLote(catalogoFile);
@@ -146,7 +226,12 @@ function rodarLote(arquivo) {
     else {
       falhasSeguidas++;
       registrar(`Lote ${lote} terminou com erro (código ${codigo}).`);
-      if (falhasSeguidas >= 3) { registrar("3 lotes seguidos com erro: coleta parada. Veja as mensagens acima."); inicio = null; return; }
+      if (falhasSeguidas >= 3) {
+        registrar("3 lotes seguidos com erro: coleta parada. Veja as mensagens acima.");
+        inicio = null;
+        avisar("ConsultCIBR: a coleta de datasheets parou com erro", ["3 lotes seguidos terminaram com erro e a coleta parou. Abra o painel (npm run coleta) para ver as mensagens e clique em Iniciar para continuar de onde parou.", ...log.slice(-8)]);
+        return;
+      }
     }
     try { contarPares(); } catch {}
     setTimeout(proximoLote, 2000);
@@ -197,7 +282,7 @@ main { padding: 20px 16px 48px; display:grid; gap:16px; }
 .pilula { display:inline-flex; align-items:center; gap:8px; padding:4px 12px; border-radius:999px; font-weight:600; font-size:.9rem; border:1px solid var(--border); }
 .pilula.on { color:var(--ok); background:var(--ok-bg); border-color:currentColor; }
 .bola { width:8px; height:8px; border-radius:50%; background:currentColor; }
-.botoes { display:flex; gap:8px; }
+.botoes { display:flex; gap:8px; flex-wrap:wrap; }
 button { font:inherit; font-weight:600; min-height:44px; padding:0 20px; border-radius:var(--radius-ctl); border:1px solid var(--border); background:var(--surface); color:var(--text); cursor:pointer; }
 button.prim { background:var(--azul); border-color:var(--azul); color:#fff; }
 button:disabled { opacity:.45; cursor:not-allowed; }
@@ -227,10 +312,12 @@ p { max-width: 70ch; margin: 0; }
       <div class="botoes">
         <button id="ini" class="prim" type="button">Iniciar</button>
         <button id="par" type="button">Parar</button>
+        <button id="pub" type="button" title="Gera o site com o que já foi coletado e envia ao servidor">Publicar agora</button>
       </div>
     </div>
     <div class="barra" role="progressbar" aria-label="Progresso da coleta" aria-valuemin="0" aria-valuemax="100" id="barra"><div id="enche"></div></div>
     <p class="num muted" id="resumo">—</p>
+    <p class="muted" id="pubinfo" style="margin-top:6px"></p>
     <div class="aviso" id="aviso" role="alert"></div>
   </section>
   <section class="grade num" aria-label="Números">
@@ -265,13 +352,15 @@ async function acao(qual) {
 }
 $("ini").onclick = () => acao("iniciar");
 $("par").onclick = () => acao("parar");
+$("pub").onclick = () => acao("publicar");
 async function atualizar() {
   let e;
   try { e = await (await fetch("/api/estado")).json(); } catch { $("sit").textContent = "Painel desligado"; $("pilula").className = "pilula"; return; }
   const pct = e.total ? (100 * e.feitos / e.total) : 0;
-  $("sit").textContent = e.parando ? "Parando…" : e.rodando ? "Rodando · lote " + e.lote : "Parado";
+  $("sit").textContent = e.publicando ? (e.publicando === "build" ? "Publicando · gerando o site" : "Publicando · enviando ao servidor") : e.parando ? "Parando…" : e.rodando ? "Rodando · lote " + e.lote : "Parado";
   $("pilula").className = "pilula" + (e.rodando ? " on" : "");
-  $("ini").disabled = e.rodando; $("par").disabled = !e.rodando || e.parando;
+  $("ini").disabled = e.rodando || !!e.publicando; $("par").disabled = !e.rodando || e.parando; $("pub").disabled = e.rodando || !!e.publicando;
+  $("pubinfo").textContent = "Ao terminar, publica sozinho e avisa " + e.avisar.join(" e ") + "." + (e.ultimaPublicacao ? " Última publicação: " + new Date(e.ultimaPublicacao.quando).toLocaleString("pt-BR") + (e.ultimaPublicacao.ok ? "" : " (falhou)") + "." : "");
   $("enche").style.width = pct.toFixed(2) + "%"; $("barra").setAttribute("aria-valuenow", pct.toFixed(1));
   $("resumo").textContent = fmt(e.feitos) + " de " + fmt(e.total) + " datasheets do catálogo (" + pct.toFixed(1).replace(".", ",") + "%)";
   $("feitos").textContent = fmt(e.feitos); $("faltam").textContent = fmt(e.faltam);
@@ -296,6 +385,13 @@ const servidor = http.createServer((req, res) => {
   const json = (obj, cod = 200) => { res.writeHead(cod, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }); res.end(JSON.stringify(obj)); };
   if (req.method === "GET" && req.url === "/") { res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" }); res.end(PAGINA); return; }
   if (req.method === "GET" && req.url === "/api/estado") return json(estado());
+  if (req.method === "POST" && req.url === "/api/publicar") {
+    if (req.headers["x-coleta"] !== "1") return json({ resultado: "pedido recusado" }, 403);
+    if (filho || inicio) return json({ resultado: "pare a coleta antes de publicar" });
+    if (publicando) return json({ resultado: "já está publicando" });
+    publicar("Publicação pedida no painel da coleta (a coleta ainda não terminou).");
+    return json({ resultado: "ok" });
+  }
   if (req.method === "POST" && (req.url === "/api/iniciar" || req.url === "/api/parar")) {
     if (req.headers["x-coleta"] !== "1") return json({ resultado: "pedido recusado" }, 403);
     cacheHora = 0;

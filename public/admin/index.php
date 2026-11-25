@@ -89,6 +89,21 @@ if (isset($_GET['api'])) {
         $ex->execute([$since]);
         json_out(200, ['resumo' => $st->fetch(PDO::FETCH_ASSOC), 'corrigidas' => $ex->fetchAll(PDO::FETCH_ASSOC)]);
     }
+    if ($api === 'avisar' && $post) {
+        // Aviso operacional por e-mail (ex.: painel local da coleta terminou e publicou). Até 5 destinatários e
+        // 20 avisos por dia; o texto vem de quem tem o admin_token. Sai pelo SMTP do site (nao-responda@).
+        $para = array_values(array_filter(array_map('trim', (array)($in['para'] ?? [])), fn($e) => (bool)filter_var($e, FILTER_VALIDATE_EMAIL)));
+        $assunto = substr(trim((string)($in['assunto'] ?? '')), 0, 120);
+        $linhas = array_slice(array_map(fn($l) => substr((string)$l, 0, 400), (array)($in['linhas'] ?? [])), 0, 30);
+        if (!$para || count($para) > 5 || $assunto === '' || !$linhas) json_out(400, ['erro' => 'para (1 a 5 e-mails), assunto e linhas são obrigatórios']);
+        $pdo->exec('CREATE TABLE IF NOT EXISTS aviso_log (id INTEGER PRIMARY KEY, assunto TEXT NOT NULL, created_at TEXT NOT NULL)');
+        $n = (int)$pdo->query("SELECT COUNT(*) FROM aviso_log WHERE created_at >= '" . gmdate('Y-m-d\TH:i:s\Z', time() - 86400) . "'")->fetchColumn();
+        if ($n >= 20) json_out(429, ['erro' => 'limite de 20 avisos por dia']);
+        $pdo->prepare('INSERT INTO aviso_log (assunto, created_at) VALUES (?, ?)')->execute([$assunto, now()]);
+        $ok = [];
+        foreach ($para as $e) $ok[$e] = enviar_email($e, $assunto, implode("\n\n", $linhas), email_html($assunto, $linhas));
+        json_out(200, ['enviado' => $ok]);
+    }
     if ($api === 'fila') {
         // Peças buscadas no site sem resultado (api/datasheet.php): o painel local da coleta baixa esta lista.
         try {

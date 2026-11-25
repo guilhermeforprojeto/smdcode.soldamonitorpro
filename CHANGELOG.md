@@ -1,6 +1,7 @@
 # Changelog
 
 ## Em andamento
+- **Painel da coleta publica sozinho ao terminar** (build + deploy, sem IA) e avisa por e-mail guilherme@systembee.com.br e arthur@arbeleletronica.com.br; também avisa se a coleta parar por erro. Botão "Publicar agora". Novo `/admin/?api=avisar` (token, até 5 destinatários, 20 por dia). Testado: publicou 10.088 pares e 20.156 datasheets e enviou o e-mail.
 - **Busca sem resultado procura o datasheet nos fabricantes na hora** (`api/datasheet.php`, sem IA): TI, onsemi, Infineon e AOS, em paralelo, respeitando robots.txt; 1 a 4 s. A tela mostra "Procurando…" e depois "Datasheet oficial de X" com o link do PDF; sem PDF, diz que procurou e que a peça entrou na fila. Toda peça buscada entra na `fila_coleta` e o painel local da coleta lê esses PDFs primeiro. Testado no ar: TPS62130, OPA2134, LMR51430, TPS7A20, LP5907, TPS2113A, IRLZ44N, AO4800, LM358DR acham; TP4056 (fabricante chinês) ainda não.
 - Corrigido: erro 500 intermitente ("database is locked") quando a busca e o registro da busca chegavam juntos (cursor de leitura aberto antes da escrita; `busy_timeout` agora antes do `journal_mode`).
 - Índice da busca divide arquivos grandes em quantos níveis precisar (maior arquivo: 149 KB). No ar: 18.173 datasheets pelo nome e 9.478 pares de marcação (parte da coleta do catálogo).
