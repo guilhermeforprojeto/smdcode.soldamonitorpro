@@ -12,7 +12,7 @@ if (!email || !email.includes("@")) throw new Error('Uso: npm run admin:convidar
 const tokenFile = path.join(process.cwd(), "admin-token.local.txt");
 const token = (process.env.ADMIN_TOKEN ?? (fs.existsSync(tokenFile) ? fs.readFileSync(tokenFile, "utf8") : "")).trim();
 if (token.length < 24) throw new Error("Falta o admin_token (admin-token.local.txt ou ADMIN_TOKEN).");
-const site = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://smdcode.soldamonitorpro.com.br").replace(/\/$/, "");
+const site = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://consultcibr.arbeltec.com.br").replace(/\/$/, "");
 
 const r = await fetch(`${site}/admin/?api=convidar`, {
   method: "POST",

@@ -139,8 +139,8 @@ function auth_iniciar_desafio(array $u, bool $porEmail = true): bool {
     if (!$porEmail) return true;
     $primeiro = explode(' ', trim((string)$u['nome']))[0];
     enviar_email((string)$u['email'], "Seu código de acesso: $codigo",
-        "Olá, $primeiro.\n\nSeu código para entrar no painel do Código SMD BR é: $codigo\n\nEle vale por 10 minutos. Se não foi você, ignore este e-mail e troque sua senha.",
-        email_html('Seu código de acesso', ["Olá, $primeiro. Use este código para entrar no painel do Código SMD BR. Ele vale por 10 minutos.", 'Se não foi você, ignore este e-mail e troque sua senha.'], null, null, $codigo));
+        "Olá, $primeiro.\n\nSeu código para entrar no painel do ConsultCIBR é: $codigo\n\nEle vale por 10 minutos. Se não foi você, ignore este e-mail e troque sua senha.",
+        email_html('Seu código de acesso', ["Olá, $primeiro. Use este código para entrar no painel do ConsultCIBR. Ele vale por 10 minutos.", 'Se não foi você, ignore este e-mail e troque sua senha.'], null, null, $codigo));
     return true;
 }
 
@@ -187,18 +187,18 @@ function auth_enviar_link(array $u, string $tipo): bool {
     $link = site_base() . '/admin/?' . ($tipo === 'convite' ? 'convite' : 'senha') . '=' . $tok;
     $primeiro = explode(' ', trim((string)$u['nome']))[0];
     if ($tipo === 'convite') {
-        return enviar_email((string)$u['email'], 'Convite para o painel do Código SMD BR',
-            "Olá, $primeiro.\n\nVocê foi convidado para o painel de gestão do Código SMD BR.\nCrie sua senha por este link (vale por 7 dias):\n$link\n\nDepois, para entrar, use seu e-mail, a senha e um código que chega por e-mail.",
+        return enviar_email((string)$u['email'], 'Convite para o painel do ConsultCIBR',
+            "Olá, $primeiro.\n\nVocê foi convidado para o painel de gestão do ConsultCIBR.\nCrie sua senha por este link (vale por 7 dias):\n$link\n\nDepois, para entrar, use seu e-mail, a senha e um código que chega por e-mail.",
             email_html('Você foi convidado para o painel', [
-                "Olá, $primeiro. Você foi convidado para o painel de gestão do Código SMD BR, onde ficam as visitas, as buscas, os reportes dos visitantes e o conteúdo.",
+                "Olá, $primeiro. Você foi convidado para o painel de gestão do ConsultCIBR, onde ficam as visitas, as buscas, os reportes dos visitantes e o conteúdo.",
                 'Crie sua senha pelo botão abaixo. O link vale por 7 dias e só pode ser usado uma vez.',
                 'Para entrar depois: seu e-mail, a senha e um código de 6 dígitos que chega por e-mail.',
             ], 'Criar minha senha', $link));
     }
     return enviar_email((string)$u['email'], 'Redefinir sua senha do painel',
-        "Olá, $primeiro.\n\nRecebemos um pedido para redefinir sua senha do painel do Código SMD BR.\nUse este link (vale por 1 hora):\n$link\n\nSe não foi você, ignore este e-mail: sua senha continua a mesma.",
+        "Olá, $primeiro.\n\nRecebemos um pedido para redefinir sua senha do painel do ConsultCIBR.\nUse este link (vale por 1 hora):\n$link\n\nSe não foi você, ignore este e-mail: sua senha continua a mesma.",
         email_html('Redefinir sua senha', [
-            "Olá, $primeiro. Recebemos um pedido para redefinir sua senha do painel do Código SMD BR.",
+            "Olá, $primeiro. Recebemos um pedido para redefinir sua senha do painel do ConsultCIBR.",
             'O link vale por 1 hora e só pode ser usado uma vez. Se não foi você, ignore este e-mail: sua senha continua a mesma.',
         ], 'Criar nova senha', $link));
 }
@@ -290,7 +290,7 @@ function totp_conferir(string $segredo, string $codigo, int $ultimoPasso): ?int 
 
 /** Endereço otpauth:// que o app lê no QR code. */
 function totp_uri(string $email, string $segredo): string {
-    $emissor = 'Código SMD BR';
+    $emissor = 'ConsultCIBR';
     return 'otpauth://totp/' . rawurlencode($emissor . ':' . $email) . '?secret=' . $segredo . '&issuer=' . rawurlencode($emissor) . '&algorithm=SHA1&digits=6&period=30';
 }
 

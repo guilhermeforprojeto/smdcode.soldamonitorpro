@@ -44,7 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Link href="/" className="logo" aria-label={`${SITE.name}, página inicial`}>
               <LogoMark />
               <span className="logo-text">
-                <span className="logo-name">Código <b>SMD</b> BR</span>
+                <span className="logo-name">Consult<b>CI</b>BR</span>
                 <span className="logo-tag">Identificador de componentes</span>
               </span>
             </Link>
@@ -71,7 +71,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <Link href="/" className="logo">
                   <LogoMark />
                   <span className="logo-text">
-                    <span className="logo-name">Código <b>SMD</b> BR</span>
+                    <span className="logo-name">Consult<b>CI</b>BR</span>
                     <span className="logo-tag">Identificador de componentes</span>
                   </span>
                 </Link>

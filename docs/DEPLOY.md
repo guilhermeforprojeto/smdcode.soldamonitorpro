@@ -1,9 +1,13 @@
 # Deploy no cPanel
 
-> **Endereço temporário.** O subdomínio de soldamonitorpro.com.br é só para a fase de teste e implementação; o produto é independente e vai para domínio próprio (ver "Migração" no fim).
+> **Endereço desde 25/11/2026:** https://consultcibr.arbeltec.com.br (subdomínio da Arbeltec no mesmo cPanel). O antigo smdcode.soldamonitorpro.com.br vira redirecionamento 301.
 
 - Painel: https://cpanel.soldamonitorpro.com.br/
-- Site: https://smdcode.soldamonitorpro.com.br
+- Site: https://consultcibr.arbeltec.com.br
+- Raiz: `/home/soldamonitorproc/consultcibr.arbeltec.com.br` · PHP ea-php83 · banco e fotos continuam em `/home/soldamonitorproc/smdcode-data` (o mesmo `data_dir`).
+- **DNS:** a zona de arbeltec.com.br fica na DNSPro (ns1/ns2.dnspro.com.br), não no cPanel. Registro necessário: `consultcibr  A  186.209.113.107`. Depois dele: cPanel → SSL/TLS Status → Run AutoSSL.
+- E-mail: encaminhador `contato@consultcibr.arbeltec.com.br` → equipe. O envio do painel ainda sai por `nao-responda@smdcode.soldamonitorpro.com.br` (SMTP); trocar quando houver SPF/DKIM do subdomínio novo na DNSPro.
+- **Git Bash no Windows:** ao passar caminhos do servidor por variável (`CPANEL_DIR=/home/...`), use `MSYS_NO_PATHCONV=1`, senão o Git Bash troca por `C:/Program Files/Git/home/...` e o envio vai para a pasta errada (aconteceu em 25/11/2026).
 
 ## Primeira vez (no cPanel)
 

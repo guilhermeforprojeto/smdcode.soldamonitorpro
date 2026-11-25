@@ -5,7 +5,7 @@ const base = (size: number, className = "icon") => ({
   strokeWidth: 2, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true,
 });
 
-/** Marca do Código SMD BR: chip visto de cima. */
+/** Marca do ConsultCIBR: chip visto de cima. */
 export function LogoMark({ size = 32 }: { size?: number }) {
   return (
     <svg className="logo-mark" width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">

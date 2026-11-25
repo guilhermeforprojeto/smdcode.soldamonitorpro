@@ -1,5 +1,5 @@
 <?php
-// Painel de gestão do Código SMD BR: números do site, identificações, conteúdo, reportes, lista Pro e usuários.
+// Painel de gestão do ConsultCIBR: números do site, identificações, conteúdo, reportes, lista Pro e usuários.
 // Login: e-mail + senha + código de 6 dígitos por e-mail; "confiar neste computador" por 14 dias (api/_auth.php).
 // Enquanto ninguém tiver criado a senha pelo convite, vale a senha única antiga (admin_password_hash no config.php).
 declare(strict_types=1);
@@ -194,7 +194,7 @@ if (!$U) {
     ?>
     <main class="login">
       <form method="post" class="card" autocomplete="on">
-        <div class="brand">Código <span>SMD</span> BR</div>
+        <div class="brand">Consult<span>CI</span>BR</div>
         <input type="hidden" name="csrf" value="<?= h(csrf()) ?>">
         <?php if ($tela === 'definir'): ?>
           <h1><?= isset($_GET['convite']) ? 'Criar sua senha' : 'Nova senha' ?></h1>
@@ -220,7 +220,7 @@ if (!$U) {
           <?php if ($info): ?><p class="ok" role="status"><?= h($info) ?></p><?php endif; ?>
           <?php $app = (int)$d['totp_ativo'] === 1; $porEmail = !empty($_SESSION['2fa_email']); $mascara = preg_replace('/(?<=.).(?=[^@]*@)/u', '•', (string)$d['email']); ?>
           <?php if ($app && !$porEmail): ?>
-            <p class="hint">Abra o <b>Google Authenticator</b> (ou o app que você configurou) e digite o código de 6 dígitos de <b>Código SMD BR</b>.</p>
+            <p class="hint">Abra o <b>Google Authenticator</b> (ou o app que você configurou) e digite o código de 6 dígitos de <b>ConsultCIBR</b>.</p>
           <?php elseif ($app): ?>
             <p class="hint">Digite o código que enviamos para <b><?= h($mascara) ?></b> (vale 10 minutos) ou o código do app autenticador.</p>
           <?php else: ?>
@@ -461,7 +461,7 @@ page_head(['espera' => 'Lista de espera', 'ia' => 'Identificações', 'conteudo'
 ?>
 <header class="bar">
   <div class="wrap row">
-    <a class="brand" href="/admin/">Código <span>SMD</span> BR <small>painel</small></a>
+    <a class="brand" href="/admin/">Consult<span>CI</span>BR <small>painel</small></a>
     <nav>
       <a href="/admin/?d=<?= $days ?>" <?= $view === 'painel' ? 'aria-current="page"' : '' ?>>Visão geral</a>
       <a href="/admin/?v=ia&d=<?= $days ?>" <?= $view === 'ia' ? 'aria-current="page"' : '' ?>>Identificações</a>
@@ -793,7 +793,7 @@ page_head(['espera' => 'Lista de espera', 'ia' => 'Identificações', 'conteudo'
           <p class="rp-msg"><?= nl2br(h($r['mensagem'])) ?></p>
           <p class="small">
             <?php if ($r['pagina']): ?>Página: <a href="<?= h($r['pagina']) ?>" target="_blank" rel="noopener"><code><?= h($r['pagina']) ?></code></a><?php else: ?><span class="muted">Sem página</span><?php endif; ?>
-            <?php if ($r['email']): ?> · Responder: <a href="mailto:<?= h($r['email']) ?>?subject=<?= rawurlencode('Seu reporte no Código SMD BR') ?>"><?= h($r['email']) ?></a><?php endif; ?>
+            <?php if ($r['email']): ?> · Responder: <a href="mailto:<?= h($r['email']) ?>?subject=<?= rawurlencode('Seu reporte no ConsultCIBR') ?>"><?= h($r['email']) ?></a><?php endif; ?>
           </p>
           <?php if ($r['print_file']): ?>
             <a class="rp-print" href="/admin/?print=<?= (int)$r['id'] ?>" target="_blank" rel="noopener"><img src="/admin/?print=<?= (int)$r['id'] ?>" alt="Print enviado com o reporte <?= (int)$r['id'] ?>" loading="lazy"></a>
@@ -1074,7 +1074,7 @@ function page_head(string $title): void { ?>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title><?= h($title) ?> · Painel Código SMD BR</title>
+<title><?= h($title) ?> · Painel ConsultCIBR</title>
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <script src="/tema.js"></script>
 <style>

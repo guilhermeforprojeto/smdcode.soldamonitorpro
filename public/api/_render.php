@@ -24,7 +24,7 @@ function rd_pagina(array $c, bool $previa = false, string $faixa = ''): string {
     $tipos = ['transistor' => 'Transistor', 'diodo' => 'Diodo', 'regulador' => 'Regulador', 'ci' => 'CI', 'outro' => 'Componente'];
     $label = mb_strtolower($tipos[$c['type_hint']] ?? 'Componente');
     $title = ($c['seo_title'] ?? '') ?: "Código SMD {$c['code']}: $label {$top['part_number']} (" . preg_replace('/\s*\(.*\)$/', '', (string)$top['package']) . ')';
-    $title .= ' | Código SMD BR';
+    $title .= ' | ConsultCIBR';
     $desc = mb_strlen($c['summary_pt']) > 158 ? preg_replace('/\s+\S*$/u', '', mb_substr($c['summary_pt'], 0, 155)) . '…' : $c['summary_pt'];
     $hub = $c['type_hint'] === 'diodo' ? ['Diodos SMD', '/diodo-smd/'] : ($c['type_hint'] === 'transistor' ? ['Transistores SMD', '/transistor-smd/'] : ['Códigos', '/codigo-smd/']);
     $conf = ['alta' => 'Confiança alta', 'media' => 'Confiança média', 'baixa' => 'Confiança baixa'];

@@ -1,8 +1,8 @@
-# Código SMD BR
+# ConsultCIBR
 
 Buscador de códigos SMD em português: o técnico digita a marcação impressa (ex.: `J3Y`, `M7`) e descobre qual peça é, o substituto e onde comprar no Brasil.
 
-**Visão do dono (24/11/2026):** o produto principal é identificar **qualquer componente eletrônico** (SMD, PTH, DIP, CI, IGBT…) pela foto. A IA melhora a imagem, lê a marcação e, quando não dá, pergunta o que falta ("qual é a inicial?"). Depois entrega o datasheet e explica o que a peça faz, onde é usada e a função de cada pino (ex.: "como funciona o 3845"). SMD é a porta de entrada, por ser o caso mais difícil. Decisões: grátis sem limite na fase de teste (com teto de gasto mensal); foto guardada só com consentimento; nome "Código SMD BR" mantido até o domínio próprio.
+**Visão do dono (24/11/2026):** o produto principal é identificar **qualquer componente eletrônico** (SMD, PTH, DIP, CI, IGBT…) pela foto. A IA melhora a imagem, lê a marcação e, quando não dá, pergunta o que falta ("qual é a inicial?"). Depois entrega o datasheet e explica o que a peça faz, onde é usada e a função de cada pino (ex.: "como funciona o 3845"). SMD é a porta de entrada, por ser o caso mais difícil. Decisões: grátis sem limite na fase de teste (com teto de gasto mensal); foto guardada só com consentimento; nome **ConsultCIBR** desde 25/11/2026 (antes "Código SMD BR"); a palavra-chave "Código SMD X" continua nos títulos das páginas de código, porque é o que as pessoas buscam.
 
 - **Contexto de produto, SEO e dados:** [CONTEXTO_DESENVOLVIMENTO.md](CONTEXTO_DESENVOLVIMENTO.md). Leia antes de decidir qualquer coisa.
 - **Arquitetura e operação:** [docs/ARQUITETURA.md](docs/ARQUITETURA.md) · **Painel:** [docs/PAINEL.md](docs/PAINEL.md) · **IA (foto):** [docs/IA.md](docs/IA.md) · **Deploy:** [docs/DEPLOY.md](docs/DEPLOY.md) · **Dados/curadoria:** [data/CURADORIA.md](data/CURADORIA.md) · **Histórico:** [CHANGELOG.md](CHANGELOG.md)
@@ -10,7 +10,7 @@ Buscador de códigos SMD em português: o técnico digita a marcação impressa 
 ## Status
 - **GO dado pelo dono em 23/11/2026** para construir e publicar a v1 (o contexto ainda lista KD/DR como pendência do Gate 1).
 - **Produto independente.** Não tem relação com o Solda Monitor Pro (outra empresa/produto). Nunca citar Solda Monitor Pro no site, nos textos, no JSON-LD nem em e-mails. **Única exceção** (pedido do dono, 23/11/2026): a linha de créditos do rodapé ("Conheça o Solda Monitor Pro", junto de Arbeltec, ExpertLP e SystemBee), configurada em `SITE.credits` (`lib/site.ts`).
-- **Hospedagem temporária** (fase de teste e implementação): cPanel `cpanel.soldamonitorpro.com.br`, subdomínio `smdcode.soldamonitorpro.com.br`. Depois migra para domínio próprio (ver docs/DEPLOY.md → Migração). Nada no código pode depender desse domínio: use `SITE.url` (`NEXT_PUBLIC_SITE_URL`).
+- **Endereço (25/11/2026):** `https://consultcibr.arbeltec.com.br` (subdomínio da Arbeltec, no mesmo cPanel `cpanel.soldamonitorpro.com.br`, conta de 20 GB). O antigo `smdcode.soldamonitorpro.com.br` redireciona (301) quando o novo tiver DNS e SSL (ver docs/DEPLOY.md). Nada no código pode depender desse domínio: use `SITE.url` (`NEXT_PUBLIC_SITE_URL`).
 - Sem Node no servidor: o site é **export estático** + PHP mínimo em `public/api/`.
 
 ## Regras de trabalho

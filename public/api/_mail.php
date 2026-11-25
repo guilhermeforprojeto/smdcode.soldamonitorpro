@@ -25,7 +25,7 @@ function enviar_email(string $para, string $assunto, string $texto, string $html
     global $CONFIG;
     if (!filter_var($para, FILTER_VALIDATE_EMAIL)) return false;
     $from = mail_from();
-    $nome = 'Código SMD BR';
+    $nome = 'ConsultCIBR';
     if (!empty($CONFIG['mail_log'])) {
         file_put_contents((string)$CONFIG['mail_log'], "PARA: $para\nASSUNTO: $assunto\n$texto\n-----\n", FILE_APPEND);
         return true;
@@ -106,6 +106,6 @@ function email_html(string $titulo, array $paragrafos, ?string $botao = null, ?s
         . '<p style="margin:0 0 16px;font-weight:800;color:#0b1220">Código <span style="color:#2563eb">SMD</span> BR</p>'
         . '<div style="background:#ffffff;border:1px solid #dde4ee;border-radius:16px;padding:24px">'
         . '<h1 style="margin:0 0 14px;font-size:20px;color:#0b1220">' . $e($titulo) . '</h1>' . $ps . $dest . $btn . '</div>'
-        . '<p style="margin:16px 0 0;color:#64748b;font-size:12px">E-mail automático do painel do Código SMD BR. Não responda a esta mensagem.</p>'
+        . '<p style="margin:16px 0 0;color:#64748b;font-size:12px">E-mail automático do painel do ConsultCIBR. Não responda a esta mensagem.</p>'
         . '</div></body></html>';
 }

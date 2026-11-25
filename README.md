@@ -1,4 +1,4 @@
-# Código SMD BR
+# ConsultCIBR
 
 Buscador de códigos SMD em português: digite a marcação impressa no componente e descubra qual peça é, o substituto e onde comprar no Brasil.
 

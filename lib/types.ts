@@ -24,7 +24,7 @@ export interface CodeEntry {
   status: "published" | "draft";
   type_hint: "transistor" | "diodo" | "regulador" | "ci" | "outro";
   summary_pt: string;
-  /** Título opcional (até ~45 caracteres, o layout acrescenta " | Código SMD BR"). */
+  /** Título opcional (até ~45 caracteres, o layout acrescenta " | ConsultCIBR"). */
   seo_title?: string;
   candidates: Candidate[];
   disambiguation_pt: string;

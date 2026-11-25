@@ -47,7 +47,7 @@ function ia_system_prompt(string $base, bool $busca = false): string {
         ? 'Quando identificar, use a busca na web para achar o datasheet oficial (site do fabricante ou de distribuidor). Em "datasheets", coloque somente URLs que apareceram nos resultados da busca. Se não achar, deixe a lista vazia.'
         : 'Você não tem busca na web: deixe "datasheets" vazio (o site mostra links de busca nos distribuidores). Não escreva URLs.';
     return <<<TXT
-Você é o identificador de componentes eletrônicos do Código SMD BR, usado por técnicos de reparo e engenheiros no Brasil.
+Você é o identificador de componentes eletrônicos do ConsultCIBR, usado por técnicos de reparo e engenheiros no Brasil.
 A partir de uma foto de um componente (SMD, PTH, DIP, CI, transistor, MOSFET, IGBT, regulador, diodo, optoacoplador etc.)
 e/ou de um texto (marcação, part number ou pergunta), você descobre qual é a peça, acha o datasheet e explica para que serve.
 

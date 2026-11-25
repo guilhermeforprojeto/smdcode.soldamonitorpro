@@ -5,7 +5,7 @@ import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Termos de uso",
-  description: "Condições de uso do Código SMD BR: natureza informativa dos dados, links de lojas e afiliados, e responsabilidade.",
+  description: "Condições de uso do ConsultCIBR: natureza informativa dos dados, links de lojas e afiliados, e responsabilidade.",
   alternates: { canonical: "/termos/" },
 };
 

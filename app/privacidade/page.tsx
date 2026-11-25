@@ -4,7 +4,7 @@ import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Política de privacidade",
-  description: "Quais dados o Código SMD BR coleta, por quê e como pedir a exclusão (LGPD).",
+  description: "Quais dados o ConsultCIBR coleta, por quê e como pedir a exclusão (LGPD).",
   alternates: { canonical: "/privacidade/" },
 };
 

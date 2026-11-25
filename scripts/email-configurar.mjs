@@ -14,7 +14,7 @@ const token = process.env.CPANEL_TOKEN ?? cfg.token;
 const dir = (process.env.CPANEL_DIR ?? cfg.dir ?? "").replace(/\/$/, "");
 if (!host || !user || !token || !dir) throw new Error("Faltam credenciais da API do cPanel (ver docs/DEPLOY.md).");
 
-const site = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://smdcode.soldamonitorpro.com.br").replace(/\/$/, "");
+const site = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://consultcibr.arbeltec.com.br").replace(/\/$/, "");
 const conta = process.argv[2] ?? `nao-responda@${new URL(site).hostname.replace(/^www\./, "")}`;
 const [local, dominio] = conta.split("@");
 if (!local || !dominio) throw new Error("E-mail inválido.");

@@ -3,8 +3,8 @@ import Crumbs from "@/components/Crumbs";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Sobre o Código SMD BR e como os dados são revisados",
-  description: "De onde vêm as informações do Código SMD BR, como cada marcação é verificada e como avisar sobre um erro.",
+  title: "Sobre o ConsultCIBR e como os dados são revisados",
+  description: "De onde vêm as informações do ConsultCIBR, como cada marcação é verificada e como avisar sobre um erro.",
   alternates: { canonical: "/sobre/" },
 };
 
@@ -12,9 +12,9 @@ export default function Sobre() {
   return (
     <>
       <Crumbs items={[{ name: "Sobre", path: "/sobre/" }]} />
-      <h1>Sobre o Código SMD BR</h1>
+      <h1>Sobre o ConsultCIBR</h1>
       <p className="lead">
-        O Código SMD BR é um buscador em português para técnicos de bancada: você digita a marcação impressa no componente
+        O ConsultCIBR é um buscador em português para técnicos de bancada: você digita a marcação impressa no componente
         e descobre qual peça é, o substituto e onde comprar no Brasil.
       </p>
       <h2>De onde vêm os dados?</h2>

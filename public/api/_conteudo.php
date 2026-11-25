@@ -200,7 +200,7 @@ function ct_esquema_pagina(): array {
 function ct_prompt_geracao(array $existentes): string {
     $lista = implode(', ', array_slice(array_unique(array_map('strtoupper', array_keys($existentes))), 0, 300));
     return <<<TXT
-Você escreve páginas do site "Código SMD BR", em português do Brasil, para técnicos de assistência que estão com a placa aberta na bancada e querem saber qual peça é uma marcação SMD, o substituto e como desambiguar.
+Você escreve páginas do site "ConsultCIBR", em português do Brasil, para técnicos de assistência que estão com a placa aberta na bancada e querem saber qual peça é uma marcação SMD, o substituto e como desambiguar.
 
 Regras de dados (obrigatórias):
 - Só use fonte primária: datasheet do fabricante (PDF oficial) ou de distribuidor que hospede o PDF do fabricante. Use web_search e web_fetch para achar e LER o PDF. Nunca use smdcode, s-manuals, alltransistors, alldatasheet nem fóruns, e nunca copie texto deles.
