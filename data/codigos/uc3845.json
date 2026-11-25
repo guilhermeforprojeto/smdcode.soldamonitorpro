@@ -1,0 +1,86 @@
+{
+  "code": "UC3845",
+  "slug": "uc3845",
+  "variants": [
+    "UC3845",
+    "3845",
+    "UC3845N",
+    "UC3845D",
+    "UC3845B",
+    "KA3845",
+    "UC 3845"
+  ],
+  "search_volume": 0,
+  "status": "published",
+  "type_hint": "ci",
+  "summary_pt": "UC3845 é um controlador PWM em modo corrente da família UCx84x, usado para comandar o MOSFET de fontes chaveadas (fontes de TV, monitor, carregador, inversor e fonte de bancada). Liga com 8,4 V e desliga com 7,6 V na alimentação, limita o ciclo de trabalho a 50% e entrega até 1 A de pico na saída para o gate.",
+  "seo_title": "UC3845: pinagem, função e substituto",
+  "candidates": [
+    {
+      "part_number": "UC3845",
+      "manufacturer": "Texas Instruments",
+      "type": "CI controlador PWM em modo corrente",
+      "package": "PDIP-8 (P/N) / SOIC-8 (D)",
+      "pins": 8,
+      "pinout": "1 = COMP, 2 = VFB, 3 = ISENSE, 4 = RT/CT, 5 = GND, 6 = OUTPUT, 7 = VCC, 8 = VREF (5 V)",
+      "specs": {
+        "VCC (máx.)": "30 V",
+        "Liga / desliga (UVLO)": "8,4 V / 7,6 V",
+        "Ciclo de trabalho máx.": "50%",
+        "Saída (pico)": "1 A",
+        "Frequência": "até 500 kHz",
+        "VREF": "5 V"
+      },
+      "confidence": "alta",
+      "source": "datasheet",
+      "source_ref": "https://www.ti.com/lit/ds/symlink/uc3845.pdf",
+      "datasheet_url": "https://www.ti.com/lit/ds/symlink/uc3845.pdf",
+      "source_note": "Device Comparison Table (UVLO 8,4/7,6 V, até 50%), Table 5-1 Pin Functions, 6.1 Absolute Maximum Ratings (SLUS223H, rev. out/2024)",
+      "notes_pt": "O 3845 de outros fabricantes (UC3845B, KA3845) segue a mesma pinagem de 8 pinos na prática, mas confira o datasheet de quem fabricou a peça da placa. Na versão SOIC de 14 pinos a pinagem muda."
+    }
+  ],
+  "disambiguation_pt": "Os quatro irmãos têm a mesma pinagem e mudam em dois pontos. UC3842: liga em 16 V e desliga em 10 V, ciclo até ~100% (fonte ligada direto na rede). UC3843: 8,4/7,6 V e até ~100%. UC3844: 16/10 V e até 50%. UC3845: 8,4/7,6 V e até 50%. Trocar um pelo outro muda a partida da fonte (UVLO) e o ciclo máximo; por isso não são intercambiáveis sem conferir o projeto.",
+  "substitutes": [
+    {
+      "part_number": "UC2845",
+      "compatibility": "direta",
+      "notes_pt": "Mesmo CI com faixa de temperatura maior (−40 a 85 °C). Mesma pinagem e mesmos limiares.",
+      "source_ref": "https://www.ti.com/lit/ds/symlink/uc3845.pdf"
+    },
+    {
+      "part_number": "UC3843",
+      "compatibility": "com_ressalva",
+      "notes_pt": "Mesmos limiares de 8,4/7,6 V e mesma pinagem, mas o ciclo de trabalho vai até ~100% e a frequência de saída é o dobro para o mesmo RT/CT. Só com ajuste do oscilador e se o projeto aceitar.",
+      "source_ref": "https://www.ti.com/lit/ds/symlink/uc3845.pdf"
+    },
+    {
+      "part_number": "UC3842",
+      "compatibility": "com_ressalva",
+      "notes_pt": "Liga só com 16 V: numa fonte projetada para o 3845 pode nem partir. Não use como troca direta.",
+      "source_ref": "https://www.ti.com/lit/ds/symlink/uc3845.pdf"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Como funciona o UC3845?",
+      "a": "O oscilador (RT/CT, pino 4) define a frequência. A cada ciclo a saída (pino 6) liga o MOSFET; quando a tensão no resistor de corrente (ISENSE, pino 3) passa do nível pedido pelo amplificador de erro (COMP/VFB, pinos 1 e 2), ele desliga. Assim controla a tensão de saída e limita a corrente pulso a pulso."
+    },
+    {
+      "q": "Qual a pinagem do UC3845?",
+      "a": "No DIP-8 e SOIC-8: 1 COMP, 2 VFB, 3 ISENSE, 4 RT/CT, 5 GND, 6 OUTPUT (gate do MOSFET), 7 VCC, 8 VREF de 5 V."
+    },
+    {
+      "q": "Como testar o UC3845 na placa?",
+      "a": "Com a fonte em série com lâmpada: meça VCC (pino 7) subir acima de 8,4 V e VREF (pino 8) em 5 V. Sem 5 V no pino 8 com VCC bom, o CI está ruim. Com osciloscópio, confira a dente de serra no pino 4 e os pulsos no pino 6."
+    },
+    {
+      "q": "Posso trocar UC3845 por UC3842?",
+      "a": "Não direto. O 3842 só liga com 16 V e permite ciclo de ~100%; numa fonte do 3845 ele pode não partir ou trabalhar fora do projeto."
+    }
+  ],
+  "related": [
+    "lnk306"
+  ],
+  "verified_at": "2026-11-25",
+  "verified_by": "curadoria (IA) em sessão, conferida no PDF da Texas Instruments — pendente revisão humana"
+}

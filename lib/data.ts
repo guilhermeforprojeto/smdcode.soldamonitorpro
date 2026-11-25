@@ -30,6 +30,8 @@ export function getSearchIndex(): SearchItem[] {
     s: c.slug,
     t: c.type_hint,
     p: c.candidates.map((k) => k.part_number),
+    // variantes só para achar ("3845", "555", "ULN2003" levam à página do CI); não aparecem na lista
+    v: (c.variants ?? []).map(normalizeCode).filter((x) => x && x !== normalizeCode(c.code)),
   }));
 }
 

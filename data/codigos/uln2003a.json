@@ -1,0 +1,72 @@
+{
+  "code": "ULN2003A",
+  "slug": "uln2003a",
+  "variants": [
+    "ULN2003A",
+    "ULN2003",
+    "ULN2003AN",
+    "ULN2003AD",
+    "ULN2003APG",
+    "2003",
+    "ULQ2003A"
+  ],
+  "search_volume": 0,
+  "status": "published",
+  "type_hint": "ci",
+  "summary_pt": "ULN2003A é um conjunto de 7 transistores Darlington NPN num CI de 16 pinos, com diodo de proteção em cada saída. Serve para ligar cargas maiores a partir de um microcontrolador de 5 V ou 3,3 V: relés, motor de passo (como o 28BYJ-48), lâmpadas e displays. Cada saída aguenta 500 mA e 50 V.",
+  "seo_title": "ULN2003A: pinagem, função e substituto",
+  "candidates": [
+    {
+      "part_number": "ULN2003A",
+      "manufacturer": "Texas Instruments",
+      "type": "CI driver Darlington (7 canais)",
+      "package": "PDIP-16 (N) / SOIC-16 (D) / SOP-16 (NS) / TSSOP-16 (PW)",
+      "pins": 16,
+      "pinout": "1 a 7 = entradas 1B a 7B, 8 = E (emissor comum, GND), 9 = COM (catodo comum dos diodos), 10 a 16 = saídas 7C a 1C",
+      "specs": {
+        "Corrente por saída": "500 mA",
+        "Tensão na saída": "50 V",
+        "Resistor de base": "2,7 kΩ (aceita lógica de 5 V e 3,3 V)",
+        "Diodos de proteção": "sim, catodo comum no pino 9"
+      },
+      "confidence": "alta",
+      "source": "datasheet",
+      "source_ref": "https://www.ti.com/lit/ds/symlink/uln2003a.pdf",
+      "datasheet_url": "https://www.ti.com/lit/ds/symlink/uln2003a.pdf",
+      "source_note": "Features (500 mA, 50 V), Description (2,7 kΩ), Figure 4-1 e Table 4-1 Pin Functions (ULN200x, SLRS027T)",
+      "notes_pt": "A saída 1C fica no pino 16, em frente à entrada 1B no pino 1. Para carga indutiva (relé, motor), o pino 9 vai no positivo da carga."
+    }
+  ],
+  "disambiguation_pt": "Os irmãos mudam o resistor de entrada: ULN2002A (para PMOS), ULN2003A (2,7 kΩ, TTL/CMOS 5 V e 3,3 V) e ULN2004A (10,5 kΩ, CMOS de 6 a 15 V). O ULN2803 é parecido, mas tem 8 canais em 18 pinos. O ULQ2003A é o mesmo 2003 para temperatura maior.",
+  "substitutes": [
+    {
+      "part_number": "ULQ2003A",
+      "compatibility": "direta",
+      "notes_pt": "Mesmo circuito e pinagem, faixa de temperatura estendida.",
+      "source_ref": "https://www.ti.com/lit/ds/symlink/uln2003a.pdf"
+    },
+    {
+      "part_number": "ULN2004A",
+      "compatibility": "com_ressalva",
+      "notes_pt": "Mesma pinagem, mas o resistor de entrada de 10,5 kΩ pede tensão maior: com 3,3 V ou 5 V pode não saturar.",
+      "source_ref": "https://www.ti.com/lit/ds/symlink/uln2003a.pdf"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Para que serve o ULN2003?",
+      "a": "Para acionar relés, motores de passo, lâmpadas e LEDs de potência a partir de um microcontrolador. Cada uma das 7 saídas puxa a carga para o GND com até 500 mA."
+    },
+    {
+      "q": "Qual a pinagem do ULN2003A?",
+      "a": "Pinos 1 a 7: entradas. Pino 8: GND. Pino 9: COM (ligar no positivo da carga indutiva). Pinos 16 a 10: saídas, cada uma em frente à sua entrada (1→16, 2→15… 7→10)."
+    },
+    {
+      "q": "Como testar o ULN2003 na placa?",
+      "a": "Na escala de diodo, entre o pino 8 (GND, ponta vermelha) e cada saída deve aparecer o diodo de substrato; entre cada saída e o pino 9 (COM, ponta vermelha na saída) aparece o diodo de proteção. Saída em curto com o GND indica canal queimado."
+    }
+  ],
+  "related": [],
+  "verified_at": "2026-11-25",
+  "verified_by": "curadoria (IA) em sessão, conferida no PDF da Texas Instruments — pendente revisão humana"
+}

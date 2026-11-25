@@ -1,6 +1,7 @@
 # Changelog
 
 ## Em andamento
+- **CIs na busca** (reportes #3–#5): páginas de UC3845, NE555 e ULN2003A conferidas nos datasheets da TI; a busca passa a usar as `variants` (campo `v` do índice, fora da lista exibida), então "3845", "555" e "ULN2003" acham a página.
 - **E-mails do painel saem de `nao-responda@consultcibr.arbeltec.com.br`** (SPF e DKIM do subdomínio já publicados; SMTP conferido).
 - **Busca sem resultado com a IA desligada** (reporte #2, ULN2003): o botão "Identificar com IA" levava para /identificar/, que devolvia para a busca (laço). Agora, com a IA desligada, a tela oferece "Pedir o código" (reporte já com tipo sugestão) e, para part numbers, "Procurar o datasheet"; o botão da IA só aparece com a IA ligada.
 - **Códigos de recuperação do painel:** botões Baixar (.txt), Copiar e Imprimir, gerados no navegador (nada volta ao servidor).

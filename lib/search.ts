@@ -23,7 +23,7 @@ export function search(index: SearchItem[], raw: string): SearchResult[] {
 
   for (const it of index) if (it.c === q) push(it, "exato", q);
   for (const it of index)
-    for (const p of it.p) {
+    for (const p of [...it.p, ...(it.v ?? [])]) {
       const pn = normalizeCode(p);
       if (pn === q || (q.length >= 4 && pn.startsWith(q))) push(it, "part_number", p);
     }

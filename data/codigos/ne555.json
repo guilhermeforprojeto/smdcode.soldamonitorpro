@@ -1,0 +1,79 @@
+{
+  "code": "NE555",
+  "slug": "ne555",
+  "variants": [
+    "NE555",
+    "555",
+    "NE555P",
+    "NE555N",
+    "NE555D",
+    "N555",
+    "LM555",
+    "NA555",
+    "SA555"
+  ],
+  "search_volume": 0,
+  "status": "published",
+  "type_hint": "ci",
+  "summary_pt": "NE555 é o temporizador 555, CI de 8 pinos que gera atrasos (monoestável) ou oscilação (astável) com um resistor e um capacitor. Aparece em pisca-pisca, temporizador de relé, PWM simples, alarme e gerador de sinal. Funciona de 4,5 V a 16 V e a saída fornece ou absorve até 200 mA.",
+  "seo_title": "NE555: pinagem, função e substituto",
+  "candidates": [
+    {
+      "part_number": "NE555",
+      "manufacturer": "Texas Instruments",
+      "type": "CI temporizador (555)",
+      "package": "PDIP-8 (P) / SOIC-8 (D) / SO-8 (PS) / TSSOP-8 (PW)",
+      "pins": 8,
+      "pinout": "1 = GND, 2 = TRIG, 3 = OUT, 4 = RESET, 5 = CONT, 6 = THRES, 7 = DISCH, 8 = VCC",
+      "specs": {
+        "VCC": "4,5 a 16 V",
+        "Saída": "até 200 mA (fornece ou absorve)",
+        "Temperatura (NE)": "0 a 70 °C",
+        "Modos": "monoestável e astável"
+      },
+      "confidence": "alta",
+      "source": "datasheet",
+      "source_ref": "https://www.ti.com/lit/ds/symlink/ne555.pdf",
+      "datasheet_url": "https://www.ti.com/lit/ds/symlink/ne555.pdf",
+      "source_note": "Table 4-1 Pin Functions; Recommended Operating Conditions (VCC 4,5–16 V, IO ±200 mA) (SLFS022K)",
+      "notes_pt": "Em encapsulamentos pequenos a marcação pode vir abreviada (ex.: N555). LM555 e NE555 de outros fabricantes usam a mesma pinagem."
+    }
+  ],
+  "disambiguation_pt": "NE555, NA555 e SA555 são o mesmo 555 bipolar com faixas de temperatura diferentes; o SE555 aceita até 18 V. O NE556 tem dois 555 em 14 pinos (pinagem diferente). Versões CMOS (TLC555, ICM7555) consomem muito menos e funcionam com tensão menor, mas a saída tem menos corrente.",
+  "substitutes": [
+    {
+      "part_number": "NA555",
+      "compatibility": "direta",
+      "notes_pt": "Mesmo 555, faixa de −40 a 105 °C. Mesma pinagem.",
+      "source_ref": "https://www.ti.com/lit/ds/symlink/ne555.pdf"
+    },
+    {
+      "part_number": "SA555",
+      "compatibility": "direta",
+      "notes_pt": "Mesmo 555, faixa de −40 a 85 °C. Mesma pinagem.",
+      "source_ref": "https://www.ti.com/lit/ds/symlink/ne555.pdf"
+    },
+    {
+      "part_number": "LM555",
+      "compatibility": "com_ressalva",
+      "notes_pt": "555 de outro fabricante, mesma pinagem e uso. Confira tensão e corrente no datasheet dele."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Como funciona o 555?",
+      "a": "Dentro há dois comparadores e um flip-flop. Quando o TRIG (pino 2) cai abaixo de 1/3 de VCC, a saída (pino 3) vai a nível alto; quando o THRES (pino 6) passa de 2/3 de VCC, a saída volta a zero e o DISCH (pino 7) descarrega o capacitor. O RC externo define o tempo."
+    },
+    {
+      "q": "Qual a pinagem do NE555?",
+      "a": "1 GND, 2 TRIG (disparo), 3 OUT (saída), 4 RESET, 5 CONT (controle, normalmente com 10 nF ao GND), 6 THRES (limiar), 7 DISCH (descarga), 8 VCC."
+    },
+    {
+      "q": "Qual tensão o NE555 aceita?",
+      "a": "De 4,5 V a 16 V em operação. O SE555 vai até 18 V."
+    }
+  ],
+  "related": [],
+  "verified_at": "2026-11-25",
+  "verified_by": "curadoria (IA) em sessão, conferida no PDF da Texas Instruments — pendente revisão humana"
+}

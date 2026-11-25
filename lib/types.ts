@@ -42,4 +42,5 @@ export interface SearchItem {
   s: string; // slug
   t: string; // tipo
   p: string[]; // part numbers
+  v?: string[]; // variantes normalizadas (só para a busca)
 }
