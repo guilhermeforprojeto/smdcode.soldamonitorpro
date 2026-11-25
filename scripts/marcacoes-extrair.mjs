@@ -258,9 +258,10 @@ for (const fonte of lista) {
   const doArquivo = path.basename(pdf, ".pdf").replace(/^[a-z]+-/, "").toUpperCase().replace(/-D$/, "").replace(/PBF$/, "").replace(/[^A-Z0-9]/g, "");
   if (/^[A-Z0-9]{4,}$/.test(doArquivo) && /\d/.test(doArquivo) && /^[A-Z0-9]*[A-Z][A-Z0-9]*$/.test(doArquivo) && !/^DS\d/.test(doArquivo) && !pecasOk.some((p) => doArquivo.startsWith(p))) pecasOk.unshift(doArquivo);
   datasheets[fonte.url] = { fabricante: fonte.fabricante, pecas: pecasOk.slice(0, 60) };
+  const kbPdf = Math.round(fs.statSync(pdf).size / 1024);
   if (SEM_CACHE) fs.rmSync(pdf, { force: true });
   if (novos % 25 === 0) fs.writeFileSync(dsFile, JSON.stringify(datasheets, null, 1) + "\n");
-  resumo.push({ arquivo: nome, fabricante: fonte.fabricante, paginas: paginas.length, pares: rows.length, alta: rows.filter((r) => r.confianca === "alta").length, kb_pdf: Math.round(fs.statSync(pdf).size / 1024) });
+  resumo.push({ arquivo: nome, fabricante: fonte.fabricante, paginas: paginas.length, pares: rows.length, alta: rows.filter((r) => r.confianca === "alta").length, kb_pdf: kbPdf });
 }
 // Consolidação: par "conferir" confirmado por outro PDF (outra URL) vira alta.
 const arquivos = fs.readdirSync(outDir).filter((f) => f.endsWith(".json") && !f.startsWith("_"));
