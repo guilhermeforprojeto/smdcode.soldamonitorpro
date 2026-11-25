@@ -162,6 +162,7 @@ async function publicarDeVerdade(motivo) {
   const ok = build.codigo === 0 && deploy.codigo === 0;
   ultimaPublicacao = { quando: new Date().toISOString(), ok };
   registrar(ok ? `Publicado no site (${min} min). ${indice}` : "Publicação falhou: " + (build.codigo !== 0 ? "build" : "envio ao servidor") + ".");
+  if (!motivo) return ok ? "ok" : "falhou";
   const fmt = (n) => Number(n ?? 0).toLocaleString("pt-BR");
   await avisar(ok ? "ConsultCIBR: base de datasheets atualizada no site" : "ConsultCIBR: a publicação da base falhou", [
     motivo,
@@ -226,10 +227,19 @@ function rodarLote(arquivo) {
     else {
       falhasSeguidas++;
       registrar(`Lote ${lote} terminou com erro (código ${codigo}).`);
-      if (falhasSeguidas >= 3) {
-        registrar("3 lotes seguidos com erro: coleta parada. Veja as mensagens acima.");
+      // Só um e-mail, no fim (pedido do dono, 25/11/2026). Erro no meio (internet caiu, site fora): espera 15 min e
+      // tenta de novo. Se continuar falhando por ~3 h (12 lotes), encerra assim mesmo: publica o que já tem e avisa.
+      if (falhasSeguidas >= 12) {
+        registrar("12 lotes seguidos com erro: encerrando a coleta e publicando o que já foi lido.");
         inicio = null;
-        avisar("ConsultCIBR: a coleta de datasheets parou com erro", ["3 lotes seguidos terminaram com erro e a coleta parou. Abra o painel (npm run coleta) para ver as mensagens e clique em Iniciar para continuar de onde parou.", ...log.slice(-8)]);
+        cacheHora = 0;
+        publicar("A coleta foi encerrada antes do fim porque os últimos lotes deram erro seguidos (por umas 3 horas). O que já tinha sido lido foi publicado. Para continuar, abra o painel (npm run coleta) e clique em Iniciar: ele segue de onde parou.");
+        return;
+      }
+      if (falhasSeguidas % 3 === 0) {
+        registrar(`${falhasSeguidas} lotes seguidos com erro: esperando 15 min para tentar de novo.`);
+        try { contarPares(); } catch {}
+        setTimeout(proximoLote, 15 * 60_000);
         return;
       }
     }
@@ -360,7 +370,7 @@ async function atualizar() {
   $("sit").textContent = e.publicando ? (e.publicando === "build" ? "Publicando · gerando o site" : "Publicando · enviando ao servidor") : e.parando ? "Parando…" : e.rodando ? "Rodando · lote " + e.lote : "Parado";
   $("pilula").className = "pilula" + (e.rodando ? " on" : "");
   $("ini").disabled = e.rodando || !!e.publicando; $("par").disabled = !e.rodando || e.parando; $("pub").disabled = e.rodando || !!e.publicando;
-  $("pubinfo").textContent = "Ao terminar, publica sozinho e avisa " + e.avisar.join(" e ") + "." + (e.ultimaPublicacao ? " Última publicação: " + new Date(e.ultimaPublicacao.quando).toLocaleString("pt-BR") + (e.ultimaPublicacao.ok ? "" : " (falhou)") + "." : "");
+  $("pubinfo").textContent = "Ao terminar tudo, publica sozinho e só então avisa " + e.avisar.join(" e ") + "." + (e.ultimaPublicacao ? " Última publicação: " + new Date(e.ultimaPublicacao.quando).toLocaleString("pt-BR") + (e.ultimaPublicacao.ok ? "" : " (falhou)") + "." : "");
   $("enche").style.width = pct.toFixed(2) + "%"; $("barra").setAttribute("aria-valuenow", pct.toFixed(1));
   $("resumo").textContent = fmt(e.feitos) + " de " + fmt(e.total) + " datasheets do catálogo (" + pct.toFixed(1).replace(".", ",") + "%)";
   $("feitos").textContent = fmt(e.feitos); $("faltam").textContent = fmt(e.faltam);
@@ -389,7 +399,7 @@ const servidor = http.createServer((req, res) => {
     if (req.headers["x-coleta"] !== "1") return json({ resultado: "pedido recusado" }, 403);
     if (filho || inicio) return json({ resultado: "pare a coleta antes de publicar" });
     if (publicando) return json({ resultado: "já está publicando" });
-    publicar("Publicação pedida no painel da coleta (a coleta ainda não terminou).");
+    publicar(null); // manual: publica sem e-mail (o e-mail é só o do fim da coleta)
     return json({ resultado: "ok" });
   }
   if (req.method === "POST" && (req.url === "/api/iniciar" || req.url === "/api/parar")) {
