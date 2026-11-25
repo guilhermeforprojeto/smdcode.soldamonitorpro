@@ -209,9 +209,15 @@ export async function lerMarcacao(src: ImageBitmap, o: EnhanceOptions, existe: (
       }
     }
   }
+  // Existir na base só desempata (+10): antes, um palpite fraco que coincidia com um código da base passava na
+  // frente de tudo e virava falso positivo (foto real de J6LD saía "2L"). Abaixo de 45 é ruído: não mostra.
+  const nota = (l: Leitura) => l.confianca + (existe(l.texto) ? 10 : 0);
   return [...melhor.entries()]
     .map(([texto, confianca]) => ({ texto, confianca: Math.round(confianca) }))
-    .filter((l) => l.confianca >= 30 || existe(l.texto))
-    .sort((a, b) => Number(existe(b.texto)) - Number(existe(a.texto)) || b.confianca - a.confianca)
+    .filter((l) => l.confianca >= 45)
+    .sort((a, b) => nota(b) - nota(a))
     .slice(0, 5);
 }
+
+/** Leitura em que dá para confiar sem pedir ajuda (nem à pessoa, nem à IA). */
+export const LEITURA_SEGURA = 75;

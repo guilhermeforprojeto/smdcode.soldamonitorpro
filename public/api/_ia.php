@@ -4,9 +4,22 @@ declare(strict_types=1);
 
 if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === '_ia.php') { http_response_code(404); exit; }
 
+// Modelo da identificação. Padrão: Claude Haiku 5.5 (o mais barato; decisão de 25/11/2026: gastar o mínimo que resolva).
+// Dá para trocar em api/config.php com 'ia_modelo'. A busca na web só liga com 'ia_busca_web' => true (custa US$ 0,01 por busca).
+const IA_MODEL_PADRAO = 'claude-haiku-5-5';
+// Preço em US$ por token (entrada, saída, leitura de cache, escrita de cache) e por busca na web.
+const IA_PRICES = [
+    'claude-haiku-5-5' => ['in' => 0.10 / 1e6, 'out' => 0.50 / 1e6, 'cache_read' => 0.01 / 1e6, 'cache_write' => 0.125 / 1e6, 'search' => 0.01],
+    'claude-opus-5-5' => ['in' => 4 / 1e6, 'out' => 20 / 1e6, 'cache_read' => 0.2 / 1e6, 'cache_write' => 5 / 1e6, 'search' => 0.01],
+];
+
+// Conteúdo automático (páginas novas, desligado na fase de teste): continua no modelo mais capaz, com busca.
 const IA_MODEL = 'claude-opus-5-5';
-// Preço do modelo em US$ por token (entrada, saída, leitura de cache, escrita de cache) e por busca na web.
-const IA_PRICE = ['in' => 4 / 1e6, 'out' => 20 / 1e6, 'cache_read' => 0.2 / 1e6, 'cache_write' => 5 / 1e6, 'search' => 0.01];
+const IA_PRICE = IA_PRICES[IA_MODEL];
+
+function ia_modelo(): string { global $CONFIG; return (string)($CONFIG['ia_modelo'] ?? IA_MODEL_PADRAO); }
+function ia_busca_web(): bool { global $CONFIG; return ($CONFIG['ia_busca_web'] ?? false) === true; }
+function ia_preco(): array { return IA_PRICES[ia_modelo()] ?? IA_PRICES['claude-opus-5-5']; }
 
 // Onde a busca de datasheet pode olhar: fabricantes e distribuidores (fonte primária). Máx. 64.
 const IA_DATASHEET_DOMAINS = [
@@ -29,7 +42,10 @@ function ia_gasto_mes(PDO $pdo, string $tipo = 'total'): float {
     return $tipo === 'identificacao' ? $id : ($tipo === 'conteudo' ? $ct : $id + $ct);
 }
 
-function ia_system_prompt(string $base): string {
+function ia_system_prompt(string $base, bool $busca = false): string {
+    $passo4 = $busca
+        ? 'Quando identificar, use a busca na web para achar o datasheet oficial (site do fabricante ou de distribuidor). Em "datasheets", coloque somente URLs que apareceram nos resultados da busca. Se não achar, deixe a lista vazia.'
+        : 'Você não tem busca na web: deixe "datasheets" vazio (o site mostra links de busca nos distribuidores). Não escreva URLs.';
     return <<<TXT
 Você é o identificador de componentes eletrônicos do Código SMD BR, usado por técnicos de reparo e engenheiros no Brasil.
 A partir de uma foto de um componente (SMD, PTH, DIP, CI, transistor, MOSFET, IGBT, regulador, diodo, optoacoplador etc.)
@@ -48,8 +64,7 @@ Como trabalhar
    Dê dicas práticas de foto em "dicas_foto": luz rasante vinda de lado em vez de flash direto, aproximar até a marcação
    ficar em foco, limpar o fluxo de solda com álcool isopropílico, passar o dedo com giz ou talco sobre a marcação para
    realçar o laser, fotografar também o lado da placa com a serigrafia (Q1, U3, D5).
-4. Quando identificar, use a busca na web para achar o datasheet oficial (site do fabricante ou de distribuidor). Em
-   "datasheets", coloque somente URLs que apareceram nos resultados da busca. Se não achar, deixe a lista vazia.
+4. {$passo4}
 5. Explique a peça para um técnico de bancada, em linguagem simples: o que é; como funciona (3 a 6 frases); onde é mais
    usada (aplicações típicas); a pinagem com a função de cada pino no encapsulamento identificado; os parâmetros
    principais; substitutos comuns com a ressalva de cada um; e os cuidados na troca e no teste (ex.: como medir).

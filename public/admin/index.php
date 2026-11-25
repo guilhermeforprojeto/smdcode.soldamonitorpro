@@ -864,18 +864,18 @@ page_head(['espera' => 'Lista de espera', 'ia' => 'Identificações', 'conteudo'
 
   <section class="card">
     <h2>Quanto custa ligar</h2>
-    <p class="hint">Estimativas com o modelo atual (<code><?= h(IA_MODEL) ?></code>, o mais capaz). Os valores reais aparecem nos cartões acima depois dos primeiros usos. Não há mensalidade: paga só o que usar.</p>
+    <p class="hint">Estimativas: a foto usa <code><?= h(ia_modelo()) ?></code><?= ia_busca_web() ? ' com busca na web' : ', sem busca na web' ?>; o conteúdo automático usa <code><?= h(IA_MODEL) ?></code>. Os valores reais aparecem nos cartões acima depois dos primeiros usos. Não há mensalidade: paga só o que usar.</p>
     <table>
       <thead><tr><th>Uso</th><th>O que acontece</th><th class="num">Custo estimado</th></tr></thead>
       <tbody>
-        <tr><td><b>1 foto identificada</b></td><td class="small">A IA lê a foto e busca o datasheet (até 3 buscas).</td><td class="num">US$ 0,10 a 0,20</td></tr>
+        <tr><td><b>1 foto identificada</b></td><td class="small">O Haiku 5.5 lê o recorte da foto, sem busca na web.</td><td class="num">≈ US$ 0,001</td></tr>
         <tr><td><b>1 página criada sozinha</b></td><td class="small">Pesquisa, escreve, baixa o PDF e confere a marcação nele.</td><td class="num">US$ 0,30 a 1,00</td></tr>
-        <tr><td>100 fotos por mês</td><td class="small">Movimento inicial de técnicos.</td><td class="num">US$ 10 a 20</td></tr>
+        <tr><td>100 fotos por dia</td><td class="small">~3.000 fotos por mês.</td><td class="num">≈ US$ 3</td></tr>
         <tr><td>1 página por dia</td><td class="small">~30 páginas por mês.</td><td class="num">US$ 9 a 30</td></tr>
         <tr><td>3 páginas por dia</td><td class="small">~90 páginas por mês (padrão da agenda).</td><td class="num">US$ 27 a 90</td></tr>
       </tbody>
     </table>
-    <p class="hint">Cotação aproximada: US$ 1 ≈ R$ 5,50 a 6,00, mais IOF do cartão internacional.</p>
+    <p class="hint">Na fatura do cartão: US$ 1 ≈ R$ 6,30 (dólar de 24/11/2026 a R$ 5,83, mais spread do banco e IOF de 3,5%).</p>
   </section>
 
   <section class="card">
@@ -903,7 +903,7 @@ page_head(['espera' => 'Lista de espera', 'ia' => 'Identificações', 'conteudo'
     <h2>Como gastar menos</h2>
     <ul class="steps">
       <li><b>Ligue primeiro só a foto</b> e deixe o conteúdo com o Claude Code: a foto é o que o técnico usa; as páginas dá para fazer sem a API.</li>
-      <li><b>Modelo menor na foto:</b> trocar <code>IA_MODEL</code> em <code>api/_ia.php</code> por um modelo Sonnet ou Haiku custa uma fração por foto. Teste com fotos reais antes, porque ler marcação gasta e borrada é o caso difícil.</li>
+      <li><b>Modelo da foto:</b> o padrão é o Haiku 5.5 sem busca na web (cerca de US$ 0,001 por foto). Para trocar, use <code>'ia_modelo'</code> e <code>'ia_busca_web'</code> em <code>api/config.php</code>.</li>
       <li><b>Teto baixo no começo:</b> com US$ 10/mês o pior caso é conhecido. Quando passar perto do teto, o cartão de gasto fica laranja.</li>
       <li><b>Acompanhe aqui:</b> com 20 a 30 usos reais, os cartões de custo real mostram se a estimativa acima está alta ou baixa.</li>
     </ul>

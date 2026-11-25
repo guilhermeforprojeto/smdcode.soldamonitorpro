@@ -9,7 +9,7 @@ import { SITE, abs } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Identificar componente pela foto: código, datasheet e pinagem",
   description:
-    "Tire uma foto do componente SMD: o site lê a marcação no seu próprio celular, você confere o texto e vê qual é a peça, o substituto e onde comprar. Grátis.",
+    "Tire uma foto do componente SMD: o site lê a marcação, você confere o texto e vê qual é a peça, o substituto e onde comprar. Grátis.",
   alternates: { canonical: "/identificar/" },
 };
 
@@ -19,8 +19,9 @@ export default function Identificar() {
       <Crumbs items={[{ name: "Identificar pela foto", path: "/identificar/" }]} />
       <h1>Identificar componente pela foto</h1>
       <p className="lead">
-        Tire uma foto da peça na placa e aproxime a marcação. O site lê o código no seu próprio celular, você confere o
-        texto e vê qual é o componente, o substituto e onde comprar. A foto não sai do aparelho.
+        Tire uma foto da peça na placa e aproxime a marcação. O site tenta ler o código no seu próprio celular; quando a
+        marcação está difícil, a foto vai para a nossa inteligência artificial. Você confere o texto e vê qual é o componente, o
+        substituto e onde comprar.
       </p>
 
       <Identifier index={getSearchIndex()} />

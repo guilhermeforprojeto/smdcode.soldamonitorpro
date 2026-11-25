@@ -15,11 +15,12 @@ Decisão de 24/11/2026: gastar o mínimo que resolva. A foto passa primeiro pela
 ```
 celular: foto → lib/enhance.ts (recorte/zoom, realce, Laser, nitidez, cinza, inverter, giro) → JPEG ≤ 1568 px
       → POST /api/identificar.php {imagem, texto, respostas, leitura_anterior, consentimento_foto}
-PHP:  limites (teto mensal em US$ e por minuto) → Claude (claude-opus-5-5, effort medium)
-      ferramentas: web_search (domínios de fabricantes/distribuidores, máx. 3 buscas) + entregar_resultado (strict)
+PHP:  limites (teto mensal em US$ e por minuto) → Claude (ia_modelo, padrão claude-haiku-5-5, effort medium)
+      ferramentas: entregar_resultado (strict); web_search só com ia_busca_web = true
       → limpa datasheets (só https de domínio permitido que apareceu na busca) → grava ia_consulta → JSON
 ```
-- **Modelo:** `claude-opus-5-5` pelo SDK oficial PHP (`anthropic-ai/sdk`, em `server/`). O prompt e o esquema da resposta ficam em `public/api/_ia.php`.
+- **Quando a IA entra:** só se a leitura grátis não for segura (confiança < 75 ou código fora da base), automaticamente, sem botão.
+- **Modelo:** `claude-haiku-5-5` (US$ 0,10/M entrada, US$ 0,50/M saída; ~US$ 0,001 por foto), sem busca na web; trocar com `ia_modelo` e `ia_busca_web` em `api/config.php`. O conteúdo automático continua em `claude-opus-5-5` (`IA_MODEL`). Pelo SDK oficial PHP (`anthropic-ai/sdk`, em `server/`). O prompt e o esquema da resposta ficam em `public/api/_ia.php`.
 - **Base verificada:** o postbuild gera `api/data/base-codigos.json` a partir dos códigos publicados; ela entra no prompt e, se a leitura bater, a resposta inclui o link para a página do código no site.
 - **Tratamento de imagem (no aparelho, nada no servidor):** o realce estica o contraste global entre os percentis 1% e 99%. O **Laser** normaliza o contraste local (média e desvio numa janela) e é o melhor para gravação a laser em CI preto. Nitidez é uma máscara 3x3. O toque na foto centraliza o recorte.
 

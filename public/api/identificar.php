@@ -70,12 +70,13 @@ if ($leituraAnterior !== '') $pedido .= "\nSua leitura anterior desta peça: \""
 foreach ($respostas as [$p, $a]) $pedido .= "\nVocê perguntou: \"$p\" — o técnico respondeu: \"$a\"";
 $content[] = ['type' => 'text', 'text' => $pedido];
 
+$busca = ia_busca_web();
 $tools = [
-    ['type' => 'web_search_20260209', 'name' => 'web_search', 'maxUses' => 3, 'allowedDomains' => IA_DATASHEET_DOMAINS],
+    ...($busca ? [['type' => 'web_search_20260209', 'name' => 'web_search', 'maxUses' => 3, 'allowedDomains' => IA_DATASHEET_DOMAINS]] : []),
     ['name' => 'entregar_resultado', 'description' => 'Entrega o resultado final da identificação para o técnico. Chame exatamente uma vez, no fim.',
      'strict' => true, 'inputSchema' => ia_result_schema()],
 ];
-$system = [['type' => 'text', 'text' => ia_system_prompt($baseTxt), 'cacheControl' => ['type' => 'ephemeral']]];
+$system = [['type' => 'text', 'text' => ia_system_prompt($baseTxt, $busca), 'cacheControl' => ['type' => 'ephemeral']]];
 
 $t0 = microtime(true);
 $usage = ['in' => 0, 'out' => 0, 'cache_read' => 0, 'cache_write' => 0, 'search' => 0];
@@ -91,8 +92,8 @@ try {
     $messages = [['role' => 'user', 'content' => $content]];
     for ($turn = 0; $turn < 4 && $result === null; $turn++) {
         $msg = $client->messages->create(
-            model: IA_MODEL,
-            maxTokens: 16000,
+            model: ia_modelo(),
+            maxTokens: 8000,
             system: $system,
             tools: $tools,
             thinking: ['type' => 'adaptive'],
@@ -129,8 +130,9 @@ try {
 }
 
 $ms = (int)round((microtime(true) - $t0) * 1000);
-$cost = $usage['in'] * IA_PRICE['in'] + $usage['out'] * IA_PRICE['out'] + $usage['cache_read'] * IA_PRICE['cache_read']
-      + $usage['cache_write'] * IA_PRICE['cache_write'] + $usage['search'] * IA_PRICE['search'];
+$P = ia_preco();
+$cost = $usage['in'] * $P['in'] + $usage['out'] * $P['out'] + $usage['cache_read'] * $P['cache_read']
+      + $usage['cache_write'] * $P['cache_write'] + $usage['search'] * $P['search'];
 
 // ---- Limpeza do resultado ----
 if ($result !== null) {

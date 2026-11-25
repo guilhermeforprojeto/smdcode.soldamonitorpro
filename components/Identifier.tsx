@@ -1,13 +1,13 @@
 "use client";
-// Identificação por foto ou texto. 1º: leitura grátis da marcação no próprio aparelho (lib/ocr.ts), a pessoa
-// confirma o texto e buscamos na nossa base. 2º (só quando a IA está ativa no servidor): análise pela IA em
-// /api/identificar.php, com perguntas guiadas, datasheet e explicação.
+// Identificação por foto ou texto. 1º: leitura grátis da marcação no próprio aparelho (lib/ocr.ts). Se ela for segura,
+// a pessoa confirma e buscamos na base. 2º: se não for segura e a IA estiver ativa no servidor, a foto vai sozinha para
+// a IA (/api/identificar.php, Claude Haiku 5.5, ~US$ 0,001), que lê a marcação, pergunta o que falta e explica a peça.
 import Link from "next/link";
 import IconCamera from "./IconCamera";
 import { useEffect, useRef, useState } from "react";
 import { DEFAULT_ENHANCE, type EnhanceOptions, loadImage, render, toBase64Jpeg } from "@/lib/enhance";
 import { normalizeCode } from "@/lib/normalize";
-import { type Leitura, lerMarcacao } from "@/lib/ocr";
+import { LEITURA_SEGURA, type Leitura, lerMarcacao } from "@/lib/ocr";
 import { search } from "@/lib/search";
 import { track } from "@/lib/track";
 import type { SearchItem } from "@/lib/types";
@@ -34,7 +34,7 @@ interface Resultado {
 interface Resposta { ok: true; id: number; resultado: Resultado; links_busca: { titulo: string; url: string }[]; pagina_local: string | null }
 
 const CONF_LABEL: Record<Conf, string> = { alta: "Confiança alta", media: "Confiança média", baixa: "Confiança baixa" };
-const LOADING = ["Tratando a foto…", "Lendo a marcação…", "Comparando encapsulamento e pinos…", "Procurando o datasheet oficial…", "Escrevendo a explicação…"];
+const LOADING = ["Enviando a foto…", "A IA está lendo a marcação…", "Comparando encapsulamento e pinos…", "Escrevendo a explicação…"];
 
 const TIPO: Record<string, string> = { transistor: "Transistor", diodo: "Diodo", regulador: "Regulador", ci: "CI", outro: "Componente" };
 
@@ -84,12 +84,22 @@ export default function Identifier({ initialText = "", index = [] }: { initialTe
     setLendo("Preparando o leitor (só na primeira vez demora um pouco)…");
     try {
       const out = await lerMarcacao(bitmap, opts, existe, (p) => setLendo(p >= 1 ? "Lendo a marcação…" : `Preparando o leitor… ${Math.round(p * 100)}%`));
-      setLeituras(out);
-      setLeitura(out[0]?.texto ?? "");
+      const segura = !!out[0] && out[0].confianca >= LEITURA_SEGURA && existe(out[0].texto);
       lidoRef.current = out[0]?.texto ?? "";
+      if (!segura && iaAtiva) {
+        // A leitura grátis não deu conta: a IA lê a mesma vista (a pessoa não precisa fazer nada).
+        registrar("", false);
+        setLendo("");
+        await send();
+        return;
+      }
+      setLeituras(segura ? out : out.filter((l) => l.confianca >= LEITURA_SEGURA));
+      setLeitura(segura ? out[0].texto : "");
       const calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       setTimeout(() => resultRef.current?.scrollIntoView({ behavior: calmo ? "auto" : "smooth", block: "start" }), 50);
     } catch {
+      setLendo("");
+      if (iaAtiva) { await send(); return; } // sem o leitor grátis (aparelho antigo), a IA lê
       setErro("Não consegui carregar o leitor neste aparelho. Digite a marcação no campo abaixo.");
     } finally {
       setLendo("");
@@ -260,11 +270,10 @@ export default function Identifier({ initialText = "", index = [] }: { initialTe
 
         <div className="row">
           {bitmap ? (
-            <button type="button" className="btn" disabled={!!lendo || loading} onClick={ler}>{lendo ? "Lendo…" : leituras ? "Ler de novo" : "Ler a marcação"}</button>
+            <button type="button" className="btn" disabled={!!lendo || loading} onClick={ler}>{lendo || loading ? "Lendo…" : leituras || res ? "Ler de novo" : "Ler a marcação"}</button>
           ) : (
             <button type="button" className="btn" disabled={loading} onClick={buscarTexto}>Buscar</button>
           )}
-          {bitmap && iaAtiva && <button type="button" className="btn ghost" disabled={loading || !!lendo} onClick={() => send()}>{loading ? "Analisando…" : "Analisar com IA"}</button>}
           {(bitmap || res || leituras) && <button type="button" className="btn ghost" onClick={reset} disabled={loading || !!lendo}>Começar de novo</button>}
         </div>
         {lendo && <p className="ident-loading" role="status"><span className="spinner" aria-hidden /> {lendo}</p>}
@@ -275,19 +284,19 @@ export default function Identifier({ initialText = "", index = [] }: { initialTe
       {/* 2. Leitura grátis: a pessoa confirma o texto e buscamos na base */}
       {leituras && !r && (
         <section ref={resultRef} className="card ident-read" aria-live="polite">
-          <h2>{leituras.length ? "Confira a leitura" : "Não consegui ler a marcação"}</h2>
-          {leituras.length ? (
-            <p>Compare com a peça e corrija se precisar. Letras parecidas, como O e 0 ou I e 1, costumam se confundir.</p>
+          <h2>{leituras[0] && leitura === leituras[0].texto ? <>Li na foto: <code>{leitura}</code></> : "Não consegui ler com segurança"}</h2>
+          {leituras[0] && leitura === leituras[0].texto ? (
+            <p>Está certo? Compare com a peça. Se não for isso, corrija abaixo: letras parecidas, como O e 0 ou I e 1, costumam se confundir.</p>
           ) : (
-            <p>Aproxime mais a marcação, tente os ajustes Laser ou Inverter e leia de novo. Ou digite o que você vê.</p>
+            <p>Aproxime a marcação até ela ocupar boa parte do quadro, com luz vinda de lado, e leia de novo. Ou digite abaixo o que está escrito na peça.</p>
           )}
           <label className="ident-text">
-            Marcação
+            O que está escrito na peça
             <input className="reading-input" value={leitura} onChange={(e) => setLeitura(e.target.value.toUpperCase().slice(0, 14))} autoCapitalize="characters" autoComplete="off" spellCheck={false} />
           </label>
           {leituras.length > 1 && (
             <div className="chips" role="group" aria-label="Outras leituras possíveis">
-              <span className="small muted">Ou talvez:</span>
+              <span className="small muted">Também pode ser:</span>
               {leituras.filter((l) => l.texto !== leitura).slice(0, 4).map((l) => (
                 <button key={l.texto} type="button" className="chip-toggle mono" onClick={() => setLeitura(l.texto)}>{l.texto}</button>
               ))}
