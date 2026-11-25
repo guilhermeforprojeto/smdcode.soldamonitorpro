@@ -74,4 +74,11 @@ Segunda rodada em 2026-11-23 (curadoria IA, **pendente revisão humana**): subst
 - **confianca "alta"**: linha da tabela de pedido (encapsulamento, rolo ou Pb-Free na mesma linha), ou o mesmo par achado em dois PDFs diferentes.
 - **confianca "conferir"**: tabela elétrica ou linha solta. O `pdftotext` desalinha linhas de várias alturas: na tabela do BZX84 da onsemi as marcações saíram duas linhas fora (BZX84C3V3 com Z12, quando o certo é BZX84C2V4 = Z11). Uma checagem pela tensão do nome também falhou (um "10" de outra coluna "confirmou" BZX84C10 = Z7, que é do 8V2). Por isso só humano ou segunda fonte promove.
 
-Resultado do piloto (28 PDFs): 176 pares, 23 altos, ~285 bytes por par em JSON. Um PDF de peça única rende 1 par confiável; tabelas de família (zener, BC8xx) rendem dezenas, mas caem em "conferir". Projeção: 1.000 PDFs ≈ 1.000 a 3.000 pares altos + vários milhares a conferir, < 2 MB. Próximo passo para as tabelas: ler as coordenadas (`pdftotext -bbox-layout`) e casar linha por posição, em vez do texto corrido.
+Resultado da 1ª rodada (28 PDFs): 176 pares, 23 altos, ~285 bytes por par em JSON. Um PDF de peça única rende 1 par confiável; tabelas de família (zener, BC8xx) rendem dezenas, mas caem em "conferir". Projeção: 1.000 PDFs ≈ 1.000 a 3.000 pares altos + vários milhares a conferir, < 2 MB. Próximo passo para as tabelas: ler as coordenadas (`pdftotext -bbox-layout`) e casar linha por posição, em vez do texto corrido.
+
+**2ª rodada (25/11/2026, mesma noite):** o `pdftotext` do xpdf tem o modo `-table`, que mantém as linhas das tabelas alinhadas (BZX84C2V4 = Z11, C8V2 = Z7, C10 = Z9, cada linha com a própria tensão). O extrator lê o PDF nos dois modos (`-table` para tabelas elétricas, `-layout` para as de pedido) e confere sozinho:
+- zener B/C pela tensão do nome entre os 3 primeiros números da linha (Min/Nom/Max);
+- série 52xx (MMSZ5221B, MMBZ5231B…) pela tensão da numeração JEDEC 1N5221–1N5267;
+- se o mesmo PDF já prova a marcação de uma peça, a leitura divergente é descartada.
+
+Resultado: 207 pares, **186 de confiança alta**, 176 marcações distintas, nenhum conflito entre fabricantes (onsemi e Diodes concordam nos Z-codes do BZX84). ~306 bytes por par.

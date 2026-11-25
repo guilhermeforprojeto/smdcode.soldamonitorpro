@@ -6,6 +6,7 @@
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bas16lt1-d.pdf",
   "pagina": 4,
+  "modo": "layout",
   "confianca": "alta",
   "linha": "BAS16LT1G-NC A6 SOT-23 (Pb-Free)"
  }

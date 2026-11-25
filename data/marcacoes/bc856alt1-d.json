@@ -6,6 +6,7 @@
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bc856alt1-d.pdf",
   "pagina": 2,
+  "modo": "table",
   "confianca": "alta",
   "linha": "BC856ALT1G 3A SOT-23 3,000 / Tape & Reel"
  },
@@ -16,6 +17,7 @@
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bc856alt1-d.pdf",
   "pagina": 2,
+  "modo": "table",
   "confianca": "alta",
   "linha": "BC856BLT1G 3B SOT-23 3,000 / Tape & Reel"
  },
@@ -26,6 +28,7 @@
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bc856alt1-d.pdf",
   "pagina": 2,
+  "modo": "table",
   "confianca": "alta",
   "linha": "BC857ALT1G 3E SOT-23 3,000 / Tape & Reel"
  },
@@ -36,6 +39,7 @@
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bc856alt1-d.pdf",
   "pagina": 2,
+  "modo": "table",
   "confianca": "alta",
   "linha": "BC857BLT1G 3F SOT-23 3,000 / Tape & Reel"
  },
@@ -46,6 +50,7 @@
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bc856alt1-d.pdf",
   "pagina": 2,
+  "modo": "table",
   "confianca": "alta",
   "linha": "BC857CLT1G 3G SOT-23 3,000 / Tape & Reel"
  },
@@ -56,6 +61,7 @@
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bc856alt1-d.pdf",
   "pagina": 2,
+  "modo": "table",
   "confianca": "alta",
   "linha": "BC858ALT1G 3J SOT-23 3,000 / Tape & Reel"
  },
@@ -66,6 +72,7 @@
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bc856alt1-d.pdf",
   "pagina": 2,
+  "modo": "table",
   "confianca": "alta",
   "linha": "BC858BLT1G 3K SOT-23 3,000 / Tape & Reel"
  },
@@ -76,6 +83,7 @@
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bc856alt1-d.pdf",
   "pagina": 2,
+  "modo": "table",
   "confianca": "alta",
   "linha": "BC858CLT1G 3L SOT-23 3,000 / Tape & Reel"
  }

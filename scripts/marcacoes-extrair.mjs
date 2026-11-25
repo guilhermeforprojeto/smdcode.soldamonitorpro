@@ -21,7 +21,9 @@ const PACOTES = /\b(SOT-?23(?:-[356])?|SOT-?323|SOT-?363|SOT-?523|SOT-?223|SOT-?
 const NAO = new Set(["SOT", "SOD", "TAPE", "REEL", "PB", "FREE", "MIN", "MAX", "TYP", "NOM", "VDC", "MA", "MW", "NS", "PF", "V", "A", "W", "G", "NC", "AND", "OR", "THE", "SEE", "NOTE", "DEVICE", "MARKING", "PACKAGE", "SHIPPING", "UNIT", "ALL", "SMA", "SMB", "SMC", "QFN", "DFN", "SOIC", "TSSOP", "PDIP"]);
 // Part number "de tabela": letras + dígitos, com sufixos de pedido (LT1G, T1G, -NC...). Começa a linha.
 const PN = /^\s*((?:S|SZ|NSV)?[A-Z]{1,5}\d{1,5}[A-Z0-9]{0,8}(?:-\d{1,2})?(?:-[A-Z0-9]{1,4})?)(?=\s)/;
-const baseDe = (pn) => pn.replace(/-NC$/, "").replace(/(LT1G|LT3G|T1G|T3G|WT1G|ET1G|G)$/, "").replace(/^(SZ|NSV|S)(?=[A-Z]{2})/, "");
+// Tensão nominal da série JEDEC 1N5221B…1N5267B (índice 0 = 5221). Usada só para conferir a linha da tabela.
+const V52 = [2.4, 2.5, 2.7, 2.8, 3, 3.3, 3.6, 3.9, 4.3, 4.7, 5.1, 5.6, 6, 6.2, 6.8, 7.5, 8.2, 8.7, 9.1, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 24, 25, 27, 28, 30, 33, 36, 39, 43, 47, 51, 56, 60, 62, 68, 75];
+const baseDe =(pn) => pn.replace(/-NC$/, "").replace(/(LT1G|LT3G|T1G|T3G|WT1G|ET1G|G)$/, "").replace(/^(SZ|NSV|S)(?=[A-Z]{2})/, "");
 
 async function baixar(url) {
   const nome = url.split("/").pop().replace(/[^A-Za-z0-9._-]/g, "_");
@@ -39,11 +41,15 @@ const resumo = [];
 for (const fonte of lista) {
   let pdf;
   try { pdf = await baixar(fonte.url); } catch (e) { resumo.push({ url: fonte.url, erro: String(e.message) }); continue; }
-  const txt = execFileSync("pdftotext", ["-layout", "-enc", "UTF-8", pdf, "-"], { maxBuffer: 64 << 20, stdio: ["ignore", "pipe", "ignore"] }).toString("utf8");
+  // Dois modos do pdftotext (xpdf): -table alinha as linhas de tabelas elétricas; -layout pega melhor as
+  // tabelas de pedido. Os pares dos dois se juntam (o primeiro que achar fica, com o modo anotado).
+  const ler = (modo) => execFileSync("pdftotext", [modo, "-enc", "UTF-8", pdf, "-"], { maxBuffer: 64 << 20, stdio: ["ignore", "pipe", "ignore"] }).toString("utf8");
+  const textos = [["table", ler("-table")], ["layout", ler("-layout")]];
+  const txt = textos[0][1];
   const paginas = txt.split("\f");
   const pacoteDoc = (txt.match(PACOTES) ?? [])[1]?.toUpperCase().replace(/^SOT(\d)/, "SOT-$1") ?? "";
   const pares = new Map();
-  paginas.forEach((pg, i) => {
+  for (const [modo, texto] of textos) texto.split("\f").forEach((pg, i) => {
     if (!/marking/i.test(pg)) return;
     for (const linha of pg.split("\n")) {
       const m = linha.match(PN);
@@ -67,14 +73,25 @@ for (const fonte of lista) {
       const pedido = PACOTES.test(linha) || /Tape|Reel|Pb-?Free|Shipping/i.test(linha);
       const numeros = resto.slice(1).filter((t) => /^[−-]?\d+([.,]\d+)?$/.test(t));
       if (!pedido && numeros.length < 2 && resto.length !== 1) continue;
-      const confianca = pedido ? "alta" : "conferir";
+      let confianca = pedido ? "alta" : "conferir";
+      // No modo -table as linhas ficam alinhadas: zener cuja tensão do nome (C3V3 = 3.3, C10 = 10) está entre
+      // os 3 primeiros números da linha (Min/Nom/Max) se confere sozinho.
+      const vz = parte.match(/[BC](\d+)V(\d)$|[BC](\d+)$/);
+      const n52 = parte.match(/52(\d\d)B$/); // série 1N52xx (MMSZ5221B, MMBZ5231B…): tensão pela numeração JEDEC
+      const v52 = n52 ? V52[Number(n52[1]) - 21] : undefined;
+      if (!pedido && modo === "table" && (vz || v52)) {
+        const v = v52 ?? Number(vz[1] ? `${vz[1]}.${vz[2]}` : vz[3]);
+        if (numeros.slice(0, 3).some((t) => Number(t.replace(",", ".").replace("−", "-")) === v)) confianca = "alta";
+      }
       const pac = (linha.match(PACOTES) ?? [])[1]?.toUpperCase() ?? pacoteDoc;
       const chave = `${marc}|${parte}`;
-      if (!pares.has(chave)) pares.set(chave, { marcacao: marc, peca: parte, encapsulamento: pac, fabricante: fonte.fabricante, url: fonte.url, pagina: i + 1, confianca, linha: linha.trim().replace(/\s+/g, " ").slice(0, 160) });
+      if (!pares.has(chave)) pares.set(chave, { marcacao: marc, peca: parte, encapsulamento: pac, fabricante: fonte.fabricante, url: fonte.url, pagina: i + 1, modo, confianca, linha: linha.trim().replace(/\s+/g, " ").slice(0, 160) });
     }
   });
   const nome = path.basename(pdf, ".pdf");
-  const rows = [...pares.values()];
+  // Se o mesmo PDF já prova a marcação de uma peça (alta), a leitura divergente "conferir" é desalinhamento: sai.
+  const provadas = new Set([...pares.values()].filter((r) => r.confianca === "alta").map((r) => r.peca));
+  const rows = [...pares.values()].filter((r) => r.confianca === "alta" || !provadas.has(r.peca));
   fs.writeFileSync(path.join(outDir, `${nome}.json`), JSON.stringify(rows, null, 1) + "\n");
   resumo.push({ arquivo: nome, fabricante: fonte.fabricante, paginas: paginas.length, pares: rows.length, alta: rows.filter((r) => r.confianca === "alta").length, kb_pdf: Math.round(fs.statSync(pdf).size / 1024) });
 }

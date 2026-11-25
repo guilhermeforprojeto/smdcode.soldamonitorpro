@@ -1,143 +1,190 @@
 [
  {
   "marcacao": "Z11",
+  "peca": "BZX84C2V4",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/bzx84c2v4lt1-d.pdf",
+  "pagina": 3,
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C2V4LT1G Z11 2.2 2.4 2.6 100 1.7 2.1 600 2.6 3.2 50 50 1 −3.5 0 450"
+ },
+ {
+  "marcacao": "Z12",
+  "peca": "BZX84C2V7",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/bzx84c2v4lt1-d.pdf",
+  "pagina": 3,
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C2V7LT1G Z12 2.5 2.7 2.9 100 1.9 2.4 600 3 3.6 50 20 1 −3.5 0 450"
+ },
+ {
+  "marcacao": "Z13",
   "peca": "BZX84C3V0",
   "encapsulamento": "SOT-23",
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bzx84c2v4lt1-d.pdf",
   "pagina": 3,
-  "confianca": "conferir",
-  "linha": "BZX84C3V0LT1G Z11 90 600 40"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C3V0LT1G Z13 2.8 3 3.2 95 2.1 2.7 600 3.3 3.9 50 10 1 −3.5 0 450"
  },
  {
-  "marcacao": "Z12",
+  "marcacao": "Z14",
   "peca": "BZX84C3V3",
   "encapsulamento": "SOT-23",
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bzx84c2v4lt1-d.pdf",
   "pagina": 3,
-  "confianca": "conferir",
-  "linha": "BZX84C3V3LT1G Z12 2.5 2.7 2.9 90 1.9 2.4 600 3 3.6 30 20 1 −3.5 0 450"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C3V3LT1G Z14 3.1 3.3 3.5 95 2.3 2.9 600 3.6 4.2 40 5 1 −3.5 0 450"
  },
  {
-  "marcacao": "Z13",
+  "marcacao": "Z15",
   "peca": "BZX84C3V6",
   "encapsulamento": "SOT-23",
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bzx84c2v4lt1-d.pdf",
   "pagina": 3,
-  "confianca": "conferir",
-  "linha": "BZX84C3V6LT1G Z13 90 600 30 450"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C3V6LT1G Z15 3.4 3.6 3.8 90 2.7 3.3 600 3.9 4.5 40 5 1 −3.5 0 450"
  },
  {
-  "marcacao": "Z14",
+  "marcacao": "Z16",
   "peca": "BZX84C3V9",
   "encapsulamento": "SOT-23",
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bzx84c2v4lt1-d.pdf",
   "pagina": 3,
-  "confianca": "conferir",
-  "linha": "BZX84C3V9LT1G Z14 2.8 3 3.2 80 2.1 2.7 500 3.3 3.9 15 10 1 −3.5 0 450"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C3V9LT1G Z16 3.7 3.9 4.1 90 2.9 3.5 600 4.1 4.7 30 3 1 −3.5 −2.5 450"
  },
  {
-  "marcacao": "Z15",
+  "marcacao": "W9",
   "peca": "BZX84C4V3",
   "encapsulamento": "SOT-23",
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bzx84c2v4lt1-d.pdf",
   "pagina": 3,
-  "confianca": "conferir",
-  "linha": "BZX84C4V3LT1G Z15 60 480 15 450"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C4V3LT1G W9 4 4.3 4.6 90 3.3 4 600 4.4 5.1 30 3 1 −3.5 0 450"
  },
  {
-  "marcacao": "Z4",
+  "marcacao": "Z6",
   "peca": "BZX84C7V5",
   "encapsulamento": "SOT-23",
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bzx84c2v4lt1-d.pdf",
   "pagina": 3,
-  "confianca": "conferir",
-  "linha": "BZX84C7V5LT1G Z4 15 100 8 200"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C7V5LT1G Z6 7 7.5 7.9 15 6.9 7.9 80 7 8 6 1 5 2.5 5.3 140"
  },
  {
-  "marcacao": "Z5",
+  "marcacao": "Z7",
   "peca": "BZX84C8V2",
   "encapsulamento": "SOT-23",
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bzx84c2v4lt1-d.pdf",
   "pagina": 3,
-  "confianca": "conferir",
-  "linha": "BZX84C8V2LT1G Z5 4 4.3 4.6 20 3.3 4 150 4.4 5.1 10 3 1 −3.5 0 185"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C8V2LT1G Z7 7.7 8.2 8.7 15 7.6 8.7 80 7.7 8.8 6 0.7 5 3.2 6.2 135"
  },
  {
-  "marcacao": "Z7",
+  "marcacao": "Z9",
   "peca": "BZX84C10",
   "encapsulamento": "SOT-23",
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bzx84c2v4lt1-d.pdf",
   "pagina": 3,
-  "confianca": "conferir",
-  "linha": "BZX84C10LT1G Z7 4.4 4.7 5 25 3.7 4.7 150 4.5 5.4 10 3 2 −3.5 0.2 140"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C10LT1G Z9 9.4 10 10.6 20 9.3 10.6 150 9.4 10.7 10 0.2 7 4.5 8.0 130"
  },
  {
-  "marcacao": "Z8",
+  "marcacao": "Y1",
   "peca": "BZX84C11",
   "encapsulamento": "SOT-23",
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bzx84c2v4lt1-d.pdf",
   "pagina": 3,
-  "confianca": "conferir",
-  "linha": "BZX84C11LT1G Z8 30 170 15 135"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C11LT1G Y1 10.4 11 11.6 20 10.2 11.6 150 10.4 11.8 10 0.1 8 5.4 9.0 130"
  },
  {
-  "marcacao": "Z9",
+  "marcacao": "Y2",
   "peca": "BZX84C12",
   "encapsulamento": "SOT-23",
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bzx84c2v4lt1-d.pdf",
   "pagina": 3,
-  "confianca": "conferir",
-  "linha": "BZX84C12LT1G Z9 4.8 5.1 5.4 30 4.2 5.3 200 5 5.9 20 2 2 −2.7 1.2 130"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C12LT1G Y2 11.4 12 12.7 25 11.2 12.7 150 11.4 12.9 10 0.1 8 6.0 10.0 130"
  },
  {
-  "marcacao": "Y1",
+  "marcacao": "Y3",
   "peca": "BZX84C13",
   "encapsulamento": "SOT-23",
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bzx84c2v4lt1-d.pdf",
   "pagina": 3,
-  "confianca": "conferir",
-  "linha": "BZX84C13LT1G Y1 40 200 20 130"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C13LT1G Y3 12.4 13 14.1 30 12.3 14 170 12.5 14.2 15 0.1 8 7.0 11.0 120"
  },
  {
-  "marcacao": "Y3",
+  "marcacao": "Y5",
   "peca": "BZX84C16",
   "encapsulamento": "SOT-23",
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bzx84c2v4lt1-d.pdf",
   "pagina": 3,
-  "confianca": "conferir",
-  "linha": "BZX84C16LT1G Y3 55 225 20 130"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C16LT1G Y5 15.3 16 17.1 40 15.2 17 200 15.4 17.2 20 0.05 11.2 10.4 14.0 105"
  },
  {
-  "marcacao": "Y5",
+  "marcacao": "Y7",
   "peca": "BZX84C20",
   "encapsulamento": "SOT-23",
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bzx84c2v4lt1-d.pdf",
   "pagina": 3,
-  "confianca": "conferir",
-  "linha": "BZX84C20LT1G Y5 70 250 25 110"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C20LT1G Y7 18.8 20 21.2 55 18.7 21.1 225 18.9 21.4 20 0.05 14 14.4 18.0 85"
  },
  {
-  "marcacao": "Y6",
+  "marcacao": "Y8",
   "peca": "BZX84C22",
   "encapsulamento": "SOT-23",
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bzx84c2v4lt1-d.pdf",
   "pagina": 3,
-  "confianca": "conferir",
-  "linha": "BZX84C22LT1G Y6 6.4 6.8 7.2 6.3 7.2 6.4 7.4 2 4 1.2 4.5 105"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C22LT1G Y8 20.8 22 23.3 55 20.7 23.2 250 20.9 23.4 25 0.05 15.4 16.4 20.0 85"
+ },
+ {
+  "marcacao": "Y9",
+  "peca": "BZX84C24",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/bzx84c2v4lt1-d.pdf",
+  "pagina": 3,
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C24LT1G Y9 22.8 24 25.6 70 22.7 25.5 250 22.9 25.7 25 0.05 16.8 18.4 22.0 80"
  },
  {
   "marcacao": "Y10",
@@ -146,8 +193,9 @@
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bzx84c2v4lt1-d.pdf",
   "pagina": 3,
-  "confianca": "conferir",
-  "linha": "BZX84C27LT1G Y10 25.1 27 28.9 80 25 28.9 300 25.2 29.3 60 0.05 18.9 27.4 33.4"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C27LT1G Y10 25.1 27 28.9 80 25 28.9 300 25.2 29.3 45 0.05 18.9 21.4 25.3 70"
  },
  {
   "marcacao": "Y11",
@@ -156,8 +204,9 @@
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bzx84c2v4lt1-d.pdf",
   "pagina": 3,
-  "confianca": "conferir",
-  "linha": "BZX84C30LT1G Y11 28 30 32 80 27.8 32 300 28.1 32.4 80 0.05 21 33.4 41.2"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C30LT1G Y11 28 30 32 80 27.8 32 300 28.1 32.4 50 0.05 21 24.4 29.4 70"
  },
  {
   "marcacao": "Y13",
@@ -166,8 +215,9 @@
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bzx84c2v4lt1-d.pdf",
   "pagina": 3,
-  "confianca": "conferir",
-  "linha": "BZX84C36LT1G Y13 34 36 38 90 33.8 38 350 34.1 38.4 120 0.05 25.2 52.2 63.8"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C36LT1G Y13 34 36 38 90 33.8 38 350 34.1 38.4 60 0.05 25.2 30.4 37.4 70"
  },
  {
   "marcacao": "Y14",
@@ -176,8 +226,9 @@
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bzx84c2v4lt1-d.pdf",
   "pagina": 3,
-  "confianca": "conferir",
-  "linha": "BZX84C39LT1G Y14 37 39 41 130 36.7 41 350 37.1 41.5 140 0.05 27.3 65.6 79.8"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C39LT1G Y14 37 39 41 130 36.7 41 350 37.1 41.5 70 0.05 27.3 33.4 41.2 45"
  },
  {
   "marcacao": "Y15",
@@ -186,8 +237,9 @@
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bzx84c2v4lt1-d.pdf",
   "pagina": 3,
-  "confianca": "conferir",
-  "linha": "BZX84C43LT1G Y15 40 43 46 150 39.7 46 375 40.1 46.5 0.05 30.1"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C43LT1G Y15 40 43 46 150 39.7 46 375 40.1 46.5 80 0.05 30.1 37.6 46.6 40"
  },
  {
   "marcacao": "Y16",
@@ -196,8 +248,9 @@
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bzx84c2v4lt1-d.pdf",
   "pagina": 3,
-  "confianca": "conferir",
-  "linha": "BZX84C47LT1G Y16 44 47 50 170 43.7 50 375 44.1 50.5 0.05 32.9"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C47LT1G Y16 44 47 50 170 43.7 50 375 44.1 50.5 90 0.05 32.9 42.0 51.8 40"
  },
  {
   "marcacao": "Y17",
@@ -206,8 +259,9 @@
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bzx84c2v4lt1-d.pdf",
   "pagina": 3,
-  "confianca": "conferir",
-  "linha": "BZX84C51LT1G Y17 48 51 54 180 47.6 54 400 48.1 54.6 0.05 35.7"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C51LT1G Y17 48 51 54 180 47.6 54 400 48.1 54.6 100 0.05 35.7 46.6 57.2 40"
  },
  {
   "marcacao": "Y18",
@@ -216,8 +270,9 @@
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bzx84c2v4lt1-d.pdf",
   "pagina": 3,
-  "confianca": "conferir",
-  "linha": "BZX84C56LT1G Y18 52 56 60 200 51.5 60 425 52.1 60.8 0.05 39.2"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C56LT1G Y18 52 56 60 200 51.5 60 425 52.1 60.8 110 0.05 39.2 52.2 63.8 40"
  },
  {
   "marcacao": "Y19",
@@ -226,8 +281,9 @@
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bzx84c2v4lt1-d.pdf",
   "pagina": 3,
-  "confianca": "conferir",
-  "linha": "BZX84C62LT1G Y19 58 62 66 215 57.4 66 450 58.2 67 0.05 43.4"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C62LT1G Y19 58 62 66 215 57.4 66 450 58.2 67 120 0.05 43.4 58.8 71.6 35"
  },
  {
   "marcacao": "Y20",
@@ -236,8 +292,9 @@
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bzx84c2v4lt1-d.pdf",
   "pagina": 3,
-  "confianca": "conferir",
-  "linha": "BZX84C68LT1G Y20 64 68 72 240 63.4 72 475 64.2 73.2 0.05 47.6"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C68LT1G Y20 64 68 72 240 63.4 72 475 64.2 73.2 130 0.05 47.6 65.6 79.8 35"
  },
  {
   "marcacao": "Y21",
@@ -246,8 +303,9 @@
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bzx84c2v4lt1-d.pdf",
   "pagina": 3,
-  "confianca": "conferir",
-  "linha": "BZX84C75LT1G Y21 70 75 79 255 69.4 79 500 70.3 80.2 0.05 52.5"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C75LT1G Y21 70 75 79 255 69.4 79 500 70.3 80.2 140 0.05 52.5 73.4 88.6 35"
  },
  {
   "marcacao": "T2A",
@@ -256,8 +314,9 @@
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bzx84c2v4lt1-d.pdf",
   "pagina": 4,
-  "confianca": "conferir",
-  "linha": "BZX84B3V3LT1G T2A 3.23 3.3 3.37 95 5 1 −3.5 0"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84B3V3LT1G T2A 3.23 3.3 3.37 95 5 1 −3.5 0 450"
  },
  {
   "marcacao": "T10",
@@ -266,7 +325,8 @@
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bzx84c2v4lt1-d.pdf",
   "pagina": 4,
-  "confianca": "conferir",
+  "modo": "table",
+  "confianca": "alta",
   "linha": "BZX84B4V7LT1G T10 4.61 4.7 4.79 80 3 2 −3.5 0.2 260"
  },
  {
@@ -276,7 +336,8 @@
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bzx84c2v4lt1-d.pdf",
   "pagina": 4,
-  "confianca": "conferir",
+  "modo": "table",
+  "confianca": "alta",
   "linha": "BZX84B5V1LT1G T11 5.00 5.1 5.20 60 2 2 −2.7 1.2 225"
  },
  {
@@ -286,7 +347,8 @@
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bzx84c2v4lt1-d.pdf",
   "pagina": 4,
-  "confianca": "conferir",
+  "modo": "table",
+  "confianca": "alta",
   "linha": "BZX84B5V6LT1G T12 5.49 5.6 5.71 40 1 2 −2 2.5 200"
  },
  {
@@ -296,7 +358,8 @@
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bzx84c2v4lt1-d.pdf",
   "pagina": 4,
-  "confianca": "conferir",
+  "modo": "table",
+  "confianca": "alta",
   "linha": "BZX84B6V2LT1G T13 6.08 6.2 6.32 10 3 4 0.4 3.7 185"
  },
  {
@@ -306,7 +369,8 @@
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bzx84c2v4lt1-d.pdf",
   "pagina": 4,
-  "confianca": "conferir",
+  "modo": "table",
+  "confianca": "alta",
   "linha": "BZX84B6V8LT1G T14 6.66 6.8 6.94 15 2 4 1.2 4.5 155"
  },
  {
@@ -316,7 +380,8 @@
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bzx84c2v4lt1-d.pdf",
   "pagina": 4,
-  "confianca": "conferir",
+  "modo": "table",
+  "confianca": "alta",
   "linha": "BZX84B7V5LT1G T15 7.35 7.5 7.65 15 1 5 2.5 5.3 140"
  },
  {
@@ -326,7 +391,8 @@
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bzx84c2v4lt1-d.pdf",
   "pagina": 4,
-  "confianca": "conferir",
+  "modo": "table",
+  "confianca": "alta",
   "linha": "BZX84B8V2LT1G T16 8.04 8.2 8.36 15 0.7 5 3.2 6.2 135"
  },
  {
@@ -336,7 +402,8 @@
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bzx84c2v4lt1-d.pdf",
   "pagina": 4,
-  "confianca": "conferir",
+  "modo": "table",
+  "confianca": "alta",
   "linha": "BZX84B10LT1G T2E 9.8 10 10.2 20 0.2 7 4.5 8 130"
  },
  {
@@ -346,7 +413,8 @@
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bzx84c2v4lt1-d.pdf",
   "pagina": 4,
-  "confianca": "conferir",
+  "modo": "table",
+  "confianca": "alta",
   "linha": "BZX84B12LT1G T18 11.8 12 12.2 25 0.1 8 6 10 130"
  },
  {
@@ -356,7 +424,8 @@
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bzx84c2v4lt1-d.pdf",
   "pagina": 4,
-  "confianca": "conferir",
+  "modo": "table",
+  "confianca": "alta",
   "linha": "BZX84B15LT1G T22 14.7 15 15.3 30 0.05 10.5 9.2 13 110"
  },
  {
@@ -366,7 +435,8 @@
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bzx84c2v4lt1-d.pdf",
   "pagina": 4,
-  "confianca": "conferir",
+  "modo": "table",
+  "confianca": "alta",
   "linha": "BZX84B16LT1G T19 15.7 16 16.3 40 0.05 11.2 10.4 14 105"
  },
  {
@@ -376,7 +446,8 @@
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bzx84c2v4lt1-d.pdf",
   "pagina": 4,
-  "confianca": "conferir",
+  "modo": "table",
+  "confianca": "alta",
   "linha": "BZX84B18LT1G T20 17.6 18 18.4 45 0.05 12.6 12.4 16 100"
  },
  {
@@ -386,7 +457,8 @@
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bzx84c2v4lt1-d.pdf",
   "pagina": 4,
-  "confianca": "conferir",
+  "modo": "table",
+  "confianca": "alta",
   "linha": "BZX84B22LT1G T24 21.6 22 22.4 55 0.05 15.4 16.4 20 85"
  },
  {
@@ -396,7 +468,19 @@
   "fabricante": "onsemi",
   "url": "https://www.onsemi.com/download/data-sheet/pdf/bzx84c2v4lt1-d.pdf",
   "pagina": 4,
-  "confianca": "conferir",
+  "modo": "table",
+  "confianca": "alta",
   "linha": "BZX84B24LT1G T25 23.5 24 24.5 70 0.05 16.8 18.4 22 80"
+ },
+ {
+  "marcacao": "T27",
+  "peca": "BZX84B27",
+  "encapsulamento": "SOT-23",
+  "fabricante": "onsemi",
+  "url": "https://www.onsemi.com/download/data-sheet/pdf/bzx84c2v4lt1-d.pdf",
+  "pagina": 4,
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84B27LT1G T27 26.5 27 27.5 80 0.05 18.9 21.4 25.3 70"
  }
 ]

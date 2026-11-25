@@ -6,8 +6,42 @@
   "fabricante": "Diodes Incorporated",
   "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
   "pagina": 2,
-  "confianca": "conferir",
-  "linha": "BZX84C2V4 ZB"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C2V4 ZB 2.4 2.2 2.6 5.0 100 600 1.0 50 1.0 -3.5 0"
+ },
+ {
+  "marcacao": "ZC",
+  "peca": "BZX84C2V7",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
+  "pagina": 2,
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C2V7 ZC 2.7 2.5 2.9 5.0 100 600 1.0 20 1.0 -3.5 0"
+ },
+ {
+  "marcacao": "ZD",
+  "peca": "BZX84C3V0",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
+  "pagina": 2,
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C3V0 ZD 3.0 2.8 3.2 5.0 95 600 1.0 10 1.0 -3.5 0"
+ },
+ {
+  "marcacao": "ZE",
+  "peca": "BZX84C3V3",
+  "encapsulamento": "SOT-23",
+  "fabricante": "Diodes Incorporated",
+  "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
+  "pagina": 2,
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C3V3 ZE 3.3 3.1 3.5 5.0 95 600 1.0 5.0 1.0 -3.5 0"
  },
  {
   "marcacao": "ZF",
@@ -16,8 +50,9 @@
   "fabricante": "Diodes Incorporated",
   "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
   "pagina": 2,
-  "confianca": "conferir",
-  "linha": "BZX84C3V6 ZF 2.4 5.0"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C3V6 ZF 3.6 3.4 3.8 5.0 90 600 1.0 5.0 1.0 -3.5 0"
  },
  {
   "marcacao": "ZG",
@@ -26,8 +61,9 @@
   "fabricante": "Diodes Incorporated",
   "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
   "pagina": 2,
-  "confianca": "conferir",
-  "linha": "BZX84C3V9 ZG 2.7 2.2 2.6 5.0 100 600 1.0 50 1.0 -3.5 0"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C3V9 ZG 3.9 3.7 4.1 5.0 90 600 1.0 3.0 1.0 -3.5 0"
  },
  {
   "marcacao": "ZH",
@@ -36,8 +72,9 @@
   "fabricante": "Diodes Incorporated",
   "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
   "pagina": 2,
-  "confianca": "conferir",
-  "linha": "BZX84C4V3 ZH 3.0 5.0"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C4V3 ZH 4.3 4.0 4.6 5.0 90 600 1.0 3.0 1.0 -3.5 0"
  },
  {
   "marcacao": "Z1",
@@ -46,8 +83,9 @@
   "fabricante": "Diodes Incorporated",
   "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
   "pagina": 2,
-  "confianca": "conferir",
-  "linha": "BZX84C4V7 Z1 3.3 2.5 2.9 5.0 100 600 1.0 20 1.0 -3.5 0"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C4V7 Z1 4.7 4.4 5.0 5.0 80 500 1.0 3.0 2.0 -3.5 0.2"
  },
  {
   "marcacao": "Z2",
@@ -56,8 +94,9 @@
   "fabricante": "Diodes Incorporated",
   "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
   "pagina": 2,
-  "confianca": "conferir",
-  "linha": "BZX84C5V1 Z2 3.6 5.0"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C5V1 Z2 5.1 4.8 5.4 5.0 60 480 1.0 2.0 2.0 -2.7 1.2"
  },
  {
   "marcacao": "Z3",
@@ -66,8 +105,9 @@
   "fabricante": "Diodes Incorporated",
   "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
   "pagina": 2,
-  "confianca": "conferir",
-  "linha": "BZX84C5V6 Z3 3.9 2.8 3.2 5.0 95 600 1.0 10 1.0 -3.5 0"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C5V6 Z3 5.6 5.2 6.0 5.0 40 400 1.0 1.0 2.0 -2.0 2.5"
  },
  {
   "marcacao": "Z4",
@@ -76,8 +116,9 @@
   "fabricante": "Diodes Incorporated",
   "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
   "pagina": 2,
-  "confianca": "conferir",
-  "linha": "BZX84C6V2 Z4 4.3 5.0"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C6V2 Z4 6.2 5.8 6.6 5.0 10 150 1.0 3.0 4.0 0.4 3.7"
  },
  {
   "marcacao": "Z5",
@@ -86,8 +127,9 @@
   "fabricante": "Diodes Incorporated",
   "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
   "pagina": 2,
-  "confianca": "conferir",
-  "linha": "BZX84C6V8 Z5 4.7 3.1 3.5 5.0 95 600 1.0 5.0 1.0 -3.5 0"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C6V8 Z5 6.8 6.4 7.2 5.0 15 80 1.0 2.0 4.0 1.2 4.5"
  },
  {
   "marcacao": "Z6",
@@ -96,8 +138,9 @@
   "fabricante": "Diodes Incorporated",
   "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
   "pagina": 2,
-  "confianca": "conferir",
-  "linha": "BZX84C7V5 Z6 5.1 5.0"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C7V5 Z6 7.5 7.0 7.9 5.0 15 80 1.0 1.0 5.0 2.5 5.3"
  },
  {
   "marcacao": "Z7",
@@ -106,8 +149,9 @@
   "fabricante": "Diodes Incorporated",
   "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
   "pagina": 2,
-  "confianca": "conferir",
-  "linha": "BZX84C8V2 Z7 5.6 3.4 3.8 5.0 90 600 1.0 5.0 1.0 -3.5 0"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C8V2 Z7 8.2 7.7 8.7 5.0 15 80 1.0 0.7 5.0 3.2 6.2"
  },
  {
   "marcacao": "Z8",
@@ -116,8 +160,9 @@
   "fabricante": "Diodes Incorporated",
   "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
   "pagina": 2,
-  "confianca": "conferir",
-  "linha": "BZX84C9V1 Z8 6.2 5.0"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C9V1 Z8 9.1 8.5 9.6 5.0 15 100 1.0 0.5 6.0 3.8 7.0"
  },
  {
   "marcacao": "Z9",
@@ -126,8 +171,9 @@
   "fabricante": "Diodes Incorporated",
   "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
   "pagina": 2,
-  "confianca": "conferir",
-  "linha": "BZX84C10 Z9 6.8 3.7 4.1 5.0 90 600 1.0 3.0 1.0 -3.5 0"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C10 Z9 10 9.4 10.6 5.0 20 150 1.0 0.2 7.0 4.5 8.0"
  },
  {
   "marcacao": "Y1",
@@ -136,8 +182,9 @@
   "fabricante": "Diodes Incorporated",
   "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
   "pagina": 2,
-  "confianca": "conferir",
-  "linha": "BZX84C11 Y1 7.5 5.0"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C11 Y1 11 10.4 11.6 5.0 20 150 1.0 0.1 8.0 5.4 9.0"
  },
  {
   "marcacao": "Y2",
@@ -146,8 +193,9 @@
   "fabricante": "Diodes Incorporated",
   "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
   "pagina": 2,
-  "confianca": "conferir",
-  "linha": "BZX84C12 Y2 8.2 4.0 4.6 5.0 90 600 1.0 3.0 1.0 -3.5 0"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C12 Y2 12 11.4 12.7 5.0 25 150 1.0 0.1 8.0 6.0 10.0"
  },
  {
   "marcacao": "Y3",
@@ -156,8 +204,9 @@
   "fabricante": "Diodes Incorporated",
   "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
   "pagina": 2,
-  "confianca": "conferir",
-  "linha": "BZX84C13 Y3 9.1 5.0"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C13 Y3 13 12.4 14.1 5.0 30 170 1.0 0.1 8.0 7.0 11.0"
  },
  {
   "marcacao": "Y4",
@@ -166,8 +215,9 @@
   "fabricante": "Diodes Incorporated",
   "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
   "pagina": 2,
-  "confianca": "conferir",
-  "linha": "BZX84C15 Y4 10 4.4 5.0 5.0 80 500 1.0 3.0 2.0 -3.5 0.2"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C15 Y4 15 13.8 15.6 5.0 30 200 1.0 0.1 10.5 9.2 13.0"
  },
  {
   "marcacao": "Y5",
@@ -176,8 +226,9 @@
   "fabricante": "Diodes Incorporated",
   "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
   "pagina": 2,
-  "confianca": "conferir",
-  "linha": "BZX84C16 Y5 11 5.0"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C16 Y5 16 15.3 17.1 5.0 40 200 1.0 0.1 11.2 10.4 14.0"
  },
  {
   "marcacao": "Y6",
@@ -186,8 +237,9 @@
   "fabricante": "Diodes Incorporated",
   "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
   "pagina": 2,
-  "confianca": "conferir",
-  "linha": "BZX84C18 Y6 12 4.8 5.4 5.0 60 480 1.0 2.0 2.0 -2.7 1.2"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C18 Y6 18 16.8 19.1 5.0 45 225 1.0 0.1 12.6 12.4 16.0"
  },
  {
   "marcacao": "Y7",
@@ -196,8 +248,9 @@
   "fabricante": "Diodes Incorporated",
   "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
   "pagina": 2,
-  "confianca": "conferir",
-  "linha": "BZX84C20 Y7 13 5.0"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C20 Y7 20 18.8 21.2 5.0 55 225 1.0 0.1 14.0 14.4 18.0"
  },
  {
   "marcacao": "Y8",
@@ -206,8 +259,9 @@
   "fabricante": "Diodes Incorporated",
   "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
   "pagina": 2,
-  "confianca": "conferir",
-  "linha": "BZX84C22 Y8 15 5.2 6.0 5.0 40 400 1.0 1.0 2.0 -2.0 2.5"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C22 Y8 22 20.8 23.3 5.0 55 250 1.0 0.1 15.4 16.4 -"
  },
  {
   "marcacao": "Y9",
@@ -216,8 +270,9 @@
   "fabricante": "Diodes Incorporated",
   "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
   "pagina": 2,
-  "confianca": "conferir",
-  "linha": "BZX84C24 Y9 16 5.0"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C24 Y9 24 22.8 25.6 5.0 70 250 1.0 0.1 16.8 18.4 -"
  },
  {
   "marcacao": "YA",
@@ -226,8 +281,9 @@
   "fabricante": "Diodes Incorporated",
   "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
   "pagina": 2,
-  "confianca": "conferir",
-  "linha": "BZX84C27 YA 18 5.8 6.6 5.0 10 150 1.0 3.0 4.0 0.4 3.7"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C27 YA 27 25.1 28.9 2.0 80 300 0.5 0.1 18.9 21.4 -"
  },
  {
   "marcacao": "YB",
@@ -236,8 +292,9 @@
   "fabricante": "Diodes Incorporated",
   "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
   "pagina": 2,
-  "confianca": "conferir",
-  "linha": "BZX84C30 YB 20 5.0"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C30 YB 30 28.0 32.0 2.0 80 300 0.5 0.1 21.0 24.4 -"
  },
  {
   "marcacao": "YC",
@@ -246,8 +303,9 @@
   "fabricante": "Diodes Incorporated",
   "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
   "pagina": 2,
-  "confianca": "conferir",
-  "linha": "BZX84C33 YC 22 6.4 7.2 5.0 15 80 1.0 2.0 4.0 1.2 4.5"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C33 YC 33 31.0 35.0 2.0 80 325 0.5 0.1 23.1 27.4 -"
  },
  {
   "marcacao": "YD",
@@ -256,8 +314,9 @@
   "fabricante": "Diodes Incorporated",
   "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
   "pagina": 2,
-  "confianca": "conferir",
-  "linha": "BZX84C36 YD 24 2.0"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C36 YD 36 34.0 38.0 2.0 90 350 0.5 0.1 25.2 30.4 -"
  },
  {
   "marcacao": "YE",
@@ -266,8 +325,9 @@
   "fabricante": "Diodes Incorporated",
   "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
   "pagina": 2,
-  "confianca": "conferir",
-  "linha": "BZX84C39 YE 27 7.0 7.9 2.0 15 80 1.0 1.0 5.0 2.5 5.3"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C39 YE 39 37.0 41.0 2.0 130 350 0.5 0.1 27.3 33.4 -"
  },
  {
   "marcacao": "YF",
@@ -276,8 +336,9 @@
   "fabricante": "Diodes Incorporated",
   "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
   "pagina": 2,
-  "confianca": "conferir",
-  "linha": "BZX84C43 YF 30 2.0"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C43 YF 43 40.0 46.0 2.0 150 375 0.5 0.1 30.1 37.6 -"
  },
  {
   "marcacao": "YG",
@@ -286,8 +347,9 @@
   "fabricante": "Diodes Incorporated",
   "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
   "pagina": 2,
-  "confianca": "conferir",
-  "linha": "BZX84C47 YG 33 7.7 8.7 2.0 15 80 1.0 0.7 5.0 3.2 6.2"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C47 YG 47 44.0 50.0 2.0 170 375 0.5 0.1 32.9 42.0 -"
  },
  {
   "marcacao": "YH",
@@ -296,7 +358,8 @@
   "fabricante": "Diodes Incorporated",
   "url": "https://www.diodes.com/assets/Datasheets/ds18001.pdf",
   "pagina": 2,
-  "confianca": "conferir",
-  "linha": "BZX84C51 YH 36 2.0"
+  "modo": "table",
+  "confianca": "alta",
+  "linha": "BZX84C51 YH 51 48.0 54.0 2.0 180 400 0.5 0.1 35.7 46.6 -"
  }
 ]
