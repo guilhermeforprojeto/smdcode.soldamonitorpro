@@ -10,7 +10,7 @@ Buscador de códigos SMD em português: o técnico digita a marcação impressa 
 ## Status
 - **GO dado pelo dono em 23/11/2026** para construir e publicar a v1 (o contexto ainda lista KD/DR como pendência do Gate 1).
 - **Produto independente.** Não tem relação com o Solda Monitor Pro (outra empresa/produto). Nunca citar Solda Monitor Pro no site, nos textos, no JSON-LD nem em e-mails. **Única exceção** (pedido do dono, 23/11/2026): a linha de créditos do rodapé ("Conheça o Solda Monitor Pro", junto de Arbeltec, ExpertLP e SystemBee), configurada em `SITE.credits` (`lib/site.ts`).
-- **Endereço (25/11/2026):** `https://consultcibr.arbeltec.com.br` (subdomínio da Arbeltec, no mesmo cPanel `cpanel.soldamonitorpro.com.br`, conta de 20 GB). O antigo `smdcode.soldamonitorpro.com.br` redireciona (301) quando o novo tiver DNS e SSL (ver docs/DEPLOY.md). Nada no código pode depender desse domínio: use `SITE.url` (`NEXT_PUBLIC_SITE_URL`).
+- **Endereço (25/11/2026):** `https://consultcibr.arbeltec.com.br` (subdomínio da Arbeltec, no mesmo cPanel `cpanel.soldamonitorpro.com.br`, conta de 20 GB). O antigo `smdcode.soldamonitorpro.com.br` redireciona (301) para o novo desde 25/11/2026; não publicar mais na pasta dele (ver docs/DEPLOY.md). Nada no código pode depender desse domínio: use `SITE.url` (`NEXT_PUBLIC_SITE_URL`).
 - Sem Node no servidor: o site é **export estático** + PHP mínimo em `public/api/`.
 
 ## Regras de trabalho
