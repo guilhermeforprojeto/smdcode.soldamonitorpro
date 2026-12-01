@@ -479,7 +479,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && str_starts_with((string)($_
         ct_ajustar([
             'ativo' => !empty($_POST['ativo']) ? '1' : '0',
             'modo' => ($_POST['modo'] ?? '') === 'revisao' ? 'revisao' : 'auto',
-            'por_dia' => (string)max(1, min(24, (int)($_POST['por_dia'] ?? 3))),
+            'por_dia' => (string)max(1, min(48, (int)($_POST['por_dia'] ?? 3))),
             'hora_inicio' => (string)max(0, min(23, (int)($_POST['hora_inicio'] ?? 6))),
             'hora_fim' => (string)max(1, min(24, (int)($_POST['hora_fim'] ?? 22))),
         ]);
@@ -737,7 +737,7 @@ page_head(['espera' => 'Lista de espera', 'ia' => 'Identificações', 'conteudo'
     <form method="post" class="ajustes">
       <input type="hidden" name="csrf" value="<?= csrf() ?>"><input type="hidden" name="acao" value="ct_ajustes">
       <label class="check"><input type="checkbox" name="ativo" value="1" <?= $aj['ativo'] === '1' ? 'checked' : '' ?>> Criar páginas sozinho</label>
-      <label>Páginas por dia <input type="number" name="por_dia" min="1" max="24" value="<?= (int)$aj['por_dia'] ?>"></label>
+      <label>Páginas por dia <input type="number" name="por_dia" min="1" max="48" value="<?= (int)$aj['por_dia'] ?>"></label>
       <label>Das <input type="number" name="hora_inicio" min="0" max="23" value="<?= (int)$aj['hora_inicio'] ?>"> h</label>
       <label>às <input type="number" name="hora_fim" min="1" max="24" value="<?= (int)$aj['hora_fim'] ?>"> h</label>
       <label>Ao terminar <select name="modo"><option value="auto" <?= $aj['modo'] === 'auto' ? 'selected' : '' ?>>publicar se a verificação passar</option><option value="revisao" <?= $aj['modo'] === 'revisao' ? 'selected' : '' ?>>guardar como rascunho para eu revisar</option></select></label>
