@@ -36,6 +36,7 @@ function ds_candidatos(string $q): array {
         $out[] = ['onsemi', "https://www.onsemi.com/download/data-sheet/pdf/$b-d.pdf"];
         $out[] = ['Infineon', "https://www.infineon.com/dgdl/{$b}pbf.pdf"];
         $out[] = ['Alpha and Omega Semiconductor', 'https://www.aosmd.com/res/datasheets/' . strtoupper($b) . '.pdf'];
+        $out[] = ['STMicroelectronics', "https://www.st.com/resource/en/datasheet/$b.pdf"];
     }
     return $out;
 }
