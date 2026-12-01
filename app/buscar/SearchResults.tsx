@@ -181,11 +181,9 @@ export default function SearchResults({ index }: { index: SearchItem[] }) {
       {semNada && !procurando && !achouOnline && (
         <div className="card" style={{ marginTop: 16 }}>
           <Procurando codigo={norm} />
-          <p style={{ marginTop: 12 }}><b>Ainda não temos o código {norm} revisado.</b> Registramos a busca e vamos pesquisar nos datasheets dos fabricantes.</p>
+          <p style={{ marginTop: 12 }}><b>Ainda não temos o código {norm} revisado.</b> {norm.length <= 8 ? "Estamos pesquisando nos datasheets dos fabricantes." : "Registramos o pedido e vamos procurar o datasheet dessa peça."}</p>
           <p className="muted">
-            {pedeOnline ? "Procuramos nos sites dos fabricantes e ainda não achamos o datasheet. A peça entrou na nossa fila de coleta." : "Registramos esta busca (sem nenhum dado pessoal) para priorizar os próximos códigos."} Confira se não há confusão de leitura (O e 0, I e 1, S e 5) e se as letras do fim não são código de data.
-            {pareceCI && !iaAtiva && <> Se {norm} for o nome da peça (e não a marcação), o datasheet do fabricante traz a pinagem e a função. Peça o código e a gente coloca na base.</>}
-            {iaAtiva && <> Se for um CI ou part number (ex.: 3845, IRF540), a identificação com IA acha o datasheet e explica a peça.</>}
+            {pedeOnline ? "Os sites dos fabricantes ainda não têm o datasheet com este nome. " : ""}Enquanto isso, confira se não há confusão de leitura (O e 0, I e 1, S e 5) e se as letras do fim não são código de data.
           </p>
           <AvisoBusca codigo={norm} />
           <p className="row" style={{ marginTop: 16 }}>
