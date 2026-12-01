@@ -7,7 +7,7 @@ Escopo: chave da IA, exposição de arquivos no ar, painel `/admin/`, APIs PHP, 
 - Fica só em `api/config.php` no servidor (gravada por `npm run ia:chave`, pela API do cPanel em HTTPS). O arquivo local `ia-chave.local.txt` é esvaziado depois (está no `.gitignore`).
 - Verificado: `git grep` e o histórico do git não têm a chave; `out/` (o que é publicado) não tem a chave; `api/config.php` responde 403 no ar.
 - O servidor nunca devolve a chave: `identificar.php?status=1` só diz `{"ativa":true}`; erros da API vão para o `error_log`, não para a resposta.
-- Teto de gasto: `ia_limite_mensal_usd` = 80 no `config.php` (para a IA ao atingir). **Defina também um limite de gasto no console da Anthropic** (Limits), como segunda trava.
+- Teto de gasto: `ia_limite_mensal_usd` = 80 no `config.php` (para a IA ao atingir). Segunda trava no console da Anthropic (feita em 01/12/2026): limite de gastos da organização em US$ 100/mês (era US$ 500), além do saldo pré-pago.
 
 ## Exposição no ar (testado)
 Respondem 403: `api/config.php`, `config.example.php`, `_ia`, `_db`, `_auth`, `_conteudo`, `data/` (banco SQLite, fotos), `vendor/`, `.htaccess`, `.git`. Respondem 404: `deploy.config.json`, `ia-chave.local.txt`, `package.json`, `scripts/`, `data/`, `docs/`, `CHANGELOG.md`. `api/cron.php` só responde com o cabeçalho `X-Cron-Token`.
@@ -25,4 +25,4 @@ Respondem 403: `api/config.php`, `config.example.php`, `_ia`, `_db`, `_auth`, `_
 - E-mail do aviso (`avisar.php`): exige o aceite; "novidades" é outro aceite, desmarcado. Todo e-mail leva o link de descadastro (`api/descadastrar.php`, assinatura HMAC do id do pedido, sem e-mail na URL; GET só mostra a confirmação, POST apaga todos os pedidos daquele e-mail) e o cabeçalho `List-Unsubscribe` com one-click.
 
 ## Achados e correções
-- **Cron apontava para a pasta do domínio antigo** (`/home/.../smdcode.soldamonitorpro.com.br/api/cron.php`): o conteúdo automático do site novo nunca rodou. Corrigido em 01/12/2026 (linha nova para `consultcibr.arbeltec.com.br`). A linha antiga continua instalada e inofensiva; **remova no cPanel > Cron Jobs.** `npm run cron:instalar` agora avisa sobre linhas de outra pasta.
+- **Cron apontava para a pasta do domínio antigo** (`/home/.../smdcode.soldamonitorpro.com.br/api/cron.php`): o conteúdo automático do site novo nunca rodou. Corrigido em 01/12/2026 (linha nova para `consultcibr.arbeltec.com.br`). A linha antiga continua instalada e inofensiva; removida em 01/12/2026 (restam só o cron do site novo e os dois do outro sistema). `npm run cron:instalar` agora avisa sobre linhas de outra pasta.
