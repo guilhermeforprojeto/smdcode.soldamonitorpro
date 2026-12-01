@@ -28,3 +28,6 @@ public/admin/qrcode.js
 # arquivos temporários da gravação atômica da coleta
 *.tmp
 data/fontes-pedidos.json
+
+# cache do extrator: um JSON por PDF (~35 mil arquivos). Versionado só o consolidado em data/marcacoes-alta/
+data/marcacoes/

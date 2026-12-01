@@ -53,9 +53,10 @@ Variações como `/codigo-smd/J3Y`, `/codigo-smd/j3-y` e `/codigo-smd/j3y` (sem 
 
 ## Busca nos datasheets (`/m/`)
 
-A busca (`/buscar/?q=`) junta duas fontes: as páginas revisadas (`data/codigos/`, índice embutido no build) e os pares "marcação → peça" extraídos dos PDFs oficiais (`data/marcacoes/`, ver data/CURADORIA.md).
+A busca (`/buscar/?q=`) junta duas fontes: as páginas revisadas (`data/codigos/`, índice embutido no build) e os pares "marcação → peça" extraídos dos PDFs oficiais (consolidados em `data/marcacoes-alta/`, versionados; o cache por PDF fica em `data/marcacoes/`, fora do git; ver data/CURADORIA.md).
 
-- `scripts/marcacoes-indice.mjs` roda no fim do `npm run build` e grava `out/m/<2 primeiras letras>.json` (por marcação), `out/m/p-<2 letras>.json` (por nome da peça) e `out/m/_partes.json` (lista das partes, para o navegador não pedir arquivo que não existe). Só entram pares de confiança alta; variantes de pedido da TI (rolo, tubo, G4/E4) viram uma linha.
+- `scripts/marcacoes-consolidar.mjs` roda antes do índice: junta o cache `data/marcacoes/*.json` (um arquivo por PDF, ~35 mil, **não versionado**) em `data/marcacoes-alta/<fabricante>.json` (versionado, só confiança alta, um par por linha; fabricante grande é dividido pela 1ª letra da peça, ex.: `texas-instruments-t.json`). Sem cache (clone novo), não faz nada e o build usa o consolidado.
+- `scripts/marcacoes-indice.mjs` lê `data/marcacoes-alta/`, roda no fim do `npm run build` e grava `out/m/<2 primeiras letras>.json` (por marcação), `out/m/p-<2 letras>.json` (por nome da peça) e `out/m/_partes.json` (lista das partes, para o navegador não pedir arquivo que não existe). Só entram pares de confiança alta; variantes de pedido da TI (rolo, tubo, G4/E4) viram uma linha.
 - Registro: `{ m, p, f, k, u, g, t? }` = marcação, peça, fabricante, encapsulamento, URL do PDF, página; `t: "d"` = datasheet pelo nome da peça (sem marcação, de `data/datasheets.json`).
 - Cada registro entra pela marcação, pelo nome e pelo nome sem prefixo do fabricante (UA78L05 → 78L05). Arquivo acima de ~150 KB é dividido pela 3ª letra (`p-LM` → `p-LM2`…); `_partes.json` diz quais existem. Datasheet de série (MC7800, UA78L00) responde por 7805, 7812, 78L05.
 - Nome de peça (BC547) não passa pela regra de código de data (cortar letras do fim dava resultado errado).

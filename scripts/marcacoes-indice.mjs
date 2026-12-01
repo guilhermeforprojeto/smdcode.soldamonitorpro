@@ -1,4 +1,5 @@
-// Índice da busca a partir dos pares extraídos dos datasheets (data/marcacoes/*.json, ver data/CURADORIA.md).
+// Índice da busca a partir dos pares consolidados dos datasheets (data/marcacoes-alta/*.json, gerado por
+// scripts/marcacoes-consolidar.mjs a partir do cache data/marcacoes/; ver data/CURADORIA.md).
 // Roda depois do next build. Só entram pares de confiança "alta". Divide em arquivos pequenos pelas 2 primeiras
 // letras, para a busca baixar só o pedaço que precisa (escala para centenas de milhares de pares):
 //   out/m/<AB>.json   → por marcação   (busca "A48" baixa m/A4.json)
@@ -8,7 +9,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const root = process.cwd();
-const dir = path.join(root, "data", "marcacoes");
+const dir = path.join(root, "data", "marcacoes-alta");
 const out = path.join(root, "out", "m");
 const norm = (s) => String(s).toUpperCase().replace(/[^A-Z0-9]/g, "");
 const semPrefixo = (s) => s.replace(/^[A-Z]{1,3}(?=\d)/, "");
@@ -28,7 +29,7 @@ for (const f of fs.existsSync(dir) ? fs.readdirSync(dir).filter((x) => x.endsWit
     const novo = { m: norm(r.marcacao), p: r.peca, f: r.fabricante, k: r.encapsulamento || "", u: r.url, g: r.pagina };
     if (vistos.has(k)) {
       const i = vistos.get(k);
-      if (novo.p.length < regs[i].p.length) regs[i] = novo;
+      if (novo.p.length < regs[i].p.length || (novo.p.length === regs[i].p.length && novo.p < regs[i].p)) regs[i] = novo; // desempate fixo: o índice não depende da ordem dos arquivos
       continue;
     }
     vistos.set(k, regs.length);
