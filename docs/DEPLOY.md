@@ -7,7 +7,7 @@
 - Raiz: `/home/soldamonitorproc/consultcibr.arbeltec.com.br` · PHP ea-php83 · banco e fotos continuam em `/home/soldamonitorproc/smdcode-data` (o mesmo `data_dir`).
 - **DNS:** a zona de arbeltec.com.br fica na DNSPro (ns1/ns2.dnspro.com.br), não no cPanel. Registro `consultcibr  A  186.209.113.107` no ar desde 25/11/2026, com SSL válido.
 - **Endereço antigo:** a pasta `/home/soldamonitorproc/smdcode.soldamonitorpro.com.br` tem só um `.htaccess` com 301 para o endereço novo (mesmo caminho e parâmetros). **Não publique mais nessa pasta**: o deploy sobrescreveria o `.htaccess` e desfaria o redirecionamento.
-- **Google Search Console:** cadastrar a propriedade nova e usar "Mudança de endereço" na antiga (passo do dono, precisa de login no Google).
+- **Google Search Console (feito em 01/12/2026):** propriedade `https://consultcibr.arbeltec.com.br/` verificada por arquivo HTML (`public/google142b74ddacd88fdd.html`, não apagar), sitemap enviado e "Mudança de endereço" confirmada a partir da propriedade antiga.
 - E-mail: encaminhador `contato@consultcibr.arbeltec.com.br` → equipe. O painel envia por `nao-responda@consultcibr.arbeltec.com.br` (SMTP, desde 25/11/2026); SPF e DKIM do subdomínio já estão na DNSPro. A conta antiga `nao-responda@smdcode...` pode ser apagada depois.
 - **Git Bash no Windows:** ao passar caminhos do servidor por variável (`CPANEL_DIR=/home/...`), use `MSYS_NO_PATHCONV=1`, senão o Git Bash troca por `C:/Program Files/Git/home/...` e o envio vai para a pasta errada (aconteceu em 25/11/2026).
 
@@ -95,5 +95,5 @@ O deploy **não apaga** nada no servidor, para preservar `api/config.php` e o ba
    RewriteEngine On
    RewriteRule ^(.*)$ https://NOVO-DOMINIO/$1 [R=301,L]
    ```
-4. Search Console: adicionar o novo domínio, enviar o sitemap e usar "Mudança de endereço" a partir da propriedade antiga.
+4. Search Console: feito em 01/12/2026 (ver o topo deste arquivo).
 5. Manter o redirecionamento ativo por pelo menos 12 meses.
