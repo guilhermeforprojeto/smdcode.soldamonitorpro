@@ -261,26 +261,39 @@ function ct_gerar(string $code): array {
 
 /** Baixa um PDF de domínio permitido (máx. 20 MB). Devolve os bytes ou null. */
 function ct_baixar_pdf(string $url, string &$erro = ''): ?string {
-    if (!ia_host_allowed($url)) { $erro = 'domínio fora da lista de fabricantes/distribuidores'; return null; }
     global $CONFIG;
-    $ch = curl_init($url);
-    $buf = '';
-    if (!empty($CONFIG['ca_bundle'])) curl_setopt($ch, CURLOPT_CAINFO, (string)$CONFIG['ca_bundle']); // só teste local no Windows
-    curl_setopt_array($ch, [
-        CURLOPT_FOLLOWLOCATION => true, CURLOPT_MAXREDIRS => 3, CURLOPT_TIMEOUT => 60, CURLOPT_CONNECTTIMEOUT => 15,
-        CURLOPT_PROTOCOLS => CURLPROTO_HTTPS, CURLOPT_REDIR_PROTOCOLS => CURLPROTO_HTTPS,
-        CURLOPT_USERAGENT => 'Mozilla/5.0 (compatible; CodigoSMDBR-verificador/1.0)',
-        CURLOPT_WRITEFUNCTION => function ($ch, $chunk) use (&$buf) { $buf .= $chunk; return strlen($buf) > 20 * 1024 * 1024 ? 0 : strlen($chunk); },
-    ]);
-    curl_exec($ch);
-    $code = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
-    $final = (string)curl_getinfo($ch, CURLINFO_EFFECTIVE_URL);
-    $cerr = curl_error($ch);
-    curl_close($ch);
-    if ($code !== 200) { $erro = "HTTP $code" . ($cerr ? " ($cerr)" : ''); return null; }
-    if (!ia_host_allowed($final)) { $erro = 'redirecionou para fora dos domínios permitidos'; return null; }
-    if (!str_starts_with($buf, '%PDF')) { $erro = 'o link não é um PDF'; return null; }
-    return $buf;
+    // Redirecionamentos seguidos à mão: cada destino precisa estar na lista de fabricantes e resolver para IP público
+    // antes de ser requisitado (um site da lista não consegue apontar o servidor para a rede interna).
+    for ($salto = 0; $salto <= 3; $salto++) {
+        if (!ia_host_allowed($url)) { $erro = $salto ? 'redirecionou para fora dos domínios permitidos' : 'domínio fora da lista de fabricantes/distribuidores'; return null; }
+        if (!ia_host_publico($url)) { $erro = 'o endereço do site não é público'; return null; }
+        $ch = curl_init($url);
+        $buf = '';
+        $loc = '';
+        if (!empty($CONFIG['ca_bundle'])) curl_setopt($ch, CURLOPT_CAINFO, (string)$CONFIG['ca_bundle']); // só teste local no Windows
+        curl_setopt_array($ch, [
+            CURLOPT_FOLLOWLOCATION => false, CURLOPT_TIMEOUT => 60, CURLOPT_CONNECTTIMEOUT => 15,
+            CURLOPT_PROTOCOLS => CURLPROTO_HTTPS,
+            CURLOPT_USERAGENT => 'Mozilla/5.0 (compatible; CodigoSMDBR-verificador/1.0)',
+            CURLOPT_HEADERFUNCTION => function ($c, $h) use (&$loc) { if (stripos($h, 'location:') === 0) $loc = trim(substr($h, 9)); return strlen($h); },
+            CURLOPT_WRITEFUNCTION => function ($c, $chunk) use (&$buf) { $buf .= $chunk; return strlen($buf) > 20 * 1024 * 1024 ? 0 : strlen($chunk); },
+        ]);
+        curl_exec($ch);
+        $code = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+        $cerr = curl_error($ch);
+        curl_close($ch);
+        if ($code >= 300 && $code < 400 && $loc !== '') {
+            // Location relativo vira absoluto no mesmo host.
+            if (!preg_match('~^https?://~i', $loc)) $loc = 'https://' . parse_url($url, PHP_URL_HOST) . (str_starts_with($loc, '/') ? '' : '/') . $loc;
+            $url = $loc;
+            continue;
+        }
+        if ($code !== 200) { $erro = "HTTP $code" . ($cerr ? " ($cerr)" : ''); return null; }
+        if (!str_starts_with($buf, '%PDF')) { $erro = 'o link não é um PDF'; return null; }
+        return $buf;
+    }
+    $erro = 'redirecionamentos demais';
+    return null;
 }
 
 /** Normaliza para comparar texto do PDF: maiúsculas, só letras e números. */
@@ -451,15 +464,18 @@ function ct_avisar_interessados(string $code, string $slug): int {
         $url = site_base() . '/codigo-smd/' . $slug . '/';
         $n = 0;
         foreach ($lista as $r) {
+            require_once __DIR__ . '/descadastrar.php';
+            $sair = site_base() . '/api/descadastrar.php?i=' . (int)$r['id'] . '&t=' . desc_assinar((int)$r['id']);
             $txt = "Você pediu para ser avisado quando o código $code estivesse no ConsultCIBR. Ele já está no ar:
 
 $url
 
 Confira sempre o encapsulamento e o datasheet antes de trocar a peça.
 
-Você recebeu este e-mail porque pediu o aviso no site. Para não receber mais nada, escreva para contato@" . preg_replace('/^www./', '', (string)parse_url(site_base(), PHP_URL_HOST)) . ".";
-            $h = '<p>Você pediu para ser avisado quando o código <b>' . htmlspecialchars($code) . '</b> estivesse no ConsultCIBR. Ele já está no ar:</p><p><a href="' . htmlspecialchars($url) . '">' . htmlspecialchars($url) . '</a></p><p>Confira sempre o encapsulamento e o datasheet antes de trocar a peça.</p><p style="color:#5b6577;font-size:13px">Você recebeu este e-mail porque pediu o aviso no site. Para não receber mais nada, responda para o endereço de contato do ConsultCIBR.</p>';
-            if (enviar_email((string)$r['email'], "Código $code já está no ConsultCIBR", $txt, $h)) {
+Você recebeu este e-mail porque pediu o aviso no site. Para não receber mais nada, acesse:
+$sair";
+            $h = '<p>Você pediu para ser avisado quando o código <b>' . htmlspecialchars($code) . '</b> estivesse no ConsultCIBR. Ele já está no ar:</p><p><a href="' . htmlspecialchars($url) . '">' . htmlspecialchars($url) . '</a></p><p>Confira sempre o encapsulamento e o datasheet antes de trocar a peça.</p><p style="color:#5b6577;font-size:13px">Você recebeu este e-mail porque pediu o aviso no site. <a href="' . htmlspecialchars($sair) . '">Não quero mais receber e-mails</a>.</p>';
+            if (enviar_email((string)$r['email'], "Código $code já está no ConsultCIBR", $txt, $h, $sair)) {
                 $pdo->prepare('UPDATE aviso_busca SET notificado_em = ? WHERE id = ?')->execute([now(), $r['id']]);
                 $n++;
             }

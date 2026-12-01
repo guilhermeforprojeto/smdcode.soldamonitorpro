@@ -115,6 +115,14 @@ function ia_result_schema(): array {
     ]);
 }
 
+/** O nome do host resolve para um endereço público (barra 127.0.0.1, 10.x, 192.168.x, 169.254.x etc.). */
+function ia_host_publico(string $url): bool {
+    $host = (string)parse_url($url, PHP_URL_HOST);
+    if ($host === '') return false;
+    $ip = filter_var($host, FILTER_VALIDATE_IP) ? $host : gethostbyname($host);
+    return filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) !== false;
+}
+
 function ia_host_allowed(string $url): bool {
     $host = strtolower((string)parse_url($url, PHP_URL_HOST));
     if ($host === '' || !str_starts_with($url, 'https://')) return false;

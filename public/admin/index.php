@@ -55,6 +55,13 @@ if (isset($_GET['api'])) {
         foreach (['admin_sessao', 'admin_dispositivo', 'admin_desafio'] as $t) $pdo->exec("DELETE FROM $t");
         json_out(200, ['ok' => true, 'usuarios' => count($ids)]);
     }
+    if ($api === 'pauta_remover' && $post) {
+        // Tira um código da fila de geração (só se ainda estiver na fila): evita gastar IA com códigos de teste.
+        $code = strtoupper(preg_replace('/[^A-Za-z0-9]/', '', (string)($in['code'] ?? '')));
+        $st = db()->prepare("DELETE FROM pauta WHERE code = ? AND status = 'fila'");
+        $st->execute([$code]);
+        json_out(200, ['removidos' => $st->rowCount()]);
+    }
     if ($api === 'conteudo') {
         // Diagnóstico só de leitura: últimas execuções do conteúdo automático e o estado de um código (?code=RS1M).
         $pdo = db();

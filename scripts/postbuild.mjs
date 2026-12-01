@@ -67,6 +67,8 @@ Header always set Referrer-Policy "strict-origin-when-cross-origin"
 Header always set X-Frame-Options "SAMEORIGIN"
 Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 Header always set Strict-Transport-Security "max-age=31536000"
+# CSP: o export do Next usa scripts inline; o OCR (Tesseract) precisa de WebAssembly e worker em blob. Nada de domínio externo.
+Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
 # Leitura grátis da foto: arquivos versionados na pasta (/ocr/<versão>/), cache longo.
 <FilesMatch "\\.(traineddata\\.gz|wasm\\.js)$">
   Header set Cache-Control "public, max-age=31536000, immutable"

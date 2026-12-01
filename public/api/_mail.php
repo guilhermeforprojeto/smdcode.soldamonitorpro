@@ -21,7 +21,7 @@ function mail_from(): string {
 }
 
 /** Envia um e-mail simples (texto + HTML). Em teste local ($CONFIG['mail_log']), grava num arquivo em vez de enviar. */
-function enviar_email(string $para, string $assunto, string $texto, string $html): bool {
+function enviar_email(string $para, string $assunto, string $texto, string $html, string $descadastro = ''): bool {
     global $CONFIG;
     if (!filter_var($para, FILTER_VALIDATE_EMAIL)) return false;
     $from = mail_from();
@@ -37,6 +37,7 @@ function enviar_email(string $para, string $assunto, string $texto, string $html
         'MIME-Version: 1.0',
         'Content-Type: multipart/alternative; boundary="' . $b . '"',
         'Auto-Submitted: auto-generated',
+        ...($descadastro !== '' ? ['List-Unsubscribe: <' . $descadastro . '>', 'List-Unsubscribe-Post: List-Unsubscribe=One-Click'] : []),
         'X-Auto-Response-Suppress: All',
     ]);
     $corpo = "--$b\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($texto))

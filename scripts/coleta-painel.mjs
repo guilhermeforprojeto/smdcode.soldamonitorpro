@@ -410,7 +410,12 @@ const servidor = http.createServer((req, res) => {
   res.writeHead(404).end();
 });
 servidor.listen(PORTA, "127.0.0.1", () => {
-  console.log(`Painel da coleta: http://127.0.0.1:${PORTA}  (Ctrl+C fecha o painel e para a coleta)`);
+  const url = `http://127.0.0.1:${PORTA}`;
+  console.log(`Painel da coleta: ${url}  (Ctrl+C fecha o painel e para a coleta)`);
+  if (process.platform === "win32" && process.argv.includes("--abrir")) {
+    const navegador = spawn("rundll32.exe", ["url.dll,FileProtocolHandler", url], { windowsHide: true, stdio: "ignore" });
+    navegador.on("error", () => console.log(`Abra o painel no navegador: ${url}`));
+  }
   registrar("Painel aberto.");
   try { contarPares(); } catch {}
 });
