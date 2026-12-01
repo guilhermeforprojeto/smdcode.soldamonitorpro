@@ -31,7 +31,7 @@ try {
         ON CONFLICT(email, q) DO UPDATE SET novidades = excluded.novidades, consent_at = excluded.consent_at, notificado_em = NULL')
         ->execute([$email, $q, $novidades, $t, $t]);
     // Quem pede aviso sobe o código na frente da fila de geração (só marcações curtas; nome longo de peça fica registrado).
-    $fila = ct_enfileirar($q, 'aviso', 50);
+    $fila = ct_enfileirar($q, 'aviso', 1000);
 } catch (Throwable $e) {
     error_log('avisar.php: ' . $e->getMessage());
     json_out(500, ['erro' => 'Erro ao salvar. Tente de novo.']);

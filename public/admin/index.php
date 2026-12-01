@@ -55,6 +55,15 @@ if (isset($_GET['api'])) {
         foreach (['admin_sessao', 'admin_dispositivo', 'admin_desafio'] as $t) $pdo->exec("DELETE FROM $t");
         json_out(200, ['ok' => true, 'usuarios' => count($ids)]);
     }
+    if ($api === 'conteudo') {
+        // Diagnóstico só de leitura: últimas execuções do conteúdo automático e o estado de um código (?code=RS1M).
+        $pdo = db();
+        $code = strtoupper(preg_replace('/[^A-Za-z0-9]/', '', (string)($_GET['code'] ?? '')));
+        $exec = $pdo->query('SELECT created_at, etapa, status, code, custo_usd, ms, substr(msg,1,300) AS msg FROM execucao ORDER BY id DESC LIMIT 15')->fetchAll(PDO::FETCH_ASSOC);
+        $pa = $pdo->prepare('SELECT code, origem, prioridade, status, tentativas, substr(erro,1,300) AS erro FROM pauta WHERE code = ?'); $pa->execute([$code]);
+        $pg = $pdo->prepare('SELECT slug, status, verificado, substr(verificacao,1,400) AS verificacao, custo_usd FROM pagina WHERE code = ?'); $pg->execute([$code]);
+        json_out(200, ['execucoes' => $exec, 'pauta' => $pa->fetch(PDO::FETCH_ASSOC) ?: null, 'pagina' => $pg->fetch(PDO::FETCH_ASSOC) ?: null]);
+    }
     if ($api === 'reportes') {
         // Só o necessário para triagem; ?todos=1 inclui resolvidos e descartados.
         $where = !empty($_GET['todos']) ? '' : "WHERE status IN ('novo','analise')";

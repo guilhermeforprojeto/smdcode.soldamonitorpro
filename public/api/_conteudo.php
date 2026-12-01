@@ -82,7 +82,7 @@ function ct_enfileirar(string $code, string $origem, int $prioridade = 0): strin
     if (!ct_codigo_valido($c)) return 'invalido';
     if (isset(ct_codigos_existentes()[$c])) return 'existe';
     $st = db()->prepare("INSERT INTO pauta (code, origem, prioridade, status, created_at, updated_at) VALUES (?,?,?, 'fila', ?, ?)
-        ON CONFLICT(code) DO UPDATE SET origem = CASE WHEN excluded.prioridade > pauta.prioridade THEN excluded.origem ELSE pauta.origem END,
+        ON CONFLICT(code) DO UPDATE SET origem = CASE WHEN excluded.origem = 'aviso' THEN 'aviso' ELSE pauta.origem END,
         prioridade = MAX(pauta.prioridade, excluded.prioridade), updated_at = excluded.updated_at");
     $st->execute([$c, $origem, $prioridade, now(), now()]);
     return 'ok';
