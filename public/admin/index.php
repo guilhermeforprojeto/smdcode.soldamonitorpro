@@ -55,6 +55,14 @@ if (isset($_GET['api'])) {
         foreach (['admin_sessao', 'admin_dispositivo', 'admin_desafio'] as $t) $pdo->exec("DELETE FROM $t");
         json_out(200, ['ok' => true, 'usuarios' => count($ids)]);
     }
+    if ($api === 'pauta_adicionar' && $post) {
+        // Lote: enfileira códigos (origem "lote") e, se vier, ajusta páginas por dia. Só entra o que ainda não tem página.
+        require_once __DIR__ . '/../api/_conteudo.php';
+        $res = [];
+        foreach (array_slice((array)($in['codes'] ?? []), 0, 200) as $c) $res[(string)$c] = ct_enfileirar((string)$c, 'lote', (int)($in['prioridade'] ?? 30));
+        if (isset($in['por_dia'])) ct_ajustar(['por_dia' => (string)max(1, min(48, (int)$in['por_dia']))]);
+        json_out(200, ['resultado' => array_count_values($res), 'por_dia' => ct_ajustes()['por_dia']]);
+    }
     if ($api === 'pauta_remover' && $post) {
         // Tira um código da fila de geração (só se ainda estiver na fila): evita gastar IA com códigos de teste.
         $code = strtoupper(preg_replace('/[^A-Za-z0-9]/', '', (string)($in['code'] ?? '')));

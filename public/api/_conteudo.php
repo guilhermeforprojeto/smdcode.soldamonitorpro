@@ -146,7 +146,7 @@ function ct_deve_rodar(array $a): array {
     $fim = max($ini + 1, min(24, (int)$a['hora_fim']));
     if ($hora < $ini || $hora >= $fim) return [false, "fora da janela ($ini h às $fim h)"];
 
-    $porDia = max(1, min(24, (int)$a['por_dia']));
+    $porDia = max(1, min(48, (int)$a['por_dia']));
     $hojeUtc = gmdate('Y-m-d\TH:i:s\Z', strtotime(gmdate('Y-m-d', $agora) . ' 00:00:00 UTC') + 3 * 3600);
     $st = db()->prepare("SELECT COUNT(*) FROM execucao WHERE etapa = 'gerar' AND created_at >= ?");
     $st->execute([$hojeUtc]);
