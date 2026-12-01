@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const label = TYPE_LABEL[c.type_hint].toLowerCase();
   const path = `/codigo-smd/${c.slug}/`;
   return {
-    title: c.seo_title ?? `Código SMD ${c.code}: ${label} ${top.part_number} (${top.package.replace(/\s*\(.*\)$/, "")})`,
+    title: c.seo_title ?? `Código SMD ${c.code}: ${label} SMD ${top.part_number} (${top.package.replace(/\s*\(.*\)$/, "")})`,
     description: c.summary_pt.length > 158 ? c.summary_pt.slice(0, 155).replace(/\s+\S*$/, "") + "…" : c.summary_pt,
     alternates: { canonical: path },
     openGraph: { title: `Código SMD ${c.code}: qual componente é?`, description: c.summary_pt, url: abs(path) },
