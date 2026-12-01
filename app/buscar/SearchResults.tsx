@@ -175,27 +175,26 @@ export default function SearchResults({ index }: { index: SearchItem[] }) {
               <a href={onlineAqui.url} target="_blank" rel="noopener noreferrer">Abrir o PDF</a>
             </li>
           </ul>
-          <AvisoBusca codigo={norm} />
         </section>
       )}
       {semNada && !procurando && !achouOnline && (
         <div className="card" style={{ marginTop: 16 }}>
           <Procurando codigo={norm} />
-          <p style={{ marginTop: 12 }}><b>Ainda não temos o código {norm} revisado.</b> {norm.length <= 8 ? "Estamos pesquisando nos datasheets dos fabricantes." : "Registramos o pedido e vamos procurar o datasheet dessa peça."}</p>
+          <p style={{ marginTop: 12 }}><b>Ainda não temos o código {norm} na base.</b> {norm.length <= 8 ? "Estamos pesquisando nos datasheets dos fabricantes." : "Registramos o pedido e vamos procurar o datasheet dessa peça."}</p>
           <p className="muted">
             {pedeOnline ? "Os sites dos fabricantes ainda não têm o datasheet com este nome. " : ""}Enquanto isso, confira se não há confusão de leitura (O e 0, I e 1, S e 5) e se as letras do fim não são código de data.
           </p>
           <AvisoBusca codigo={norm} />
           <p className="row" style={{ marginTop: 16 }}>
             {iaAtiva ? (
-              <Link className="btn" href={`/identificar/?q=${encodeURIComponent(q.trim())}`}>Identificar {norm} com IA</Link>
+              <Link className="btn" href={`/identificar/?q=${encodeURIComponent(q.trim())}`}>Identificar {norm} pela foto ou texto</Link>
             ) : (
               <Link className="btn" href={`/reportar/?tipo=sugestao&de=${encodeURIComponent("/buscar/?q=" + norm)}`}>Pedir o código {norm}</Link>
             )}
             {pareceCI && !iaAtiva && (
               <a href={`https://www.google.com/search?q=${encodeURIComponent(norm + " datasheet pdf")}`} target="_blank" rel="noopener noreferrer">Procurar o datasheet de {norm}</a>
             )}
-            <Link href="/codigo-smd/">Ver os códigos já revisados</Link>
+            <Link href="/codigo-smd/">Ver os códigos da base</Link>
           </p>
         </div>
       )}

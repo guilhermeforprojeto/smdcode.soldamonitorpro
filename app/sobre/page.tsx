@@ -3,7 +3,7 @@ import Crumbs from "@/components/Crumbs";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Sobre o ConsultCIBR e como os dados são revisados",
+  title: "Sobre o ConsultCIBR e como os dados são conferidos",
   description: "De onde vêm as informações do ConsultCIBR, como cada marcação é verificada e como avisar sobre um erro.",
   alternates: { canonical: "/sobre/" },
 };
@@ -34,7 +34,7 @@ export default function Sobre() {
       <p>
         Use o <a href="/reportar/" data-reportar>Reportar um problema</a> (também no rodapé de todas as páginas): conte o
         código, a peça que estava na placa e o aparelho, e anexe um print se ajudar. Corrigimos e registramos a data da
-        revisão na página.
+        conferência na página.
         {SITE.contactEmail && <> Se preferir, escreva para <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.</>}
       </p>
     </>

@@ -25,7 +25,7 @@ export default function Termos() {
 
       <h2>2. Natureza informativa</h2>
       <p>
-        Os dados vêm de datasheets de fabricantes e distribuidores e são revisados (veja a{" "}
+        Os dados vêm de datasheets de fabricantes e distribuidores e são conferidos (veja a{" "}
         <Link href="/sobre/">metodologia</Link>). Ainda assim, uma mesma marcação pode ser usada por peças diferentes, e
         erros acontecem. <b>Confirme sempre no datasheet e no circuito antes de substituir uma peça.</b> O uso das
         informações é de responsabilidade de quem faz o reparo; não respondemos por danos causados por uma troca feita

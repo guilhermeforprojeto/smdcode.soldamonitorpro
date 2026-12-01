@@ -36,4 +36,7 @@ try {
     error_log('avisar.php: ' . $e->getMessage());
     json_out(500, ['erro' => 'Erro ao salvar. Tente de novo.']);
 }
-json_out(200, ['ok' => true, 'fila' => $fila]);
+// Sem saldo no mês (ou automação parada), o pedido fica na fila e é atendido quando o limite renovar.
+global $CONFIG;
+$adiado = !ct_ia_pronta() || ia_gasto_mes(db(), 'conteudo') >= ct_limite_mensal() || ia_gasto_mes(db()) >= (float)($CONFIG['ia_limite_mensal_usd'] ?? 100);
+json_out(200, ['ok' => true, 'fila' => $fila, 'adiado' => $adiado]);

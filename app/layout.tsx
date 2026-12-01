@@ -117,7 +117,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </nav>
             </div>
             <p className="foot-note">
-              As informações vêm de datasheets de fabricantes e são revisadas, mas podem conter erros. Confirme sempre no
+              As informações vêm de datasheets de fabricantes e são conferidas, mas podem conter erros. Confirme sempre no
               datasheet antes de substituir uma peça. Links para lojas podem ser de afiliado.{" "}
               <a href="/reportar/" data-reportar>Achou um erro? Reporte aqui.</a>
             </p>

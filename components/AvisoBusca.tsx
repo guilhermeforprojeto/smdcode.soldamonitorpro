@@ -34,6 +34,7 @@ export function Procurando({ codigo }: { codigo: string }) {
 export default function AvisoBusca({ codigo }: { codigo: string }) {
   const [state, setState] = useState<"idle" | "sending" | "ok" | "error">("idle");
   const [msg, setMsg] = useState("");
+  const [adiado, setAdiado] = useState(false);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -52,7 +53,7 @@ export default function AvisoBusca({ codigo }: { codigo: string }) {
         }),
       });
       const data = await res.json().catch(() => ({}));
-      if (res.ok) setState("ok");
+      if (res.ok) { setAdiado(data.adiado === true); setState("ok"); }
       else { setState("error"); setMsg(data.erro ?? "Não foi possível salvar agora."); }
     } catch {
       setState("error");
@@ -63,7 +64,7 @@ export default function AvisoBusca({ codigo }: { codigo: string }) {
   if (state === "ok") {
     return (
       <div className="aviso aviso-ok" role="status">
-        <b>Combinado.</b> Assim que o código <span className="mono">{codigo}</span> estiver no site, mandamos um e-mail com o link. Pode fechar esta página.
+        <b>Combinado.</b> Assim que o código <span className="mono">{codigo}</span> estiver no site, mandamos um e-mail com o link.{adiado ? " Há uma fila de pedidos, então pode levar alguns dias." : ""} Pode fechar esta página.
       </div>
     );
   }

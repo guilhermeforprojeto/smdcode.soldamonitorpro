@@ -20,7 +20,7 @@ export default function Identificar() {
       <h1>Identificar componente pela foto</h1>
       <p className="lead">
         Tire uma foto da peça na placa e aproxime a marcação. O site tenta ler o código no seu próprio celular; quando a
-        marcação está difícil, a foto vai para a nossa inteligência artificial. Você confere o texto e vê qual é o componente, o
+        marcação está difícil, a foto passa por uma leitura mais avançada. Você confere o texto e vê qual é o componente, o
         substituto e onde comprar.
       </p>
 

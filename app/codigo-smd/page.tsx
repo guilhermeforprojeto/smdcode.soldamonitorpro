@@ -6,7 +6,7 @@ import SearchBox from "@/components/SearchBox";
 
 export const metadata: Metadata = {
   title: "Tabela de códigos SMD: transistores e diodos",
-  description: "Lista de marcações SMD revisadas, com a peça, o encapsulamento, o substituto e onde comprar no Brasil.",
+  description: "Lista de marcações SMD conferidas, com a peça, o encapsulamento, o substituto e onde comprar no Brasil.",
   alternates: { canonical: "/codigo-smd/" },
 };
 
@@ -18,7 +18,7 @@ export default function CodesIndex() {
       <Crumbs items={[{ name: "Códigos", path: "/codigo-smd/" }]} />
       <h1>Códigos SMD</h1>
       <p className="lead">
-        {codes.length} marcações revisadas com fonte em datasheet de fabricante. A lista cresce conforme os códigos mais
+        {codes.length} marcações conferidas com fonte em datasheet de fabricante. A lista cresce conforme os códigos mais
         buscados que ainda faltam.
       </p>
       <SearchBox />

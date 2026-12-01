@@ -34,7 +34,7 @@ interface Resultado {
 interface Resposta { ok: true; id: number; resultado: Resultado; links_busca: { titulo: string; url: string }[]; pagina_local: string | null }
 
 const CONF_LABEL: Record<Conf, string> = { alta: "Confiança alta", media: "Confiança média", baixa: "Confiança baixa" };
-const LOADING = ["Enviando a foto…", "A IA está lendo a marcação…", "Comparando encapsulamento e pinos…", "Escrevendo a explicação…"];
+const LOADING = ["Enviando a foto…", "Lendo a marcação…", "Comparando encapsulamento e pinos…", "Escrevendo a explicação…"];
 
 const TIPO: Record<string, string> = { transistor: "Transistor", diodo: "Diodo", regulador: "Regulador", ci: "CI", outro: "Componente" };
 
@@ -256,7 +256,7 @@ export default function Identifier({ initialText = "", index = [] }: { initialTe
 
         {bitmap && iaAtiva && (
         <label className="ident-text">
-          Quer acrescentar algo para a IA? (opcional)
+          Quer acrescentar algo? (opcional)
           <input value={texto} onChange={(e) => setTexto(e.target.value)} placeholder="Ex.: está na fonte da TV, perto do trafo" maxLength={300} />
         </label>
         )}
@@ -322,14 +322,14 @@ export default function Identifier({ initialText = "", index = [] }: { initialTe
               <div className="row">
                 <a className="btn ghost" href={`/buscar/?q=${encodeURIComponent(normalizeCode(leitura))}`} onClick={() => registrar(leitura, false)}>Buscar mesmo assim</a>
                 <a className="btn ghost" href={`/reportar/?tipo=identificacao`} data-reportar data-reportar-tipo="identificacao" onClick={() => registrar(leitura, false)}>Pedir este código</a>
-                {iaAtiva && <button type="button" className="btn ghost" disabled={loading} onClick={() => { registrar(leitura, false); send(); }}>Analisar com IA</button>}
+                {iaAtiva && <button type="button" className="btn ghost" disabled={loading} onClick={() => { registrar(leitura, false); send(); }}>Leitura avançada</button>}
               </div>
             </div>
           ))}
         </section>
       )}
 
-      {/* 3. Resultado da IA */}
+      {/* 3. Resultado */}
       {r && (
         <div ref={resultRef} className="ident-result">
           {r.status === "precisa_info" && (
@@ -453,7 +453,7 @@ export default function Identifier({ initialText = "", index = [] }: { initialTe
               )}
 
               <p className="small muted">
-                Resultado gerado por inteligência artificial a partir da foto e de datasheets. Pode conter erros: confira no
+                Resultado automático a partir da foto e de datasheets. Pode conter erros: confira no
                 datasheet do fabricante antes de substituir a peça.
               </p>
             </>

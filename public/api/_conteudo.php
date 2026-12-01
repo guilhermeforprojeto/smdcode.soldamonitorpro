@@ -8,6 +8,7 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === '_conteudo.php') { http_resp
 require_once __DIR__ . '/_db.php';
 require_once __DIR__ . '/_ia.php';
 require_once __DIR__ . '/_mail.php';
+require_once __DIR__ . '/_datasheet.php';
 
 const CT_TIPOS = ['transistor', 'diodo', 'regulador', 'ci', 'outro'];
 const CT_PADRAO = [
@@ -80,6 +81,8 @@ function ct_codigo_valido(string $c): bool { return (bool)preg_match('/^[A-Z0-9]
 function ct_enfileirar(string $code, string $origem, int $prioridade = 0): string {
     $c = norm_code($code);
     if (!ct_codigo_valido($c)) return 'invalido';
+    // Busca e foto só enfileiram marcação curta; nome longo de CI tem datasheet (api/datasheet.php) e não precisa de página gerada.
+    if ($origem !== 'aviso' && strlen($c) > 6) return 'invalido';
     if (isset(ct_codigos_existentes()[$c])) return 'existe';
     $st = db()->prepare("INSERT INTO pauta (code, origem, prioridade, status, created_at, updated_at) VALUES (?,?,?, 'fila', ?, ?)
         ON CONFLICT(code) DO UPDATE SET origem = CASE WHEN excluded.origem = 'aviso' THEN 'aviso' ELSE pauta.origem END,
@@ -93,7 +96,7 @@ function ct_alimentar_fila(): int {
     $pdo = db();
     $desde = gmdate('Y-m-d\TH:i:s\Z', time() - 90 * 86400);
     $n = 0;
-    $st = $pdo->prepare("SELECT query_norm AS c, COUNT(*) AS n FROM search_log WHERE results_count = 0 AND created_at >= ? GROUP BY query_norm");
+    $st = $pdo->prepare("SELECT query_norm AS c, COUNT(*) AS n FROM search_log WHERE results_count = 0 AND created_at >= ? GROUP BY query_norm HAVING COUNT(*) >= 2");
     $st->execute([$desde]);
     foreach ($st as $r) if (ct_enfileirar((string)$r['c'], 'busca', (int)$r['n']) === 'ok') $n++;
     $st = $pdo->prepare("SELECT reading AS c, COUNT(*) AS n FROM ia_consulta WHERE status = 'identificado' AND reading IS NOT NULL AND created_at >= ? GROUP BY reading");
@@ -122,7 +125,7 @@ function ct_semear(): int {
 function ct_proxima_pauta(): ?array {
     // Uma pauta "gerando" há mais de 30 min ficou presa (processo interrompido): volta para a fila.
     db()->prepare("UPDATE pauta SET status = 'fila' WHERE status = 'gerando' AND updated_at < ?")->execute([gmdate('Y-m-d\TH:i:s\Z', time() - 1800)]);
-    $r = db()->query("SELECT * FROM pauta WHERE status = 'fila' AND tentativas < 3 ORDER BY prioridade DESC, created_at ASC LIMIT 1")->fetch(PDO::FETCH_ASSOC);
+    $r = db()->query("SELECT * FROM pauta WHERE status = 'fila' AND tentativas < 2 ORDER BY prioridade DESC, created_at ASC LIMIT 1")->fetch(PDO::FETCH_ASSOC);
     return $r ?: null;
 }
 
@@ -166,10 +169,41 @@ function ct_cliente(): Anthropic\Client {
         requestOptions: ['timeout' => 240.0, 'maxRetries' => 1]);
 }
 
-function ct_custo(object $u): float {
-    return (int)($u->inputTokens ?? 0) * IA_PRICE['in'] + (int)($u->outputTokens ?? 0) * IA_PRICE['out']
-        + (int)($u->cacheReadInputTokens ?? 0) * IA_PRICE['cache_read'] + (int)($u->cacheCreationInputTokens ?? 0) * IA_PRICE['cache_write']
-        + (int)($u->serverToolUse->webSearchRequests ?? 0) * IA_PRICE['search'];
+// A conferência no PDF roda no modelo pequeno (leitura de tabela, ~20x mais barata); a escrita da página, no maior.
+const CT_MODEL_VERIF = 'claude-haiku-5-5';
+function ct_custo(object $u, string $modelo = IA_MODEL): float {
+    $p = IA_PRICES[$modelo] ?? IA_PRICE;
+    return (int)($u->inputTokens ?? 0) * $p['in'] + (int)($u->outputTokens ?? 0) * $p['out']
+        + (int)($u->cacheReadInputTokens ?? 0) * $p['cache_read'] + (int)($u->cacheCreationInputTokens ?? 0) * $p['cache_write']
+        + (int)($u->serverToolUse->webSearchRequests ?? 0) * $p['search'];
+}
+
+/**
+ * Registros "marcação → peça" que o nosso extrator já leu nos PDFs oficiais (m/ no site): prova real, sem custo de IA.
+ * Cada registro traz o PDF e a página. Mesma divisão em arquivos do lib/marcacoes.ts (prefixo mais longo que existir).
+ */
+function ct_prova_local(string $code): array {
+    $code = ct_alnum($code);
+    if ($code === '') return [];
+    $dir = dirname(__DIR__) . '/m';
+    $lista = json_decode((string)@file_get_contents("$dir/_partes.json"), true);
+    if (!is_array($lista)) return [];
+    $set = array_flip($lista);
+    $nome = null;
+    for ($n = min(strlen($code), 6); $n >= 1; $n--) {
+        $c = str_pad(substr($code, 0, $n), 2, '_');
+        if (isset($set[$c])) { $nome = $c; break; }
+    }
+    if ($nome === null) return [];
+    $reg = json_decode((string)@file_get_contents("$dir/$nome.json"), true);
+    if (!is_array($reg)) return [];
+    $out = [];
+    foreach ($reg as $r) {
+        if (!empty($r['t']) || ($r['m'] ?? '') !== $code) continue;
+        $out[] = ['p' => (string)$r['p'], 'f' => (string)($r['f'] ?? ''), 'k' => (string)($r['k'] ?? ''), 'u' => (string)$r['u'], 'g' => (int)($r['g'] ?? 0)];
+        if (count($out) >= 12) break;
+    }
+    return $out;
 }
 
 function ct_esquema_pagina(): array {
@@ -226,22 +260,26 @@ TXT;
 }
 
 /** Gera a página de um código. Devolve ['ok'=>bool, 'dados'=>array|null, 'custo'=>float, 'msg'=>string]. */
-function ct_gerar(string $code): array {
+function ct_gerar(string $code, array $prova = []): array {
     $existentes = ct_slugs_publicados();
     $client = ct_cliente();
-    $tools = [
-        ['type' => 'web_search_20260209', 'name' => 'web_search', 'maxUses' => 5, 'allowedDomains' => IA_DATASHEET_DOMAINS],
-        ['type' => 'web_fetch_20260209', 'name' => 'web_fetch', 'maxUses' => 4, 'allowedDomains' => IA_DATASHEET_DOMAINS, 'maxContentTokens' => 60000],
-        ['name' => 'salvar_pagina', 'description' => 'Entrega a página pronta do código SMD (ou encontrado=false).', 'strict' => true, 'inputSchema' => ct_esquema_pagina()],
-    ];
-    $messages = [['role' => 'user', 'content' => "Escreva a página da marcação SMD \"$code\"."]];
+    $salvar = ['name' => 'salvar_pagina', 'description' => 'Entrega a página pronta do código SMD (ou encontrado=false).', 'strict' => true, 'inputSchema' => ct_esquema_pagina()];
+    $fetch = ['type' => 'web_fetch_20260209', 'name' => 'web_fetch', 'maxUses' => $prova ? 3 : 4, 'allowedDomains' => IA_DATASHEET_DOMAINS, 'maxContentTokens' => 60000];
+    // Com prova local a peça e o PDF já são conhecidos: sem pesquisa na web (a parte cara), só a leitura do PDF.
+    $tools = $prova ? [$fetch, $salvar] : [['type' => 'web_search_20260209', 'name' => 'web_search', 'maxUses' => 4, 'allowedDomains' => IA_DATASHEET_DOMAINS], $fetch, $salvar];
+    $fatos = '';
+    if ($prova) {
+        $fatos = "\n\nFatos já confirmados por leitura direta dos PDFs oficiais (use estas peças como candidatos, com estes PDFs em source_ref e confidence alta; leia-os com web_fetch para as especificações e a pinagem):\n"
+            . implode("\n", array_map(fn($r) => "- {$r['p']} ({$r['f']}" . ($r['k'] !== '' ? ", {$r['k']}" : '') . "): {$r['u']} (página {$r['g']})", $prova));
+    }
+    $messages = [['role' => 'user', 'content' => "Escreva a página da marcação SMD \"$code\"." . $fatos]];
     $custo = 0.0;
     $dados = null;
     for ($turno = 0; $turno < 6 && $dados === null; $turno++) {
         $msg = $client->messages->create(
             model: IA_MODEL, maxTokens: 20000,
             system: [['type' => 'text', 'text' => ct_prompt_geracao($existentes), 'cacheControl' => ['type' => 'ephemeral']]],
-            tools: $tools, thinking: ['type' => 'adaptive'], outputConfig: ['effort' => 'high'], messages: $messages,
+            tools: $tools, thinking: ['type' => 'adaptive'], outputConfig: ['effort' => $prova ? 'medium' : 'high'], messages: $messages,
         );
         $custo += ct_custo($msg->usage);
         foreach ($msg->content as $b) {
@@ -303,7 +341,7 @@ function ct_alnum(string $s): string { return preg_replace('/[^A-Z0-9]/', '', st
  * Confere cada candidato no PDF real: o servidor baixa o source_ref e uma chamada independente cita o trecho
  * com a marcação. Candidato sem confirmação sai da página. Devolve [dados_filtrados, verificados, notas, custo].
  */
-function ct_verificar(string $code, array $dados): array {
+function ct_verificar(string $code, array $dados, array $prova = []): array {
     $client = ct_cliente();
     $notas = [];
     $custo = 0.0;
@@ -314,17 +352,47 @@ function ct_verificar(string $code, array $dados): array {
     foreach ($dados['candidates'] ?? [] as $k) {
         $pn = (string)($k['part_number'] ?? '');
         $url = (string)($k['source_ref'] ?? '');
+        // Primeiro nome da peça ("TPS62130RGTR / TPS62130RGTT" → TPS62130RGTR), sem parênteses.
+        $base = ct_alnum(trim(explode('/', preg_replace('/\s*\(.*?\)/', '', $pn) ?? $pn)[0]));
+        $chave = substr($base, 0, max(4, strlen($base) - 3));
+
+        // 1) Prova própria: o extrator já leu esta marcação nesta peça no PDF oficial. Sem IA.
+        $achou = null;
+        foreach ($prova as $r) {
+            $rp = ct_alnum($r['p']);
+            if ($chave !== '' && $rp !== '' && (str_contains($rp, $chave) || str_contains($base, substr($rp, 0, max(4, strlen($rp) - 3))))) { $achou = $r; break; }
+        }
+        if ($achou) {
+            $trecho = $achou['p'] . ' · marcação ' . $code . ($achou['k'] !== '' ? ' · ' . $achou['k'] : '');
+            $k['source_ref'] = $achou['u'];
+            $k['confidence'] = 'alta';
+            $k['source_note'] = trim(($k['source_note'] ?? '') !== '' ? $k['source_note'] : "Marcação $code na tabela do datasheet oficial, p." . $achou['g']);
+            $k['verificacao'] = ['trecho' => mb_substr($trecho, 0, 300), 'pagina' => $achou['g'], 'em' => gmdate('Y-m-d'), 'origem' => 'extracao'];
+            $ok[] = $k;
+            $notas[] = "$pn: confirmado na p." . $achou['g'] . ' (leitura direta do PDF oficial)';
+            continue;
+        }
+
+        // 2) Conferência no PDF citado. Se o link não for um PDF, plano B: endereço previsível nos sites dos fabricantes.
         $erro = '';
         if (!isset($cache[$url])) $cache[$url] = ct_baixar_pdf($url, $erro) ?? $erro;
         $pdf = $cache[$url];
+        if (!str_starts_with((string)$pdf, '%PDF') && $base !== '') {
+            $alt = ds_procurar(ds_db(), ds_candidatos($base));
+            if ($alt) {
+                $e2 = '';
+                $p2 = ct_baixar_pdf($alt['url'], $e2);
+                if ($p2 !== null) { $pdf = $p2; $url = $alt['url']; $k['source_ref'] = $url; $cache[$url] = $p2; }
+            }
+        }
         if (!str_starts_with((string)$pdf, '%PDF')) { $notas[] = "$pn: não confirmado ($pdf)"; continue; }
         try {
             $msg = $client->messages->create(
-                model: IA_MODEL, maxTokens: 2000, outputConfig: ['effort' => 'low'],
+                model: CT_MODEL_VERIF, maxTokens: 1500, outputConfig: ['effort' => 'low'],
                 tools: [['name' => 'conferir', 'description' => 'Resultado da conferência.', 'strict' => true, 'inputSchema' => $schema]],
                 toolChoice: ['type' => 'auto'],
                 messages: [['role' => 'user', 'content' => [
-                    ['type' => 'document', 'source' => ['type' => 'base64', 'mediaType' => 'application/pdf', 'data' => base64_encode($pdf)]],
+                    ['type' => 'document', 'source' => ['type' => 'base64', 'mediaType' => 'application/pdf', 'data' => base64_encode((string)$pdf)]],
                     ['type' => 'text', 'text' => "Este datasheet traz a marcação (marking code) \"$code\" para a peça \"$pn\"? Procure na tabela de marcação, de pedidos ou no desenho do encapsulamento. Copie em \"trecho\" o texto exato do PDF onde a marcação aparece (com o nome da peça, se estiver na mesma linha) e a página. Se não aparecer, contem_marcacao=false. Responda chamando conferir."],
                 ]]],
             );
@@ -332,14 +400,13 @@ function ct_verificar(string $code, array $dados): array {
             $notas[] = "$pn: erro na conferência (" . get_class($e) . ')';
             continue;
         }
-        $custo += ct_custo($msg->usage);
+        $custo += ct_custo($msg->usage, CT_MODEL_VERIF);
         $r = null;
         foreach ($msg->content as $b) if ($b->type === 'tool_use' && $b->name === 'conferir') $r = is_array($b->input) ? $b->input : json_decode(json_encode($b->input), true);
         $trecho = (string)($r['trecho'] ?? '');
         // Conferência mecânica: o trecho citado precisa conter a marcação, e a peça precisa aparecer no trecho ou ser indicada.
         $temCodigo = $r && !empty($r['contem_marcacao']) && str_contains(ct_alnum($trecho), ct_alnum($code));
-        $base = ct_alnum(preg_replace('/\s*\(.*?\)/', '', $pn) ?? $pn);
-        $temPeca = $base !== '' && (str_contains(ct_alnum($trecho . ' ' . ($r['peca_no_trecho'] ?? '')), substr($base, 0, max(4, strlen($base) - 3))));
+        $temPeca = $chave !== '' && str_contains(ct_alnum($trecho . ' ' . ($r['peca_no_trecho'] ?? '')), $chave);
         if ($temCodigo && $temPeca) {
             $k['confidence'] = $k['confidence'] === 'baixa' ? 'media' : $k['confidence'];
             $k['source_note'] = trim(($k['source_note'] ?? '') !== '' ? $k['source_note'] : "'" . mb_substr($trecho, 0, 120) . "', p." . (int)$r['pagina']);
@@ -504,7 +571,8 @@ function ct_processar(array $pauta, array $ajustes): string {
     $pdo->prepare("UPDATE pauta SET status = 'gerando', tentativas = tentativas + 1, updated_at = ? WHERE id = ?")->execute([now(), $pauta['id']]);
     $t0 = microtime(true);
     try {
-        $g = ct_gerar($code);
+        $prova = ct_prova_local($code);
+        $g = ct_gerar($code, $prova);
     } catch (Throwable $e) {
         error_log('conteudo: ' . get_class($e) . ': ' . $e->getMessage());
         $g = ['ok' => false, 'dados' => null, 'custo' => 0.0, 'msg' => 'erro na IA (' . get_class($e) . ')'];
@@ -513,12 +581,12 @@ function ct_processar(array $pauta, array $ajustes): string {
     if (!$g['ok']) {
         $sem = str_starts_with($g['msg'], 'sem fonte');
         $pdo->prepare('UPDATE pauta SET status = ?, erro = ?, updated_at = ? WHERE id = ?')
-            ->execute([$sem ? 'sem_fonte' : ((int)$pauta['tentativas'] + 1 >= 3 ? 'falhou' : 'fila'), $g['msg'], now(), $pauta['id']]);
+            ->execute([$sem ? 'sem_fonte' : ((int)$pauta['tentativas'] + 1 >= 2 ? 'falhou' : 'fila'), $g['msg'], now(), $pauta['id']]);
         return "$code: " . $g['msg'];
     }
 
     $t1 = microtime(true);
-    [$dados, $verificado, $notas, $custoV] = ct_verificar($code, $g['dados']);
+    [$dados, $verificado, $notas, $custoV] = ct_verificar($code, $g['dados'], $prova);
     ct_log('verificar', $verificado ? 'ok' : 'erro', $code, $custoV, (int)((microtime(true) - $t1) * 1000), implode(' · ', $notas));
 
     $pagina = ct_montar($code, $dados, ct_slugs_publicados());
