@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import SearchBox from "@/components/SearchBox";
+import AvisoBusca, { Procurando } from "@/components/AvisoBusca";
 import { normalizeCode } from "@/lib/normalize";
 import { search, type MatchKind } from "@/lib/search";
 import { buscarMarcacoes, linkPdf, type Achado, type ComoAchou } from "@/lib/marcacoes";
@@ -156,9 +157,9 @@ export default function SearchResults({ index }: { index: SearchItem[] }) {
         </section>
       )}
       {procurando && (
-        <div className="card" style={{ marginTop: 16 }} role="status">
-          <p><b>Procurando o datasheet de {norm} nos sites dos fabricantes…</b></p>
-          <p className="muted">Ainda não temos esta peça na base. Leva alguns segundos.</p>
+        <div className="card" style={{ marginTop: 16 }}>
+          <Procurando codigo={norm} />
+          <p className="muted small" style={{ marginTop: 10 }}>Ainda não temos esta peça na base. Procurando o datasheet nos sites dos fabricantes; leva alguns segundos.</p>
         </div>
       )}
       {achouOnline && onlineAqui?.url && (
@@ -174,17 +175,20 @@ export default function SearchResults({ index }: { index: SearchItem[] }) {
               <a href={onlineAqui.url} target="_blank" rel="noopener noreferrer">Abrir o PDF</a>
             </li>
           </ul>
+          <AvisoBusca codigo={norm} />
         </section>
       )}
       {semNada && !procurando && !achouOnline && (
         <div className="card" style={{ marginTop: 16 }}>
-          <p><b>Ainda não temos o código {norm} revisado.</b></p>
+          <Procurando codigo={norm} />
+          <p style={{ marginTop: 12 }}><b>Ainda não temos o código {norm} revisado.</b> Registramos a busca e vamos pesquisar nos datasheets dos fabricantes.</p>
           <p className="muted">
             {pedeOnline ? "Procuramos nos sites dos fabricantes e ainda não achamos o datasheet. A peça entrou na nossa fila de coleta." : "Registramos esta busca (sem nenhum dado pessoal) para priorizar os próximos códigos."} Confira se não há confusão de leitura (O e 0, I e 1, S e 5) e se as letras do fim não são código de data.
             {pareceCI && !iaAtiva && <> Se {norm} for o nome da peça (e não a marcação), o datasheet do fabricante traz a pinagem e a função. Peça o código e a gente coloca na base.</>}
             {iaAtiva && <> Se for um CI ou part number (ex.: 3845, IRF540), a identificação com IA acha o datasheet e explica a peça.</>}
           </p>
-          <p className="row">
+          <AvisoBusca codigo={norm} />
+          <p className="row" style={{ marginTop: 16 }}>
             {iaAtiva ? (
               <Link className="btn" href={`/identificar/?q=${encodeURIComponent(q.trim())}`}>Identificar {norm} com IA</Link>
             ) : (

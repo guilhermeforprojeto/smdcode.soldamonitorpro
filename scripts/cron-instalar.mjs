@@ -24,9 +24,12 @@ async function api2(func, params = {}) {
 }
 
 const linhas = await api2("listcron");
-const existente = linhas.find((l) => typeof l.command === "string" && l.command.includes("/api/cron.php"));
-if (existente) {
-  console.log(`Cron já instalado: ${existente.minute} ${existente.hour} * * * ${existente.command}`);
+const deCron = linhas.filter((l) => typeof l.command === "string" && l.command.includes("/api/cron.php"));
+const certa = deCron.find((l) => l.command.includes(`${dir}/api/cron.php`));
+// Só adiciona. Linhas de outra pasta (site antigo) são avisadas, não apagadas: remover é decisão do dono (cPanel > Cron Jobs).
+for (const l of deCron.filter((x) => x !== certa)) console.warn(`Aviso: cron de outra pasta (rode e confira no cPanel): ${l.command}`);
+if (certa) {
+  console.log(`Cron já instalado: ${certa.minute} ${certa.hour} * * * ${certa.command}`);
 } else {
   await api2("add_line", { command, minute: "*/5", hour: "*", day: "*", month: "*", weekday: "*" });
   console.log(`Cron instalado: */5 * * * * ${command}`);

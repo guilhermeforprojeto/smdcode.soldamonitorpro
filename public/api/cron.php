@@ -25,6 +25,15 @@ $a = ct_ajustes();
 ct_ajustar(['cron_ultimo' => now()]);
 $novas = ct_semear() + ct_alimentar_fila();
 [$rodar, $motivo] = ct_deve_rodar($a);
+// Quem pediu aviso por e-mail está esperando: esses códigos furam a janela de horário e o espaçamento (não os tetos de gasto
+// nem a automação ligada), até 20 páginas extras por dia.
+if (!$rodar && preg_match('/^(fora da janela|meta do dia|aguardando)/', $motivo)) {
+    $p = ct_proxima_pauta();
+    $hoje = gmdate('Y-m-d\TH:i:s\Z', strtotime(gmdate('Y-m-d', time() - 3 * 3600) . ' 00:00:00 UTC') + 3 * 3600);
+    $st = db()->prepare("SELECT COUNT(*) FROM execucao WHERE etapa = 'gerar' AND created_at >= ?");
+    $st->execute([$hoje]);
+    if ($p && $p['origem'] === 'aviso' && (int)$st->fetchColumn() < (int)$a['por_dia'] + 20) { $rodar = true; $motivo = 'pedido de aviso por e-mail'; }
+}
 echo "fila: +$novas · $motivo\n";
 if (!$rodar) exit;
 

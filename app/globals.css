@@ -435,3 +435,21 @@ section > .eyebrow + h2 { margin-top: 0; }
 .table-wrap td > div { max-width: 60ch; }
 .sec-title { margin-top: 56px; }
 .split h2 { margin-top: 0; }
+
+/* Busca sem resultado: pesquisando em segundo plano + pedido de aviso por e-mail (components/AvisoBusca.tsx) */
+.procura { display: flex; align-items: center; gap: 16px; }
+.procura-chip { flex: none; color: var(--brand); }
+.procura-titulo { margin: 0; font-weight: 600; font-size: 1.05rem; }
+.procura-etapa { margin: 2px 0 0; }
+.procura-scan { stroke: var(--brand); }
+@media (prefers-reduced-motion: no-preference) {
+  .procura-scan { animation: procura-varre 1.6s ease-in-out infinite alternate; }
+  .procura-chip rect { animation: procura-pulsa 2.4s ease-in-out infinite; transform-origin: center; }
+}
+@keyframes procura-varre { from { transform: translateY(-9px); } to { transform: translateY(9px); } }
+@keyframes procura-pulsa { 50% { opacity: 0.55; } }
+.aviso { display: grid; gap: 10px; margin-top: 16px; padding: var(--pad); border: 1px solid var(--border); border-radius: var(--radius-in); background: var(--bg); }
+.aviso label:not(.check) { font-weight: 600; font-size: 0.92rem; }
+.aviso input[type="email"] { width: 100%; max-width: 420px; }
+.aviso p { margin: 0; }
+.aviso-ok { border-color: var(--ok); }

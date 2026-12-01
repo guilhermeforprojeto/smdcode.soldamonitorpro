@@ -22,6 +22,7 @@ export default function Privacidade() {
         <li><b>Cliques em "onde comprar":</b> qual loja e qual peça foram clicadas, sem identificar quem clicou.</li>
         <li><b>Reportar um problema:</b> o que você escreveu, a página em que estava, o tamanho da tela e o tipo de aparelho (celular, tablet ou computador). Não guardamos IP nem dados do navegador. <b>O print só fica guardado se você marcar a autorização</b>, e é apagado em até 90 dias. O e-mail é opcional e serve só para responder a esse reporte. Para pedir a exclusão de um reporte, escreva para o contato abaixo.</li>
         <li><b>Lista de espera do Pro:</b> e-mail, perfil (técnico, loja ou hobby) e a data do seu consentimento.</li>
+        <li><b>Aviso de busca sem resultado:</b> e-mail, o código que você buscou, a data do seu consentimento e, se você marcar, o aceite de receber novidades do ConsultCIBR. Usamos o e-mail para avisar quando o código entrar no site; as novidades só chegam se você marcar a caixa separada. Não guardamos IP.</li>
       </ul>
       <h2>Cookies</h2>
       <p>Este site não usa cookies. Para não contar a mesma visita duas vezes, guardamos uma marca temporária no seu navegador (sessionStorage), sem nenhum identificador, que some quando você fecha a aba. As lojas para onde os links levam têm as próprias políticas.</p>

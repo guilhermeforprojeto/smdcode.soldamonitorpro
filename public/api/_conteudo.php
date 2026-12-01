@@ -7,12 +7,13 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === '_conteudo.php') { http_resp
 
 require_once __DIR__ . '/_db.php';
 require_once __DIR__ . '/_ia.php';
+require_once __DIR__ . '/_mail.php';
 
 const CT_TIPOS = ['transistor', 'diodo', 'regulador', 'ci', 'outro'];
 const CT_PADRAO = [
     'ativo' => '1',          // automação ligada
     'modo' => 'auto',        // auto = publica sozinho se a verificação passar; revisao = sempre rascunho
-    'por_dia' => '3',        // páginas novas por dia
+    'por_dia' => '12',       // páginas novas por dia (teto mensal de IA limita o gasto)
     'hora_inicio' => '6',    // janela de trabalho (horário de Brasília)
     'hora_fim' => '22',
     'gerar_agora' => '0',    // pedido do painel para rodar já (ignora o espaçamento)
@@ -81,7 +82,8 @@ function ct_enfileirar(string $code, string $origem, int $prioridade = 0): strin
     if (!ct_codigo_valido($c)) return 'invalido';
     if (isset(ct_codigos_existentes()[$c])) return 'existe';
     $st = db()->prepare("INSERT INTO pauta (code, origem, prioridade, status, created_at, updated_at) VALUES (?,?,?, 'fila', ?, ?)
-        ON CONFLICT(code) DO UPDATE SET prioridade = MAX(pauta.prioridade, excluded.prioridade), updated_at = excluded.updated_at");
+        ON CONFLICT(code) DO UPDATE SET origem = CASE WHEN excluded.prioridade > pauta.prioridade THEN excluded.origem ELSE pauta.origem END,
+        prioridade = MAX(pauta.prioridade, excluded.prioridade), updated_at = excluded.updated_at");
     $st->execute([$c, $origem, $prioridade, now(), now()]);
     return 'ok';
 }
@@ -412,7 +414,7 @@ function ct_mudar_status(int $id, string $status): bool {
     if ($status === 'publicada' && ct_validar(json_decode($row['json'], true) ?: [])) return false;
     db()->prepare('UPDATE pagina SET status = ?, published_at = CASE WHEN ? = \'publicada\' THEN COALESCE(published_at, ?) ELSE published_at END, updated_at = ? WHERE id = ?')
         ->execute([$status, $status, now(), now(), $id]);
-    if ($status === 'publicada') ct_indexnow(['/codigo-smd/' . $row['slug'] . '/']);
+    if ($status === 'publicada') { ct_indexnow(['/codigo-smd/' . $row['slug'] . '/']); ct_avisar_interessados((string)$row['code'], (string)$row['slug']); }
     return true;
 }
 
@@ -434,6 +436,40 @@ function ct_indexnow(array $paths): void {
     $code = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
     curl_close($ch);
     ct_log('indexnow', $code < 300 ? 'ok' : 'erro', null, 0, null, "HTTP $code · " . implode(' ', $paths));
+}
+
+/** Manda o aviso de página nova a quem pediu pela busca sem resultado (api/avisar.php). Um e-mail por pessoa e código. */
+function ct_avisar_interessados(string $code, string $slug): int {
+    try {
+        $pdo = db();
+        $pdo->exec('CREATE TABLE IF NOT EXISTS aviso_busca (id INTEGER PRIMARY KEY, email TEXT NOT NULL, q TEXT NOT NULL, novidades INTEGER NOT NULL DEFAULT 0,
+            consent_at TEXT NOT NULL, notificado_em TEXT, created_at TEXT NOT NULL, UNIQUE(email, q))');
+        $st = $pdo->prepare('SELECT id, email FROM aviso_busca WHERE q = ? AND notificado_em IS NULL');
+        $st->execute([norm_code($code)]);
+        $lista = $st->fetchAll(PDO::FETCH_ASSOC);
+        $st->closeCursor();
+        $url = site_base() . '/codigo-smd/' . $slug . '/';
+        $n = 0;
+        foreach ($lista as $r) {
+            $txt = "Você pediu para ser avisado quando o código $code estivesse no ConsultCIBR. Ele já está no ar:
+
+$url
+
+Confira sempre o encapsulamento e o datasheet antes de trocar a peça.
+
+Você recebeu este e-mail porque pediu o aviso no site. Para não receber mais nada, escreva para contato@" . preg_replace('/^www./', '', (string)parse_url(site_base(), PHP_URL_HOST)) . ".";
+            $h = '<p>Você pediu para ser avisado quando o código <b>' . htmlspecialchars($code) . '</b> estivesse no ConsultCIBR. Ele já está no ar:</p><p><a href="' . htmlspecialchars($url) . '">' . htmlspecialchars($url) . '</a></p><p>Confira sempre o encapsulamento e o datasheet antes de trocar a peça.</p><p style="color:#5b6577;font-size:13px">Você recebeu este e-mail porque pediu o aviso no site. Para não receber mais nada, responda para o endereço de contato do ConsultCIBR.</p>';
+            if (enviar_email((string)$r['email'], "Código $code já está no ConsultCIBR", $txt, $h)) {
+                $pdo->prepare('UPDATE aviso_busca SET notificado_em = ? WHERE id = ?')->execute([now(), $r['id']]);
+                $n++;
+            }
+        }
+        if ($n) ct_log('aviso', 'ok', $code, 0, null, "$n e-mail(s) enviados");
+        return $n;
+    } catch (Throwable $e) {
+        error_log('ct_avisar_interessados: ' . $e->getMessage());
+        return 0;
+    }
 }
 
 /** Casca do site (CSS, cabeçalho, rodapé) extraída do build pelo postbuild. */
@@ -480,6 +516,6 @@ function ct_processar(array $pauta, array $ajustes): string {
     }
     ct_salvar_pagina($pagina, $publicar ? 'publicada' : 'rascunho', $verificado && !$problemas, $verif, $g['custo'] + $custoV);
     $pdo->prepare("UPDATE pauta SET status = ?, erro = NULL, updated_at = ? WHERE id = ?")->execute([$publicar ? 'publicada' : 'rascunho', now(), $pauta['id']]);
-    if ($publicar) ct_indexnow(['/codigo-smd/' . $pagina['slug'] . '/']);
+    if ($publicar) { ct_indexnow(['/codigo-smd/' . $pagina['slug'] . '/']); ct_avisar_interessados($code, (string)$pagina['slug']); }
     return "$code: " . ($publicar ? 'publicada' : 'rascunho para revisão');
 }
