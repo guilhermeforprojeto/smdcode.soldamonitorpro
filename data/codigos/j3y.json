@@ -9,7 +9,7 @@
   "search_volume": 340,
   "status": "published",
   "type_hint": "transistor",
-  "summary_pt": "O código J3Y em SOT-23 é o transistor NPN S8050, muito usado como chave para relé, LED e buzzer. Pelo datasheet da JSCJ (Changjiang): Vceo de 25 V, corrente de coletor de 500 mA e dissipação de 300 mW. Pinagem: 1 base, 2 emissor, 3 coletor. O par complementar PNP é o S8550 (2TY).",
+  "summary_pt": "O código J3Y em SOT-23 identifica transistores NPN como o S8050 da JSCJ e o GS8050 da Good-Ark, muito usado como chave para relé, LED e buzzer. Pelo datasheet da JSCJ (Changjiang): Vceo de 25 V, corrente de coletor de 500 mA e dissipação de 300 mW. Pinagem: 1 base, 2 emissor, 3 coletor. O par complementar PNP é o S8550 (2TY).",
   "candidates": [
     {
       "part_number": "S8050",
@@ -31,9 +31,29 @@
       "source_note": "'MARKING: J3Y', p.1 (PDF oficial da JSCJ, S8050 SOT-23 Rev. 2.0)",
       "datasheet_url": "https://www.jscj-elec.com/uploads/pdf/20221020/S8050%20SOT-23%20V2.0.pdf",
       "notes_pt": "O sufixo do anúncio (L, H, J) é a faixa de ganho; a marcação no corpo continua J3Y."
+    },
+    {
+      "part_number": "GS8050",
+      "manufacturer": "Good-Ark Semiconductor",
+      "type": "Transistor NPN",
+      "package": "SOT-23",
+      "pins": 3,
+      "pinout": "Vista superior do desenho do fabricante, com o terminal único acima: coletor acima, base à esquerda e emissor à direita.",
+      "specs": {
+        "Vceo": "25 V",
+        "Ic": "500 mA",
+        "Pd": "300 mW",
+        "hFE": "200–350 a 50 mA"
+      },
+      "confidence": "alta",
+      "source": "datasheet",
+      "source_ref": "https://goodarksemi.com/docs/datasheets/transistors/GS8050.pdf",
+      "source_note": "GS8050, revisão de outubro de 2024. Desenho e limites na p. 1, ganho na p. 2 e tabela de pedido com a marcação J3Y na p. 5.",
+      "datasheet_url": "https://goodarksemi.com/docs/datasheets/transistors/GS8050.pdf",
+      "notes_pt": ""
     }
   ],
-  "disambiguation_pt": "J3Y é praticamente sempre o S8050 em SOT-23 de 3 pinos. Aparece em placas de controle de ar-condicionado, lavadora e micro-ondas acionando relé e buzzer, sempre com um resistor na base vindo do microcontrolador. Se a placa tiver também um transistor 2TY por perto, é o par S8050/S8550. Não confunda com o J3 sem o Y, que em alguns fabricantes é o S9013; na dúvida, meça a junção e veja a corrente que o circuito exige.",
+  "disambiguation_pt": "J3Y aparece tanto no S8050 da JSCJ quanto no GS8050 da Good-Ark, ambos em SOT-23 de 3 pinos. Aparece em placas de controle de ar-condicionado, lavadora e micro-ondas acionando relé e buzzer, sempre com um resistor na base vindo do microcontrolador. Se a placa tiver também um transistor 2TY por perto, é o par S8050/S8550. Não confunda com o J3 sem o Y, que em alguns fabricantes é o S9013; na dúvida, meça a junção e veja a corrente que o circuito exige.",
   "substitutes": [
     {
       "part_number": "SS8050 (Y1)",
@@ -51,7 +71,7 @@
   "faq": [
     {
       "q": "Qual transistor é o J3Y?",
-      "a": "É o S8050, NPN em SOT-23. O datasheet da JSCJ traz 'MARKING: J3Y', com 25 V, 500 mA e 300 mW."
+      "a": "O S8050 da JSCJ e o GS8050 da Good-Ark usam J3Y. Ambos são NPN em SOT-23, com limites de 25 V e 500 mA."
     },
     {
       "q": "Qual a pinagem do J3Y?",

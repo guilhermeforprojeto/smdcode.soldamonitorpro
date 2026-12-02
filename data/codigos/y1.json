@@ -31,6 +31,25 @@
       "source_note": "'MARKING: Y1' e 'Y1 = Device code', p.1 (PDF oficial da JSCJ, SS8050 SOT-23 Rev. 2.1)",
       "datasheet_url": "https://www.jscj-elec.com/gallery//file/SS8050%C2%A0SOT-23%20V2.1.pdf",
       "notes_pt": ""
+    },
+    {
+      "part_number": "SS8050",
+      "manufacturer": "UMW",
+      "type": "Transistor NPN",
+      "package": "SOT-23",
+      "pins": 3,
+      "pinout": "1 = Base, 2 = Emissor, 3 = Coletor",
+      "specs": {
+        "Vceo": "25 V",
+        "Ic": "1,5 A",
+        "Pd": "0,3 W"
+      },
+      "confidence": "alta",
+      "source": "datasheet",
+      "source_ref": "https://www.umw-ic.com/static/pdf/c26e8bf3c87029c291fd8847c2f4eba3.pdf",
+      "source_note": "SS8050. A p. 1 documenta Y1, a pinagem e os limites. O desenho de marcação e a tabela de pedido estão na p. 4.",
+      "datasheet_url": "https://www.umw-ic.com/static/pdf/c26e8bf3c87029c291fd8847c2f4eba3.pdf",
+      "notes_pt": ""
     }
   ],
   "disambiguation_pt": "Y1 em SOT-23 de 3 pinos é o SS8050. Ele costuma acionar relé, motor de passo pequeno, buzzer ou fita de LED, e o par PNP vem marcado Y2 (SS8550). Mesmo com 1,5 A de coletor, a dissipação é de só 300 mW: trabalha bem como chave saturada, mas não como regulador linear.",

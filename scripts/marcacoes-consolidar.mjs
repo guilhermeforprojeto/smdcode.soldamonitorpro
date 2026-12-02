@@ -6,6 +6,7 @@
 // Uso: node scripts/marcacoes-consolidar.mjs
 import fs from "node:fs";
 import path from "node:path";
+import { ehNomeDePacote } from "./marcacoes-peca.mjs";
 
 const root = process.cwd();
 const cache = path.join(root, "data", "marcacoes");
@@ -25,7 +26,7 @@ for (const f of arquivos) {
   try { linhas = JSON.parse(fs.readFileSync(path.join(cache, f), "utf8")); } catch { console.warn("ignorado (JSON inválido):", f); invalidos++; continue; }
   lidos++;
   for (const r of linhas) {
-    if (r.confianca !== "alta") continue;
+    if (r.confianca !== "alta" || ehNomeDePacote(r.peca)) continue;
     const reg = { marcacao: r.marcacao, peca: r.peca, encapsulamento: r.encapsulamento || "", fabricante: r.fabricante, url: r.url, pagina: r.pagina, modo: r.modo, confianca: "alta" };
     const k = slug(r.fabricante);
     (porFab.get(k) ?? porFab.set(k, []).get(k)).push(reg);

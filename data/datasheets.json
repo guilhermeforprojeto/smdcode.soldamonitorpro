@@ -163571,38 +163571,33 @@
  "https://www.ti.com/lit/ds/symlink/tps563202.pdf": {
   "fabricante": "Texas Instruments",
   "pecas": [
-   "TPS563202",
-   "OT563"
+   "TPS563202"
   ]
  },
  "https://www.ti.com/lit/ds/symlink/tps563202s.pdf": {
   "fabricante": "Texas Instruments",
   "pecas": [
-   "TPS563202S",
-   "OT563"
+   "TPS563202S"
   ]
  },
  "https://www.ti.com/lit/ds/symlink/tps563203.pdf": {
   "fabricante": "Texas Instruments",
   "pecas": [
    "TPS563203",
-   "TPS563206",
-   "OT563"
+   "TPS563206"
   ]
  },
  "https://www.ti.com/lit/ds/symlink/tps563206.pdf": {
   "fabricante": "Texas Instruments",
   "pecas": [
    "TPS563203",
-   "TPS563206",
-   "OT563"
+   "TPS563206"
   ]
  },
  "https://www.ti.com/lit/ds/symlink/tps563207.pdf": {
   "fabricante": "Texas Instruments",
   "pecas": [
    "TPS563207",
-   "OT563",
    "TPS563202"
   ]
  },
@@ -163610,7 +163605,6 @@
   "fabricante": "Texas Instruments",
   "pecas": [
    "TPS563207S",
-   "OT563",
    "TPS563202S"
   ]
  },
@@ -163657,8 +163651,7 @@
  "https://www.ti.com/lit/ds/symlink/tps563231.pdf": {
   "fabricante": "Texas Instruments",
   "pecas": [
-   "TPS563231",
-   "OT563"
+   "TPS563231"
   ]
  },
  "https://www.ti.com/lit/ds/symlink/tps563240.pdf": {

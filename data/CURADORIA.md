@@ -50,7 +50,7 @@ Segunda rodada em 2026-11-23 (curadoria IA, **pendente revisão humana**): subst
 2. **Candidato único em m7, j3y, 2ty, ss14, ss34 e y1.** *Aberto.* O BC817 ganhou o segundo fabricante (Nexperia). Para os demais, falta acrescentar outro fabricante. Já conferido e pronto para virar candidato, se o dono quiser: Vishay S1M (marca **SM**, não M7, então não entra como candidato do M7).
 3. **Vishay usa a marcação S4.** *Confirmado.* Nos datasheets da Vishay 88746 (SS12–SS16, SMA), 88748 (SS22–SS26, SMB) e 88751 (SS32–SS36, SMC), a linha "Device marking code" traz S2, S3, S4, S5, S6; logo SS14, SS24 e SS34 são todos marcados **S4**, separados só pelo corpo. As páginas ss14/ss24/ss34 agora citam o número do datasheet. *Decisão pendente do dono:* criar a página `s4` (três candidatos Vishay, desambiguação pelo tamanho do corpo).
 4. **Nexperia BC817.** *Resolvido.* assets.nexperia.com, assets.nexperia.cn e as páginas de produto continuam respondendo HTTP 403 a downloads automáticos. O datasheet oficial "BC817 series, Rev. 8, 1 July 2022" foi conferido pelo PDF da Nexperia hospedado na LCSC (C52801): tabela 5 traz BC817 = 6D%, BC817-16 = 6A%, BC817-25 = 6B%, BC817-40 = 6C% (% = código da fábrica), pinagem 1 B, 2 E, 3 C. Entrou como segundo candidato do bc817. Para trocar o link pelo da Nexperia, baixe manualmente no navegador e confira que é a mesma revisão.
-5. **LNK306: marcação de topo.** *Aberto.* O datasheet atual (Rev. P, 12/21) não tem desenho de marcação, e não achamos documento da Power Integrations com a marcação de topo (as páginas de produto LNK306PN/GN também não mostram). Continua precisando de foto de uma peça real. Os substitutos LNK306GN/DN foram conferidos no mesmo datasheet (tabela de pedidos e Figura 3) e agora têm `source_ref`.
+5. **LNK306.** A fotografia do relatório DER-226 (figura 1, p. 3) permite ler LNK306PN na peça montada. A lista de materiais na p. 9 identifica U1. Os sufixos GN e DN constam da tabela de pedidos do datasheet e aguardam comprovação fotográfica específica. [Relatório da Power Integrations](https://www.power.com/sites/default/files/documents/der226.pdf#page=3)
 6. **Códigos curtos (2A, G1, Y1, A7, T4).** *Aberto (permanente).* Achado nesta rodada: a Diodes Inc. marca **T4** também o 1N4148WS (SOD-323, datasheet DS30097), que entrou como terceiro candidato do t4. Outros fabricantes usam códigos diferentes para o 1N4148WS; só a Diodes foi conferida.
 7. **Substitutos.** *Resolvido.* Todos os substitutos foram conferidos em datasheet (pinagem, encapsulamento, tensão e corrente) e ganharam o campo opcional `source_ref`. Mudanças:
    - **m7:** S1M passou para `direta` (Vishay 88711: 1 A/1000 V, SMA, 1,1 V a 1 A, surto de 30 A, iguais ao M7 da MDD; marcado SM). 1N4007 conferido na onsemi (1 A/1000 V, axial).
@@ -113,3 +113,49 @@ Fontes em `data/fontes-pdf.json`: TI (`ti.com/lit/ds/symlink/<peça>.pdf`), onse
 **Fila do site (25/11/2026):** peça buscada no site que não está na base é procurada na hora nos fabricantes (`api/datasheet.php`) e entra na `fila_coleta`. O painel local (`npm run coleta`) baixa a fila a cada 5 minutos com o `admin-token.local.txt`, grava `data/fontes-pedidos.json` (fora do git) e lê esses PDFs antes do catálogo. Assim a base cresce primeiro pelo que as pessoas procuram.
 
 **Publicação automática (25/11/2026):** quando o catálogo inteiro termina, o painel roda sozinho `npm run build` e `scripts/deploy.mjs` (até 3 tentativas) e manda um e-mail com o resultado (lidos, pares, tamanho do índice; em caso de falha, o fim da mensagem de erro). Destinatários: guilherme@systembee.com.br e arthur@arbeleletronica.com.br (trocar com `AVISAR="a@x,b@y"`). Só existe esse e-mail, no fim (pedido do dono). Erro no meio (internet, site fora) não avisa: o painel espera 15 min a cada 3 lotes com erro e tenta de novo; depois de 12 lotes seguidos com erro (~3 h) encerra, publica o que já leu e manda o e-mail final dizendo isso. O botão "Publicar agora" publica sem e-mail. Sem IA: o e-mail sai pelo SMTP do site via `/admin/?api=avisar` com o `admin-token.local.txt`. O computador precisa ficar ligado com o painel aberto.
+
+## Verificação local de 2 de dezembro de 2026
+
+### Catálogo e painel de coleta
+
+O critério de retomada do painel considera uma URL processada quando há entrada em `datasheets.json` ou saída do extrator no cache. A contagem local cruza essas entradas com as URLs do catálogo.
+
+| Fabricante | URLs | Com peças | Sem peças e sem erro | Com erro |
+|---|---:|---:|---:|---:|
+| Texas Instruments | 21.968 | 21.479 | 484 | 5 |
+| onsemi | 12.729 | 12.673 | 42 | 14 |
+
+Na TI, houve três respostas 200 sem PDF, uma 500 e uma 404. Na onsemi, treze respostas 200 sem PDF e uma 502. A fila ativa no servidor é independente do catálogo local. Os casos com erro e os PDFs sem identificação continuam disponíveis para triagem individual.
+
+O ensaio do painel usou uma fila HTTP local com um pedido de ATL431AIDBZR e um PDF real da TI servido por HTTP local. O extrator baixou o arquivo, o Xpdf processou as páginas, o consolidador gravou o par e o índice gerou o resultado ZCKS → ATL431AIDBZR, SOT-23, p. 22. O painel acionou uma publicação e um aviso nos transportes de teste. Uma publicação manual posterior acionou zero avisos. O painel impediu reinício e publicação concorrentes durante o aviso. O ensaio também cobriu catálogo inválido. A integração com a fila real, publicação e entrega SMTP dependem do ambiente de destino. [ATL431 da TI](https://www.ti.com/lit/ds/symlink/atl431.pdf#page=22)
+
+### Amostra e rastreabilidade
+
+| Marcação | Peça | Encapsulamento | Página conferida |
+|---|---|---|---|
+| ZCKS | ATL431AIDBZR | SOT-23 (DBZ), 3 pinos | 22 |
+| 704 | 2N7002K | SOT-23 | 1 |
+| T4 | 1N4148WT | SOD-523 | 1 |
+| AAE | 7WBD3306 | TSSOP8 | 1 |
+
+A conferência cruzou texto extraído e entradas por URL/página. O exemplo ATL431 tem faixa de temperatura diferente entre a linha do cache e o PDF conferido, embora peça, marcação e página coincidam. A faixa deve ser consultada na revisão específica da peça. [TI](https://www.ti.com/lit/ds/symlink/atl431.pdf#page=22) · [onsemi 7WBD3306](https://www.onsemi.com/download/data-sheet/pdf/7wbd3306-d.pdf#page=1)
+
+No 7WBD3306, a extração de uma legenda criava uma peça fictícia chamada TSSOP8. O extrator e o consolidador agora rejeitam nomes completos de pacotes e as grafias truncadas do cache antigo. A limpeza retirou 122 linhas de marcação e 7 referências falsas a OT563 nas listas de peças de PDFs da TI. O cache bruto e as demais fontes permanecem disponíveis para auditoria. O teste `node --test scripts/test-marcacoes-peca.mjs` cobre AAE com a fonte e a página corretas.
+
+Antes da limpeza, 139.332 linhas formavam 34.857 grupos segundo a chave de busca. Em 13.777 desses grupos havia mais de uma URL, somando 108.607 linhas. Uma fusão física dessas entradas perderia referências. O índice de distribuição já apresenta um representante e o consolidado retém URL, página, fabricante e modo de extração para cada evidência. O modo de desenho pode atribuir um único encapsulamento padrão a marcas diferentes em um PDF que apresenta várias opções. Conferir o desenho específico para cada combinação antes de tratá-la como prova de compatibilidade.
+
+### Fontes de componentes
+
+- **LCSC.** Há produtos correspondentes a TP4056 (TPOWER, C382139), DW01-G (Fortune, C14213), XC6206P332MR-G (TOREX, C5446) e MT3608 (Aerosemi, C84817). Fabricante, variante e sufixos importam. Os termos da API restringem coleta em massa e o fornecimento de dados, fotos e PDFs a terceiros. Os links servem para conferência individual. A ingestão automática depende de autorização de uso compatível. [TP4056](https://www.lcsc.com/product-detail/C382139.html) · [DW01-G](https://datasheet.lcsc.com/lcsc/2410121552_Fortune-Semicon-DW01-G_C14213.pdf#page=3) · [XC6206P332MR-G](https://www.lcsc.com/product-detail/C5446.html) · [MT3608](https://www.lcsc.com/pl/product-detail/C84817.html) · [Termos da API LCSC](https://www.lcsc.com/docs/)
+- **J3Y e Y1.** As fichas passam a incluir GS8050 da Good-Ark e SS8050 da UMW, respectivamente. Os desenhos e a tabela de pedido dos fabricantes identificam as marcações. [Good-Ark, p. 5](https://goodarksemi.com/docs/datasheets/transistors/GS8050.pdf#page=5) · [UMW, p. 4](https://www.umw-ic.com/static/pdf/c26e8bf3c87029c291fd8847c2f4eba3.pdf#page=4)
+- **LNK306PN.** A foto real do lado dos componentes do relatório DER-226 permite ler a inscrição. A autoria é da Power Integrations. A fonte pode ser consultada diretamente e a incorporação da imagem ao site exige confirmar as condições de uso. [Foto da placa, figura 1](https://www.power.com/sites/default/files/documents/der226.pdf#page=3)
+- **S4.** Os documentos Vishay confirmam três candidatos a 40 V, distinguidos pela caixa e corrente. SS14 usa SMA e 1 A, SS24 usa SMB e 2 A, SS34 usa SMC e 3 A. As fichas existentes explicam a ambiguidade. A criação de página dedicada depende da decisão editorial. [SS14](https://www.vishay.com/docs/88746/ss12.pdf#page=1) · [SS24](https://www.vishay.com/docs/88748/ss22.pdf#page=1) · [SS34](https://www.vishay.com/docs/88751/ss32.pdf#page=1)
+- **Diodes.** Há 233 URLs históricas, das quais 120 identificaram peças, três terminaram sem peças e 110 registraram erro. Há 123 PDFs e 123 saídas JSON correspondentes no cache local. A amostra T4 foi conferida no arquivo existente. A decisão sobre aproveitamento editorial desse acervo continua pendente. O painel mantém a regra de coleta documentada acima.
+
+### Defender no Windows
+
+Com proteção em tempo real ativa, uma janela de 6,247 s de referência acumulou 1,906 s de CPU no processo MsMpEng. Em outra janela, 47.500 leituras repetidas de 500 arquivos JSON do cache em 6,296 s coincidiram com 5,406 s de CPU no mesmo processo. A diferença observada inclui a carga concorrente da máquina. Este ensaio mede atividade do Defender durante a leitura e não permite atribuir um percentual de lentidão da coleta ao antivírus. As configurações e exclusões foram preservadas.
+
+### Recuperação
+
+Reverter em conjunto as mudanças de curadoria, dados e scripts no Git recupera as entradas anteriores. Depois, reconstruir o índice pelo build. O cache de extração histórico ficou intacto. A validação do painel utilizou pasta e transportes temporários. A recuperação do ambiente remoto é responsabilidade da coordenação de publicação.

@@ -8,6 +8,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
+import { ehNomeDePacote } from "./marcacoes-peca.mjs";
 
 const root = process.cwd();
 const lista = JSON.parse(fs.readFileSync(process.argv[2] ?? path.join(root, "data", "fontes-pdf.json"), "utf8"));
@@ -95,7 +96,7 @@ for (const fonte of lista) {
     if (!/marking/i.test(pg)) return;
     for (const linha of pg.split("\n")) {
       const m = linha.match(PN);
-      if (!m) continue;
+      if (!m || ehNomeDePacote(m[1])) continue;
       const resto = linha.slice(m[0].length).trim().split(/\s+/);
       // a marcação é o primeiro token "curto" depois do part number (1 a 4 caracteres, letra e/ou dígito)
       const tok = resto[0] ?? "";
@@ -196,6 +197,7 @@ for (const fonte of lista) {
   // como 2N7002; sufixos de pedido -7, LT1G, T1G saem).
   const contagem = new Map();
   for (const l of textos[1][1].split("\n")) for (const m of l.matchAll(/\b(\d?[A-Z]{1,5}\d{2,5}[A-Z0-9]{0,6}(?:-0\d)?)(?:-\d{1,2}|LT1G|LT3G|T1G|T3G)?\b/g)) {
+    if (ehNomeDePacote(m[1])) continue;
     const b = baseDe(m[1]);
     if (b.length >= 5 && /\d/.test(b) && !/^(JESD|ISO|IEC|AEC|UL|MSL|EIA|IPC|ANSI|DFN|UDFN|QFN|SOT|SOD|TSOT|SC\d|DSN|WLCSP|MSOP|TSSOP|SOIC|PDIP|DO\d|TO\d|DS\d|SL[A-Z]{2}\d)/.test(b)) contagem.set(b, (contagem.get(b) ?? 0) + 1);
   }
@@ -244,7 +246,7 @@ for (const fonte of lista) {
     if (mapa.size === 1) for (const [marc, [pagina, linha]] of mapa) addPrincipal(marc, pagina, linha, como);
   // Se o mesmo PDF já prova a marcação de uma peça (alta), a leitura divergente "conferir" é desalinhamento: sai.
   const provadas = new Set([...pares.values()].filter((r) => r.confianca === "alta").map((r) => r.peca));
-  const rows = [...pares.values()].filter((r) => r.confianca === "alta" || !provadas.has(r.peca));
+  const rows = [...pares.values()].filter((r) => !ehNomeDePacote(r.peca) && (r.confianca === "alta" || !provadas.has(r.peca)));
   gravar(path.join(outDir, `${nome}.json`), JSON.stringify(rows, null, 1) + "\n");
   // Peças que o datasheet cobre (busca pelo nome: BC547, IRF540, LM2596 → PDF oficial). Vêm das 2 primeiras
   // páginas (título e lista de peças), sem nomes de encapsulamento nem normas.

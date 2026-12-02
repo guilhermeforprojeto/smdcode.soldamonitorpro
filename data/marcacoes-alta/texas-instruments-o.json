@@ -1,5 +1,4 @@
-[{"marcacao":"DBV","peca":"OT23","encapsulamento":"SOT23","fabricante":"Texas Instruments","url":"https://www.ti.com/lit/ds/symlink/ads7883.pdf","pagina":2,"modo":"table","confianca":"alta"},
-{"marcacao":"DBV","peca":"OT23-5","encapsulamento":"SOT23-5","fabricante":"Texas Instruments","url":"https://www.ti.com/lit/ds/symlink/buf602.pdf","pagina":2,"modo":"layout","confianca":"alta"},
+[{"marcacao":"DBV","peca":"OT23-5","encapsulamento":"SOT23-5","fabricante":"Texas Instruments","url":"https://www.ti.com/lit/ds/symlink/buf602.pdf","pagina":2,"modo":"layout","confianca":"alta"},
 {"marcacao":"OMAP","peca":"OMAPL137DZKB3","encapsulamento":"BGA-256 (ZKB)","fabricante":"Texas Instruments","url":"https://www.ti.com/lit/ds/symlink/omap-l137.pdf","pagina":219,"modo":"orderable","confianca":"alta"},
 {"marcacao":"OMAP","peca":"OMAPL137DZKB4","encapsulamento":"BGA-256 (ZKB)","fabricante":"Texas Instruments","url":"https://www.ti.com/lit/ds/symlink/omap-l137.pdf","pagina":219,"modo":"orderable","confianca":"alta"},
 {"marcacao":"OMAP","peca":"OMAPL137DZKBA3","encapsulamento":"BGA-256 (ZKB)","fabricante":"Texas Instruments","url":"https://www.ti.com/lit/ds/symlink/omap-l137.pdf","pagina":219,"modo":"orderable","confianca":"alta"},

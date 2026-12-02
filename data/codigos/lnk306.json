@@ -33,7 +33,7 @@
       "source_ref": "https://www.power.com/sites/default/files/documents/linkswitch-tn_family_datasheet.pdf",
       "source_note": "Tabela 'Output Current' e nota de encapsulamentos, p.1; Figura 3 'Pin Configuration', p.3; 'Part Ordering Information', p.14",
       "datasheet_url": "https://www.power.com/sites/default/files/documents/linkswitch-tn_family_datasheet.pdf",
-      "notes_pt": "O datasheet não mostra o desenho da marcação de topo. Pela codificação de pedido, o sufixo P/G/D indica o encapsulamento e o N indica material sem halogênio. Na peça costuma aparecer LNK306PN, LNK306GN ou LNK306DN com código de data."
+      "notes_pt": "O datasheet não mostra o desenho da marcação de topo. Pela codificação de pedido, o sufixo P/G/D indica o encapsulamento e o N indica material sem halogênio. Na fotografia do relatório DER-226 da Power Integrations (p. 3, figura 1), lê-se LNK306PN."
     },
     {
       "part_number": "LNK306DN",
