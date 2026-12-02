@@ -11,13 +11,17 @@
 - E-mail: encaminhador `contato@consultcibr.arbeltec.com.br` → equipe. O painel envia por `nao-responda@consultcibr.arbeltec.com.br` (SMTP, desde 25/11/2026); SPF e DKIM do subdomínio já estão na DNSPro. A conta antiga `nao-responda@smdcode...` pode ser apagada depois.
 - **Git Bash no Windows:** ao passar caminhos do servidor por variável (`CPANEL_DIR=/home/...`), use `MSYS_NO_PATHCONV=1`, senão o Git Bash troca por `C:/Program Files/Git/home/...` e o envio vai para a pasta errada (aconteceu em 25/11/2026).
 
+## Estado verificado em 02/12/2026
+
+A instalação em produção usa a pasta irmã `consultcibr.arbeltec.com.br.private` para o config. O procedimento, os arquivos da versão publicada e a recuperação estão em [HANDOFF.md](HANDOFF.md). Os comandos de configuração procuram a pasta privada antes do caminho legado.
+
 ## Primeira vez (no cPanel)
 
 1. **Domínios → Criar domínio** (ou "Subdomínios"): `consultcibr.arbeltec.com.br`. Confira a raiz do documento indicada pelo cPanel.
 2. **SSL/TLS Status → Run AutoSSL** para emitir o certificado do subdomínio.
 3. **Token de API** (ver abaixo). O FTP da hospedagem não tem TLS, por isso não é usado no deploy.
 4. **MultiPHP Manager**: PHP **8.1 ou superior** para o subdomínio. Confirme a extensão `pdo_sqlite` em "Select PHP Version → Extensions".
-5. Depois do primeiro deploy, crie `api/config.php` no Gerenciador de Arquivos a partir de `api/config.example.php`, com um `admin_token` forte. Recomendado: `data_dir` fora do `public_html` (ex.: `/home/USUARIO/smdcode-data`).
+5. Prepare o diretório privado e o config completo a partir de `api/config.example.php`, com um `admin_token` forte, antes de ativá-lo por renomeação conforme [SEGURANCA.md](SEGURANCA.md). Recomendado: `data_dir` fora do `public_html` (ex.: `/home/USUARIO/smdcode-data`).
 6. Senha do painel `/admin/`: `npm run admin:senha` (ver [PAINEL.md](PAINEL.md)).
 
 ## Credenciais locais

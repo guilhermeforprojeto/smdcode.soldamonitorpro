@@ -72,6 +72,10 @@ Escopo autorizado pelo mantenedor: revisão defensiva do código PHP, painel, sc
 
 O documento de origem conserva sua trava de somente leitura. Esta matriz relaciona afirmações técnicas ao repositório. O mantenedor responde pelas decisões de retenção e de produto que exigirem definição jurídica ou comercial.
 
+### Ativação no destino em 02/12
+
+O PHP de produção confirmou o carregamento de `/home/soldamonitorproc/consultcibr.arbeltec.com.br.private/config.php`. A pasta tem permissão 0700 e o arquivo 0600. A configuração anterior foi arquivada fora da raiz pública após comprovar equivalência. O SQLite e as fotos mantiveram o mesmo diretório externo. O banco passou em quick_check. Painel autenticado e consulta de status da IA funcionaram após a mudança. O caminho do backup e a sequência de recuperação estão em docs/HANDOFF.md.
+
 ### Revisão independente da integração em 02/12
 
 A frente de dados revisou em leitura o código integrado de autenticação, anexos e deploy, sob coordenação do mantenedor desta entrega. A revisão encontrou a construção de links de conta com cabeçalhos da requisição, a disputa pela última vaga nos limites operacionais e falhas no empacotamento e na confirmação do deploy.

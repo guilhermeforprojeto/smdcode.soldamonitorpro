@@ -1,6 +1,20 @@
 # ConsultCIBR · Andamento para retomada em 02/12/2026
 
-## Coordenação das 16 pendências em 02/12/2026
+## Homologação e publicação de 02/12/2026
+
+A versão de código homologada é `221b9c7`. No Chrome aberto da tarefa, consultas desconhecidas como ZZQ10001 e ZZQ10004 inicialmente mostravam ADS1000 e CC1000 como PDFs da mesma série. A correção restringe essas associações aos documentos e modelos confirmados. O teste do índice completo passou em 19 casos, inclusive 7805, 78L05 e a marcação AA.
+
+A exportação de 43 páginas passou no Chrome em 390 × 844 e 1440 × 900. Nas duas larguras foram verificados carregamento da base e do fabricante, PDF encontrado, ausência, HTTP 429, HTTP 503, perda de conexão e formulário com consentimento obrigatório e novidades desmarcadas. Os estados adversos usaram respostas controladas em servidor local. A regressão PHP/SQLite conferiu que o envio dirigido atende somente à inscrição escolhida e que a segunda chamada não reenvia.
+
+A cópia pré-deploy está em `/home/soldamonitorproc/consultcibr-recuperacao-20261202170531` (permissão 0700). O arquivo de 13.924.037 bytes foi extraído em `ensaio`. Conferidos os arquivos essenciais e o SQLite de 606.208 bytes, sem WAL na cópia e com quick_check aprovado. O envio HTTPS do arquivo inteiro foi interrompido antes da extração. A página S4 ainda respondia 404 e o PHP do site ainda era o anterior. A recuperação de transferência dividiu o pacote em 33 partes privadas. A versão contém 9.326 entradas, incluindo as fichas e os artefatos gerados, com exclusão do config e dos dados privados.
+
+A hospedagem conferiu cada parte e o SHA-256 integral `a39fccc3c7dcf107637f28f5bb3e67dcacd0f6b893d7d05c9785497f9bade14d`, depois confirmou a extração. Outros 15 hashes calculados no servidor conferiram os 13 arquivos PHP alterados e os dois JSON de suporte. O Chrome acessou a busca S4 no domínio público em ambas as larguras e abriu a ficha com três PDFs da Vishay. Passaram a comparação dos scripts da busca, PDF de A48 no fabricante, índice público ZCKS → ATL431AIDBZR na p. 22, sitemap, 301 com a consulta preservada, painel autenticado e status da IA. O IndexNow aceitou 36 URLs (HTTP 200).
+
+A configuração ativa foi movida para a pasta irmã privada (0700, arquivo 0600). O PHP confirmou o caminho, o mesmo diretório externo para banco e fotos e a integridade do SQLite. O config anterior está na pasta de recuperação em `config-anterior.php`. O painel e o índice foram verificados de novo após a retirada do arquivo da área pública. Para recuperar a versão anterior, repor primeiro o config legado no diretório api, restaurar o código e o .htaccess do backup e guardar a configuração privada fora da raiz. Preservar o banco e as fotos em uso para não perder gravações posteriores. O pacote privado `pacote/release.tar.gz` permite recuperar a nova versão. Todos os crons temporários foram retirados. Os três agendamentos anteriores permaneceram idênticos.
+
+O pedido de S4 para a caixa controlada foi reservado diretamente no banco antes do deploy, com novidades desmarcadas e sem acionar IA. Depois da publicação, a API de cadastro retornou o link da ficha existente. O emissor selecionou apenas aquela inscrição, recebeu aceite SMTP, gravou a notificação e, na segunda chamada, enviou zero mensagens. O cPanel registrou um único evento do remetente correto para o destinatário autorizado. Entrega local Dovecot com estado success às 14h25min09s de Brasília em 02/12. A leitura pessoal da mensagem não foi medida.
+
+## Histórico da coordenação das 16 pendências antes da publicação
 
 Quatro vagas simultâneas. A coordenação integrou as mudanças e assumiu ambiente, recuperação, inspeção no Chrome, revisão final e decisão de publicação. Três agentes dividiram busca/painel, segurança e dados/coleta. A segunda onda reaproveitou o agente de busca para OCR e produto. A base anterior à integração é `3aebd5c`. As nove modificações que já estavam na árvore foram revisadas junto com as alterações relacionadas.
 
@@ -41,7 +55,7 @@ O cPanel extraiu o arquivo privado `/home/soldamonitorproc/consultcibr-recuperac
 ## Primeiros passos depois do `/clear`
 
 1. Confirme a raiz do ConsultCIBR com `git rev-parse --show-toplevel`. Confira `git status --short --branch` e `git log -6 --oneline --decorate`. O site é `https://consultcibr.arbeltec.com.br`. O domínio que dá nome à pasta é o endereço antigo.
-2. Abra a busca exportada em uma aba própria do Chrome e confira em 390 e 1440 px. Use respostas locais e SQLite isolado para repetir um acerto, uma ausência e uma falha temporária. Os pontos de entrada são [SearchResults.tsx](../app/buscar/SearchResults.tsx), [AvisoBusca.tsx](../components/AvisoBusca.tsx) e [avisar.php](../public/api/avisar.php).
+2. A busca, o aviso e a publicação já foram homologados. Para o reporte nº 1, o próximo insumo é a foto original do celular. Para uma nova alteração, partir do Git atual e repetir a validação correspondente.
 3. Use este arquivo como registro versionado. O checkpoint em `.codex-dev-memory/checkpoint.md` é local. As referências de produto e operação estão em [CLAUDE.md](../CLAUDE.md), [contexto de desenvolvimento](../CONTEXTO_DESENVOLVIMENTO.md), [arquitetura](ARQUITETURA.md), [painel](PAINEL.md), [conteúdo automático](CONTEUDO.md) e [deploy](DEPLOY.md).
 
 ## Fila registrada antes da integração

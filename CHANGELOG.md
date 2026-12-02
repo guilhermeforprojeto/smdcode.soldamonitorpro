@@ -1,6 +1,10 @@
 # Changelog
 
-## Em andamento
+## Publicado em 02/12/2026
+
+- Busca e avisos homologados em produção. A busca deixou de associar códigos desconhecidos a PDFs de séries com números parecidos. A ficha S4 passou a reunir três candidatos Vishay. A configuração foi retirada da área pública e o aviso dirigido foi entregue à caixa de teste. [Verificações e recuperação](docs/HANDOFF.md).
+
+## Histórico de preparação
 
 - Integrados a qualificação antes de geração paga, os desfechos finais da busca, a preservação de avisos antigos e as regressões de painel e coleta. A curadoria removeu encapsulamentos classificados como peças e acrescentou candidatos documentados para J3Y e Y1.
 - Revisados os controles de sessão, uploads e downloads e preparado o uso de configuração privada. A matriz de aceite, as verificações no ambiente anterior e a recuperação estão em [docs/HANDOFF.md](docs/HANDOFF.md) e [docs/SEGURANCA.md](docs/SEGURANCA.md).
