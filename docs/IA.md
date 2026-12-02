@@ -51,3 +51,18 @@ Sem a chave ou sem o SDK, a página aparece, mas responde "A identificação ain
 ## Limites conhecidos
 - O PHP espera a resposta inteira (até ~170 s): `set_time_limit(170)`. Se o servidor cortar antes, o próximo passo é streaming.
 - Os links de datasheet dependem do que a busca acha nos domínios permitidos (lista em `IA_DATASHEET_DOMAINS`).
+
+## Verificação do OCR com fotografia real em 02/12/2026
+
+A foto do lado dos componentes da placa DER-226 tem 870 × 476 pixels. A inscrição central de U1 é `LNK306PN`, entre `K618` e `37456C`. A lista de materiais identifica U1 na página 9. O SHA-256 do JPEG extraído é `5ddd76158e7ea7c71b88e71e9e66c0e5edef7a0cb3436d66621a3102edd49e13`. [Power Integrations, DER-226, figura 1](https://www.power.com/sites/default/files/documents/der226.pdf#page=3)
+
+| Entrada | Primeiro palpite | Confiança do leitor | Aceita pela regra de identificação segura |
+| --- | --- | ---: | --- |
+| Placa inteira, ajustes iniciais | `4` | 93 | Não |
+| Centro de U1, zoom 3,5× e giro de 90° | `456C` | 88 | Não |
+| Centro de U1, zoom 6× e giro de 90° | `37` | 96 | Não |
+| Somente a linha da marcação, recortada antes da leitura | `LNK306PN` | 85 | Sim |
+
+O ensaio executou `lerMarcacao`, de `lib/ocr.ts`, com o Tesseract.js 7.0.0, o modelo inglês servido pelo projeto e a busca no índice estático. Node e Canvas local forneceram a imagem ao worker. No último caso, recortamos o corpo do JPEG em `(393, 143)`, com 94 × 130 pixels, giramos 90° no sentido horário e selecionamos a área `(22, 39)` de 93 × 19 pixels. A leitura da inscrição funcionou quando a linha do lote ficou fora do quadro. As três vistas mais amplas mostram por que uma confiança alta, sozinha, é insuficiente para identificar a peça.
+
+O reporte nº 1 continua aberto. A listagem autenticada não indica anexo e a consulta ao print retornou HTTP 404. A reprodução no aparelho depende da foto original. A alternativa de IA depende do estado ativo da API e de orçamento autorizado. O ensaio foi inteiramente local, sem chamar o provedor.

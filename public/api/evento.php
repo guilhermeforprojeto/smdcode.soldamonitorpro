@@ -3,16 +3,16 @@
 //    | {tipo: "visita", pagina, origem, utm, aparelho, nova}. Anônimo: sem IP, sem cookie.
 declare(strict_types=1);
 require __DIR__ . '/_db.php';
+require_once __DIR__ . '/_busca.php';
 
 $in = read_json();
 // Robôs não contam como visita. O user-agent só é lido aqui; nunca é gravado.
 $isBot = (bool)preg_match('/bot|crawl|spider|slurp|preview|headless|lighthouse|pingdom|uptime|curl|wget|python|java\//i',
     $_SERVER['HTTP_USER_AGENT'] ?? 'bot');
 try {
-    if (($in['tipo'] ?? '') === 'busca') {
+    if (($in['tipo'] ?? '') === 'busca' && !$isBot) {
         $q = clean($in['q'] ?? '', 24, '/[^A-Z0-9]/');
-        if ($q !== '') db()->prepare('INSERT INTO search_log (query_norm, results_count, created_at) VALUES (?,?,?)')
-            ->execute([$q, max(0, min(99, (int)($in['resultados'] ?? 0))), now()]);
+        if ($q !== '') busca_registrar(db(), $q, max(0, min(99, (int)($in['resultados'] ?? 0))), $in['desfecho'] ?? null);
     } elseif (($in['tipo'] ?? '') === 'ocr') {
         // Acerto da leitura grátis da foto: o que foi lido, o que a pessoa confirmou, se achou na base. Sem foto.
         db()->prepare('INSERT INTO ocr_log (lida, confirmada, achou, ms, created_at) VALUES (?,?,?,?,?)')->execute([

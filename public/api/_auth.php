@@ -135,12 +135,20 @@ function auth_iniciar_desafio(array $u, bool $porEmail = true): bool {
     // Os desafios antigos continuam até expirar (contam no limite), mas só o cookie novo vale neste navegador.
     $pdo->prepare('INSERT INTO admin_desafio (usuario_id, hash, codigo_hash, expira, criado_em) VALUES (?,?,?,?,?)')
         ->execute([$u['id'], auth_hash($tok), auth_hash($tok . $codigo), time() + AUTH_CODIGO_VALIDADE, now()]);
-    auth_cookie('smdadm_2fa', $tok, time() + AUTH_CODIGO_VALIDADE);
-    if (!$porEmail) return true;
+    if (!$porEmail) {
+        auth_cookie('smdadm_2fa', $tok, time() + AUTH_CODIGO_VALIDADE);
+        return true;
+    }
     $primeiro = explode(' ', trim((string)$u['nome']))[0];
-    enviar_email((string)$u['email'], "Seu código de acesso: $codigo",
+    $enviado = enviar_email((string)$u['email'], "Seu código de acesso: $codigo",
         "Olá, $primeiro.\n\nSeu código para entrar no painel do ConsultCIBR é: $codigo\n\nEle vale por 10 minutos. Se não foi você, ignore este e-mail e troque sua senha.",
         email_html('Seu código de acesso', ["Olá, $primeiro. Use este código para entrar no painel do ConsultCIBR. Ele vale por 10 minutos.", 'Se não foi você, ignore este e-mail e troque sua senha.'], null, null, $codigo));
+    if (!$enviado) {
+        // Mantém a tentativa no limite de emissão, sem substituir o desafio anterior do navegador.
+        $pdo->prepare('UPDATE admin_desafio SET tentativas = ? WHERE hash = ?')->execute([AUTH_CODIGO_TENTATIVAS, auth_hash($tok)]);
+        return false;
+    }
+    auth_cookie('smdadm_2fa', $tok, time() + AUTH_CODIGO_VALIDADE);
     return true;
 }
 
@@ -159,19 +167,26 @@ function auth_conferir_codigo(array $d, string $codigo): bool|string {
     $pdo = auth_db();
     $bruto = strtoupper(preg_replace('/[^A-Za-z0-9]/', '', $codigo) ?? '');
     $codigo = preg_replace('/\D/', '', $codigo) ?? '';
-    if ((int)$d['tentativas'] >= AUTH_CODIGO_TENTATIVAS) return 'Muitas tentativas. Entre de novo para receber outro código.';
+    $attempt = $pdo->prepare('UPDATE admin_desafio SET tentativas = tentativas + 1 WHERE id = ? AND hash = ? AND expira > ? AND tentativas < ?');
+    $attempt->execute([$d['id'], auth_hash($d['cookie']), time(), AUTH_CODIGO_TENTATIVAS]);
+    if ($attempt->rowCount() !== 1) return 'Muitas tentativas. Entre de novo para receber outro código.';
     $ok = strlen($codigo) === 6 && hash_equals((string)$d['codigo_hash'], auth_hash($d['cookie'] . $codigo));
     if (!$ok && (int)$d['totp_ativo'] === 1 && strlen($codigo) === 6) {
         $passo = totp_conferir((string)$d['totp_secret'], $codigo, (int)$d['totp_passo']);
-        if ($passo !== null) { $ok = true; $pdo->prepare('UPDATE admin_usuario SET totp_passo = ? WHERE id = ?')->execute([$passo, $d['usuario_id']]); }
+        if ($passo !== null) {
+            $claim = $pdo->prepare('UPDATE admin_usuario SET totp_passo = ? WHERE id = ? AND ativo = 1 AND totp_ativo = 1 AND totp_secret = ? AND totp_passo < ?');
+            $claim->execute([$passo, $d['usuario_id'], $d['totp_secret'], $passo]);
+            $ok = $claim->rowCount() === 1;
+        }
     }
     if (!$ok && (int)$d['totp_ativo'] === 1 && strlen($bruto) === 10) $ok = auth_usar_recuperacao((int)$d['usuario_id'], $bruto);
     if ($ok) {
-        $pdo->prepare('DELETE FROM admin_desafio WHERE id = ?')->execute([$d['id']]);
+        $claim = $pdo->prepare('DELETE FROM admin_desafio WHERE id = ? AND hash = ? AND expira > ?');
+        $claim->execute([$d['id'], auth_hash($d['cookie']), time()]);
+        if ($claim->rowCount() !== 1) return 'Este código expirou. Entre novamente.';
         auth_cookie('smdadm_2fa', '', time() - 3600);
         return true;
     }
-    $pdo->prepare('UPDATE admin_desafio SET tentativas = tentativas + 1 WHERE id = ?')->execute([$d['id']]);
     $resta = AUTH_CODIGO_TENTATIVAS - (int)$d['tentativas'] - 1;
     return $resta > 0 ? "Código incorreto. Restam $resta tentativas." : 'Muitas tentativas. Entre de novo para receber outro código.';
 }
@@ -213,12 +228,26 @@ function auth_token(string $tok): ?array {
 }
 
 /** Grava a nova senha, consome o token e encerra as sessões e aparelhos confiáveis antigos do usuário. */
-function auth_definir_senha(array $t, string $senha): void {
+function auth_definir_senha(array $t, string $senha): bool {
     $pdo = auth_db();
-    $pdo->prepare('UPDATE admin_usuario SET senha_hash = ? WHERE id = ?')->execute([password_hash($senha, PASSWORD_DEFAULT), $t['usuario_id']]);
-    $pdo->prepare('UPDATE admin_token SET usado_em = ? WHERE id = ?')->execute([now(), $t['id']]);
-    $pdo->prepare('DELETE FROM admin_sessao WHERE usuario_id = ?')->execute([$t['usuario_id']]);
-    $pdo->prepare('DELETE FROM admin_dispositivo WHERE usuario_id = ?')->execute([$t['usuario_id']]);
+    $hash = password_hash($senha, PASSWORD_DEFAULT);
+    $pdo->beginTransaction();
+    try {
+        $claim = $pdo->prepare('UPDATE admin_token SET usado_em = ? WHERE id = ? AND hash = ? AND usado_em IS NULL AND expira > ?');
+        $claim->execute([now(), $t['id'], $t['hash'], time()]);
+        if ($claim->rowCount() !== 1) { $pdo->rollBack(); return false; }
+        $uid = $t['usuario_id'];
+        $pdo->prepare('UPDATE admin_usuario SET senha_hash = ? WHERE id = ?')->execute([$hash, $uid]);
+        $pdo->prepare('UPDATE admin_token SET usado_em = ? WHERE usuario_id = ? AND usado_em IS NULL')->execute([now(), $uid]);
+        $pdo->prepare('DELETE FROM admin_sessao WHERE usuario_id = ?')->execute([$uid]);
+        $pdo->prepare('DELETE FROM admin_dispositivo WHERE usuario_id = ?')->execute([$uid]);
+        $pdo->prepare('DELETE FROM admin_desafio WHERE usuario_id = ?')->execute([$uid]);
+        $pdo->commit();
+        return true;
+    } catch (Throwable $e) {
+        $pdo->rollBack();
+        throw $e;
+    }
 }
 
 /** Convida (ou reconvida) um e-mail. Devolve 'ok', 'existe' (já tem senha), 'invalido' ou 'falha_email'. */

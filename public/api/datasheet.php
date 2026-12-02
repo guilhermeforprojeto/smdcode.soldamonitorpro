@@ -9,8 +9,11 @@ require __DIR__ . '/_db.php';
 require __DIR__ . '/_ia.php';
 require __DIR__ . '/_datasheet.php';
 
-// Erro inesperado vira JSON curto (sem caminho de arquivo) em vez de 500 vazio, para dar para diagnosticar.
-set_exception_handler(function (Throwable $e) { error_log('datasheet.php: ' . $e->getMessage()); json_out(500, ['erro' => get_class($e) . ': ' . substr(preg_replace('~/home/S+~', '', $e->getMessage()) ?? '', 0, 160)]); });
+// A API informa a falha temporária ao visitante. O detalhe fica no log do servidor.
+set_exception_handler(function (Throwable $e) {
+    error_log('datasheet.php: ' . $e->getMessage());
+    json_out(500, ['erro' => 'Não foi possível concluir a consulta aos fabricantes.']);
+});
 $q = norm_code((string)($_GET['q'] ?? ''));
 // Só nome de peça (letras e números, com ao menos um número, 4 a 24 caracteres); marcação curta não tem datasheet próprio.
 if (!preg_match('/^(?=.*\d)[A-Z0-9]{4,24}$/', $q)) json_out(400, ['erro' => 'nome de peça inválido']);
@@ -25,7 +28,8 @@ $valido = $cache && strtotime($cache['created_at']) > time() - ($cache['achou'] 
 if (!$valido) {
     $n = (int)$pdo->query("SELECT COUNT(*) FROM datasheet_busca WHERE created_at >= '" . gmdate('Y-m-d\TH:i:s\Z', time() - 3600) . "'")->fetchColumn();
     if ($n >= DS_LIMITE_HORA) json_out(429, ['erro' => 'muitas buscas agora; tente em alguns minutos']);
-    $r = ds_procurar($pdo, ds_candidatos($q));
+    $r = ds_procurar($pdo, ds_candidatos($q), $incompleta);
+    if (!$r && $incompleta) json_out(503, ['erro' => 'Não foi possível concluir a consulta aos fabricantes.']);
     $cache = ['url' => $r['url'] ?? null, 'fabricante' => $r['fabricante'] ?? null, 'peca' => $q, 'achou' => $r ? 1 : 0];
     $pdo->prepare('INSERT OR REPLACE INTO datasheet_busca (q, url, fabricante, peca, achou, created_at) VALUES (?,?,?,?,?,?)')
         ->execute([$q, $cache['url'], $cache['fabricante'], $q, $cache['achou'], now()]);

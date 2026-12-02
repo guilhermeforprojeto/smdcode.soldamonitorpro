@@ -36,8 +36,8 @@ foreach (array_slice(is_array($in['respostas'] ?? null) ? $in['respostas'] : [],
 }
 $img = null; $mime = null;
 if (!empty($in['imagem'])) {
-    $img = base64_decode((string)$in['imagem'], true);
-    if ($img === false || strlen($img) > 5_000_000) json_out(422, ['erro' => 'Foto inválida ou grande demais (máx. 5 MB).']);
+    $img = is_string($in['imagem']) ? base64_decode($in['imagem'], true) : false;
+    if ($img === false || $img === '' || strlen($img) > 5_000_000) json_out(422, ['erro' => 'Foto inválida ou grande demais (máx. 5 MB).']);
     $info = @getimagesizefromstring($img);
     $mime = $info['mime'] ?? '';
     if (!in_array($mime, ['image/jpeg', 'image/png', 'image/webp'], true)) json_out(422, ['erro' => 'Envie a foto em JPG, PNG ou WebP.']);
@@ -155,15 +155,25 @@ if ($img !== null && $result !== null && ($in['consentimento_foto'] ?? false) ==
     if (!is_dir($dir)) mkdir($dir, 0750, true);
     $ext = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'][$mime];
     $photoFile = gmdate('Y-m') . '/' . bin2hex(random_bytes(12)) . '.' . $ext;
-    file_put_contents(($CONFIG['data_dir'] ?? (__DIR__ . '/data')) . '/fotos/' . $photoFile, $img);
+    $destino = $dir . '/' . basename($photoFile);
+    if (file_put_contents($destino, $img, LOCK_EX) !== strlen($img)) {
+        @unlink($destino);
+        $photoFile = null;
+        error_log('identificar.php: falha ao guardar a foto autorizada.');
+    }
 }
 
 $part = (string)($result['componente']['part_number'] ?? ($result['candidatos'][0]['part_number'] ?? ''));
-$st = $pdo->prepare('INSERT INTO ia_consulta (created_at, has_photo, text_in, status, reading, part, confidence, photo_file,
+try {
+    $st = $pdo->prepare('INSERT INTO ia_consulta (created_at, has_photo, text_in, status, reading, part, confidence, photo_file,
     input_tokens, output_tokens, searches, cost_usd, ms, error) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
-$st->execute([now(), $img !== null ? 1 : 0, $texto ?: null, $result['status'] ?? null, mb_substr((string)($result['leitura'] ?? ''), 0, 60) ?: null,
-    mb_substr($part, 0, 60) ?: null, $result['confianca'] ?? null, $photoFile,
-    $usage['in'] + $usage['cache_read'] + $usage['cache_write'], $usage['out'], $usage['search'], round($cost, 5), $ms, $error]);
+    $st->execute([now(), $img !== null ? 1 : 0, $texto ?: null, $result['status'] ?? null, mb_substr((string)($result['leitura'] ?? ''), 0, 60) ?: null,
+        mb_substr($part, 0, 60) ?: null, $result['confianca'] ?? null, $photoFile,
+        $usage['in'] + $usage['cache_read'] + $usage['cache_write'], $usage['out'], $usage['search'], round($cost, 5), $ms, $error]);
+} catch (Throwable $e) {
+    if ($photoFile !== null) @unlink($destino);
+    throw $e;
+}
 $id = (int)$pdo->lastInsertId();
 
 if ($result === null) {

@@ -1,21 +1,7 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
-// Busca sem resultado: o site pesquisa o código nos datasheets (em segundo plano) e a pessoa pode pedir um aviso por e-mail.
-// O e-mail só é guardado com o aceite marcado; "novidades" é outro aceite, separado e desmarcado. Ver api/avisar.php.
-
-const ETAPAS = [
-  "Procurando o código nos datasheets dos fabricantes",
-  "Conferindo a marcação no PDF oficial",
-  "Montando a página com a peça e o substituto",
-];
-
-export function Procurando({ codigo }: { codigo: string }) {
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    const t = setInterval(() => setI((v) => (v + 1) % ETAPAS.length), 2600);
-    return () => clearInterval(t);
-  }, []);
+export function Procurando({ codigo, etapa }: { codigo: string; etapa: string }) {
   return (
     <div className="procura" role="status" aria-live="polite">
       <svg className="procura-chip" width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -25,24 +11,26 @@ export function Procurando({ codigo }: { codigo: string }) {
       </svg>
       <div>
         <p className="procura-titulo">Pesquisando <span className="mono">{codigo}</span></p>
-        <p className="muted procura-etapa">{ETAPAS[i]}…</p>
+        <p className="muted procura-etapa">{etapa}</p>
       </div>
     </div>
   );
 }
 
 export default function AvisoBusca({ codigo }: { codigo: string }) {
-  const [state, setState] = useState<"idle" | "sending" | "ok" | "error">("idle");
+  const [state, setState] = useState<"idle" | "sending" | "registrado" | "repetido" | "enviado" | "publicado" | "indisponivel" | "error">("idle");
   const [msg, setMsg] = useState("");
-  const [adiado, setAdiado] = useState(false);
+  const [url, setUrl] = useState("");
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (state === "sending") return;
     const f = new FormData(e.currentTarget);
     setState("sending");
     try {
       const res = await fetch("/api/avisar.php", {
         method: "POST",
+        signal: AbortSignal.timeout(15_000),
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           email: f.get("email"),
@@ -52,28 +40,46 @@ export default function AvisoBusca({ codigo }: { codigo: string }) {
           site: f.get("site"), // honeypot
         }),
       });
-      const data = await res.json().catch(() => ({}));
-      if (res.ok) { setAdiado(data.adiado === true); setState("ok"); }
-      else { setState("error"); setMsg(data.erro ?? "Não foi possível salvar agora."); }
+      const data = await res.json().catch(() => null);
+      const mensagem = typeof data?.erro === "string" ? data.erro : "Não foi possível confirmar o pedido agora. Tente novamente.";
+      if (res.ok && data?.ok === true && (data.estado === "registrado" || data.estado === "repetido" || data.estado === "enviado")) {
+        setState(data.estado);
+      } else if (res.ok && data?.estado === "publicado" && typeof data.url === "string" && /^\/codigo-smd\/[a-z0-9-]+\/$/.test(data.url)) {
+        setUrl(data.url);
+        setState("publicado");
+      } else {
+        setMsg(mensagem);
+        setState(res.status === 422 && data?.estado === "indisponivel" ? "indisponivel" : "error");
+      }
     } catch {
       setState("error");
-      setMsg("Sem conexão. Tente de novo em instantes.");
+      setMsg("Não foi possível confirmar o pedido. Verifique a conexão e tente novamente.");
     }
   }
 
-  if (state === "ok") {
+  if (codigo.length > 8 || state === "indisponivel") {
+    return <p className="muted small" role="status">{msg || "O aviso por e-mail está disponível para códigos de até 8 caracteres."}</p>;
+  }
+  if (state === "publicado") {
+    return <p className="aviso aviso-ok" role="status">A página de <a href={url}>{codigo}</a> já está disponível.</p>;
+  }
+  if (state === "enviado") {
+    return <p className="aviso aviso-ok" role="status">Já enviamos um aviso por e-mail para o código {codigo}.</p>;
+  }
+  if (state === "registrado" || state === "repetido") {
     return (
       <div className="aviso aviso-ok" role="status">
-        <b>Combinado.</b> Assim que o código <span className="mono">{codigo}</span> estiver no site, mandamos um e-mail com o link.{adiado ? " Há uma fila de pedidos, então pode levar alguns dias." : ""} Pode fechar esta página.
+        <b>{state === "repetido" ? "Você já tem um pedido para este código." : "Pedido de aviso registrado."}</b>{" "}
+        Se a página de <span className="mono">{codigo}</span> for publicada, você recebe o link por e-mail.
       </div>
     );
   }
   return (
     <form className="aviso" onSubmit={submit}>
-      <p className="aviso-titulo"><b>Quer ser avisado quando achar?</b></p>
-      <p className="muted small">Pesquisar e conferir no PDF do fabricante leva de alguns minutos a algumas horas. Deixe seu e-mail e a gente avisa.</p>
+      <p className="aviso-titulo"><b>Quer receber um aviso por e-mail?</b></p>
+      <p className="muted small">Enviamos o link se uma página para este código for publicada.</p>
       <label htmlFor="aviso-email">Seu e-mail</label>
-      <input id="aviso-email" name="email" type="email" required autoComplete="email" inputMode="email" placeholder="voce@exemplo.com.br" />
+      <input id="aviso-email" name="email" type="email" required maxLength={254} autoComplete="email" inputMode="email" placeholder="voce@exemplo.com.br" />
       <input type="text" name="site" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-9999px" }} />
       <label className="check">
         <input type="checkbox" name="consentimento" required />

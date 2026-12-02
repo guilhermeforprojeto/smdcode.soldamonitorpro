@@ -4,6 +4,7 @@
 // Precisa do PHP local (para o hash bcrypt) e das credenciais da API do cPanel (deploy.config.json).
 // A senha fica em admin-senha.local.txt (fora do git). Trocar a senha encerra só os próximos logins;
 // sessões abertas expiram em até 8 h.
+import { diretorioConfig } from "./config-diretorio.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -13,7 +14,7 @@ const cfg = JSON.parse(fs.readFileSync(path.join(process.cwd(), "deploy.config.j
 const host = process.env.CPANEL_HOST ?? cfg.host;
 const user = process.env.CPANEL_USER ?? cfg.user;
 const token = process.env.CPANEL_TOKEN ?? cfg.token;
-const dir = (process.env.CPANEL_DIR ?? cfg.dir ?? "").replace(/\/$/, "") + "/api";
+const siteDir = (process.env.CPANEL_DIR ?? cfg.dir ?? "").replace(/\/$/, "");
 if (!host || !user || !token) throw new Error("Faltam credenciais da API do cPanel (ver docs/DEPLOY.md).");
 
 const senha = process.argv[2] ?? crypto.randomBytes(15).toString("base64url");
@@ -25,6 +26,7 @@ const hash = php.stdout.trim();
 
 const base = `https://${host}:2083/execute/Fileman`;
 const headers = { Authorization: `cpanel ${user}:${token}` };
+const dir = await diretorioConfig(siteDir, host, headers);
 const get = await (await fetch(`${base}/get_file_content?${new URLSearchParams({ dir, file: "config.php" })}`, { headers })).json();
 if (!get.status) throw new Error("Não li api/config.php no servidor: " + JSON.stringify(get.errors));
 let conf = get.data.content;

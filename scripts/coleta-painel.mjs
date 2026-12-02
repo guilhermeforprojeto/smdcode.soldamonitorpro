@@ -67,7 +67,10 @@ function contarPares() {
 let cacheEstado = null, cacheHora = 0;
 function estado() {
   if (cacheEstado && Date.now() - cacheHora < 2500) return cacheEstado;
-  const catalogo = lerJson(catalogoFile, []);
+  const dadosCatalogo = lerJson(catalogoFile, null);
+  const catalogoValido = Array.isArray(dadosCatalogo) && dadosCatalogo.length > 0 && dadosCatalogo.every((f) =>
+    f && typeof f.fabricante === "string" && typeof f.url === "string" && URL.canParse(f.url));
+  const catalogo = catalogoValido ? dadosCatalogo : [];
   const ds = lerJson(dsFile, {});
   const arquivos = new Set(fs.existsSync(outDir) ? fs.readdirSync(outDir) : []);
   const porFab = {};
@@ -93,7 +96,7 @@ function estado() {
   const porMin = filho && agora - t0 > 60_000 ? ((feitos - f0) / (agora - t0)) * 60_000 : null;
   const faltam = catalogo.length - feitos;
   cacheEstado = {
-    rodando: !!filho || !!inicio, parando, publicando, ultimaPublicacao, avisar: AVISAR, lote, inicio, filaSite, pedidosPendentes, total: catalogo.length, feitos, faltam, comPecas, erros, porFab, pares,
+    rodando: !!filho || !!inicio, parando, publicando, ultimaPublicacao, avisar: AVISAR, lote, inicio, filaSite, pedidosPendentes, catalogoValido, total: catalogo.length, feitos, faltam, comPecas, erros, porFab, pares,
     porMin: porMin && porMin > 0 ? Math.round(porMin * 10) / 10 : null,
     restanteMin: porMin && porMin > 0 ? Math.round(faltam / porMin) : null,
     log: log.slice(-60),
@@ -118,7 +121,7 @@ function rodar(cmd, args, rotulo) {
     const guarda = (b) => { fim = (fim + b.toString("utf8")).slice(-4000); };
     p.stdout.on("data", guarda);
     p.stderr.on("data", guarda);
-    p.on("exit", (codigo) => ok({ codigo, fim }));
+    p.on("close", (codigo) => ok({ codigo, fim }));
   });
 }
 async function avisar(assunto, linhas) {
@@ -155,7 +158,7 @@ async function publicarDeVerdade(motivo) {
       if (!/Deploy concluído/.test(deploy.fim)) deploy.codigo = deploy.codigo || 1;
     }
   }
-  publicando = null;
+  publicando = motivo ? "aviso" : "concluindo";
   cacheHora = 0;
   const e = estado();
   const min = Math.round((Date.now() - t0) / 60_000);
@@ -166,7 +169,7 @@ async function publicarDeVerdade(motivo) {
   const fmt = (n) => Number(n ?? 0).toLocaleString("pt-BR");
   await avisar(ok ? "ConsultCIBR: base de datasheets atualizada no site" : "ConsultCIBR: a publicação da base falhou", [
     motivo,
-    ok ? "O site já está com os dados novos: " + SITE + "/buscar/" : "O site continua com a versão anterior. Detalhe no fim desta mensagem.",
+    ok ? "O site já está com os dados novos: " + SITE + "/buscar/" : "Confira no servidor a versão disponível. Detalhe no fim desta mensagem.",
     `Datasheets lidos: ${fmt(e.feitos)} de ${fmt(e.total)} do catálogo (TI e onsemi). Com peças identificadas: ${fmt(e.comPecas)}.`,
     `Pares marcação → peça na base: ${fmt(e.pares)}.`,
     indice ? "Na busca do site: " + indice.replace(/^índice: /, "") + "." : "",
@@ -187,6 +190,13 @@ async function proximoLote() {
   }
   if (parando) { parando = false; inicio = null; cacheHora = 0; registrar("Coleta parada."); return; }
   const e = (cacheHora = 0, estado());
+  if (!e.catalogoValido || (filaSite.erro && e.faltam === 0 && !e.pedidosPendentes)) {
+    inicio = null;
+    cacheHora = 0;
+    registrar(e.catalogoValido ? "Coleta pausada. Sincronize a fila antes de concluir a publicação automática." : "Coleta pausada. Confira o arquivo do catálogo.");
+    ultimaSinc = 0;
+    return;
+  }
   if (e.pedidosPendentes > 0) {
     lote++;
     registrar(`Lote ${lote}: ${e.pedidosPendentes} peça(s) pedida(s) no site primeiro.`);
@@ -197,7 +207,7 @@ async function proximoLote() {
     registrar("Catálogo inteiro processado. Publicando sozinho…");
     inicio = null;
     cacheHora = 0;
-    publicar("A coleta do catálogo terminou e o site foi atualizado automaticamente.");
+    publicar("A coleta do catálogo terminou.");
     return;
   }
   lote++;
@@ -219,7 +229,8 @@ function rodarLote(arquivo) {
   };
   filho.stdout.on("data", (b) => linhas(b, false));
   filho.stderr.on("data", (b) => linhas(b, true));
-  filho.on("exit", (codigo) => {
+  filho.on("error", (err) => registrar("Falha ao iniciar o extrator: " + err.message));
+  filho.on("close", (codigo) => {
     filho = null;
     cacheHora = 0;
     if (parando) { parando = false; registrar("Coleta parada. O que já foi lido está salvo; Iniciar continua de onde parou."); inicio = null; return; }
@@ -233,7 +244,7 @@ function rodarLote(arquivo) {
         registrar("12 lotes seguidos com erro: encerrando a coleta e publicando o que já foi lido.");
         inicio = null;
         cacheHora = 0;
-        publicar("A coleta foi encerrada antes do fim porque os últimos lotes deram erro seguidos (por umas 3 horas). O que já tinha sido lido foi publicado. Para continuar, abra o painel (npm run coleta) e clique em Iniciar: ele segue de onde parou.");
+        publicar("A coleta foi encerrada antes do fim porque os últimos lotes deram erro seguidos (por umas 3 horas). A publicação dos dados já lidos foi solicitada. Para continuar, abra o painel (npm run coleta) e clique em Iniciar: ele segue de onde parou.");
         return;
       }
       if (falhasSeguidas % 3 === 0) {
@@ -249,6 +260,7 @@ function rodarLote(arquivo) {
 }
 
 function iniciar() {
+  if (publicando) return "publicação em andamento";
   if (filho || inicio) return "já está rodando";
   if (!fs.existsSync(catalogoFile)) return "falta data/fontes-catalogo.json (rode node scripts/catalogo-descobrir.mjs)";
   parando = false;
@@ -367,7 +379,8 @@ async function atualizar() {
   let e;
   try { e = await (await fetch("/api/estado")).json(); } catch { $("sit").textContent = "Painel desligado"; $("pilula").className = "pilula"; return; }
   const pct = e.total ? (100 * e.feitos / e.total) : 0;
-  $("sit").textContent = e.publicando ? (e.publicando === "build" ? "Publicando · gerando o site" : "Publicando · enviando ao servidor") : e.parando ? "Parando…" : e.rodando ? "Rodando · lote " + e.lote : "Parado";
+  const etapas = { build: "Publicando · gerando o site", deploy: "Publicando · enviando ao servidor", aviso: "Enviando aviso da coleta", concluindo: "Concluindo publicação" };
+  $("sit").textContent = etapas[e.publicando] || (e.parando ? "Parando…" : e.rodando ? "Rodando · lote " + e.lote : "Parado");
   $("pilula").className = "pilula" + (e.rodando ? " on" : "");
   $("ini").disabled = e.rodando || !!e.publicando; $("par").disabled = !e.rodando || e.parando; $("pub").disabled = e.rodando || !!e.publicando;
   $("pubinfo").textContent = "Ao terminar tudo, publica sozinho e só então avisa " + e.avisar.join(" e ") + "." + (e.ultimaPublicacao ? " Última publicação: " + new Date(e.ultimaPublicacao.quando).toLocaleString("pt-BR") + (e.ultimaPublicacao.ok ? "" : " (falhou)") + "." : "");

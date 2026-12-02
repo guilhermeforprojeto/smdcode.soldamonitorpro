@@ -39,8 +39,68 @@ function ds_candidatos(string $q): array {
     return $out;
 }
 
+/** Executa uma rodada de GETs limitados. Valida e fixa o endereço de cada destino antes de conectar. */
+function ds_ler(array $urls, int $limite, int $timeout, bool $faixa, ?callable $permitir = null, int $saltos = 4): array {
+    global $CONFIG;
+    $fim = microtime(true) + $timeout;
+    $respostas = [];
+    $ips = [];
+    for ($salto = 0; $urls && $salto <= $saltos; $salto++) {
+        $mh = curl_multi_init();
+        $hs = $buf = [];
+        foreach ($urls as $i => $url) {
+            $host = strtolower((string)parse_url($url, PHP_URL_HOST));
+            if (!ia_host_allowed($url) || parse_url($url, PHP_URL_USER) !== null || (parse_url($url, PHP_URL_PORT) ?? 443) !== 443) continue;
+            $ips[$host] ??= gethostbyname($host);
+            $ip = $ips[$host];
+            if (!filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) continue;
+            if ($permitir && $permitir($url) !== true) continue;
+            $ms = (int)(($fim - microtime(true)) * 1000);
+            if ($ms <= 0) continue;
+            $ch = curl_init($url);
+            $buf[$i] = '';
+            curl_setopt_array($ch, [
+                CURLOPT_PROTOCOLS => CURLPROTO_HTTPS, CURLOPT_FOLLOWLOCATION => false,
+                // Conexão direta para que o IP verificado também seja o endereço usado pelo transporte.
+                CURLOPT_PROXY => '',
+                CURLOPT_RESOLVE => ["$host:443:$ip"], CURLOPT_TIMEOUT_MS => $ms,
+                CURLOPT_CONNECTTIMEOUT_MS => min(4000, $ms), CURLOPT_USERAGENT => DS_UA,
+                CURLOPT_WRITEFUNCTION => function ($c, string $chunk) use (&$buf, $i, $limite): int {
+                    $resta = $limite - strlen($buf[$i]);
+                    $buf[$i] .= substr($chunk, 0, $resta);
+                    return strlen($chunk) > $resta ? 0 : strlen($chunk);
+                },
+            ]);
+            if ($faixa) curl_setopt($ch, CURLOPT_RANGE, '0-' . ($limite - 1));
+            if (!empty($CONFIG['ca_bundle'])) curl_setopt($ch, CURLOPT_CAINFO, (string)$CONFIG['ca_bundle']);
+            curl_multi_add_handle($mh, $ch);
+            $hs[spl_object_id($ch)] = $i;
+        }
+        $urls = [];
+        do {
+            $st = curl_multi_exec($mh, $ativos);
+            if ($ativos) curl_multi_select($mh, 1.0);
+        } while ($ativos && $st === CURLM_OK);
+        while ($info = curl_multi_info_read($mh)) {
+            $ch = $info['handle'];
+            $i = $hs[spl_object_id($ch)];
+            $status = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+            $truncado = $info['result'] === CURLE_WRITE_ERROR && strlen($buf[$i]) === $limite;
+            if (in_array($status, [301, 302, 303, 307, 308], true)) {
+                $redireciona = (string)curl_getinfo($ch, CURLINFO_REDIRECT_URL);
+                if ($redireciona !== '') $urls[$i] = $redireciona;
+            } elseif ($info['result'] === CURLE_OK || ($faixa && $truncado)) {
+                $respostas[$i] = [$status, $buf[$i]];
+            }
+            curl_multi_remove_handle($mh, $ch);
+        }
+        curl_multi_close($mh);
+    }
+    return $respostas;
+}
+
 /** robots.txt (regras de "User-agent: *"), guardado por 7 dias. Site sem robots.txt = permitido. */
-function ds_permitido(PDO $pdo, string $url): bool {
+function ds_permitido(PDO $pdo, string $url): ?bool {
     $host = (string)parse_url($url, PHP_URL_HOST);
     $path = strtolower((string)parse_url($url, PHP_URL_PATH));
     $st = $pdo->prepare('SELECT regras, checked_at FROM robots_cache WHERE host = ?');
@@ -48,14 +108,8 @@ function ds_permitido(PDO $pdo, string $url): bool {
     $r = $st->fetch(PDO::FETCH_ASSOC);
     $st->closeCursor(); // leitura aberta impede escrever depois na mesma conexão ("database is locked")
     if (!$r || strtotime($r['checked_at']) < time() - 7 * 86400) {
-        global $CONFIG;
-        $ch = curl_init("https://$host/robots.txt");
-        if (!empty($CONFIG['ca_bundle'])) curl_setopt($ch, CURLOPT_CAINFO, (string)$CONFIG['ca_bundle']);
-        curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => true, CURLOPT_MAXREDIRS => 3,
-            CURLOPT_TIMEOUT => 6, CURLOPT_CONNECTTIMEOUT => 4, CURLOPT_USERAGENT => DS_UA]);
-        $txt = (string)curl_exec($ch);
-        $cod = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
-        curl_close($ch);
+        [$cod, $txt] = ds_ler(["https://$host/robots.txt"], 512000, 6, false)[0] ?? [0, ''];
+        if (!in_array($cod, [200, 404, 410], true)) return null;
         $regras = [];
         $geral = false;
         if ($cod === 200) foreach (preg_split('/\r?\n/', $txt) as $linha) {
@@ -72,38 +126,27 @@ function ds_permitido(PDO $pdo, string $url): bool {
 }
 
 /** Testa os candidatos em paralelo lendo só ~1 KB de cada; devolve o primeiro (na ordem da lista) que é PDF. */
-function ds_procurar(PDO $pdo, array $candidatos): ?array {
-    global $CONFIG;
-    $mh = curl_multi_init();
-    $hs = [];
-    $bufs = [];
+function ds_procurar(PDO $pdo, array $candidatos, ?bool &$incompleta = null): ?array {
+    // Regras dos hosts iniciais costumam estar no cache. Prepare-as antes de iniciar o prazo dos PDFs.
+    $urls = [];
+    $incompleta = false;
+    $indisponiveis = [];
     foreach ($candidatos as $i => [$fab, $url]) {
-        if (!ia_host_allowed($url) || !ds_permitido($pdo, $url)) continue;
-        $ch = curl_init($url);
-        $bufs[$i] = '';
-        if (!empty($CONFIG['ca_bundle'])) curl_setopt($ch, CURLOPT_CAINFO, (string)$CONFIG['ca_bundle']);
-        curl_setopt_array($ch, [
-            CURLOPT_FOLLOWLOCATION => true, CURLOPT_MAXREDIRS => 4, CURLOPT_TIMEOUT => 8, CURLOPT_CONNECTTIMEOUT => 4,
-            CURLOPT_PROTOCOLS => CURLPROTO_HTTPS, CURLOPT_REDIR_PROTOCOLS => CURLPROTO_HTTPS, CURLOPT_USERAGENT => DS_UA,
-            CURLOPT_RANGE => '0-1023',
-            // Para de baixar assim que tem 1 KB: basta para ver o "%PDF" do começo.
-            CURLOPT_WRITEFUNCTION => function ($c, $chunk) use (&$bufs, $i) { $bufs[$i] .= $chunk; return strlen($bufs[$i]) >= 1024 ? 0 : strlen($chunk); },
-        ]);
-        curl_multi_add_handle($mh, $ch);
-        $hs[$i] = [$ch, $fab, $url];
+        $host = parse_url($url, PHP_URL_HOST);
+        if (isset($indisponiveis[$host])) continue;
+        $ok = ds_permitido($pdo, $url);
+        if ($ok === true) $urls[$i] = $url;
+        elseif ($ok === null) {
+            $indisponiveis[$host] = true;
+            $incompleta = true;
+        }
     }
-    do { $st = curl_multi_exec($mh, $ativos); if ($ativos) curl_multi_select($mh, 1.0); } while ($ativos && $st === CURLM_OK);
-    $achou = null;
-    ksort($hs);
-    foreach ($hs as $i => [$ch, $fab, $url]) {
-        $buf = $bufs[$i];
-        $cod = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
-        $final = (string)curl_getinfo($ch, CURLINFO_EFFECTIVE_URL);
-        if (!$achou && in_array($cod, [200, 206], true) && str_starts_with($buf, '%PDF') && ia_host_allowed($final)) $achou = ['fabricante' => $fab, 'url' => $url];
-        curl_multi_remove_handle($mh, $ch);
-        curl_close($ch);
+    if (!$urls) { $incompleta = true; return null; }
+    $respostas = ds_ler($urls, 1024, 8, true, fn($url) => ds_permitido($pdo, $url));
+    foreach ($urls as $i => $url) {
+        [$status, $buf] = $respostas[$i] ?? [0, ''];
+        if (in_array($status, [200, 206], true) && str_starts_with($buf, '%PDF')) return ['fabricante' => $candidatos[$i][0], 'url' => $url];
+        if ($status === 0 || in_array($status, [401, 403, 408, 429], true) || $status >= 500) $incompleta = true;
     }
-    curl_multi_close($mh);
-    return $achou;
+    return null;
 }
-

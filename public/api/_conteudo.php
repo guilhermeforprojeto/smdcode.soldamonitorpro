@@ -6,6 +6,7 @@ declare(strict_types=1);
 if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === '_conteudo.php') { http_response_code(404); exit; }
 
 require_once __DIR__ . '/_db.php';
+require_once __DIR__ . '/_busca.php';
 require_once __DIR__ . '/_ia.php';
 require_once __DIR__ . '/_mail.php';
 require_once __DIR__ . '/_datasheet.php';
@@ -23,9 +24,9 @@ const CT_PADRAO = [
 
 // ---------------------------------------------------------------- ajustes
 
-function ct_ajustes(): array {
+function ct_ajustes(?PDO $pdo = null): array {
     $a = CT_PADRAO;
-    foreach (db()->query('SELECT chave, valor FROM ajuste') as $r) $a[$r['chave']] = $r['valor'];
+    foreach (($pdo ?? db())->query('SELECT chave, valor FROM ajuste') as $r) $a[$r['chave']] = $r['valor'];
     return $a;
 }
 
@@ -52,15 +53,21 @@ function ct_ia_pronta(): bool {
 
 // ---------------------------------------------------------------- base existente
 
-/** Códigos que já têm página (estática do build ou gerada aqui), normalizados. */
-function ct_codigos_existentes(): array {
+/** Códigos e variantes das páginas estáticas do build, normalizados. */
+function ct_codigos_estaticos(): array {
     $set = [];
     $f = __DIR__ . '/data/base-codigos.json';
     foreach ((is_file($f) ? json_decode((string)file_get_contents($f), true) : []) ?: [] as $c) {
         $set[norm_code($c['code'])] = $c['slug'];
         foreach ($c['variants'] ?? [] as $v) $set[norm_code($v)] = $c['slug'];
     }
-    foreach (db()->query("SELECT code, slug FROM pagina WHERE status != 'rejeitada'") as $r) $set[norm_code($r['code'])] = $r['slug'];
+    return $set;
+}
+
+/** Códigos que já têm página (estática do build ou gerada aqui), normalizados. */
+function ct_codigos_existentes(?PDO $pdo = null): array {
+    $set = ct_codigos_estaticos();
+    foreach (($pdo ?? db())->query("SELECT code, slug FROM pagina WHERE status != 'rejeitada'") as $r) $set[norm_code($r['code'])] = $r['slug'];
     return $set;
 }
 
@@ -78,14 +85,30 @@ function ct_slugs_publicados(): array {
 /** Marcação válida para virar página: 1 a 8 letras/números, com pelo menos um caractere. */
 function ct_codigo_valido(string $c): bool { return (bool)preg_match('/^[A-Z0-9]{1,8}$/', $c); }
 
-function ct_enfileirar(string $code, string $origem, int $prioridade = 0): string {
+/** Aprovação editorial, demanda medida fora do site ou marcação conferida no PDF. */
+function ct_pauta_qualificada(string $code, string $origem): bool {
+    return in_array($origem, ['painel', 'lote', 'demanda'], true)
+        || isset(CT_SEMENTE[$code])
+        || ct_prova_local($code) !== [];
+}
+
+function ct_enfileirar(string $code, string $origem, int $prioridade = 0, ?PDO $pdo = null): string {
     $c = norm_code($code);
     if (!ct_codigo_valido($c)) return 'invalido';
     // Busca e foto só enfileiram marcação curta; nome longo de CI tem datasheet (api/datasheet.php) e não precisa de página gerada.
     if ($origem !== 'aviso' && strlen($c) > 6) return 'invalido';
-    if (isset(ct_codigos_existentes()[$c])) return 'existe';
-    $st = db()->prepare("INSERT INTO pauta (code, origem, prioridade, status, created_at, updated_at) VALUES (?,?,?, 'fila', ?, ?)
-        ON CONFLICT(code) DO UPDATE SET origem = CASE WHEN excluded.origem = 'aviso' THEN 'aviso' ELSE pauta.origem END,
+    $pdo ??= db();
+    if (isset(ct_codigos_existentes($pdo)[$c])) return 'existe';
+    if (!ct_pauta_qualificada($c, $origem)) {
+        $aprovada = $pdo->prepare("SELECT 1 FROM pauta WHERE code = ? AND origem IN ('painel','lote','demanda')");
+        $aprovada->execute([$c]);
+        if (!$aprovada->fetchColumn()) return 'sem_evidencia';
+    }
+    $st = $pdo->prepare("INSERT INTO pauta (code, origem, prioridade, status, created_at, updated_at) VALUES (?,?,?, 'fila', ?, ?)
+        ON CONFLICT(code) DO UPDATE SET origem = CASE
+            WHEN excluded.origem IN ('painel','lote','demanda') THEN excluded.origem
+            WHEN pauta.origem IN ('painel','lote','demanda') THEN pauta.origem
+            WHEN excluded.origem = 'aviso' THEN 'aviso' ELSE pauta.origem END,
         prioridade = MAX(pauta.prioridade, excluded.prioridade), updated_at = excluded.updated_at");
     $st->execute([$c, $origem, $prioridade, now(), now()]);
     return 'ok';
@@ -96,7 +119,8 @@ function ct_alimentar_fila(): int {
     $pdo = db();
     $desde = gmdate('Y-m-d\TH:i:s\Z', time() - 90 * 86400);
     $n = 0;
-    $st = $pdo->prepare("SELECT query_norm AS c, COUNT(*) AS n FROM search_log WHERE results_count = 0 AND created_at >= ? GROUP BY query_norm HAVING COUNT(*) >= 2");
+    busca_preparar($pdo);
+    $st = $pdo->prepare("SELECT query_norm AS c, COUNT(*) AS n FROM busca_resultado WHERE ausente = 1 AND length(query_norm) BETWEEN 1 AND 6 AND created_at >= ? GROUP BY query_norm HAVING COUNT(*) >= 2");
     $st->execute([$desde]);
     foreach ($st as $r) if (ct_enfileirar((string)$r['c'], 'busca', (int)$r['n']) === 'ok') $n++;
     $st = $pdo->prepare("SELECT reading AS c, COUNT(*) AS n FROM ia_consulta WHERE status = 'identificado' AND reading IS NOT NULL AND created_at >= ? GROUP BY reading");
@@ -125,8 +149,11 @@ function ct_semear(): int {
 function ct_proxima_pauta(): ?array {
     // Uma pauta "gerando" há mais de 30 min ficou presa (processo interrompido): volta para a fila.
     db()->prepare("UPDATE pauta SET status = 'fila' WHERE status = 'gerando' AND updated_at < ?")->execute([gmdate('Y-m-d\TH:i:s\Z', time() - 1800)]);
-    $r = db()->query("SELECT * FROM pauta WHERE status = 'fila' AND tentativas < 2 ORDER BY prioridade DESC, created_at ASC LIMIT 1")->fetch(PDO::FETCH_ASSOC);
-    return $r ?: null;
+    $fila = db()->query("SELECT * FROM pauta WHERE status = 'fila' AND tentativas < 2 ORDER BY prioridade DESC, created_at ASC");
+    foreach ($fila as $pauta) {
+        if (ct_pauta_qualificada($pauta['code'], $pauta['origem'])) return $pauta;
+    }
+    return null;
 }
 
 // ---------------------------------------------------------------- agendamento
@@ -138,19 +165,20 @@ function ct_deve_rodar(array $a): array {
     if (ia_gasto_mes(db(), 'conteudo') >= ct_limite_mensal()) return [false, 'limite mensal do conteúdo atingido'];
     global $CONFIG;
     if (ia_gasto_mes(db()) >= (float)($CONFIG['ia_limite_mensal_usd'] ?? 100)) return [false, 'teto mensal de IA atingido'];
-    if ($a['gerar_agora'] === '1') return [true, 'pedido do painel'];
 
     $agora = time() - 3 * 3600; // horário de Brasília
     $hora = (int)gmdate('G', $agora);
     $ini = max(0, min(23, (int)$a['hora_inicio']));
     $fim = max($ini + 1, min(24, (int)$a['hora_fim']));
-    if ($hora < $ini || $hora >= $fim) return [false, "fora da janela ($ini h às $fim h)"];
 
     $porDia = max(1, min(48, (int)$a['por_dia']));
     $hojeUtc = gmdate('Y-m-d\TH:i:s\Z', strtotime(gmdate('Y-m-d', $agora) . ' 00:00:00 UTC') + 3 * 3600);
     $st = db()->prepare("SELECT COUNT(*) FROM execucao WHERE etapa = 'gerar' AND created_at >= ?");
     $st->execute([$hojeUtc]);
     $feitas = (int)$st->fetchColumn();
+    if ($feitas >= 48) return [false, 'limite diário de 48 atingido'];
+    if ($a['gerar_agora'] === '1') return [true, 'pedido do painel'];
+    if ($hora < $ini || $hora >= $fim) return [false, "fora da janela ($ini h às $fim h)"];
     if ($feitas >= $porDia) return [false, "meta do dia cumprida ($feitas/$porDia)"];
 
     // Espalha as páginas ao longo da janela.
@@ -186,12 +214,14 @@ function ct_prova_local(string $code): array {
     $code = ct_alnum($code);
     if ($code === '') return [];
     $dir = dirname(__DIR__) . '/m';
-    $lista = json_decode((string)@file_get_contents("$dir/_partes.json"), true);
-    if (!is_array($lista)) return [];
-    $set = array_flip($lista);
+    static $set = null;
+    if ($set === null) {
+        $lista = json_decode((string)@file_get_contents("$dir/_partes.json"), true);
+        $set = is_array($lista) ? array_flip($lista) : [];
+    }
     $nome = null;
-    for ($n = min(strlen($code), 6); $n >= 1; $n--) {
-        $c = str_pad(substr($code, 0, $n), 2, '_');
+    for ($n = 6; $n >= 2; $n--) {
+        $c = str_pad(substr($code, 0, $n), $n, '_');
         if (isset($set[$c])) { $nome = $c; break; }
     }
     if ($nome === null) return [];
@@ -200,6 +230,9 @@ function ct_prova_local(string $code): array {
     $out = [];
     foreach ($reg as $r) {
         if (!empty($r['t']) || ($r['m'] ?? '') !== $code) continue;
+        $part = ct_alnum((string)($r['p'] ?? ''));
+        if ($part === '' || $part === ct_alnum((string)($r['k'] ?? ''))) continue;
+        if ((int)($r['g'] ?? 0) < 1 || !str_starts_with((string)($r['u'] ?? ''), 'https://')) continue;
         $out[] = ['p' => (string)$r['p'], 'f' => (string)($r['f'] ?? ''), 'k' => (string)($r['k'] ?? ''), 'u' => (string)$r['u'], 'g' => (int)($r['g'] ?? 0)];
         if (count($out) >= 12) break;
     }
@@ -299,39 +332,14 @@ function ct_gerar(string $code, array $prova = []): array {
 
 /** Baixa um PDF de domínio permitido (máx. 20 MB). Devolve os bytes ou null. */
 function ct_baixar_pdf(string $url, string &$erro = ''): ?string {
-    global $CONFIG;
-    // Redirecionamentos seguidos à mão: cada destino precisa estar na lista de fabricantes e resolver para IP público
-    // antes de ser requisitado (um site da lista não consegue apontar o servidor para a rede interna).
-    for ($salto = 0; $salto <= 3; $salto++) {
-        if (!ia_host_allowed($url)) { $erro = $salto ? 'redirecionou para fora dos domínios permitidos' : 'domínio fora da lista de fabricantes/distribuidores'; return null; }
-        if (!ia_host_publico($url)) { $erro = 'o endereço do site não é público'; return null; }
-        $ch = curl_init($url);
-        $buf = '';
-        $loc = '';
-        if (!empty($CONFIG['ca_bundle'])) curl_setopt($ch, CURLOPT_CAINFO, (string)$CONFIG['ca_bundle']); // só teste local no Windows
-        curl_setopt_array($ch, [
-            CURLOPT_FOLLOWLOCATION => false, CURLOPT_TIMEOUT => 60, CURLOPT_CONNECTTIMEOUT => 15,
-            CURLOPT_PROTOCOLS => CURLPROTO_HTTPS,
-            CURLOPT_USERAGENT => 'Mozilla/5.0 (compatible; CodigoSMDBR-verificador/1.0)',
-            CURLOPT_HEADERFUNCTION => function ($c, $h) use (&$loc) { if (stripos($h, 'location:') === 0) $loc = trim(substr($h, 9)); return strlen($h); },
-            CURLOPT_WRITEFUNCTION => function ($c, $chunk) use (&$buf) { $buf .= $chunk; return strlen($buf) > 20 * 1024 * 1024 ? 0 : strlen($chunk); },
-        ]);
-        curl_exec($ch);
-        $code = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
-        $cerr = curl_error($ch);
-        curl_close($ch);
-        if ($code >= 300 && $code < 400 && $loc !== '') {
-            // Location relativo vira absoluto no mesmo host.
-            if (!preg_match('~^https?://~i', $loc)) $loc = 'https://' . parse_url($url, PHP_URL_HOST) . (str_starts_with($loc, '/') ? '' : '/') . $loc;
-            $url = $loc;
-            continue;
-        }
-        if ($code !== 200) { $erro = "HTTP $code" . ($cerr ? " ($cerr)" : ''); return null; }
-        if (!str_starts_with($buf, '%PDF')) { $erro = 'o link não é um PDF'; return null; }
-        return $buf;
+    if (!ia_host_allowed($url)) { $erro = 'domínio fora da lista de fabricantes/distribuidores'; return null; }
+    [$status, $pdf] = ds_ler([$url], 20 * 1024 * 1024, 60, false, null, 3)[0] ?? [0, ''];
+    if ($status !== 200) {
+        $erro = $status ? "HTTP $status" : 'download indisponível, incompleto ou fora dos limites';
+        return null;
     }
-    $erro = 'redirecionamentos demais';
-    return null;
+    if (!str_starts_with($pdf, '%PDF')) { $erro = 'o link não é um PDF'; return null; }
+    return $pdf;
 }
 
 /** Normaliza para comparar texto do PDF: maiúsculas, só letras e números. */
@@ -494,7 +502,7 @@ function ct_mudar_status(int $id, string $status): bool {
     if ($status === 'publicada' && ct_validar(json_decode($row['json'], true) ?: [])) return false;
     db()->prepare('UPDATE pagina SET status = ?, published_at = CASE WHEN ? = \'publicada\' THEN COALESCE(published_at, ?) ELSE published_at END, updated_at = ? WHERE id = ?')
         ->execute([$status, $status, now(), now(), $id]);
-    if ($status === 'publicada') { ct_indexnow(['/codigo-smd/' . $row['slug'] . '/']); ct_avisar_interessados((string)$row['code'], (string)$row['slug']); }
+    if ($status === 'publicada') { ct_avisar_interessados((string)$row['code'], (string)$row['slug']); ct_indexnow(['/codigo-smd/' . $row['slug'] . '/']); }
     return true;
 }
 
@@ -518,12 +526,24 @@ function ct_indexnow(array $paths): void {
     ct_log('indexnow', $code < 300 ? 'ok' : 'erro', null, 0, null, "HTTP $code · " . implode(' ', $paths));
 }
 
+function ct_criar_tabela_avisos(PDO $pdo): void {
+    $pdo->exec('CREATE TABLE IF NOT EXISTS aviso_busca (id INTEGER PRIMARY KEY, email TEXT NOT NULL, q TEXT NOT NULL, novidades INTEGER NOT NULL DEFAULT 0,
+        consent_at TEXT NOT NULL, notificado_em TEXT, created_at TEXT NOT NULL, UNIQUE(email, q))');
+}
+
 /** Manda o aviso de página nova a quem pediu pela busca sem resultado (api/avisar.php). Um e-mail por pessoa e código. */
 function ct_avisar_interessados(string $code, string $slug): int {
+    // Pedidos antigos para nomes longos ficam disponíveis no inventário para revisão individual.
+    if (!ct_codigo_valido(norm_code($code))) return 0;
+    global $CONFIG;
+    $lock = null;
     try {
         $pdo = db();
-        $pdo->exec('CREATE TABLE IF NOT EXISTS aviso_busca (id INTEGER PRIMARY KEY, email TEXT NOT NULL, q TEXT NOT NULL, novidades INTEGER NOT NULL DEFAULT 0,
-            consent_at TEXT NOT NULL, notificado_em TEXT, created_at TEXT NOT NULL, UNIQUE(email, q))');
+        ct_criar_tabela_avisos($pdo);
+        // O painel e o cron podem publicar ao mesmo tempo. Serializa o envio sem segurar a escrita do SQLite durante o SMTP.
+        $dir = $CONFIG['data_dir'] ?? (__DIR__ . '/data');
+        $lock = fopen($dir . '/avisos.lock', 'c');
+        if (!$lock || !flock($lock, LOCK_EX)) throw new RuntimeException('Não foi possível obter o lock dos avisos.');
         $st = $pdo->prepare('SELECT id, email FROM aviso_busca WHERE q = ? AND notificado_em IS NULL');
         $st->execute([norm_code($code)]);
         $lista = $st->fetchAll(PDO::FETCH_ASSOC);
@@ -552,6 +572,8 @@ $sair";
     } catch (Throwable $e) {
         error_log('ct_avisar_interessados: ' . $e->getMessage());
         return 0;
+    } finally {
+        if (is_resource($lock)) fclose($lock);
     }
 }
 
@@ -600,6 +622,6 @@ function ct_processar(array $pauta, array $ajustes): string {
     }
     ct_salvar_pagina($pagina, $publicar ? 'publicada' : 'rascunho', $verificado && !$problemas, $verif, $g['custo'] + $custoV);
     $pdo->prepare("UPDATE pauta SET status = ?, erro = NULL, updated_at = ? WHERE id = ?")->execute([$publicar ? 'publicada' : 'rascunho', now(), $pauta['id']]);
-    if ($publicar) { ct_indexnow(['/codigo-smd/' . $pagina['slug'] . '/']); ct_avisar_interessados($code, (string)$pagina['slug']); }
+    if ($publicar) { ct_avisar_interessados($code, (string)$pagina['slug']); ct_indexnow(['/codigo-smd/' . $pagina['slug'] . '/']); }
     return "$code: " . ($publicar ? 'publicada' : 'rascunho para revisão');
 }

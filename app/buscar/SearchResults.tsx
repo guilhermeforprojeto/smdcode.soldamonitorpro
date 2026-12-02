@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import SearchBox from "@/components/SearchBox";
 import AvisoBusca, { Procurando } from "@/components/AvisoBusca";
 import { normalizeCode } from "@/lib/normalize";
@@ -26,19 +26,43 @@ const COMO: Record<ComoAchou, string> = {
 };
 const TYPE: Record<string, string> = { transistor: "Transistor", diodo: "Diodo", regulador: "Regulador", ci: "CI", outro: "Componente" };
 
+type ConsultaOnline =
+  | { estado: "encontrado"; url: string; fabricante: string }
+  | { estado: "ausente" | "limite" | "conexao" | "erro" };
+
+async function consultarFabricantes(codigo: string): Promise<ConsultaOnline> {
+  const res = await fetch(`/api/datasheet.php?q=${encodeURIComponent(codigo)}`, { signal: AbortSignal.timeout(45_000) }).catch(() => null);
+  if (!res) return { estado: "conexao" };
+  if (res.status === 429) return { estado: "limite" };
+  if (!res.ok) return { estado: "erro" };
+
+  const dados = await res.json().catch(() => null);
+  if (dados?.achou === false) return { estado: "ausente" };
+  if (dados?.achou === true && typeof dados.url === "string" && dados.url.startsWith("https://") && typeof dados.fabricante === "string") {
+    return { estado: "encontrado", url: dados.url, fabricante: dados.fabricante };
+  }
+  return { estado: "erro" };
+}
+
 export default function SearchResults({ index }: { index: SearchItem[] }) {
   const q = useSearchParams().get("q") ?? "";
   const norm = normalizeCode(q);
+  const [tentativa, setTentativa] = useState(0);
+  return <Resultados key={`${norm}:${tentativa}`} index={index} q={q} norm={norm} tentarNovamente={() => setTentativa((n) => n + 1)} />;
+}
+
+function Resultados({ index, q, norm, tentarNovamente }: { index: SearchItem[]; q: string; norm: string; tentarNovamente: () => void }) {
+  const registrado = useRef(false);
   const estaticos = useMemo(() => search(index, q), [index, q]);
   // Páginas criadas pelo conteúdo automático (servidor), quando a base do build não tem o código.
-  const [extra, setExtra] = useState<{ q: string; itens: SearchItem[] } | null>(null);
+  const [extra, setExtra] = useState<SearchItem[] | "erro" | null>(null);
   useEffect(() => {
     if (!norm || estaticos.length) return;
     let vivo = true;
-    fetch(`/api/codigos.php?q=${encodeURIComponent(norm)}`)
-      .then((r) => (r.ok ? r.json() : []))
-      .catch(() => [])
-      .then((itens: SearchItem[]) => { if (vivo) setExtra({ q: norm, itens: Array.isArray(itens) ? itens : [] }); });
+    fetch(`/api/codigos.php?q=${encodeURIComponent(norm)}`, { signal: AbortSignal.timeout(12_000) })
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null)
+      .then((itens) => { if (vivo) setExtra(Array.isArray(itens) ? itens : "erro"); });
     return () => { vivo = false; };
   }, [norm, estaticos.length]);
   // IA ligada no servidor? Desligada, o botão "Identificar com IA" levava de volta para cá (laço; reporte #2).
@@ -49,42 +73,51 @@ export default function SearchResults({ index }: { index: SearchItem[] }) {
   // Parece part number (letras e números, 4+ caracteres: ULN2003, LM358, 3845), não marcação curta.
   const pareceCI = norm.length >= 4;
   // Pares extraídos dos datasheets oficiais (cada um com o PDF e a página que provam a marcação).
-  const [ds, setDs] = useState<{ q: string; itens: Achado[] } | null>(null);
+  const [ds, setDs] = useState<Achado[] | "erro" | null>(null);
   useEffect(() => {
     if (!norm) return;
     let vivo = true;
-    buscarMarcacoes(norm).then((itens) => { if (vivo) setDs({ q: norm, itens }); });
+    buscarMarcacoes(norm).then(
+      (itens) => { if (vivo) setDs(itens); },
+      () => { if (vivo) setDs("erro"); },
+    );
     return () => { vivo = false; };
   }, [norm]);
-  const achados = ds?.q === norm ? ds.itens : [];
+  const achados = Array.isArray(ds) ? ds : [];
   const datasheets = achados.filter((a) => a.t === "d").slice(0, 8);
   const marcados = achados.filter((a) => a.t !== "d");
   // Busca pelo nome da peça (todas as marcações vieram pelo nome): muda o texto do bloco.
   const porNome = marcados.length > 0 && marcados.every((a) => a.como === "peca");
-  const pronto = !norm || ((estaticos.length > 0 || extra?.q === norm) && ds?.q === norm);
-  const results = estaticos.length ? estaticos : (extra?.q === norm ? extra.itens.map((item) => ({ item, kind: "exato" as MatchKind })) : []);
+  const carregando = !!norm && ((!estaticos.length && extra === null) || ds === null);
+  const baseFalhou = extra === "erro" || ds === "erro";
+  const results = estaticos.length ? estaticos : (Array.isArray(extra) ? extra.map((item) => ({ item, kind: "exato" as MatchKind })) : []);
 
   // Nada na base e parece nome de peça: o servidor procura o datasheet oficial nos sites dos fabricantes
   // (api/datasheet.php) e põe a peça na fila da coleta. Marcação curta (J3Y) não tem datasheet próprio.
-  const semNada = !!norm && pronto && results.length === 0 && achados.length === 0;
-  const pedeOnline = semNada && /^(?=.*\d)[A-Z0-9]{4,24}$/.test(norm);
-  const [online, setOnline] = useState<{ q: string; achou: boolean; url?: string; fabricante?: string } | null>(null);
+  const semNada = !!norm && !carregando && results.length === 0 && achados.length === 0;
+  const pedeOnline = semNada && !baseFalhou && /^(?=.*\d)[A-Z0-9]{4,24}$/.test(norm);
+  const [online, setOnline] = useState<ConsultaOnline | null>(null);
   useEffect(() => {
     if (!pedeOnline) return;
     let vivo = true;
-    fetch(`/api/datasheet.php?q=${encodeURIComponent(norm)}`)
-      .then((r) => (r.ok ? r.json() : null))
-      .catch(() => null)
-      .then((j) => { if (vivo) setOnline({ q: norm, achou: j?.achou === true && typeof j.url === "string", url: j?.url, fabricante: j?.fabricante }); });
+    consultarFabricantes(norm).then((resultado) => { if (vivo) setOnline(resultado); });
     return () => { vivo = false; };
   }, [pedeOnline, norm]);
-  const onlineAqui = online?.q === norm ? online : null;
-  const procurando = pedeOnline && !onlineAqui;
-  const achouOnline = pedeOnline && onlineAqui?.achou;
+  const procurando = pedeOnline && !online;
+  const buscaVazia = semNada && !baseFalhou && (!pedeOnline || online?.estado === "ausente");
+  const erro = semNada && baseFalhou ? "Não foi possível carregar a base de códigos e datasheets."
+    : online?.estado === "limite" ? "A consulta aos fabricantes atingiu o limite temporário. Tente novamente em alguns minutos."
+    : online?.estado === "conexao" ? "A consulta aos fabricantes perdeu a conexão ou demorou demais."
+    : online?.estado === "erro" ? "A consulta aos fabricantes está temporariamente indisponível."
+    : null;
 
   useEffect(() => {
-    if (norm && pronto) track({ tipo: "busca", q: norm.slice(0, 24), resultados: results.length + achados.length });
-  }, [norm, pronto, results.length, achados.length]);
+    if (!norm || carregando || procurando || registrado.current) return;
+    const naBase = results.length + achados.length;
+    const desfecho = naBase > 0 ? "base" : online?.estado === "encontrado" ? "fabricante" : buscaVazia ? "ausente" : "temporario";
+    registrado.current = true;
+    track({ tipo: "busca", q: norm.slice(0, 24), resultados: naBase + Number(desfecho === "fabricante"), desfecho });
+  }, [norm, carregando, procurando, results.length, achados.length, online, buscaVazia]);
 
   return (
     <>
@@ -156,33 +189,37 @@ export default function SearchResults({ index }: { index: SearchItem[] }) {
           </ul>
         </section>
       )}
-      {procurando && (
+      {(carregando || procurando) && (
         <div className="card" style={{ marginTop: 16 }}>
-          <Procurando codigo={norm} />
-          <p className="muted small" style={{ marginTop: 10 }}>Ainda não temos esta peça na base. Procurando o datasheet nos sites dos fabricantes; leva alguns segundos.</p>
+          <Procurando codigo={norm} etapa={carregando ? "Consultando a base de códigos e datasheets…" : "Consultando os sites dos fabricantes…"} />
         </div>
       )}
-      {achouOnline && onlineAqui?.url && (
+      {online?.estado === "encontrado" && (
         <section className="ds" aria-labelledby="dso-tit">
           <h2 id="dso-tit">Datasheet oficial de {norm}</h2>
-          <p className="muted">Achamos agora no site do fabricante. Vamos ler este PDF e colocar as marcações de {norm} na nossa base.</p>
+          <p className="muted">PDF encontrado no site do fabricante.</p>
           <ul className="ds-lista">
             <li>
               <div>
                 <span className="ds-peca">{norm}</span>
-                <small>{onlineAqui.fabricante} · PDF do fabricante</small>
+                <small>{online.fabricante} · PDF do fabricante</small>
               </div>
-              <a href={onlineAqui.url} target="_blank" rel="noopener noreferrer">Abrir o PDF</a>
+              <a href={online.url} target="_blank" rel="noopener noreferrer">Abrir o PDF</a>
             </li>
           </ul>
         </section>
       )}
-      {semNada && !procurando && !achouOnline && (
+      {erro && (
         <div className="card" style={{ marginTop: 16 }}>
-          <Procurando codigo={norm} />
-          <p style={{ marginTop: 12 }}><b>Ainda não temos o código {norm} na base.</b> {norm.length <= 8 ? "Estamos pesquisando nos datasheets dos fabricantes." : "Registramos o pedido e vamos procurar o datasheet dessa peça."}</p>
+          <p role="status">{erro}</p>
+          <button className="btn" type="button" onClick={tentarNovamente}>Tentar novamente</button>
+        </div>
+      )}
+      {buscaVazia && (
+        <div className="card" style={{ marginTop: 16 }}>
+          <p role="status"><b>{pedeOnline ? `Nenhum PDF encontrado para ${norm} nos sites consultados.` : `Nenhum resultado para ${norm} na base.`}</b></p>
           <p className="muted">
-            {pedeOnline ? "Os sites dos fabricantes ainda não têm o datasheet com este nome. " : ""}Enquanto isso, confira se não há confusão de leitura (O e 0, I e 1, S e 5) e se as letras do fim não são código de data.
+            Confira se não há confusão de leitura (O e 0, I e 1, S e 5) e se as letras do fim não são código de data.
           </p>
           <AvisoBusca codigo={norm} />
           <p className="row" style={{ marginTop: 16 }}>

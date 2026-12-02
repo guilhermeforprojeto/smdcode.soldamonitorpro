@@ -13,7 +13,7 @@
 
 ## Primeira vez (no cPanel)
 
-1. **Domínios → Criar domínio** (ou "Subdomínios"): `smdcode.soldamonitorpro.com.br`. Anote a raiz do documento (ex.: `/home/USUARIO/smdcode.soldamonitorpro.com.br`).
+1. **Domínios → Criar domínio** (ou "Subdomínios"): `consultcibr.arbeltec.com.br`. Confira a raiz do documento indicada pelo cPanel.
 2. **SSL/TLS Status → Run AutoSSL** para emitir o certificado do subdomínio.
 3. **Token de API** (ver abaixo). O FTP da hospedagem não tem TLS, por isso não é usado no deploy.
 4. **MultiPHP Manager**: PHP **8.1 ou superior** para o subdomínio. Confirme a extensão `pdo_sqlite` em "Select PHP Version → Extensions".
@@ -33,31 +33,32 @@ O FTP desta hospedagem **não tem TLS** (`AUTH TLS` responde "500 not implemente
     "host": "cpanel.soldamonitorpro.com.br",
     "user": "USUARIO_DO_CPANEL",
     "token": "********",
-    "dir": "/home/USUARIO_DO_CPANEL/smdcode.soldamonitorpro.com.br"
+    "dir": "/home/USUARIO_DO_CPANEL/consultcibr.arbeltec.com.br"
   }
 }
 ```
 
 Também aceita as variáveis `CPANEL_HOST`, `CPANEL_USER`, `CPANEL_TOKEN` e `CPANEL_DIR`.
 
-Como funciona: empacota `out/` em `.tar.gz`, envia com `Fileman/upload_files`, extrai na raiz do site (`Fileman::fileop extract`) e apaga o pacote. Arquivos que não estão no pacote (`api/config.php`, banco SQLite) ficam intactos.
+Como funciona: empacota `out/` em `.tar.gz`, confere o domínio e o handler MultiPHP, envia para a pasta privada acima da raiz do site com `Fileman/upload_files`, extrai na raiz do site (`Fileman::fileop extract`) e apaga o pacote. Arquivos que não estão no pacote (`api/config.php`, banco SQLite) ficam intactos.
 
 **PHP do subdomínio:** o MultiPHP Manager grava a versão do PHP como um bloco `AddHandler` no `.htaccess` da raiz. O deploy lê o `.htaccess` do servidor e mantém esse bloco no novo. Se ele sumir, o subdomínio cai no PHP 7.4 da conta e a API falha em silêncio (erro `must be an instance of mixed` em `api/error_log`); basta reaplicar o PHP 8.3 no MultiPHP Manager.
 
 **Atenção:** o token dá acesso à conta cPanel inteira. Nunca commitar; revogar no cPanel se vazar.
 
-FTP (`DEPLOY_FTP=1 npm run deploy`, com `host`, `user`, `password`, `dir`, `secure:false` no mesmo arquivo) fica só como alternativa: a senha trafega sem criptografia.
+A publicação requer a API HTTPS do cPanel para confirmar o domínio e o diretório efetivo.
 
 ## Publicar
 
 ```
 npm run build     # valida dados, gera out/ e out/.htaccess
+node scripts/deploy.mjs --conferir  # confere domínio, diretório e MultiPHP sem publicar
 npm run deploy    # envia out/ pela API do cPanel (HTTPS); não apaga arquivos do servidor
 ```
 
 O deploy **não apaga** nada no servidor, para preservar `api/config.php` e o banco. Páginas removidas da base continuam no servidor até serem apagadas à mão.
 
-## Estado atual do servidor (23/11/2026)
+## Histórico do servidor em 23/11/2026
 - Raiz: `/home/soldamonitorproc/smdcode.soldamonitorpro.com.br` · PHP ea-php83 · AutoSSL ativo.
 - `api/config.php` criado com `admin_token` aleatório e `data_dir` = `/home/soldamonitorproc/smdcode-data` (fora da pasta pública). O token do relatório está em `admin-token.local.txt` (fora do git).
 - Contas FTP `deploy@` e `publicar@` excluídas em 23/11/2026 (FTP sem TLS; deploy é pela API).

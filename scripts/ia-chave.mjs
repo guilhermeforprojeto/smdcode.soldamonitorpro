@@ -2,6 +2,7 @@
 // Uso: salve a chave em ia-chave.local.txt (fora do git) e rode `npm run ia:chave`.
 //      Teto opcional em US$/mês: `npm run ia:chave -- 50` (padrão 100).
 // A chave nunca vai para o git nem para o build; só para o config.php do servidor, pela API do cPanel (HTTPS).
+import { diretorioConfig } from "./config-diretorio.mjs";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -9,7 +10,7 @@ const cfg = JSON.parse(fs.readFileSync(path.join(process.cwd(), "deploy.config.j
 const host = process.env.CPANEL_HOST ?? cfg.host;
 const user = process.env.CPANEL_USER ?? cfg.user;
 const token = process.env.CPANEL_TOKEN ?? cfg.token;
-const dir = (process.env.CPANEL_DIR ?? cfg.dir ?? "").replace(/\/$/, "") + "/api";
+const siteDir = (process.env.CPANEL_DIR ?? cfg.dir ?? "").replace(/\/$/, "");
 if (!host || !user || !token) throw new Error("Faltam credenciais da API do cPanel (ver docs/DEPLOY.md).");
 
 const keyFile = path.join(process.cwd(), "ia-chave.local.txt");
@@ -21,6 +22,7 @@ if (!(limit > 0 && limit < 100000)) throw new Error("Teto mensal inválido.");
 
 const base = `https://${host}:2083/execute/Fileman`;
 const headers = { Authorization: `cpanel ${user}:${token}` };
+const dir = await diretorioConfig(siteDir, host, headers);
 const get = await (await fetch(`${base}/get_file_content?${new URLSearchParams({ dir, file: "config.php" })}`, { headers })).json();
 if (!get.status) throw new Error("Não li api/config.php no servidor: " + JSON.stringify(get.errors));
 let conf = get.data.content;

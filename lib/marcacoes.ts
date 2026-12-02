@@ -18,18 +18,30 @@ const cache = new Map<string, Promise<Registro[]>>();
 const shard = (s: string) => (s.slice(0, 2) || "_").padEnd(2, "_");
 /** Nome sem o prefixo do fabricante: UA78L05 → 78L05, LM7805 → 7805, MC7812 → 7812. */
 const semPrefixo = (s: string) => s.replace(/^[A-Z]{1,3}(?=\d)/, "");
-let partes: Promise<Set<string> | null> | null = null;
-const listaPartes = () =>
-  (partes ??= fetch("/m/_partes.json").then((r) => (r.ok ? r.json() : null)).then((l) => (l ? new Set<string>(l) : null)).catch(() => null));
+async function lerLista(url: string) {
+  const res = await fetch(url, { signal: AbortSignal.timeout(12_000) });
+  if (!res.ok) throw new Error(`HTTP ${res.status} ao carregar ${url}`);
+  const dados = await res.json();
+  if (!Array.isArray(dados)) throw new Error(`Índice inválido em ${url}`);
+  return dados;
+}
+
+let partes: Promise<Set<string>> | null = null;
+const listaPartes = () => (partes ??= lerLista("/m/_partes.json").then((dados) => new Set<string>(dados)).catch((erro) => {
+  partes = null;
+  throw erro;
+}));
 function baixarParte(nome: string): Promise<Registro[]> {
-  if (!cache.has(nome)) cache.set(nome, fetch(`/m/${nome}.json`).then((r) => (r.ok ? r.json() : [])).catch(() => []));
+  if (!cache.has(nome)) cache.set(nome, lerLista(`/m/${nome}.json`).catch((erro) => {
+    cache.delete(nome);
+    throw erro;
+  }));
   return cache.get(nome)!;
 }
 /** tipo "" (por marcação) ou "p-" (por nome); chave = texto buscado. Arquivos grandes são divididos pelas
  *  letras seguintes (p-AD → p-ADS → p-ADS1…): usa a parte mais específica que existir. */
 async function carregarPor(tipo: "" | "p-", chave: string): Promise<Registro[]> {
   const p = await listaPartes();
-  if (!p) return baixarParte(tipo + shard(chave));
   for (let n = Math.min(chave.length, 6); n >= 2; n--) {
     const nome = tipo + chave.slice(0, n).padEnd(2, "_");
     if (p.has(nome)) return baixarParte(nome);

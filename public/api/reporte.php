@@ -26,8 +26,8 @@ if ($email !== '' && (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($emai
 
 $img = null; $ext = null;
 if (!empty($in['print']) && ($in['autoriza_print'] ?? false) === true) {
-    $img = base64_decode((string)$in['print'], true);
-    if ($img === false || strlen($img) > 5_000_000) json_out(422, ['erro' => 'Imagem inválida ou grande demais (máx. 5 MB).']);
+    $img = is_string($in['print']) ? base64_decode($in['print'], true) : false;
+    if ($img === false || $img === '' || strlen($img) > 5_000_000) json_out(422, ['erro' => 'Imagem inválida ou grande demais (máx. 5 MB).']);
     $mime = (@getimagesizefromstring($img))['mime'] ?? '';
     $ext = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'][$mime] ?? null;
     if ($ext === null) json_out(422, ['erro' => 'Envie a imagem em JPG, PNG ou WebP.']);
@@ -37,33 +37,42 @@ try {
     $pdo = db();
     // Freio contra abuso sem guardar IP: no máximo 30 reportes por hora no site inteiro.
     $hora = gmdate('Y-m-d\TH:i:s\Z', time() - 3600);
-    $st = $pdo->prepare('SELECT COUNT(*) FROM reporte WHERE created_at >= ?');
-    $st->execute([$hora]);
-    if ((int)$st->fetchColumn() >= 30) json_out(429, ['erro' => 'Recebemos muitos reportes agora. Tente de novo em alguns minutos.']);
-
     $base = ($CONFIG['data_dir'] ?? (__DIR__ . '/data')) . '/reportes';
-    $file = null;
-    if ($img !== null) {
-        $mes = gmdate('Y-m');
-        if (!is_dir("$base/$mes")) mkdir("$base/$mes", 0750, true);
-        $file = $mes . '/' . bin2hex(random_bytes(12)) . '.' . $ext;
-        file_put_contents("$base/$file", $img);
-    }
+    $file = $img !== null ? gmdate('Y-m') . '/' . bin2hex(random_bytes(12)) . '.' . $ext : null;
     $t = now();
-    $pdo->prepare('INSERT INTO reporte (created_at, tipo, mensagem, pagina, tela, aparelho, email, print_file, status, updated_at)
-                   VALUES (?,?,?,?,?,?,?,?,\'novo\',?)')
-        ->execute([$t, $tipo, $mensagem, $pagina ?: null, $tela ?: null, $aparelho, $email ?: null, $file, $t]);
+    $pdo->beginTransaction();
+    $inserir = $pdo->prepare("INSERT INTO reporte (created_at, tipo, mensagem, pagina, tela, aparelho, email, print_file, status, updated_at)
+        SELECT ?, ?, ?, ?, ?, ?, ?, ?, 'novo', ? WHERE (SELECT COUNT(*) FROM reporte WHERE created_at >= ?) < 30");
+    $inserir->execute([$t, $tipo, $mensagem, $pagina ?: null, $tela ?: null, $aparelho, $email ?: null, $file, $t, $hora]);
+    if ($inserir->rowCount() !== 1) {
+        $pdo->rollBack();
+        json_out(429, ['erro' => 'Recebemos muitos reportes agora. Tente de novo em alguns minutos.']);
+    }
     $id = (int)$pdo->lastInsertId();
+    if ($file !== null) {
+        $dir = dirname("$base/$file");
+        if (!is_dir($dir)) mkdir($dir, 0750, true);
+        if (file_put_contents("$base/$file", $img, LOCK_EX) !== strlen($img)) {
+            throw new RuntimeException('Não foi possível guardar o anexo.');
+        }
+    }
+    $pdo->commit();
 
     // Limpeza: prints com mais de 90 dias são apagados (o texto do reporte fica).
     $velho = gmdate('Y-m-d\TH:i:s\Z', time() - REPORTE_DIAS_PRINT * 86400);
     $st = $pdo->prepare('SELECT id, print_file FROM reporte WHERE print_file IS NOT NULL AND created_at < ? LIMIT 50');
     $st->execute([$velho]);
     foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) {
-        if (preg_match('#^\d{4}-\d{2}/[a-f0-9]{24}\.(jpg|png|webp)$#', (string)$r['print_file'])) @unlink("$base/{$r['print_file']}");
+        if (!preg_match('#^\d{4}-\d{2}/[a-f0-9]{24}\.(jpg|png|webp)$#D', (string)$r['print_file'])) continue;
+        $antigo = "$base/{$r['print_file']}";
+        if (file_exists($antigo) && !unlink($antigo)) continue;
         $pdo->prepare('UPDATE reporte SET print_file = NULL WHERE id = ?')->execute([(int)$r['id']]);
     }
 } catch (Throwable $e) {
+    if (isset($pdo) && $pdo->inTransaction()) {
+        $pdo->rollBack();
+        if (isset($base, $file)) @unlink("$base/$file");
+    }
     error_log('reporte.php: ' . $e->getMessage());
     json_out(500, ['erro' => 'Não conseguimos salvar agora. Tente de novo.']);
 }

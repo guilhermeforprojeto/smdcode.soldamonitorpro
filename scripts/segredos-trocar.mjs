@@ -4,6 +4,7 @@
 //      novo em admin-token.local.txt (fora do git). Nada é impresso. Depois: POST /admin/?api=reiniciar_acessos
 //      para todos configurarem o app autenticador de novo (ver docs/PAINEL.md).
 // No Git Bash, rode com MSYS_NO_PATHCONV=1 para os caminhos /home/... não virarem C:/Program Files/Git/home/...
+import { diretorioConfig } from "./config-diretorio.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -22,9 +23,10 @@ const uapi = async (mod, fn, params) => (await fetch(`${base}/${mod}/${fn}?${new
 const esc = (s) => s.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
 
 const confs = [];
-for (const d of dirs) {
-  const get = await uapi("Fileman", "get_file_content", { dir: d + "/api", file: "config.php" });
-  if (!get.status) throw new Error(`Não li ${d}/api/config.php: ${JSON.stringify(get.errors)}`);
+for (const site of dirs) {
+  const d = await diretorioConfig(site, host, headers);
+  const get = await uapi("Fileman", "get_file_content", { dir: d, file: "config.php" });
+  if (!get.status) throw new Error(`Não li ${d}/config.php: ${JSON.stringify(get.errors)}`);
   confs.push([d, get.data.content]);
 }
 
@@ -47,8 +49,8 @@ for (let [d, conf] of confs) {
   };
   set("admin_token", `'${adminToken}'`);
   set("smtp", `['host' => 'localhost', 'port' => 465, 'user' => '${esc(conta)}', 'pass' => '${esc(senha)}']`);
-  const save = await (await fetch(`${base}/Fileman/save_file_content`, { method: "POST", headers, body: new URLSearchParams({ dir: d + "/api", file: "config.php", content: conf }) })).json();
-  if (!save.status) throw new Error(`Não salvei ${d}/api/config.php: ${JSON.stringify(save.errors)}`);
+  const save = await (await fetch(`${base}/Fileman/save_file_content`, { method: "POST", headers, body: new URLSearchParams({ dir: d, file: "config.php", content: conf }) })).json();
+  if (!save.status) throw new Error(`Não salvei ${d}/config.php: ${JSON.stringify(save.errors)}`);
 }
 fs.writeFileSync(path.join(process.cwd(), "admin-token.local.txt"), adminToken + "\n");
 console.log(`Segredos trocados em ${dirs.length} pasta(s): admin_token novo (admin-token.local.txt) e senha nova de ${conta}.`);

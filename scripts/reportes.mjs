@@ -45,7 +45,17 @@ if (cmd in STATUS) {
   const r = await api(`buscas&dias=${Number(id) || 30}`);
   const lista = await r.json();
   if (!Array.isArray(lista)) throw new Error(`HTTP ${r.status}`);
-  for (const b of lista) console.log(`${b.zero > 0 ? "SEM " : "ok  "} ${String(b.q).padEnd(14)} ${b.n}x  ${String(b.ultima).slice(0, 10)}`);
+  for (const b of lista) {
+    const resumo = b.historico === undefined ? "sem desfecho final" :
+      [b.base + " na base", b.fabricante + " no fabricante", b.zero + " ausentes", b.temporario + " temporários", b.historico + " históricos"].join(" · ");
+    console.log([b.q, b.n + " buscas", resumo, b.ultima].join(" · "));
+  }
+} else if (cmd === "avisos-legados") {
+  const r = await api("avisos_legados");
+  if (!r.ok) throw new Error("Inventário indisponível, HTTP " + r.status);
+  const lista = await r.json();
+  if (!lista.length) console.log("Nenhum aviso para nomes longos.");
+  for (const item of lista) console.log(item.codigo, item.pedidos + " pedidos", item.pendentes + " pendentes");
 } else {
   const r = await api(`reportes${cmd === "--todos" ? "&todos=1" : ""}`);
   if (!r.ok) throw new Error(`Falhou: HTTP ${r.status}`);

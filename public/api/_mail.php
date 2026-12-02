@@ -7,10 +7,16 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === '_mail.php') { http_response
 
 function site_base(): string {
     global $CONFIG;
-    if (!empty($CONFIG['site_url'])) return rtrim((string)$CONFIG['site_url'], '/');
-    $host = preg_replace('/[^A-Za-z0-9.\-:]/', '', (string)($_SERVER['HTTP_HOST'] ?? 'localhost'));
-    $https = ($_SERVER['HTTPS'] ?? '') !== '' || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
-    return ($https ? 'https' : 'http') . '://' . $host;
+    $padrao = 'https://consultcibr.arbeltec.com.br';
+    $url = $CONFIG['site_url'] ?? null;
+    if (!is_string($url) || !filter_var($url, FILTER_VALIDATE_URL)) return $padrao;
+    $origem = parse_url($url);
+    if (!$origem || !isset($origem['host']) || array_intersect(['user', 'pass', 'query', 'fragment'], array_keys($origem))) return $padrao;
+    if (($origem['path'] ?? '/') !== '/') return $padrao;
+    $esquema = strtolower($origem['scheme'] ?? '');
+    $local = in_array(strtolower($origem['host']), ['localhost', '127.0.0.1', '[::1]'], true);
+    if ($esquema !== 'https' && !($esquema === 'http' && $local)) return $padrao;
+    return rtrim($url, '/');
 }
 
 function mail_from(): string {
@@ -27,8 +33,7 @@ function enviar_email(string $para, string $assunto, string $texto, string $html
     $from = mail_from();
     $nome = 'ConsultCIBR';
     if (!empty($CONFIG['mail_log'])) {
-        file_put_contents((string)$CONFIG['mail_log'], "PARA: $para\nASSUNTO: $assunto\n$texto\n-----\n", FILE_APPEND);
-        return true;
+        return file_put_contents((string)$CONFIG['mail_log'], "PARA: $para\nASSUNTO: $assunto\n$texto\n-----\n", FILE_APPEND | LOCK_EX) !== false;
     }
     $b = 'b' . bin2hex(random_bytes(12));
     $headers = implode("\r\n", [
@@ -50,7 +55,7 @@ function enviar_email(string $para, string $assunto, string $texto, string $html
     } else {
         $ok = function_exists('mail') && @mail($para, $assuntoCod, $corpo, $headers, '-f' . $from);
     }
-    if (!$ok) error_log("mail: falhou para $para ($assunto)");
+    if (!$ok) error_log('mail: falha na entrega transacional.');
     return $ok;
 }
 
@@ -75,7 +80,7 @@ function smtp_enviar(array $cfg, string $from, string $para, string $assunto, st
     $cmd = function (string $c, array $esperado) use ($s, $ler): bool {
         if ($c !== '') fwrite($s, $c . "\r\n");
         $r = $ler();
-        if (!in_array(substr($r, 0, 3), $esperado, true)) { error_log('smtp: ' . trim(preg_replace('/AUTH.*/', 'AUTH ***', $c) ?? '') . ' => ' . trim($r)); return false; }
+        if (!in_array(substr($r, 0, 3), $esperado, true)) { error_log('smtp: resposta inesperada (código ' . (int)substr($r, 0, 3) . ').'); return false; }
         return true;
     };
     $ehlo = preg_replace('/[^A-Za-z0-9.\-]/', '', explode('@', $from)[1] ?? 'localhost');

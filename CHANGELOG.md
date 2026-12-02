@@ -1,6 +1,9 @@
 # Changelog
 
 ## Em andamento
+
+- Integrados a qualificação antes de geração paga, os desfechos finais da busca, a preservação de avisos antigos e as regressões de painel e coleta. A curadoria removeu encapsulamentos classificados como peças e acrescentou candidatos documentados para J3Y e Y1.
+- Revisados os controles de sessão, uploads e downloads e preparado o uso de configuração privada. A matriz de aceite, as verificações no ambiente anterior e a recuperação estão em [docs/HANDOFF.md](docs/HANDOFF.md) e [docs/SEGURANCA.md](docs/SEGURANCA.md).
 - Em 02/12/2026, o [andamento do ConsultCIBR](docs/HANDOFF.md) passou a reunir as medições da busca em produção, os testes locais, as quatro correções pendentes e os passos para verificar e publicar a próxima versão.
 - Adicionado [COMPLIANCE.md](COMPLIANCE.md) com os requisitos fornecidos para o SaaS contábil e a regra de somente leitura para ambientes de origem. A implementação desses controles não foi auditada.
 - O formulário de conteúdo do painel agora aceita de 1 a 48 páginas por dia ao exibir e salvar o ajuste, o mesmo intervalo usado pela API e pelo gerador.

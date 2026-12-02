@@ -4,6 +4,7 @@
 // Enquanto ninguém tiver criado a senha pelo convite, vale a senha única antiga (admin_password_hash no config.php).
 declare(strict_types=1);
 require __DIR__ . '/../api/_auth.php';
+require_once __DIR__ . '/../api/_busca.php';
 
 header('X-Robots-Tag: noindex, nofollow');
 header('Cache-Control: no-store');
@@ -121,9 +122,10 @@ if (isset($_GET['api'])) {
         $linhas = array_slice(array_map(fn($l) => substr((string)$l, 0, 400), (array)($in['linhas'] ?? [])), 0, 30);
         if (!$para || count($para) > 5 || $assunto === '' || !$linhas) json_out(400, ['erro' => 'para (1 a 5 e-mails), assunto e linhas são obrigatórios']);
         $pdo->exec('CREATE TABLE IF NOT EXISTS aviso_log (id INTEGER PRIMARY KEY, assunto TEXT NOT NULL, created_at TEXT NOT NULL)');
-        $n = (int)$pdo->query("SELECT COUNT(*) FROM aviso_log WHERE created_at >= '" . gmdate('Y-m-d\TH:i:s\Z', time() - 86400) . "'")->fetchColumn();
-        if ($n >= 20) json_out(429, ['erro' => 'limite de 20 avisos por dia']);
-        $pdo->prepare('INSERT INTO aviso_log (assunto, created_at) VALUES (?, ?)')->execute([$assunto, now()]);
+        $reserva = $pdo->prepare('INSERT INTO aviso_log (assunto, created_at)
+            SELECT ?, ? WHERE (SELECT COUNT(*) FROM aviso_log WHERE created_at >= ?) < 20');
+        $reserva->execute([$assunto, now(), gmdate('Y-m-d\TH:i:s\Z', time() - 86400)]);
+        if ($reserva->rowCount() !== 1) json_out(429, ['erro' => 'limite de 20 avisos por dia']);
         $ok = [];
         foreach ($para as $e) $ok[$e] = enviar_email($e, $assunto, implode("\n\n", $linhas), email_html($assunto, $linhas));
         json_out(200, ['enviado' => $ok]);
@@ -135,11 +137,18 @@ if (isset($_GET['api'])) {
         } catch (Throwable) { $rows = []; } // tabela ainda não criada: ninguém buscou nada novo
         json_out(200, $rows);
     }
+    if ($api === 'avisos_legados') {
+        $tabela = $pdo->query("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'aviso_busca'")->fetchColumn();
+        $linhas = $tabela ? $pdo->query("SELECT q AS codigo, COUNT(*) AS pedidos, SUM(notificado_em IS NULL) AS pendentes
+            FROM aviso_busca WHERE length(q) > 8 GROUP BY q ORDER BY pendentes DESC, q")->fetchAll(PDO::FETCH_ASSOC) : [];
+        json_out(200, $linhas);
+    }
     if ($api === 'buscas') {
+        busca_preparar($pdo);
         // Buscas dos últimos N dias (só o código digitado e quantos resultados; sem IP nem dado pessoal).
         $since = gmdate('Y-m-d\TH:i:s\Z', time() - 86400 * max(1, min(365, (int)($_GET['dias'] ?? 30))));
-        $st = $pdo->prepare('SELECT query_norm AS q, COUNT(*) AS n, SUM(results_count = 0) AS zero, MAX(created_at) AS ultima
-            FROM search_log WHERE created_at >= ? GROUP BY query_norm ORDER BY zero DESC, n DESC LIMIT 300');
+        $st = $pdo->prepare('SELECT query_norm AS q, COUNT(*) AS n, SUM(ausente) AS zero, SUM(base) AS base, SUM(fabricante) AS fabricante, SUM(temporario) AS temporario, SUM(historico) AS historico, MAX(created_at) AS ultima
+            FROM busca_resultado WHERE created_at >= ? GROUP BY query_norm ORDER BY zero DESC, n DESC LIMIT 300');
         $st->execute([$since]);
         json_out(200, $st->fetchAll(PDO::FETCH_ASSOC));
     }
@@ -172,10 +181,12 @@ if (!$U) {
             $senha = (string)($_POST['senha'] ?? '');
             $erro = auth_validar_senha($senha, (string)($_POST['senha2'] ?? ''), (string)$t['email']) ?? '';
             if ($erro === '') {
-                auth_definir_senha($t, $senha);
-                $_SESSION = [];
-                flash('Senha criada. Agora entre com seu e-mail e a senha.');
-                go('/admin/');
+                if (auth_definir_senha($t, $senha)) {
+                    $_SESSION = [];
+                    flash('Senha criada. Agora entre com seu e-mail e a senha.');
+                    go('/admin/');
+                }
+                $erro = 'Este link expirou ou já foi usado. Solicite outro.';
             }
         }
     } elseif (($_GET['v'] ?? '') === 'esqueci') {
@@ -201,7 +212,7 @@ if (!$U) {
                 $u = auth_usuario_por_email((string)$d['email']);
                 $enviado = $u && auth_iniciar_desafio($u);
                 if ($enviado) $_SESSION['2fa_email'] = true;
-                flash($enviado ? 'Enviamos um código para o seu e-mail.' : 'Muitos códigos pedidos. Aguarde alguns minutos.');
+                flash($enviado ? 'Enviamos um código para o seu e-mail.' : 'Não foi possível emitir um novo código. Tente de novo em alguns minutos.');
                 go('/admin/?v=codigo');
             }
             $ok = auth_conferir_codigo($d, (string)($_POST['codigo'] ?? ''));
@@ -243,7 +254,7 @@ if (!$U) {
                 }
                 $app = (int)$u['totp_ativo'] === 1; // com o app, o código vem dele (sem e-mail)
                 $_SESSION['2fa_email'] = !$app;
-                if (!auth_iniciar_desafio($u, !$app)) $erro = 'Muitos códigos pedidos. Aguarde alguns minutos.';
+                if (!auth_iniciar_desafio($u, !$app)) $erro = 'Não foi possível emitir um novo código. Tente de novo em alguns minutos.';
                 else go('/admin/?v=codigo');
             } else {
                 auth_falhou();
@@ -340,12 +351,14 @@ if ($view === 'seguranca' && (int)$U['id'] > 0 && $post && str_starts_with((stri
     go('/admin/?v=seguranca');
 }
 
+busca_preparar($pdo);
+
 // ---- Exportar CSV ----
 $exports = [
     'visitas' => "SELECT date(created_at, '" . TZ . "') AS dia, SUM(new_visit) AS visitas, COUNT(*) AS paginas_vistas, SUM(new_visit = 1 AND device = 'celular') AS visitas_celular FROM pageview WHERE created_at >= :s GROUP BY dia ORDER BY dia",
     'paginas' => 'SELECT path AS pagina, COUNT(*) AS vistas, SUM(new_visit) AS entradas FROM pageview WHERE created_at >= :s GROUP BY path ORDER BY vistas DESC',
     'origens' => "SELECT COALESCE(utm, ref, '(direto)') AS origem, COUNT(*) AS visitas FROM pageview WHERE new_visit = 1 AND created_at >= :s GROUP BY origem ORDER BY visitas DESC",
-    'buscas'  => 'SELECT query_norm AS codigo, COUNT(*) AS buscas, SUM(results_count = 0) AS sem_resultado, MAX(created_at) AS ultima FROM search_log WHERE created_at >= :s GROUP BY query_norm ORDER BY sem_resultado DESC, buscas DESC',
+    'buscas'  => 'SELECT query_norm AS codigo, COUNT(*) AS buscas, SUM(ausente) AS sem_resultado, SUM(base) AS base, SUM(fabricante) AS fabricante, SUM(temporario) AS temporario, SUM(historico) AS historico, MAX(created_at) AS ultima FROM busca_resultado WHERE created_at >= :s GROUP BY query_norm ORDER BY sem_resultado DESC, buscas DESC',
     'cliques' => 'SELECT code AS codigo, store AS loja, part AS peca, COUNT(*) AS cliques FROM outbound_click WHERE created_at >= :s GROUP BY code, store, part ORDER BY cliques DESC',
     'espera'  => 'SELECT email, profile AS perfil, consent_at AS consentimento, source_page AS origem, created_at AS criado FROM waitlist WHERE created_at >= :s ORDER BY id',
 ];
@@ -552,7 +565,7 @@ page_head(['espera' => 'Lista de espera', 'ia' => 'Identificações', 'conteudo'
 
 <?php if ($view === 'painel'):
     $v = one($pdo, "SELECT COALESCE(SUM(new_visit),0) AS visitas, COUNT(*) AS pv, COALESCE(SUM(new_visit = 1 AND device = 'celular'),0) AS cel FROM pageview WHERE created_at >= :s", $s);
-    $b = one($pdo, 'SELECT COUNT(*) AS total, COALESCE(SUM(results_count = 0),0) AS zero FROM search_log WHERE created_at >= :s', $s);
+    $b = one($pdo, 'SELECT COUNT(*) AS total, COALESCE(SUM(ausente),0) AS zero FROM busca_resultado WHERE created_at >= :s', $s);
     $c = (int)(one($pdo, 'SELECT COUNT(*) AS c FROM outbound_click WHERE created_at >= :s', $s)['c'] ?? 0);
     $w = (int)(one($pdo, 'SELECT COUNT(*) AS c FROM waitlist WHERE created_at >= :s', $s)['c'] ?? 0);
     $visitas = (int)$v['visitas'];
@@ -601,10 +614,13 @@ page_head(['espera' => 'Lista de espera', 'ia' => 'Identificações', 'conteudo'
   <div class="grid2">
     <?php
     $tables = [
-        ['Buscas sem resultado', 'Fila de curadoria: códigos que faltam na base.', 'buscas',
-            q($pdo, 'SELECT query_norm AS a, COUNT(*) AS b FROM search_log WHERE results_count = 0 AND created_at >= :s GROUP BY query_norm ORDER BY b DESC LIMIT 12', $s), ['Código', 'Buscas'], true],
+        ['Desfechos das consultas', 'Consultas anteriores à medição aparecem como histórico.', 'buscas',
+            q($pdo, "SELECT CASE desfecho WHEN 'base' THEN 'Na base' WHEN 'fabricante' THEN 'No fabricante' WHEN 'ausente' THEN 'Ausência confirmada' WHEN 'temporario' THEN 'Falha temporária' ELSE 'Histórico sem desfecho' END AS a,
+                COUNT(*) AS b FROM busca_resultado WHERE created_at >= :s GROUP BY desfecho ORDER BY b DESC", $s), ['Desfecho', 'Buscas'], false],
+        ['Buscas sem resultado', 'Consultas concluídas com ausência confirmada.', 'buscas',
+            q($pdo, 'SELECT query_norm AS a, COUNT(*) AS b FROM busca_resultado WHERE ausente = 1 AND created_at >= :s GROUP BY query_norm ORDER BY b DESC LIMIT 12', $s), ['Código', 'Buscas'], true],
         ['Mais buscados', '', 'buscas',
-            q($pdo, 'SELECT query_norm AS a, COUNT(*) AS b FROM search_log WHERE created_at >= :s GROUP BY query_norm ORDER BY b DESC LIMIT 12', $s), ['Código', 'Buscas'], true],
+            q($pdo, 'SELECT query_norm AS a, COUNT(*) AS b FROM busca_resultado WHERE created_at >= :s GROUP BY query_norm ORDER BY b DESC LIMIT 12', $s), ['Código', 'Buscas'], true],
         ['Páginas mais vistas', '', 'paginas',
             q($pdo, 'SELECT path AS a, COUNT(*) AS b FROM pageview WHERE created_at >= :s GROUP BY path ORDER BY b DESC LIMIT 12', $s), ['Página', 'Vistas'], false],
         ['De onde vêm as visitas', 'Domínio de origem ou utm_source.', 'origens',

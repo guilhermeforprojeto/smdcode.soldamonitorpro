@@ -4,8 +4,11 @@ declare(strict_types=1);
 
 if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === '_db.php') { http_response_code(404); exit; }
 
-$cfgFile = __DIR__ . '/config.php';
+$privateDir = dirname(__DIR__) . '.private';
+$cfgFile = is_dir($privateDir) ? $privateDir . '/config.php' : __DIR__ . '/config.php';
+if (is_dir($privateDir) && (!is_file($cfgFile) || !is_readable($cfgFile))) throw new RuntimeException('Configuração privada indisponível.');
 $CONFIG = is_file($cfgFile) ? require $cfgFile : [];
+if (!is_array($CONFIG)) throw new RuntimeException('Configuração inválida.');
 
 function json_out(int $code, array $data): never {
     http_response_code($code);
