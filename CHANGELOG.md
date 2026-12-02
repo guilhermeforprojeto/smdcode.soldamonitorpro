@@ -1,6 +1,7 @@
 # Changelog
 
 ## Em andamento
+- Em 02/12/2026, o [andamento do ConsultCIBR](docs/HANDOFF.md) passou a reunir as medições da busca em produção, os testes locais, as quatro correções pendentes e os passos para verificar e publicar a próxima versão.
 - Adicionado [COMPLIANCE.md](COMPLIANCE.md) com os requisitos fornecidos para o SaaS contábil e a regra de somente leitura para ambientes de origem. A implementação desses controles não foi auditada.
 - O formulário de conteúdo do painel agora aceita de 1 a 48 páginas por dia ao exibir e salvar o ajuste, o mesmo intervalo usado pela API e pelo gerador.
 - **Marcações: cache fora do git, consolidado versionado (01/12/2026).** `data/marcacoes/` (34.833 JSON, um por PDF) deixa de ser versionada: aparecia como mais de 34 mil arquivos novos no git e o Defender gastava CPU varrendo a pasta. Novo `scripts/marcacoes-consolidar.mjs` (`npm run marcacoes:consolidar`, também no `npm run build`) gera `data/marcacoes-alta/` (34 arquivos, 139.332 pares de confiança alta, ~29 MB); `marcacoes-indice.mjs` passou a ler esse consolidado e a desempatar variantes por ordem alfabética, então não depende mais da ordem dos arquivos. Conferido: mesmos 34.857 pares e 26.703 marcações no índice; A48 e BZX84 continuam achando.

@@ -1,63 +1,69 @@
-# Passagem de bastão (01/12/2026)
+# ConsultCIBR · Andamento para retomada em 02/12/2026
 
-Para quem continuar o projeto em outra ferramenta (Codex ou outra IA). Leia junto com `CLAUDE.md`, `CONTEXTO_DESENVOLVIMENTO.md` e `docs/ARQUITETURA.md`. Este arquivo diz **onde parou**; o resto do projeto está nesses documentos.
+**Comece pela busca sem resultado.** A fila está gravando pedidos. O primeiro ajuste é fazer a tela mostrar o que aconteceu de verdade e só confirmar um aviso por e-mail quando existir um processo que possa entregá-lo. A auditoria e o build estão concluídos. As quatro correções descritas abaixo seguem abertas.
 
-## Estado em uma frase
-O site ConsultCIBR está no ar em `consultcibr.arbeltec.com.br` com busca nos datasheets (34.857 pares marcação→peça e 102.823 datasheets pelo nome). A coleta local está **parada** (nada rodando). A última mudança foi tirar o cache de 34 mil arquivos do git e versionar só um consolidado (commit `f9b9c77`).
+## Primeiros passos depois do `/clear`
 
-## Feito
-- **Busca nos datasheets** (`/m/`, `lib/marcacoes.ts`): no ar desde 25/11; ver `docs/ARQUITETURA.md`.
-- **Domínio novo** `consultcibr.arbeltec.com.br`: DNS, SSL, 301 do antigo, IndexNow, remetente de e-mail. Falta só o dono pedir "Mudança de endereço" no Search Console.
-- **Conteúdo automático** (PHP + SQLite + cron no cPanel): testado ponta a ponta (RS1M e SS310 publicadas). Ver `docs/CONTEUDO.md`.
-- **Reorganização das marcações (01/12/2026, `f9b9c77`):** `data/marcacoes/` (34.833 JSON, um por PDF) virou **cache local no `.gitignore`**. `scripts/marcacoes-consolidar.mjs` gera `data/marcacoes-alta/` (34 arquivos, 139.332 pares de confiança alta, ~29 MB), que é o que vai para o git e o que o índice lê. O índice desempata variantes por ordem alfabética (não depende mais da ordem dos arquivos).
-  - Conferido: mesmos 34.857 pares e 26.703 marcações no índice; A48 acha 3 peças, BZX84 acha 539 registros.
-  - **Build local validado em 01/12:** 42 páginas estáticas, 34.857 pares e 102.823 datasheets pelo nome. As 3.140 partes de `out/m/` coincidem com o manifesto e abriram como JSON. Na função de busca do site, A48 retornou 3 resultados e BZX84 chegou ao limite de exibição de 60. O deploy desta versão segue pendente.
-- **Diagnóstico do Defender** (projeto BeeCore, `C:\Users\Guilherme\dev\BeeCore\scripts\capturar-defender.ps1`, já commitado lá): o MsMpEng chegou a ~850–1390% de CPU. No trace de 30 s ele fez 79.425 dos 115.511 eventos de arquivo, 35.383 deles em `data\marcacoes` (17.692 arquivos distintos, 2 aberturas cada). **Ninguém grava lá**: só o MsMpEng aparece no trace. Havia ainda uma varredura completa do Defender iniciada às 11:10 de 01/12 por um processo pai que já não existia. Isso explica a carga, mas é hipótese (a CPU estava em 0% quando medi).
+1. Confirme a raiz do ConsultCIBR com `git rev-parse --show-toplevel`. Confira `git status --short --branch` e `git log -6 --oneline --decorate`. O site é `https://consultcibr.arbeltec.com.br`. O domínio que dá nome à pasta é o endereço antigo.
+2. Para começar a correção da tela, abra [SearchResults.tsx](../app/buscar/SearchResults.tsx), [AvisoBusca.tsx](../components/AvisoBusca.tsx) e [avisar.php](../public/api/avisar.php). Reproduza um acerto, uma ausência e uma falha temporária com banco e respostas de teste locais. A seção seguinte indica o resultado esperado.
+3. Use este arquivo como registro versionado. O checkpoint em `.codex-dev-memory/checkpoint.md` é local. As referências de produto e operação estão em [CLAUDE.md](../CLAUDE.md), [contexto de desenvolvimento](../CONTEXTO_DESENVOLVIMENTO.md), [arquitetura](ARQUITETURA.md), [painel](PAINEL.md), [conteúdo automático](CONTEUDO.md) e [deploy](DEPLOY.md).
 
-## Em andamento (parado, retomável)
-1. **Coleta do catálogo TI + onsemi** (34.697 PDFs, ~37/min, ~16 h). O último arquivo do cache é de 26/11 21:35. Para retomar: `npm run coleta` (painel em http://127.0.0.1:8790, só local) ou
-   `RETOMAR=1 SEM_CACHE=1 LIMITE=300 node scripts/marcacoes-extrair.mjs data/fontes-catalogo.json` (repetir até não haver novos).
-   Depois: `npm run build` e `npm run deploy` (o painel também publica sozinho ao terminar, ver `docs/PAINEL.md`).
-2. **Foto → OCR grátis** (Tesseract.js, recorte e confirmação). Feito no commit `8fc7a95`; o Haiku 5.5 sem busca web é só reserva e está **bloqueado**: o dono não autorizou custo de IA para foto em 25/11 (sem chave, sem teste).
-3. **Reporte #1** ("a ferramenta de reconhecer componentes pela imagem não está funcionando", 24/11): foi enviado antes do deploy da leitura grátis. Conferir se ainda acontece; se não, `npm run reportes -- resolver 1 'leitura grátis publicada em 24/11'`.
+## Fila de trabalho, em ordem
 
-## Falta fazer
-**Do dono (não faça por ele):**
-- Pôr `...\smdcode.soldamonitorpro\data\marcacoes` (e, se quiser, `...\out\m`) na exclusão da Segurança do Windows, e **medir a CPU do MsMpEng antes e depois**. Ainda não foi medido. Não excluir `node_modules` nem o projeto inteiro.
-- A mudança de endereço no Search Console já consta como concluída em `docs/DEPLOY.md` em 01/12.
-- Decidir sobre os ~230 PDFs da Diodes já extraídos: o robots.txt da Diodes proíbe robôs em `/assets/Datasheets/`. Manter ou tirar.
-- Autorizar (ou não) custo de IA para a leitura de foto. Sem isso, foto real só é lida pelo OCR grátis.
+| Ordem | Mudança pendente e arquivos | Critério de conclusão |
+| --- | --- | --- |
+| 1 | Mostrar o estado real da consulta. Em `SearchResults.tsx`, erro HTTP, limite temporário e falha de rede terminam como ausência de PDF. Em `AvisoBusca.tsx`, `Procurando` alterna frases a cada 2,6 s e continua aparecendo até no resultado vazio. | Testar índice em carregamento, consulta ao fabricante, PDF encontrado, consulta concluída sem PDF, limite e falha de conexão. Encerrar o indicador quando terminar. Uma mensagem sobre criação de página exige confirmação do servidor. Conferir em 390 e 1440 px no navegador. |
+| 2 | Alinhar aviso por e-mail e fila. `avisar.php` pode salvar o e-mail para termos de até 24 caracteres. `ct_enfileirar` aceita até 8 para aviso. A tela trata qualquer HTTP de sucesso como promessa de envio e ignora `fila`. | Testar marcação curta e nome longo. Relacionar cada aviso confirmado a uma publicação ou descoberta de PDF que consiga dispará-lo. Se o fluxo não atender aquele termo, informar isso no formulário. Verificar consentimento, repetição do pedido e envio único com transporte de e-mail de teste. |
+| 3 | Proteger o trabalho pago. O filtro de robôs de `public/api/evento.php` é aplicado às visitas. A pauta de busca em `public/api/_conteudo.php` considera duas ocorrências sem resultado em 90 dias e aceita termos alfanuméricos curtos. Hoje ocorrências repetidas podem vir da mesma origem. | Exigir evidência de componente ou demanda independente antes de iniciar geração paga. Testar repetições, termos comuns e marcações reais, inclusive as de duas ou três letras de CIs, diodos e transistores. Preservar busca gratuita, limites de gasto e a política de privacidade. |
+| 4 | Fechar o ciclo de coleta e medir a resposta final. `SearchResults.tsx` registra o total antes da consulta aos fabricantes. `scripts/coleta-painel.mjs` sincroniza os pedidos com URL. | Acompanhar uma peça nova do pedido ao PDF, à extração e à consulta no índice publicado. Separar nas métricas acerto imediato, acerto no fabricante, ausência e erro temporário. Conferir se o coletor está ativo e o destino de publicação antes de retomar. |
 
-**De desenvolvimento:**
-- Antes do deploy, confirmar o papel do domínio de produção diante da regra de somente leitura dos ambientes de origem. Preparar recuperação do estado publicado e verificar o resultado caso o domínio seja destino autorizado.
-- Próxima fonte da base: LCSC (155 sitemaps; datasheet em `lcsc.com/datasheet/C<n>.pdf`; filtrar categoria de semicondutor) para TP4056, DW01, XC6206, MT3608 etc., que hoje não acham.
-- Mais fabricantes, fontes por família e confirmação cruzada entre fontes (fila no `data/CURADORIA.md`).
-- Reduzir o consolidado (~29 MB): deduplicar por marcação + encapsulamento já em `marcacoes-consolidar.mjs`, em vez de só no índice.
-- Revisar e testar o que veio sem revisão (próxima seção).
+## Evidências da auditoria de 01/12/2026
 
-## Mudanças que entraram sem eu revisar
-Estavam na árvore de trabalho, de outra sessão, e foram commitadas junto por pedido do dono. **Não foram testadas nem publicadas.**
-- `data/datasheets.json`: +271 mil linhas (saída da coleta; é o que alimenta os 102.823 datasheets do índice).
-- `public/admin/index.php`: novo endpoint `?api=pauta_adicionar` (enfileira até 200 códigos em lote e ajusta `por_dia`).
-- `public/api/_conteudo.php`: teto de `por_dia` de 24 para 48. O formulário e o salvamento em `public/admin/index.php` foram alinhados ao teto da API. Ambos os arquivos passaram em `php -l`. Falta exercitar o fluxo autenticado em ambiente de teste.
+Dados de produção obtidos por leitura dos relatórios administrativos `buscas`, `fila` e `conteudo`, do sitemap dinâmico e das partes JSON públicas. A auditoria não enviou pedidos, formulários nem e-mails em produção.
 
-## Documento de conformidade recebido
+| O que foi medido | Resultado e alcance |
+| --- | --- |
+| Buscas nos 7 dias anteriores à auditoria | 243 eventos, 116 termos distintos, 111 eventos com zero resultado na base inicial. O número 111 não mede quantas pessoas ficaram sem resposta após a consulta aos fabricantes. A autoria humana ou automática desses eventos não foi determinada. |
+| Fila do site | 21 termos, 16 com URL de PDF e 5 sem URL. As 16 URLs também foram encontradas no índice público por nome de peça. Essa coincidência confirma disponibilidade dos PDFs. A ordem em que cada PDF chegou à base não foi rastreada. |
+| Páginas geradas no sitemap | 17 páginas. A origem registrada era lote para 10, demanda previamente cadastrada para 6 e aviso para 1. A página `1G` estava publicada e verificada com origem aviso. Nenhuma das 17 tinha origem registrada como busca comum. RS1M e SS310 constavam no sitemap. Havia execuções recentes de geração e verificação no servidor. |
+| Teste local independente | Em SQLite isolado, dois eventos de busca sem resultado por `Q8K` retornaram HTTP 204. Ao alimentar a fila, apareceu uma pauta de origem `busca`, prioridade 2. Um nome de peça longo com resposta negativa em cache gravou o pedido de coleta e o aviso, mas não criou pauta para esse aviso. Não houve geração paga nem envio real de e-mail nesse teste. |
+| Experiência e coleta local | O JavaScript entregue em produção continha a rotação de mensagens e a frase sobre ausência de datasheet. Duas tentativas de conectar ao Chrome pelo MCP expiraram. A inspeção visual ficou pendente. A porta local 8790 recusou conexão na medição de 01/12. Isso é independente do cron de conteúdo no cPanel. |
 
-[`COMPLIANCE.md`](../COMPLIANCE.md) contém o texto fornecido sobre o SaaS contábil, incluindo a trava de somente leitura nos sistemas de origem. As cinco seções foram conferidas com o original. A aplicabilidade jurídica e a implementação desses controles no ConsultCIBR não foram avaliadas.
+### Como os dois fluxos alimentam a base
 
-Para desfazer localmente, reverta o commit que adicionou a documentação e alinhou o teto do formulário. Esta etapa não alterou o estado do servidor.
+- **Datasheet pelo nome da peça.** Quando a busca local termina vazia e o termo normalizado tem de 4 a 24 caracteres alfanuméricos com pelo menos um dígito, a tela chama `public/api/datasheet.php`. Esse GET pode consultar fabricantes e gravar em SQLite. A resposta é guardada em `datasheet_busca` por 30 dias em caso de acerto ou 7 dias em caso de ausência. O pedido entra em `fila_coleta` com contador. A coleta local importa pedidos com PDF, extrai marcações e o build gera os arquivos em `out/m/`.
+- **Página de código.** `public/api/evento.php` grava a busca em `search_log`. A rotina `ct_alimentar_fila` pode promovê-la a `pauta`. Para origem busca, o limite atual é 6 caracteres. Pedidos de aviso têm prioridade própria. O cron do cPanel gera, verifica a fonte e publica conforme janela, orçamento e configuração. A publicação de uma página pode disparar o aviso correspondente em `ct_avisar_interessados`.
+- **Proteções existentes.** A consulta de datasheet tem teto global de 150 consultas novas por hora. O formulário de aviso tem campo-armadilha, consentimento e teto global de 120 pedidos por hora. São controles distintos da qualificação de demanda antes do gasto com IA.
 
-## Armadilhas
-- **Cache x consolidado:** `data/marcacoes/` não vai para o git. Em máquina nova ela começa vazia e o consolidado antigo é mantido. Não commitar de volta essa pasta.
-- **Windows:** não há `python` nem `pgrep` no shell. O `pdftotext` vem do xpdf da pasta do Git (ver `scripts/abrir-coleta.cmd`). O git avisa de CRLF; é esperado.
-- **Defender:** abrir/varrer a pasta do cache pesa. Se a CPU subir de novo, rode `capturar-defender.ps1` como administrador **durante** o pico (a captura exige elevação; o modo `-Csv` reanalisa um trace antigo sem admin).
-- **Regras do projeto** (em `CLAUDE.md`): commits pequenos em português; docs e `CHANGELOG.md` no mesmo commit; nunca publicar página de código sem fonte primária; nunca citar Solda Monitor Pro fora do rodapé; nada de credenciais no git.
+## Código entregue e verificações já executadas
 
-## Comandos úteis
-```
-npm run marcacoes:consolidar   # cache -> data/marcacoes-alta/
-node scripts/marcacoes-indice.mjs   # gera out/m/ (precisa do consolidado)
-npm run coleta                 # painel local da coleta (127.0.0.1:8790)
-npm run build && npm run deploy
-npm run check
-```
+| Commit | Conteúdo |
+| --- | --- |
+| `f9b9c77` | Retirou o cache por PDF do Git. O consolidado por fabricante passou a alimentar o índice com desempate estável. |
+| `39b2571` | Adicionou a passagem de bastão inicial. |
+| `77b1fa9` | Incorporou os dados da coleta que alimentam os 102.823 datasheets por nome. |
+| `1b3e6f3` | Adicionou `?api=pauta_adicionar` e elevou o teto do gerador para 48 páginas por dia. |
+| `3fe71f5` | Adicionou [COMPLIANCE.md](../COMPLIANCE.md) conforme o texto fornecido e alinhou o formulário administrativo e o salvamento ao teto de 48. |
+
+- Em 01/12 passaram `npm test`, `npm run build` e `php -l` em `public/admin/index.php` e `public/api/_conteudo.php`. O primeiro build compilou e encontrou `spawn EPERM` ao iniciar o TypeScript no sandbox. A execução completa autorizada em seguida passou.
+- O build exportou 42 páginas estáticas. O consolidador leu 34.833 arquivos do cache, sem JSON inválido, e gerou 139.332 pares de confiança alta em 34 arquivos (~29 MB). O índice final continha 34.857 pares, 26.703 marcações distintas e 102.823 datasheets por nome. As 3.140 partes de dados abriram como JSON e coincidiram com o manifesto. A busca do site retornou 3 resultados para A48 e atingiu seu limite de exibição de 60 para BZX84. A contagem anterior de 539 se referia a registros, não ao número exibido.
+- Falta testar em ambiente isolado o painel autenticado, o salvamento e a reabertura do ajuste 48, e a inclusão em lote de até 200 códigos. Também falta revisar por amostragem a qualidade e correspondência das fontes dos dados importados. O build confirmou a estrutura e o índice.
+- `data/marcacoes/` é cache local ignorado. `scripts/marcacoes-consolidar.mjs` gera o consolidado versionado em `data/marcacoes-alta/`. Num clone sem cache, o build usa esse consolidado. Use `npm run check`, `npm test` e `npm run build` para validar mudanças. No Windows, `npm.cmd` é uma alternativa se o PowerShell bloquear o lançador `.ps1`.
+
+## Publicação e recuperação
+
+- O deploy do build validado nesta retomada continua pendente. O fechamento de 02/12 foi documental e local. Antes de escrever em produção, resolver a pendência registrada sobre o papel de `consultcibr.arbeltec.com.br` frente à trava de somente leitura dos ambientes de origem. A auditoria de 01/12 usou apenas relatórios e arquivos existentes.
+- O destino documentado é a raiz do **novo** subdomínio no cPanel. O domínio antigo redireciona por 301. DNS, SSL, remetente, IndexNow e a mudança de endereço no Search Console já constam como concluídos em [DEPLOY.md](DEPLOY.md).
+- Para o próximo deploy autorizado, conferir a pasta de destino, registrar a versão em produção e preparar uma cópia recuperável dos arquivos que serão substituídos, incluindo o bloco MultiPHP do `.htaccess`. O banco SQLite, as fotos e a configuração privada têm estado próprio. Registrar recuperação específica se a intervenção os alcançar. Depois do deploy verificar a busca, PDFs, sitemap e o redirecionamento antigo.
+- Para desfazer a alteração de código e o documento de conformidade introduzidos juntos em 01/12, o ponto de reversão é `git revert 3fe71f5`. Para desfazer somente este fechamento documental, localizar seu commit em `git log --oneline -- docs/HANDOFF.md` e reverter esse commit. Essas operações afetam o Git local. Uma recuperação do servidor exige a cópia da versão publicada.
+- O [documento de conformidade](../COMPLIANCE.md) contém as cinco seções fornecidas para o SaaS contábil. A correspondência do texto foi conferida. A aplicabilidade jurídica e os controles implementados no ConsultCIBR ainda precisam de avaliação própria.
+
+## Pendências posteriores e decisões do dono
+
+- **Catálogo TI e onsemi.** O plano anterior abrangia 34.697 PDFs, com estimativa histórica de ~37 por minuto (~16 h). Último arquivo de cache registrado em 26/11 às 21h35. `npm run coleta` abre o painel em `http://127.0.0.1:8790`. O atalho do Windows usa `scripts/abrir-coleta.cmd` com o xpdf instalado junto ao Git. O painel chama a publicação automática ao concluir o catálogo ou ao encerrar após erros seguidos. Essa operação pode enviar e-mail. Considerar esses efeitos antes de iniciar um lote. Acompanhar o primeiro pedido até sua disponibilidade pública.
+- **Outras fontes.** Avaliar a LCSC com filtro de semicondutores para famílias como TP4056, DW01, XC6206 e MT3608. A investigação anterior registrou 155 sitemaps. Confirmar cobertura e condições da fonte antes de importar. Mais fabricantes e confirmação cruzada estão em [CURADORIA.md](../data/CURADORIA.md). Avaliar deduplicação no consolidado preservando evidência e os resultados do índice.
+- **Busca por foto.** O OCR gratuito com Tesseract foi entregue em `8fc7a95`. Reproduzir com foto real o relato nº 1 de 24/11, anterior à publicação do OCR. Só marcar o relato como resolvido depois de verificar o fluxo. O custo adicional de IA para foto continua como decisão do dono.
+- **Diodes.** A documentação anterior registra restrição em `/assets/Datasheets/`. O dono ainda precisa decidir o tratamento dos cerca de 230 PDFs já extraídos.
+- **Desempenho no Windows.** O histórico registrou 35.383 eventos de arquivo do Defender no cache, envolvendo 17.692 arquivos distintos, e picos de CPU. A medição de antes e depois ficou pendente com o dono. O caminho do diagnóstico histórico e os detalhes do trace podem ser consultados na revisão anterior deste arquivo (`git show 3fe71f5:docs/HANDOFF.md`).
+
+Credenciais e arquivos de configuração locais permanecem fora do Git. As verificações visuais devem usar uma aba própria do Chrome em segundo plano, seguindo as instruções de navegador do projeto.

@@ -5,7 +5,7 @@ Buscador de códigos SMD em português: o técnico digita a marcação impressa 
 **Visão do dono (24/11/2026):** o produto principal é identificar **qualquer componente eletrônico** (SMD, PTH, DIP, CI, IGBT…) pela foto. A IA melhora a imagem, lê a marcação e, quando não dá, pergunta o que falta ("qual é a inicial?"). Depois entrega o datasheet e explica o que a peça faz, onde é usada e a função de cada pino (ex.: "como funciona o 3845"). SMD é a porta de entrada, por ser o caso mais difícil. Decisões: grátis sem limite na fase de teste (com teto de gasto mensal); foto guardada só com consentimento; nome **ConsultCIBR** desde 25/11/2026 (antes "Código SMD BR"); a palavra-chave "Código SMD X" continua nos títulos das páginas de código, porque é o que as pessoas buscam.
 
 - **Contexto de produto, SEO e dados:** [CONTEXTO_DESENVOLVIMENTO.md](CONTEXTO_DESENVOLVIMENTO.md). Leia antes de decidir qualquer coisa.
-- **Onde parou / o que falta (passagem de bastão, 01/12/2026):** [docs/HANDOFF.md](docs/HANDOFF.md). Comece por aqui se está retomando o trabalho.
+- **Andamento e próxima tarefa:** [docs/HANDOFF.md](docs/HANDOFF.md). Comece por aqui se está retomando o trabalho.
 - **Arquitetura e operação:** [docs/ARQUITETURA.md](docs/ARQUITETURA.md) · **Painel:** [docs/PAINEL.md](docs/PAINEL.md) · **IA (foto):** [docs/IA.md](docs/IA.md) · **Deploy:** [docs/DEPLOY.md](docs/DEPLOY.md) · **Dados/curadoria:** [data/CURADORIA.md](data/CURADORIA.md) · **Histórico:** [CHANGELOG.md](CHANGELOG.md)
 
 ## Status
