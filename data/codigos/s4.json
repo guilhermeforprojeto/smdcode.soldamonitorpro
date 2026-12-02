@@ -1,0 +1,84 @@
+{
+  "code": "S4",
+  "slug": "s4",
+  "variants": [
+    "S4",
+    "s4",
+    "S 4"
+  ],
+  "status": "published",
+  "type_hint": "diodo",
+  "summary_pt": "A Vishay usa a marcação S4 em três diodos Schottky de 40 V. O SS14 suporta corrente média de 1 A em SMA, o SS24 de 2 A em SMB e o SS34 de 3 A em SMC. O tamanho do corpo ajuda a identificar qual deles está na placa.",
+  "seo_title": "Código SMD S4 em diodos Vishay SS14, SS24 e SS34",
+  "candidates": [
+    {
+      "part_number": "SS14",
+      "manufacturer": "Vishay General Semiconductor",
+      "type": "Diodo Schottky",
+      "package": "SMA (DO-214AC)",
+      "pins": 2,
+      "pinout": "Faixa no corpo = cátodo",
+      "specs": {
+        "Vrrm": "40 V",
+        "If(av)": "1 A"
+      },
+      "confidence": "alta",
+      "source": "datasheet",
+      "source_ref": "https://www.vishay.com/docs/88746/ss12.pdf",
+      "source_note": "Página 1 do documento 88746, linha “Device marking code”, coluna SS14.",
+      "datasheet_url": "https://www.vishay.com/docs/88746/ss12.pdf#page=1",
+      "notes_pt": ""
+    },
+    {
+      "part_number": "SS24",
+      "manufacturer": "Vishay General Semiconductor",
+      "type": "Diodo Schottky",
+      "package": "SMB (DO-214AA)",
+      "pins": 2,
+      "pinout": "Faixa no corpo = cátodo",
+      "specs": {
+        "Vrrm": "40 V",
+        "If(av)": "2 A"
+      },
+      "confidence": "alta",
+      "source": "datasheet",
+      "source_ref": "https://www.vishay.com/docs/88748/ss22.pdf",
+      "source_note": "Página 1 do documento 88748, linha “Device marking code”, coluna SS24.",
+      "datasheet_url": "https://www.vishay.com/docs/88748/ss22.pdf#page=1",
+      "notes_pt": ""
+    },
+    {
+      "part_number": "SS34",
+      "manufacturer": "Vishay General Semiconductor",
+      "type": "Diodo Schottky",
+      "package": "SMC (DO-214AB)",
+      "pins": 2,
+      "pinout": "Faixa no corpo = cátodo",
+      "specs": {
+        "Vrrm": "40 V",
+        "If(av)": "3 A"
+      },
+      "confidence": "alta",
+      "source": "datasheet",
+      "source_ref": "https://www.vishay.com/docs/88751/ss32.pdf",
+      "source_note": "Página 1 do documento 88751, linha “Device marking code”, coluna SS34.",
+      "datasheet_url": "https://www.vishay.com/docs/88751/ss32.pdf#page=1",
+      "notes_pt": ""
+    }
+  ],
+  "disambiguation_pt": "Em um diodo Vishay com dois terminais e faixa de cátodo, compare as dimensões do corpo com o desenho do fabricante. Entre os três candidatos, o SMA é o menor e o SMC é o maior. Se o fabricante ou o encapsulamento for outro, a inscrição S4 sozinha não confirma a peça.",
+  "substitutes": [],
+  "faq": [
+    {
+      "q": "Como distinguir SS14, SS24 e SS34 quando o corpo traz S4?",
+      "a": "Confira o encapsulamento no desenho da Vishay. O SS14 usa SMA (DO-214AC), o SS24 usa SMB (DO-214AA) e o SS34 usa SMC (DO-214AB). A faixa identifica o cátodo nos três."
+    }
+  ],
+  "related": [
+    "ss14",
+    "ss24",
+    "ss34"
+  ],
+  "verified_at": "2026-12-02",
+  "verified_by": "curadoria (IA) — conferido nos datasheets da Vishay, pendente revisão humana"
+}
