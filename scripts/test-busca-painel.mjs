@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { execFile, spawn } from "node:child_process";
 import { promisify } from "node:util";
-import { mkdtemp, realpath, mkdir, writeFile, copyFile, readdir, rm } from "node:fs/promises";
+import { mkdtemp, realpath, mkdir, readFile, writeFile, copyFile, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { createServer } from "node:net";
@@ -21,7 +21,7 @@ try {
   for (const dir of [api, join(temp, "public/admin"), join(temp, "public/m"), join(api, "vendor"), join(temp, "data")]) await mkdir(dir, { recursive: true });
   // Somente código público. Nenhum arquivo de configuração do checkout é copiado.
   for (const name of await readdir(new URL("api/", source))) {
-    if (/^_.*\.php$/.test(name) || ["evento.php","avisar.php","relatorio.php","reporte.php"].includes(name))
+    if (/^_.*\.php$/.test(name) || ["evento.php","avisar.php","relatorio.php","reporte.php","descadastrar.php"].includes(name))
       await copyFile(new URL("api/" + name, source), join(api, name));
   }
   await copyFile(new URL("admin/index.php", source), join(temp, "public/admin/index.php"));
@@ -117,6 +117,16 @@ try {
   assert.equal(JSON.parse((await aviso("AA")).body).estado,"registrado");
   assert.equal(JSON.parse((await aviso("AA")).body).estado,"repetido");
   assert.equal((await aviso("LONGO123456")).status,422);
+  const segundo = await http("/api/avisar.php",{json:{q:"AA",email:"outro@example.test",consentimento:true}});
+  assert.equal(JSON.parse(segundo.body).estado,"registrado");
+  const id = Number(await php("echo db()->query(\"SELECT id FROM aviso_busca WHERE email='teste@example.test' AND q='AA'\")->fetchColumn();"));
+  assert.ok(id > 0);
+  assert.equal(await php("echo ct_avisar_interessados('AA','aa'," + id + ");"), "1");
+  assert.equal(await php("echo ct_avisar_interessados('AA','aa'," + id + ");"), "0");
+  const correio = await readFile(join(temp, "mail.log"), "utf8");
+  assert.ok(correio.includes("PARA: teste@example.test"));
+  assert.ok(!correio.includes("PARA: outro@example.test"));
+  assert.equal(await php("echo ct_avisar_interessados('AA','aa');"), "1");
   await php("db()->prepare('INSERT INTO aviso_busca (email,q,consent_at,created_at) VALUES (?,?,?,?)')->execute(['antigo@example.test','LONGO123456',now(),now()]);");
   assert.equal((await http("/admin/?api=avisos_legados")).status,404);
   const inventario = await http("/admin/?api=avisos_legados",{auth:true});

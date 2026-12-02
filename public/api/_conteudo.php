@@ -532,7 +532,7 @@ function ct_criar_tabela_avisos(PDO $pdo): void {
 }
 
 /** Manda o aviso de página nova a quem pediu pela busca sem resultado (api/avisar.php). Um e-mail por pessoa e código. */
-function ct_avisar_interessados(string $code, string $slug): int {
+function ct_avisar_interessados(string $code, string $slug, ?int $pedido = null): int {
     // Pedidos antigos para nomes longos ficam disponíveis no inventário para revisão individual.
     if (!ct_codigo_valido(norm_code($code))) return 0;
     global $CONFIG;
@@ -544,8 +544,14 @@ function ct_avisar_interessados(string $code, string $slug): int {
         $dir = $CONFIG['data_dir'] ?? (__DIR__ . '/data');
         $lock = fopen($dir . '/avisos.lock', 'c');
         if (!$lock || !flock($lock, LOCK_EX)) throw new RuntimeException('Não foi possível obter o lock dos avisos.');
-        $st = $pdo->prepare('SELECT id, email FROM aviso_busca WHERE q = ? AND notificado_em IS NULL');
-        $st->execute([norm_code($code)]);
+        $sql = 'SELECT id, email FROM aviso_busca WHERE q = ? AND notificado_em IS NULL';
+        $params = [norm_code($code)];
+        if ($pedido !== null) {
+            $sql .= ' AND id = ?';
+            $params[] = $pedido;
+        }
+        $st = $pdo->prepare($sql);
+        $st->execute($params);
         $lista = $st->fetchAll(PDO::FETCH_ASSOC);
         $st->closeCursor();
         $url = site_base() . '/codigo-smd/' . $slug . '/';

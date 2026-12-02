@@ -55,12 +55,30 @@ async function carregarPor(tipo: "" | "p-", chave: string): Promise<Registro[]> 
 /** Parece nome de peça (BC547, LM7805, 2N2222, AMS1117), não marcação curta de SMD (J3Y, 1AM, A48). */
 export const pareceNomeDePeca = (q: string) => q.length >= 5 && /^\d?[A-Z]{1,5}\d{2,}/.test(q);
 
-/** Datasheet de série: MC7800 / UA78L00 cobrem 7805, 7812, 78L05… (o "00" é a tensão genérica). */
-function daSerie(p: string, q: string): boolean {
-  const s = semPrefixo(normalizeCode(p)).match(/^(\d{2}[A-Z]?)00[A-Z]{0,2}$/);
-  if (!s) return false;
-  const qs = semPrefixo(q);
-  return qs.startsWith(s[1]) && /^\d{2}/.test(qs.slice(s[1].length));
+// O "00" significa a tensão genérica somente nestes documentos de reguladores.
+// Um PDF pode citar outra família na bibliografia; confira também o nome do registro.
+// Sufixos de pedido continuam pesquisáveis pelos nomes publicados no índice.
+const seriesDeReguladores: Record<string, { peca: string; membros: RegExp }> = {
+  "https://www.onsemi.com/download/data-sheet/pdf/mc7800-d.pdf": {
+    peca: "MC7800", membros: /^(?:(?:MC)?78(?:05|06|08|09|12|15|18|24)|NCV78(?:05|08|09|12|15))$/,
+  },
+  "https://www.onsemi.com/download/data-sheet/pdf/mc78l00a-d.pdf": {
+    peca: "MC78L00A", membros: /^(?:(?:MC)?78L(?:05|08|09|12|15|18|24)|NCV78L(?:05|08|12|15|24))$/,
+  },
+  "https://www.onsemi.com/download/data-sheet/pdf/mc79l00-d.pdf": {
+    peca: "MC79L00A", membros: /^(?:MC)?79L(?:05|12|15|18|24)$/,
+  },
+  "https://www.ti.com/lit/ds/symlink/lm7800.pdf": {
+    peca: "LM7800", membros: /^(?:LM)?78(?:05|08|12|15)$/,
+  },
+  "https://www.ti.com/lit/ds/symlink/ua78l.pdf": {
+    peca: "UA78L00", membros: /^(?:UA)?78L(?:02|033|05|06|08|09|10|12|15)$/,
+  },
+};
+
+function daSerie(r: Registro, q: string): boolean {
+  const serie = seriesDeReguladores[r.u];
+  return !!serie && r.p === serie.peca && serie.membros.test(q);
 }
 
 /** Exato > uma letra a mais > nome da peça > série > sem código de data > troca de leitura (O/0, I/1…). */
@@ -91,7 +109,7 @@ export async function buscarMarcacoes(raw: string): Promise<Achado[]> {
       // o prefixo é do fabricante e muda a peça (SI2302 não é DMG2302U; HT7333 não é AP7333).
       if (n.startsWith(q) || (q === sq && sq.length >= 4 && semPrefixo(n).startsWith(sq))) push(r, "peca");
     }
-    for (const r of porNome) if (r.t === "d" && daSerie(r.p, q)) push(r, "serie");
+    for (const r of porNome) if (r.t === "d" && daSerie(r, q)) push(r, "serie");
   }
   // Código de data só faz sentido em marcação curta; em nome de peça (BC547) cortar letras dava resultado errado.
   if (!out.length && !pareceNomeDePeca(q)) {

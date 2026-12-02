@@ -40,7 +40,17 @@ await verificar(process.argv.includes("--referencia") ? "Página de busca da ver
 await verificar("Sitemap do domínio novo", async () => {
   const xml = await (await obter(site + "/sitemap.xml")).text();
   assert.ok(xml.includes("<loc>" + site + "/"));
+  if (!process.argv.includes("--referencia")) assert.ok(xml.includes(site + "/codigo-smd/s4/"));
 });
+if (!process.argv.includes("--referencia")) {
+  await verificar("S4 exibe os três candidatos com seus PDFs e encapsulamentos", async () => {
+    const ficha = JSON.parse(await readFile(new URL("../data/codigos/s4.json", import.meta.url), "utf8"));
+    const html = await (await obter(site + "/codigo-smd/s4/")).text();
+    for (const candidato of ficha.candidates) {
+      assert.ok(html.includes(candidato.part_number) && html.includes(candidato.package) && html.includes(candidato.datasheet_url), candidato.part_number);
+    }
+  });
+}
 await verificar("A48 no índice e PDF da KEC", async () => {
   const manifesto = await (await obter(site + "/m/_partes.json")).json();
   const parte = ["A48", "A4"].find((nome) => manifesto.includes(nome));
